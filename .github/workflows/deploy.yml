@@ -50,11 +50,11 @@ jobs:
           FTP_DIR: ${{ vars.FTP_DIR }}
         run: |
           if [ -z "$FTP_DIR" ]; then
-            echo "La variable FTP_DIR est vide : renseignez le dossier du site (ex. /health.cerouzisha.com/). Envoi annulé pour ne pas écraser un autre site."
+            echo "La variable FTP_DIR est vide : renseignez le dossier du site (/ si le compte FTP est limité au dossier du site). Envoi annulé pour ne pas écraser un autre site."
             exit 1
           fi
           case "$FTP_DIR" in
-            /public_html|/public_html/|/|"") echo "FTP_DIR=$FTP_DIR vise la racine ou le site principal : envoi refusé."; exit 1;;
+            /public_html|/public_html/) echo "FTP_DIR=$FTP_DIR vise le site principal : envoi refusé."; exit 1;;
           esac
           echo "Destination : $FTP_DIR"
 
