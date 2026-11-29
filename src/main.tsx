@@ -9,6 +9,7 @@ import { initI18n } from '@/core/i18n';
 import { rememberChatLink } from '@/modules/messaging/chat-push';
 import { initDesktopWindowShortcuts } from '@/desktop/window-shortcuts';
 import { revealDesktopWindow } from '@/desktop/window-startup';
+import { registerPwa } from '@/pwa/pwa';
 import { router } from '@/routes';
 
 import './styles/index.css';
@@ -16,6 +17,9 @@ import './styles/index.css';
 // Une notification de la messagerie peut ouvrir l'application sur "#chat=ID".
 // On retient le lien avant la connexion.
 rememberChatLink();
+
+// Application installable (web) : service worker, invite d'installation, mise à jour proposée. Sans effet dans Tauri/Capacitor.
+registerPwa();
 
 // Raccourcis clavier disponibles uniquement dans Tauri.
 initDesktopWindowShortcuts();

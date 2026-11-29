@@ -13,10 +13,14 @@ import { convertMajor, parseAmount, pressKey, prettyAmount, rateMap } from './fx
 const POS_KEY = 'cero.converter.pos';
 interface Pos { right: number; top: number }
 const DEFAULT_POS: Pos = { right: 24, top: 72 };
-const clamp = (p: Pos): Pos => ({
-  right: Math.min(Math.max(8, p.right), Math.max(8, (globalThis.innerWidth || 1024) - 120)),
-  top: Math.min(Math.max(8, p.top), Math.max(8, (globalThis.innerHeight || 768) - 80)),
-});
+const WIN_W = 296; // 18,5 rem : largeur de la fenêtre (réduite à l'écran sur petit mobile)
+const clamp = (p: Pos): Pos => {
+  const w = Math.min(WIN_W, (globalThis.innerWidth || 1024) - 16);
+  return {
+    right: Math.min(Math.max(8, p.right), Math.max(8, (globalThis.innerWidth || 1024) - w - 8)), // la fenêtre reste entière à l'écran
+    top: Math.min(Math.max(8, p.top), Math.max(8, (globalThis.innerHeight || 768) - 80)),         // la barre de titre (et le bouton fermer) reste visible
+  };
+};
 function loadPos(): Pos {
   try {
     const r = JSON.parse(globalThis.localStorage?.getItem(POS_KEY) ?? 'null') as Partial<Pos> | null;
@@ -76,6 +80,13 @@ function ConverterWindow({ onClose }: { onClose: () => void }) {
 
   const [pos, setPos] = useState<Pos>(loadPos);
   const drag = useRef<{ x: number; y: number; right: number; top: number } | null>(null);
+  useEffect(() => {
+    // Rotation du téléphone, redimensionnement ou petit écran : la fenêtre est ramenée dans l'écran.
+    const onResize = (): void => setPos((p) => { const c = clamp(p); return c.right === p.right && c.top === p.top ? p : c; });
+    onResize();
+    globalThis.addEventListener?.('resize', onResize);
+    return () => globalThis.removeEventListener?.('resize', onResize);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     globalThis.document?.addEventListener('keydown', onKey);

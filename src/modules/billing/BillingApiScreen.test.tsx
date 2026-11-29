@@ -15,12 +15,18 @@ vi.mock('./billing-api', async (importOriginal) => ({
   apiBilling: { list: vi.fn(), show: vi.fn(), pay: vi.fn(), payTender: vi.fn(), payMixed: vi.fn(), cancel: vi.fn() },
 }));
 
+vi.mock('../treasury/treasury-api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../treasury/treasury-api')>()),
+  apiTreasury: { myFunds: vi.fn() },
+}));
+
 vi.mock('../exchange/fx-api', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../exchange/fx-api')>()),
   apiFx: { overview: vi.fn() },
 }));
 
 import { apiFx } from '../exchange/fx-api';
+import { apiTreasury, type FundBalance } from '../treasury/treasury-api';
 import { BillingApiScreen } from './BillingApiScreen';
 import { apiBilling } from './billing-api';
 
@@ -32,6 +38,8 @@ const paid = link({ id: '2', patientName: 'Beta Test', paidMinor: 5000, remainin
 
 const mocked = apiBilling as unknown as Record<'list' | 'show' | 'pay' | 'payTender' | 'payMixed' | 'cancel', ReturnType<typeof vi.fn>>;
 const fxMock = apiFx as unknown as { overview: ReturnType<typeof vi.fn> };
+const fundsMock = apiTreasury as unknown as { myFunds: ReturnType<typeof vi.fn> };
+const fundOf = (id: string, description: string, isDefault: boolean, currency = 'USD'): FundBalance => ({ id, userId: '1', userName: 'Alice', currency, balanceMinor: 0, description, isDefault });
 
 function renderScreen(ui: ReactNode = <BillingApiScreen />) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
@@ -55,6 +63,8 @@ beforeEach(() => {
   Object.values(mocked).forEach((m) => m.mockReset());
   mocked.list.mockResolvedValue({ rows: [link(), paid], total: 2 });
   mocked.show.mockResolvedValue(link());
+  fundsMock.myFunds.mockReset();
+  fundsMock.myFunds.mockResolvedValue([]);
   fxMock.overview.mockReset();
   fxMock.overview.mockResolvedValue({ base: 'USD', rates: [], history: [] });
 });
@@ -75,6 +85,29 @@ describe('écran de facturation (API)', () => {
     await openFirst();
     expect(screen.queryByRole('button', { name: 'Enregistrer le paiement' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Annuler la facture…' })).toBeNull();
+  });
+
+  it('demande la caisse quand le caissier en a plusieurs dans la devise, et l\'envoie avec le paiement', async () => {
+    h.granted.add('health.billing.pay');
+    fundsMock.myFunds.mockResolvedValue([fundOf('11', 'Caisse du matin', true), fundOf('12', 'Caisse de garde', false)]);
+    mocked.pay.mockResolvedValue(link({ paidMinor: 5000, remainingMinor: 0 }));
+    renderScreen();
+    await openFirst();
+    const select = (await screen.findByLabelText(/Caisse qui encaisse/)) as HTMLSelectElement;
+    expect(select.value).toBe('11');                  // la caisse par défaut est présélectionnée, bien visible
+    await userEvent.selectOptions(select, '12');
+    await userEvent.click(screen.getByRole('button', { name: 'Enregistrer le paiement' }));
+    await waitFor(() => expect(mocked.pay).toHaveBeenCalledTimes(1));
+    expect(mocked.pay).toHaveBeenCalledWith('1', 5000, 'cash', expect.stringMatching(/.{8,}/), '12');
+  });
+
+  it('ne demande aucune caisse avec une seule caisse dans la devise', async () => {
+    h.granted.add('health.billing.pay');
+    fundsMock.myFunds.mockResolvedValue([fundOf('11', 'Ma caisse', true), fundOf('21', 'Caisse CDF', true, 'CDF')]);
+    renderScreen();
+    await openFirst();
+    await waitFor(() => expect(fundsMock.myFunds).toHaveBeenCalled());
+    expect(screen.queryByLabelText(/Caisse qui encaisse/)).toBeNull();
   });
 
   it('refuse un montant trop élevé et envoie le bon montant avec une clé d\'idempotence', async () => {

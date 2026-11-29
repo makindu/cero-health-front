@@ -15,6 +15,7 @@ import { decimalsOf } from '@/core/money/money';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { minorToInput, parseCounted } from '../billing/CashClosureDialog';
 import { useMoney } from '../finance/use-finance';
+import { FundSelect, fundArg, useFundChoice } from './fund-choice';
 import { apiTreasury, type Handover } from './treasury-api';
 
 const newKey = () => `tre-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
@@ -40,6 +41,8 @@ function HandoverRow({ h }: { h: Handover }) {
   const [received, setReceived] = useState(minorToInput(h.declaredMinor, h.currency));
   const [note, setNote] = useState('');
   const key = useRef(newKey());
+  // La financière reçoit dans SA caisse : à choisir si elle en a plusieurs dans cette devise.
+  const fund = useFundChoice(h.currency, mode === 'receive');
   const receivedMinor = parseCounted(received, h.currency);
   const gap = receivedMinor === null ? null : receivedMinor - h.declaredMinor;
   const done = () => {
@@ -49,7 +52,7 @@ function HandoverRow({ h }: { h: Handover }) {
     void qc.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'dashboard') });
   };
   const accept = useMutation({
-    mutationFn: () => apiTreasury.accept(h.id, receivedMinor ?? 0, note, key.current),
+    mutationFn: () => apiTreasury.accept(h.id, receivedMinor ?? 0, note, key.current, ...fundArg(fund)),
     onSuccess: () => { toast({ tone: 'success', title: t('treasury.received', { defaultValue: 'Versement reçu' }) }); done(); },
     onError: (e) => { key.current = newKey(); fail(e); },
   });
@@ -86,6 +89,7 @@ function HandoverRow({ h }: { h: Handover }) {
           <FormField label={t('treasury.countedHere', { defaultValue: 'Montant compté' })} hint={`${t('treasury.declared', { defaultValue: 'Déclaré par le caissier' })} : ${money(h.declaredMinor, h.currency)}`} required>
             {(p) => <NumberInput {...p} decimal maxDecimals={decimalsOf(h.currency)} value={received} onValueChange={setReceived} />}
           </FormField>
+          <FundSelect choice={fund} label={t('fund.receivingInto', { defaultValue: 'Caisse qui reçoit' })} />
           {gap !== null && gap !== 0 && <p role="status" className="text-sm font-medium text-danger">{gap < 0 ? t('closure.short', { defaultValue: 'Manque' }) : t('closure.over', { defaultValue: 'Excédent' })} : {money(Math.abs(gap), h.currency)}</p>}
           <FormField label={gap ? t('closure.noteGap', { defaultValue: 'Explication de l’écart' }) : t('closure.note', { defaultValue: 'Remarque (facultatif)' })} required={!!gap}>
             {(p) => <Input {...p} value={note} onChange={(e) => setNote(e.target.value)} />}

@@ -22,6 +22,7 @@ import { usePreferences } from '@/core/preferences/preferences-store';
 import { dayOf } from '../billing/billing-rules';
 import { LocalOnly } from '../finance/LocalOnly';
 import { useMoney } from '../finance/use-finance';
+import { FundSelect, useFundChoice } from '../treasury/fund-choice';
 import { referenceFromApi, useCareUnits } from '../_shared/reference-data';
 import {
   EXPENSE_PAGE, EXPENSE_STATES, apiExpenses, checkExpense, defaultCurrency,
@@ -222,6 +223,7 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
   const currencies = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'expenses', 'currencies'), queryFn: apiExpenses.currencies, staleTime: 60_000 });
   const [picked, setPicked] = useState('');
   const currency = picked || defaultCurrency(currencies.data ?? []);
+  const fund = useFundChoice(currency, can(PERMISSIONS.expenses.create));
   const [amount, setAmount] = useState('');
   const [motif, setMotif] = useState('');
   const [doneOn, setDoneOn] = useState(() => dayOf(new Date()));
@@ -230,7 +232,7 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
   const [attempt] = useState(() => globalThis.crypto.randomUUID());
   const check = currency === '' ? ({ ok: false, reason: 'currency' } as const) : checkExpense({ accountId, amount, currency, motif });
   const create = useMutation({
-    mutationFn: (minor: number) => apiExpenses.create({ accountId, currency, amountMinor: minor, motif, doneOn, careUnitId }, attempt),
+    mutationFn: (minor: number) => apiExpenses.create({ accountId, currency, amountMinor: minor, motif, doneOn, careUnitId, fundId: fund.fundId }, attempt),
     onSuccess: () => { toast({ tone: 'success', title: t('created') }); refresh(); onClose(); },
     onError: fail,
   });
@@ -267,6 +269,7 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
             {(c) => <Select {...c} value={currency} onChange={(e) => setPicked(e.target.value)}>{(currencies.data ?? []).map((x) => <option key={x.code} value={x.code}>{x.code}</option>)}</Select>}
           </FormField>
         </div>
+        <FundSelect choice={fund} label={t('new.fund', { defaultValue: 'Caisse qui paie' })} />
         <FormField label={t('columns.date')} required>
           {(c) => <Input {...c} type="date" value={doneOn} max={dayOf(new Date())} onChange={(e) => setDoneOn(e.target.value || dayOf(new Date()))} />}
         </FormField>

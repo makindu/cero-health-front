@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "CERO HEALTH",
+  "short_name": "CERO HEALTH",
+  "description": "Gestion hospitalière : patients, consultations, facturation, pharmacie et laboratoire.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#123B5D",
+  "theme_color": "#123B5D",
+  "categories": ["medical", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

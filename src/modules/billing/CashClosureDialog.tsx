@@ -52,13 +52,22 @@ export function CashClosureDialog({ date, onClose }: { date: string; onClose: ()
     queryFn: () => apiClosure.preview(date),
   });
   const currencies: DayCurrency[] = preview.data?.currencies ?? [];
-  const textFor = (c: DayCurrency) => counted[c.currency] ?? minorToInput(c.expectedMinor, c.currency);
-  const amounts = currencies.map((c) => ({ currency: c.currency, minor: parseCounted(textFor(c), c.currency), expected: c.expectedMinor }));
-  const allValid = amounts.length > 0 && amounts.every((a) => a.minor !== null);
-  const hasGap = amounts.some((a) => a.minor !== null && a.minor !== a.expected);
+  // Une seule caisse dans la devise : un montant compté. Plusieurs : un montant par caisse, le total en découle.
+  const entries = currencies.map((c) => {
+    const split = c.funds.length > 1;
+    const parts = (split ? c.funds : [{ fundId: c.funds[0]?.fundId ?? '', label: '', expectedMinor: c.expectedMinor }]).map((f) => {
+      const key = split ? `${c.currency}|${f.fundId}` : c.currency;
+      const text = counted[key] ?? minorToInput(f.expectedMinor, c.currency);
+      return { key, fundId: f.fundId, label: f.label, expected: f.expectedMinor, text, minor: parseCounted(text, c.currency) };
+    });
+    const total = parts.every((p) => p.minor !== null) ? parts.reduce((sum, p) => sum + (p.minor ?? 0), 0) : null;
+    return { currency: c.currency, split, parts, total, expected: c.expectedMinor };
+  });
+  const allValid = entries.length > 0 && entries.every((e) => e.total !== null);
+  const hasGap = entries.some((e) => e.parts.some((p) => p.minor !== null && p.minor !== p.expected));
 
   const close = useMutation({
-    mutationFn: () => apiClosure.close(date, amounts.map((a) => ({ currency: a.currency, countedMinor: a.minor ?? 0 })), note, idemKey.current),
+    mutationFn: () => apiClosure.close(date, entries.map((e) => ({ currency: e.currency, countedMinor: e.total ?? 0, ...(e.split ? { funds: e.parts.map((p) => ({ fundId: p.fundId, countedMinor: p.minor ?? 0 })) } : {}) })), note, idemKey.current),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'billing') });
       void qc.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'dashboard') });
@@ -85,8 +94,8 @@ export function CashClosureDialog({ date, onClose }: { date: string; onClose: ()
       {preview.data && currencies.length > 0 && (
         <div className="space-y-5">
           {currencies.map((c, i) => {
-            const minor = amounts[i]?.minor ?? null;
-            const gap = minor === null ? null : minor - c.expectedMinor;
+            const e = entries[i];
+            const gap = !e || e.total === null ? null : e.total - c.expectedMinor;
             const others = Object.entries(c.byMethod).filter(([m, v]) => m !== 'cash' && v > 0);
             return (
               <section key={c.currency} className="space-y-3 rounded-lg border p-3" aria-label={c.currency}>
@@ -98,9 +107,11 @@ export function CashClosureDialog({ date, onClose }: { date: string; onClose: ()
                   <dt>{t('closure.expenses', { defaultValue: 'Dépenses payées en caisse' })}</dt><dd className="text-end tabular-nums">− {money(c.expensesMinor, c.currency)}</dd>
                   <dt className="font-medium">{t('closure.expected', { defaultValue: 'Espèces attendues' })}</dt><dd className="text-end font-semibold tabular-nums">{money(c.expectedMinor, c.currency)}</dd>
                 </dl>
-                <FormField label={t('closure.counted', { defaultValue: 'Espèces comptées en caisse' })} required>
-                  {(p) => <NumberInput {...p} decimal maxDecimals={decimalsOf(c.currency)} value={textFor(c)} onValueChange={(v) => setCounted({ ...counted, [c.currency]: v })} />}
-                </FormField>
+                {e?.parts.map((part) => (
+                  <FormField key={part.key} label={e.split ? t('closure.countedFund', { defaultValue: 'Espèces comptées : {{fund}} (attendu {{expected}})', fund: part.label || t('fund.choose', { defaultValue: 'Caisse' }), expected: money(part.expected, c.currency) }) : t('closure.counted', { defaultValue: 'Espèces comptées en caisse' })} required>
+                    {(p) => <NumberInput {...p} decimal maxDecimals={decimalsOf(c.currency)} value={part.text} onValueChange={(v) => setCounted({ ...counted, [part.key]: v })} />}
+                  </FormField>
+                ))}
                 {gap !== null && gap !== 0 && (
                   <p role="status" className="text-sm font-medium text-danger">
                     {gap < 0 ? t('closure.short', { defaultValue: 'Manque' }) : t('closure.over', { defaultValue: 'Excédent' })} : {money(Math.abs(gap), c.currency)}

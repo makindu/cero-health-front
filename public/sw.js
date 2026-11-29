@@ -1,7 +1,67 @@
-/* Service worker de CERO HEALTH : reçoit les notifications Web Push de la messagerie.
-   Il n'affiche que l'expéditeur (jamais le texte d'un message) et ne dit rien si l'application est déjà sous les yeux. */
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+/* Service worker de CERO HEALTH.
+   1) Application installable : garde l'enveloppe de l'application (page d'accueil, scripts et styles versionnés, icônes) pour un démarrage rapide
+      et une page claire hors connexion.
+   2) Notifications Web Push de la messagerie : n'affiche que l'expéditeur (jamais le texte d'un message) et ne dit rien si l'application est sous les yeux.
+   RÈGLE DE SÉCURITÉ : aucune réponse de l'API (données de santé, finances) n'est JAMAIS mise en cache ici. Seuls les fichiers statiques de l'application le sont. */
+// __BUILD_ID__ est remplacé à chaque `pnpm build` : le fichier change à chaque déploiement, ce qui déclenche la détection de nouvelle version.
+const VERSION = 'cero-health-__BUILD_ID__';
+const SHELL = VERSION + '-shell';
+const ASSETS = VERSION + '-assets';
+const at = (path) => new URL(path, self.registration.scope).toString();
+const PRECACHE = ['offline.html', 'icons/icon-192.png', 'icons/icon-512.png', 'favicon.png', 'manifest.webmanifest'];
+
+self.addEventListener('install', (event) => {
+  // Pas de skipWaiting automatique : la nouvelle version attend que la personne choisisse « Actualiser » (aucune saisie en cours n'est perdue).
+  event.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE.map(at))).catch(() => undefined));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keep = [SHELL, ASSETS];
+    for (const k of await caches.keys()) if (k.startsWith('cero-health-') && !keep.includes(k)) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'skip-waiting') self.skipWaiting();
+});
+
+const isStatic = (url) => /\/assets\//.test(url.pathname) || /\.(?:png|svg|jpg|jpeg|webp|ico|woff2?|webmanifest)$/.test(url.pathname);
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;                 // l'API est sur un autre domaine : jamais interceptée
+  if (/^\/(api|oauth|auth\/token)/.test(url.pathname)) return;     // garde-fou si une API est servie sur la même origine
+
+  if (req.mode === 'navigate') {
+    // Pages : toujours le réseau d'abord (version à jour) ; hors connexion, l'enveloppe gardée puis la page claire.
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res.ok) (await caches.open(SHELL)).put(at('./'), res.clone());
+        return res;
+      } catch (e) {
+        return (await caches.match(at('./'))) || (await caches.match(at('offline.html'))) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (isStatic(url)) {
+    // Fichiers versionnés (/assets/…) : le cache d'abord ; autres fichiers statiques : cache puis mise à jour en arrière-plan.
+    const hashed = /\/assets\//.test(url.pathname);
+    event.respondWith((async () => {
+      const cache = await caches.open(ASSETS);
+      const hit = await cache.match(req);
+      const refresh = fetch(req).then((res) => { if (res.ok && res.type === 'basic') cache.put(req, res.clone()); return res; });
+      if (hit) { if (!hashed) refresh.catch(() => undefined); return hit; }
+      return refresh;
+    })());
+  }
+});
 
 self.addEventListener('push', (event) => {
   let data = {};

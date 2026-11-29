@@ -8,11 +8,14 @@ import { useToast } from '@/components/feedback/toast';
 import { Button } from '@/components/ui/button';
 import { ApiError } from '@/core/api';
 import { mixedCheck, type MixedLineInput } from '../exchange/fx-math';
+import { FundPicker, resolveFund, useMyFunds } from '../treasury/fund-choice';
 import { useMoney } from '../finance/use-finance';
 import { METHODS, apiBilling, type BillingLink, type Method } from './billing-api';
 
 const METHOD_LABEL: Record<string, string> = { cash: 'Espèces', mobile_money: 'Mobile money', card: 'Carte', transfer: 'Virement' };
 const MAX_LINES = 6;
+/** Une remise, avec la caisse choisie (utile seulement si le caissier a plusieurs caisses dans cette devise). */
+type Line = MixedLineInput & { fundId?: string };
 
 /**
  * Paiement MIXTE : le patient remet plusieurs devises ou plusieurs modes pour la même facture (ex. 10 USD + 84 000 CDF).
@@ -24,20 +27,31 @@ export function MixedPayForm({ link, rates, onPaid }: { link: BillingLink; rates
   const toast = useToast();
   const currencies = Object.keys(rates);
   const other = currencies.find((c) => c !== link.currency) ?? link.currency;
-  const [lines, setLines] = useState<MixedLineInput[]>([
+  const myFunds = useMyFunds();
+  const [changeFund, setChangeFund] = useState('');
+  const [lines, setLines] = useState<Line[]>([
     { currency: link.currency, text: '', method: 'cash' },
     { currency: other, text: '', method: 'cash' },
   ]);
   const [changeCurrency, setChangeCurrency] = useState(link.currency);
   const [attempt, setAttempt] = useState(() => globalThis.crypto.randomUUID());
   const check = mixedCheck(lines, link.currency, link.remainingMinor, rates, changeCurrency);
-  const patch = (i: number, p: Partial<MixedLineInput>): void => setLines((all) => all.map((x, k) => (k === i ? { ...x, ...p } : x)));
+  /** Monnaie à rendre (s'il y en a) : elle sort d'une caisse, à choisir si le caissier en a plusieurs dans cette devise. */
+  const changeBack = check.ok && check.change && check.change.minor > 0 ? check.change : null;
+  const patch = (i: number, p: Partial<Line>): void => setLines((all) => all.map((x, k) => (k === i ? { ...x, ...p } : x)));
   const methodText = (m: string): string => t(`apiBilling.methods.${m}`, { defaultValue: METHOD_LABEL[m] ?? m });
 
   const pay = useMutation({
     mutationFn: () => {
       if (!check.ok) throw new Error('invalid');
-      return apiBilling.payMixed(link.id, check.lines.map((x) => ({ currency: x.currency, minor: x.minor, method: x.method as Method })), changeCurrency, attempt);
+      // Les remises lues par la vérification sont les lignes non vides, dans le même ordre.
+      const filled = lines.filter((x) => x.text.trim() !== '');
+      const withFund = check.lines.map((x, i) => {
+        const fundId = resolveFund(myFunds, x.currency, filled[i]?.fundId).value;
+        return { currency: x.currency, minor: x.minor, method: x.method as Method, ...(fundId ? { fundId } : {}) };
+      });
+      const back = changeBack ? resolveFund(myFunds, changeBack.currency, changeFund).value : '';
+      return apiBilling.payMixed(link.id, withFund, changeCurrency, attempt, ...(back ? [back] as [string] : []));
     },
     onSuccess: (r) => {
       toast({ tone: 'success', title: t('apiBilling.paid', { defaultValue: 'Paiement enregistré' }) });
@@ -67,7 +81,8 @@ export function MixedPayForm({ link, rates, onPaid }: { link: BillingLink; rates
       <h3 className="text-sm font-semibold">{t('apiBilling.mixed.title', { defaultValue: 'Paiement mixte' })}</h3>
       <p className="text-sm text-muted-foreground">{t('apiBilling.mixed.hint', { defaultValue: 'Reste à payer : {{amount}}. Saisissez ce que le patient remet, devise par devise.', amount: money(link.remainingMinor, link.currency) })}</p>
       {lines.map((x, i) => (
-        <div key={i} className="grid grid-cols-[6rem_1fr_9rem_auto] items-end gap-2">
+        <div key={i} className="space-y-2">
+        <div className="grid grid-cols-[6rem_1fr_9rem_auto] items-end gap-2">
           <FormField label={t('apiBilling.mixed.currency', { defaultValue: 'Devise' })}>
             {(c) => <Select {...c} value={x.currency} onChange={(e) => patch(i, { currency: e.target.value })}>{currencies.map((code) => <option key={code} value={code}>{code}</option>)}</Select>}
           </FormField>
@@ -80,6 +95,11 @@ export function MixedPayForm({ link, rates, onPaid }: { link: BillingLink; rates
           <Button type="button" size="sm" variant="ghost" disabled={lines.length <= 1} aria-label={t('apiBilling.mixed.remove', { defaultValue: 'Retirer cette remise' })}
             onClick={() => setLines((all) => all.filter((_, k) => k !== i))}><X className="size-4" aria-hidden /></Button>
         </div>
+        {(() => {
+          const r = resolveFund(myFunds, x.currency, x.fundId);
+          return <FundPicker funds={r.funds} value={r.value} onChange={(id) => patch(i, { fundId: id })} currency={x.currency} label={t('fund.receivingIn', { defaultValue: 'Caisse qui reçoit les {{currency}}', currency: x.currency })} />;
+        })()}
+        </div>
       ))}
       {lines.length < MAX_LINES && (
         <Button type="button" size="sm" variant="outline" onClick={() => setLines((all) => [...all, { currency: link.currency, text: '', method: 'cash' }])}>
@@ -91,6 +111,10 @@ export function MixedPayForm({ link, rates, onPaid }: { link: BillingLink; rates
           {(c) => <Select {...c} value={changeCurrency} onChange={(e) => setChangeCurrency(e.target.value)}>{currencies.map((code) => <option key={code} value={code}>{code}</option>)}</Select>}
         </FormField>
       )}
+      {changeBack && (() => {
+        const r = resolveFund(myFunds, changeBack.currency, changeFund);
+        return <FundPicker funds={r.funds} value={r.value} onChange={setChangeFund} currency={changeBack.currency} label={t('fund.changeFrom', { defaultValue: 'Caisse d’où sort la monnaie rendue ({{currency}})', currency: changeBack.currency })} />;
+      })()}
       {check.ok ? (
         <dl className="grid grid-cols-2 gap-2 text-sm" aria-live="polite">
           <dt className="text-muted-foreground">{t('apiBilling.mixed.applied', { defaultValue: 'Appliqué à la facture' })}</dt><dd className="text-end tabular-nums">{money(check.appliedMinor, link.currency)}</dd>

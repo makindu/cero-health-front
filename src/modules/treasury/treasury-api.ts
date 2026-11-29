@@ -9,14 +9,15 @@ const text = (v: unknown): string => (v === null || v === undefined ? '' : Strin
 export type HandoverStatus = 'pending' | 'accepted' | 'disputed';
 export interface Handover {
   id: string; fromUserId: string; fromUserName: string; date: string; currency: string; declaredMinor: number; status: HandoverStatus;
-  receivedByName: string; receivedMinor: number | null; differenceMinor: number | null; note: string;
+  receivedByName: string; receivedMinor: number | null; differenceMinor: number | null; note: string; inFundId: string;
 }
 export interface TreasuryCurrency { pending: number; disputed: number; accepted: number; declaredMinor: number; receivedMinor: number; expectedMinor: number; closed: boolean }
 export interface TreasurySummary { date: string; unsettled: number; currencies: Record<string, TreasuryCurrency> }
 export interface TreasuryClosureRecord { id: string; userName: string; date: string; currency: string; handoversCount: number; handoversMinor: number; expectedMinor: number; countedMinor: number; differenceMinor: number; note: string }
 export interface FundAssignment { id: string; userId: string; userName: string; currency: string; balanceMinor: number; description: string }
 export interface UnclosedDay { userId: string; userName: string; date: string; isToday: boolean; currencies: { currency: string; cashMinor: number; expensesMinor: number; expectedMinor: number }[] }
-export interface FundBalance { id: string; userId: string; userName: string; currency: string; balanceMinor: number; description: string }
+/** `isDefault` : la caisse retenue quand rien n'est précisé (la principale, sinon la plus ancienne) — fourni pour « mes caisses ». */
+export interface FundBalance { id: string; userId: string; userName: string; currency: string; balanceMinor: number; description: string; isDefault?: boolean }
 export interface CashBookRow { id: string; date: string; type: 'entry' | 'exit'; amountMinor: number; motif: string; balanceMinor: number }
 export interface CashBook {
   currency: string; openingMinor: number; closingMinor: number; entriesMinor: number; exitsMinor: number; total: number; rows: CashBookRow[];
@@ -29,7 +30,7 @@ export function handoverFrom(r: Row): Handover {
   return {
     id: text(r.id), fromUserId: text(r.from_user_id), fromUserName: text(r.from_user_name), date: text(r.date), currency: text(r.currency), declaredMinor: num(r.declared_minor),
     status: STATUSES.includes(s) ? s : 'pending', receivedByName: text(r.received_by_name), receivedMinor: r.received_minor === null || r.received_minor === undefined ? null : num(r.received_minor),
-    differenceMinor: r.difference_minor === null || r.difference_minor === undefined ? null : num(r.difference_minor), note: text(r.note),
+    differenceMinor: r.difference_minor === null || r.difference_minor === undefined ? null : num(r.difference_minor), note: text(r.note), inFundId: text(r.in_fund_id),
   };
 }
 export function summaryFrom(r: Row): TreasurySummary {
@@ -51,8 +52,9 @@ export const apiTreasury = {
   /** Versements : tous ceux de l'établissement pour la financière, les siens pour un caissier. */
   handovers: async (q: { status?: HandoverStatus } = {}): Promise<Handover[]> =>
     rows((await healthClient.get<Row[]>('/treasury/handovers', { params: { per_page: 100, ...(q.status ? { status: q.status } : {}) } })).data).map(handoverFrom),
-  accept: async (id: string, receivedMinor: number, note: string, key: string): Promise<Handover> =>
-    handoverFrom(rec((await healthClient.post<Row>(`/treasury/handovers/${id}/accept`, { received_minor: receivedMinor, ...(note.trim() ? { note: note.trim() } : {}) }, idem(key))).data)),
+  /** `fundId` : la caisse de la financière qui reçoit (exigée si elle a plusieurs caisses dans la devise). */
+  accept: async (id: string, receivedMinor: number, note: string, key: string, fundId?: string): Promise<Handover> =>
+    handoverFrom(rec((await healthClient.post<Row>(`/treasury/handovers/${id}/accept`, { received_minor: receivedMinor, ...(note.trim() ? { note: note.trim() } : {}), ...(fundId ? { fund_id: Number(fundId) } : {}) }, idem(key))).data)),
   dispute: async (id: string, note: string, key: string): Promise<Handover> =>
     handoverFrom(rec((await healthClient.post<Row>(`/treasury/handovers/${id}/dispute`, { note: note.trim() }, idem(key))).data)),
   summary: async (date: string): Promise<TreasurySummary> => summaryFrom(rec((await healthClient.get<Row>('/treasury/summary', { params: { date } })).data)),
@@ -77,10 +79,10 @@ export const apiTreasury = {
     })),
   /** Mes caisses (caissier). */
   myFunds: async (): Promise<FundBalance[]> =>
-    rows((await healthClient.get<Row[]>('/cash/my-funds')).data).map((r) => ({ id: text(r.id), userId: text(r.user_id), userName: text(r.user_name), currency: text(r.currency), balanceMinor: num(r.balance_minor), description: text(r.description) })),
+    rows((await healthClient.get<Row[]>('/cash/my-funds')).data).map((r) => ({ id: text(r.id), userId: text(r.user_id), userName: text(r.user_name), currency: text(r.currency), balanceMinor: num(r.balance_minor), description: text(r.description), isDefault: r.is_default === true })),
   /** Livre de caisse : mouvements d'une caisse (du plus récent au plus ancien) avec le solde après chacun. */
-  cashBook: async (fundId: string, q: { from?: string; to?: string; page?: number }): Promise<CashBook> => {
-    const d = rec((await healthClient.get<Row>(`/cash/funds/${fundId}/ledger`, { params: { ...(q.from ? { from: q.from } : {}), ...(q.to ? { to: q.to } : {}), page: q.page ?? 1, per_page: 25 } })).data);
+  cashBook: async (fundId: string, q: { from?: string; to?: string; page?: number; perPage?: number }): Promise<CashBook> => {
+    const d = rec((await healthClient.get<Row>(`/cash/funds/${fundId}/ledger`, { params: { ...(q.from ? { from: q.from } : {}), ...(q.to ? { to: q.to } : {}), page: q.page ?? 1, per_page: q.perPage ?? 25 } })).data);
     const f = rec(d.fund);
     return {
       currency: text(d.currency), openingMinor: num(d.opening_minor), closingMinor: num(d.closing_minor), entriesMinor: num(d.entries_minor), exitsMinor: num(d.exits_minor), total: num(d.total),

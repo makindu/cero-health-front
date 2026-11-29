@@ -12,6 +12,7 @@ import { usePreferences } from '@/core/preferences/preferences-store';
 import { StatusBadge } from '@/components/ui/badge';
 import { ConverterButton } from '@/modules/exchange/ConverterDock';
 import { ChatDock } from '@/modules/messaging/ChatDock';
+import { PwaPrompts } from '@/pwa/PwaPrompts';
 import { ConnectionBanner } from './connection-banner';
 import { LiveIndicator } from './live-indicator';
 import { LocalModeBanner } from './local-mode-banner';
@@ -88,6 +89,7 @@ export function AppLayout() {
         </main>
       </div>
       <ChatDock />
+      <PwaPrompts />
     </div>
   );
 }

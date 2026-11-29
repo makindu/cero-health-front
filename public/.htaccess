@@ -1,0 +1,47 @@
+# CERO HEALTH sur cPanel (Apache) : application React + PWA. Copié automatiquement dans « dist » par le build.
+
+# HTTPS obligatoire
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Les fichiers qui existent sont servis tels quels ; toute autre adresse ouvre l'application (routes React)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType application/manifest+json .webmanifest
+AddType text/javascript .js .mjs
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Strict-Transport-Security "max-age=31536000"
+
+# JAMAIS en cache : sans cela, une mise à jour ne serait pas proposée aux utilisateurs
+<FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest|offline\.html)$">
+Header set Cache-Control "no-cache, no-store, must-revalidate"
+</FilesMatch>
+
+# Fichiers versionnés (leur nom change à chaque build) : gardés un an
+<If "%{REQUEST_URI} =~ m#^/assets/#">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# Jamais servis
+<FilesMatch "^\.(?!well-known)">
+Require all denied
+</FilesMatch>
+Options -Indexes

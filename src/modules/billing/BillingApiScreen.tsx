@@ -25,6 +25,7 @@ import { usePreferences } from '@/core/preferences/preferences-store';
 import { useMoney } from '../finance/use-finance';
 import { ReceiptPrintDialog, type ReceiptContent } from '../_shared/receipt/ReceiptPrintDialog';
 import { METHODS, PAGE, apiBilling, stateOf, type BillingLink, type BillingPayment, type GroupReceipt, type PatientBalance, type LinkState, type Method } from './billing-api';
+import { FundSelect, fundArg, useFundChoice } from '../treasury/fund-choice';
 import { MixedPayForm } from './MixedPayForm';
 import { paymentReceipt } from './payment-receipt';
 import { checkAmount } from './billing-rules';
@@ -107,11 +108,13 @@ function GroupPay({ patientId, balance, onDone, onPaid }: { patientId: string; b
   const dueText = balance.outstandingMinor > 0 ? (balance.outstandingMinor / 10 ** decimalsOf(balance.currency)).toFixed(decimalsOf(balance.currency)) : '';
   const [amount, setAmount] = useState(dueText);
   const [method, setMethod] = useState<Method>('cash');
+  const { can } = usePermissions();
+  const fund = useFundChoice(balance.currency, can(P.billing.pay));
   const [attempt, setAttempt] = useState(() => globalThis.crypto.randomUUID());
   useEffect(() => { setAmount(dueText); }, [dueText]);
   const check = checkAmount(amount, balance.currency, balance.outstandingMinor);
   const pay = useMutation({
-    mutationFn: (minor: number) => apiBilling.payGroup(patientId, minor, method, balance.currency, attempt),
+    mutationFn: (minor: number) => apiBilling.payGroup(patientId, minor, method, balance.currency, attempt, ...fundArg(fund)),
     onSuccess: (r) => { toast({ tone: 'success', title: t('apiBilling.groupPaid', { defaultValue: 'Règlement enregistré' }), description: money(r.totalMinor, r.currency) }); setAttempt(globalThis.crypto.randomUUID()); onDone(); onPaid(r); },
     onError: (error) => toast({ tone: 'danger', title: error instanceof ApiError ? error.message : t('module.saveFailed'), description: error instanceof ApiError ? undefined : t('module.saveFailedHint') }),
   });
@@ -125,6 +128,7 @@ function GroupPay({ patientId, balance, onDone, onPaid }: { patientId: string; b
       <FormField label={t('columns.method')} required>
         {(c) => <Select {...c} value={method} onChange={(e) => setMethod(e.target.value as Method)}>{METHODS.map((m) => <option key={m} value={m}>{t(`apiBilling.methods.${m}`, { defaultValue: METHOD_LABEL[m] })}</option>)}</Select>}
       </FormField>
+      <FundSelect choice={fund} label={t('fund.receiving', { defaultValue: 'Caisse qui encaisse' })} />
       <Button type="submit" loading={pay.isPending} disabled={!check.ok}>{t('apiBilling.groupPay', { defaultValue: 'Enregistrer le règlement groupé' })}</Button>
     </form>
   );
@@ -207,7 +211,7 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
     const rc = last?.groupId ? mixedReceiptFor(r, r.payments, last.groupId, r.remainingMinor) : null;
     if (rc) setReceipt({ id: rc.id, reprint: false, content: rc.content });
   };
-  const payWith = (minor: number): Promise<BillingLink> => (foreign ? apiBilling.payTender(id, tender, tenderMinorNow, method, attempt) : apiBilling.pay(id, minor, method, attempt));
+  const payWith = (minor: number): Promise<BillingLink> => (foreign ? apiBilling.payTender(id, tender, tenderMinorNow, method, attempt, ...fundArg(fund)) : apiBilling.pay(id, minor, method, attempt, ...fundArg(fund)));
   const pay = useMutation({
     mutationFn: payWith,
     onSuccess: (r) => {
@@ -228,6 +232,8 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
   const currencies = Object.keys(rates);
   const foreign = Boolean(l && tender !== '' && tender !== l.currency && rates[tender] && rates[l.currency]);
   const tCheck = l && foreign ? tenderCheck(tenderText, tender, l.currency, l.remainingMinor, rates) : null;
+  // Caisse qui reçoit : celle de la devise réellement remise (choix demandé seulement si le caissier en a plusieurs dans cette devise).
+  const fund = useFundChoice(foreign ? tender : (l?.currency ?? ''), can(P.billing.pay));
   const tenderMinorNow = tCheck?.ok ? tCheck.tenderMinor : 0;
   const check = l ? checkAmount(amount, l.currency, l.remainingMinor) : null;
   const valid = foreign ? tCheck?.ok === true : check?.ok === true;
@@ -302,6 +308,7 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
               <FormField label={t('columns.method')} required>
                 {(c) => <Select {...c} value={method} onChange={(e) => setMethod(e.target.value as Method)}>{METHODS.map((m) => <option key={m} value={m}>{t(`apiBilling.methods.${m}`, { defaultValue: METHOD_LABEL[m] })}</option>)}</Select>}
               </FormField>
+              <FundSelect choice={fund} label={t('fund.receiving', { defaultValue: 'Caisse qui encaisse' })} />
               <Button type="submit" loading={pay.isPending} disabled={!valid}>{t('apiBilling.pay', { defaultValue: 'Enregistrer le paiement' })}</Button>
             </form>
           )}

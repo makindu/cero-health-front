@@ -99,25 +99,26 @@ export const apiBilling = {
   show: async (id: string): Promise<BillingLink> => linkFrom(rec((await healthClient.get<Row>(`/billing/links/${id}`)).data)),
 
   /** La clé d'idempotence rend l'envoi sûr : un clic double ou un rejeu après coupure ne crée jamais un second paiement. */
-  pay: async (id: string, amountMinor: number, method: Method, key: string): Promise<BillingLink> =>
-    linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/payments`, { amount_minor: amountMinor, method }, { headers: { 'Idempotency-Key': key } })).data)),
+  pay: async (id: string, amountMinor: number, method: Method, key: string, fundId?: string): Promise<BillingLink> =>
+    linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/payments`, { amount_minor: amountMinor, method, ...(fundId ? { fund_id: Number(fundId) } : {}) }, { headers: { 'Idempotency-Key': key } })).data)),
 
   /** Paiement remis dans une AUTRE devise (ex. facture en USD payée en CDF) : le serveur convertit au taux du jour et garde le taux. */
-  payTender: async (id: string, tenderCurrency: string, tenderMinor: number, method: Method, key: string): Promise<BillingLink> =>
-    linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/payments`, { tender_currency: tenderCurrency, tender_minor: tenderMinor, method }, { headers: { 'Idempotency-Key': key } })).data)),
+  payTender: async (id: string, tenderCurrency: string, tenderMinor: number, method: Method, key: string, fundId?: string): Promise<BillingLink> =>
+    linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/payments`, { tender_currency: tenderCurrency, tender_minor: tenderMinor, method, ...(fundId ? { fund_id: Number(fundId) } : {}) }, { headers: { 'Idempotency-Key': key } })).data)),
 
   /** Paiement MIXTE : plusieurs remises (devise, montant, mode) en une seule opération ; tout ou rien, rejouable avec la même clé. */
-  payMixed: async (id: string, lines: { currency: string; minor: number; method: Method }[], changeCurrency: string | undefined, key: string): Promise<BillingLink> =>
+  payMixed: async (id: string, lines: { currency: string; minor: number; method: Method; fundId?: string }[], changeCurrency: string | undefined, key: string, changeFundId?: string): Promise<BillingLink> =>
     linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/mixed-payments`, {
-      lines: lines.map((x) => ({ currency: x.currency, amount_minor: x.minor, method: x.method })),
+      lines: lines.map((x) => ({ currency: x.currency, amount_minor: x.minor, method: x.method, ...(x.fundId ? { fund_id: Number(x.fundId) } : {}) })),
       ...(changeCurrency ? { change_currency: changeCurrency } : {}),
+      ...(changeFundId ? { change_fund_id: Number(changeFundId) } : {}),
     }, { headers: { 'Idempotency-Key': key } })).data)),
 
   balance: async (patientId: string): Promise<PatientBalance[]> => balanceFrom(rec((await healthClient.get<Row>(`/patients/${patientId}/balance`)).data)),
 
   /** Un montant réparti par le serveur sur les factures dues (la plus ancienne d'abord) ; tout ou rien, rejouable avec la même clé. */
-  payGroup: async (patientId: string, amountMinor: number, method: Method, currency: string, key: string): Promise<GroupReceipt> =>
-    receiptFrom(rec((await healthClient.post<Row>(`/patients/${patientId}/billing/payments`, { amount_minor: amountMinor, method, currency }, { headers: { 'Idempotency-Key': key } })).data)),
+  payGroup: async (patientId: string, amountMinor: number, method: Method, currency: string, key: string, fundId?: string): Promise<GroupReceipt> =>
+    receiptFrom(rec((await healthClient.post<Row>(`/patients/${patientId}/billing/payments`, { amount_minor: amountMinor, method, currency, ...(fundId ? { fund_id: Number(fundId) } : {}) }, { headers: { 'Idempotency-Key': key } })).data)),
 
   cancel: async (id: string, reason: string): Promise<BillingLink> =>
     linkFrom(rec((await healthClient.post<Row>(`/billing/links/${id}/cancel`, { reason })).data)),

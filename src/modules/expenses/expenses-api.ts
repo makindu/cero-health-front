@@ -77,7 +77,7 @@ export function checkExpense(input: { accountId: string; amount: string; currenc
 }
 
 export interface ExpenseQuery { state?: ExpenseState; accountId?: string; careUnitId?: string; from?: string; to?: string; q?: string; page: number }
-export interface NewExpense { accountId: string; currency: string; amountMinor: number; motif: string; doneOn: string; careUnitId: string }
+export interface NewExpense { accountId: string; currency: string; amountMinor: number; motif: string; doneOn: string; careUnitId: string; fundId?: string }
 
 function paramsOf(q: Omit<ExpenseQuery, 'page' | 'state' | 'q'>): Record<string, string> {
   const p: Record<string, string> = {};
@@ -113,6 +113,7 @@ export const apiExpenses = {
   create: async (n: NewExpense, key: string): Promise<Expense> => {
     const body: Record<string, unknown> = { account_id: Number(n.accountId), currency: n.currency, amount_minor: n.amountMinor, motif: n.motif.trim(), done_on: n.doneOn };
     if (n.careUnitId) body.care_unit_id = Number(n.careUnitId);
+    if (n.fundId) body.fund_id = Number(n.fundId);   // caisse qui paie, si le caissier en a plusieurs dans la devise
     return expenseFrom(rec((await healthClient.post<Row>('/expenses', body, { headers: { 'Idempotency-Key': key } })).data));
   },
 
