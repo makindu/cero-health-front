@@ -606,6 +606,22 @@
     "connecting": "Connexion…",
     "connectingHint": "Connexion au temps réel en cours."
   },
+  "subscription": {
+    "dismiss": "Masquer aujourd'hui",
+    "owner": "Le propriétaire de l'établissement peut le prolonger sur CERO ID.",
+    "ending": {
+      "today": "Votre abonnement se termine aujourd'hui.",
+      "tomorrow": "Votre abonnement se termine demain.",
+      "days": "Votre abonnement se termine le {{date}} (dans {{days}} jours)."
+    },
+    "trial": {
+      "today": "Votre essai gratuit se termine aujourd'hui.",
+      "tomorrow": "Votre essai gratuit se termine demain.",
+      "days": "Votre essai gratuit se termine le {{date}} (dans {{days}} jours)."
+    },
+    "grace": "Votre abonnement est terminé. L'accès sera coupé le {{date}}.",
+    "expired": "Votre abonnement est arrivé à échéance."
+  },
   "connection": {
     "lostText": "Ce que vous saisissez reste sur cet appareil. Réessayez l'enregistrement quand la connexion revient.",
     "backTitle": "Connexion rétablie",

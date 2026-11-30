@@ -606,6 +606,22 @@
     "connecting": "Connecting…",
     "connectingHint": "Connecting to real time."
   },
+  "subscription": {
+    "dismiss": "Hide for today",
+    "owner": "The facility owner can extend it on CERO ID.",
+    "ending": {
+      "today": "Your subscription ends today.",
+      "tomorrow": "Your subscription ends tomorrow.",
+      "days": "Your subscription ends on {{date}} (in {{days}} days)."
+    },
+    "trial": {
+      "today": "Your free trial ends today.",
+      "tomorrow": "Your free trial ends tomorrow.",
+      "days": "Your free trial ends on {{date}} (in {{days}} days)."
+    },
+    "grace": "Your subscription has ended. Access will be cut off on {{date}}.",
+    "expired": "Your subscription has expired."
+  },
   "connection": {
     "lostText": "What you type stays on this device. Try saving again once the connection is back.",
     "backTitle": "Connection restored",

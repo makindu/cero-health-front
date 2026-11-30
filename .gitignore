@@ -103,3 +103,5 @@ Desktop.ini
 *.temp
 *.bak
 *.old
+
+tsconfig.tsbuildinfo

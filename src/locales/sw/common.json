@@ -606,6 +606,22 @@
     "connecting": "Inaunganisha…",
     "connectingHint": "Inaunganisha na wakati halisi."
   },
+  "subscription": {
+    "dismiss": "Ficha leo",
+    "owner": "Mmiliki wa kituo anaweza kuongeza muda kwenye CERO ID.",
+    "ending": {
+      "today": "Usajili wako unaisha leo.",
+      "tomorrow": "Usajili wako unaisha kesho.",
+      "days": "Usajili wako unaisha tarehe {{date}} (baada ya siku {{days}})."
+    },
+    "trial": {
+      "today": "Kipindi chako cha majaribio kinaisha leo.",
+      "tomorrow": "Kipindi chako cha majaribio kinaisha kesho.",
+      "days": "Kipindi chako cha majaribio kinaisha tarehe {{date}} (baada ya siku {{days}})."
+    },
+    "grace": "Usajili wako umeisha. Ufikiaji utakatwa tarehe {{date}}.",
+    "expired": "Usajili wako umefikia mwisho."
+  },
   "connection": {
     "lostText": "Unachoandika kinabaki kwenye kifaa hiki. Jaribu kuhifadhi tena muunganisho ukirudi.",
     "backTitle": "Muunganisho umerudi",
