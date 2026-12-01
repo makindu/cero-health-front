@@ -37,6 +37,7 @@ jobs:
           VITE_ID_CORE_CLIENT_ID: ${{ vars.VITE_ID_CORE_CLIENT_ID }}
           VITE_UZISHA_API_URL: ${{ vars.VITE_UZISHA_API_URL }}
           VITE_HEALTH_API_URL: ${{ vars.VITE_HEALTH_API_URL }}
+          VITE_PORTAL_URL: https://admin.cerouzisha.com
           VITE_API_TIMEOUT_MS: '20000'
           VITE_PREVIEW_MODE: 'false'
 
