@@ -1,4 +1,5 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { PlanChip } from './plan-chip';
 import { NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { NAV_GROUPS } from '@/core/navigation/nav-config';
@@ -97,12 +98,14 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
       <div className="hidden min-h-0 flex-1 flex-col lg:flex">
         <SidebarNav collapsed={collapsed} />
       </div>
+      <div className={cn('hidden items-center gap-2 border-t border-nav-border p-3 lg:flex', collapsed && 'justify-center')}>
+        {!collapsed && <PlanChip />}
       <button
         type="button"
         onClick={() => preferencesStore.set({ sidebarCollapsed: !collapsed })}
         aria-label={toggleLabel}
         title={toggleLabel}
-        className="hidden items-center justify-center gap-2 border-t border-nav-border p-3 text-nav-muted hover:text-nav-foreground lg:flex"
+        className={cn('flex shrink-0 items-center justify-center text-nav-muted hover:text-nav-foreground', !collapsed && 'ms-auto')}
       >
         {collapsed ? (
           <PanelLeftOpen aria-hidden className="size-5" />
@@ -110,6 +113,7 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
           <PanelLeftClose aria-hidden className="size-5" />
         )}
       </button>
+      </div>
     </aside>
   );
 }

@@ -3,7 +3,7 @@ import { AlertTriangle, X } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/core/auth/cero-id';
-import { alertMessage, apiSubscription, canHide } from '@/core/subscription/subscription-alert';
+import { alertMessage, apiSubscription, canHide, type SubscriptionInfo } from '@/core/subscription/subscription-alert';
 import { cn } from '@/utils/cn';
 
 const STORAGE_KEY = 'cero-health.subscription-banner.hidden';
@@ -36,9 +36,10 @@ export function SubscriptionBanner() {
   const [hidden, setHidden] = useState<Record<string, string>>(readHidden);
 
   const query = useQuery({
-    queryKey: ['subscription-alert', eid],
+    queryKey: ['subscription-info', eid],
     enabled: eid !== null,
-    queryFn: apiSubscription.alert,
+    queryFn: apiSubscription.info,
+    select: (i: SubscriptionInfo) => i.alert,
     staleTime: 60_000,
     refetchInterval: 10 * 60_000,
   });

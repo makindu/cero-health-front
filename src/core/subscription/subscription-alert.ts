@@ -27,7 +27,24 @@ export function parseAlert(raw: unknown): SubscriptionAlert | null {
   };
 }
 
+/** Ce que l'API renvoie pour l'etablissement actif : alerte, nom du forfait, et si l'utilisateur en est le proprietaire. */
+export interface SubscriptionInfo {
+  alert: SubscriptionAlert | null;
+  planName: string | null;
+  isOwner: boolean;
+}
+
+export function parseInfo(raw: unknown): SubscriptionInfo {
+  const d = rec(raw);
+  return {
+    alert: parseAlert(d.alert),
+    planName: typeof d.plan_name === 'string' && d.plan_name.trim() !== '' ? d.plan_name.trim() : null,
+    isOwner: d.is_owner === true,
+  };
+}
+
 export const apiSubscription = {
+  info: async (): Promise<SubscriptionInfo> => parseInfo(rec((await healthClient.get<Row>('/subscription-alert')).data)),
   /** Alerte de l'établissement actif ; null = rien à signaler. */
   alert: async (): Promise<SubscriptionAlert | null> => parseAlert(rec((await healthClient.get<Row>('/subscription-alert')).data).alert),
 };

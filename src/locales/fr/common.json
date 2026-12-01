@@ -607,6 +607,8 @@
     "connectingHint": "Connexion au temps réel en cours."
   },
   "subscription": {
+    "plan": "Forfait",
+    "manage": "Gérer l'abonnement sur CERO ID",
     "dismiss": "Masquer aujourd'hui",
     "owner": "Le propriétaire de l'établissement peut le prolonger sur CERO ID.",
     "ending": {

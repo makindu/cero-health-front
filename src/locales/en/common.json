@@ -607,6 +607,8 @@
     "connectingHint": "Connecting to real time."
   },
   "subscription": {
+    "plan": "Plan",
+    "manage": "Manage subscription on CERO ID",
     "dismiss": "Hide for today",
     "owner": "The facility owner can extend it on CERO ID.",
     "ending": {

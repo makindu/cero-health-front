@@ -607,6 +607,8 @@
     "connectingHint": "Inaunganisha na wakati halisi."
   },
   "subscription": {
+    "plan": "Kifurushi",
+    "manage": "Dhibiti usajili kwenye CERO ID",
     "dismiss": "Ficha leo",
     "owner": "Mmiliki wa kituo anaweza kuongeza muda kwenye CERO ID.",
     "ending": {
