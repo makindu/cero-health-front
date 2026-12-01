@@ -11,6 +11,9 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
+
+# Un fichier de /assets/ introuvable est une vraie erreur 404 : jamais la page d'accueil (elle serait gardee un an comme si c'etait le fichier).
+RewriteRule ^assets/ - [R=404,L]
 RewriteRule ^ index.html [L]
 </IfModule>
 

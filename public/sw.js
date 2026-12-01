@@ -11,7 +11,8 @@ const at = (path) => new URL(path, self.registration.scope).toString();
 const PRECACHE = ['offline.html', 'icons/icon-192.png', 'icons/icon-512.png', 'favicon.png', 'manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
-  // Pas de skipWaiting automatique : la nouvelle version attend que la personne choisisse « Actualiser » (aucune saisie en cours n'est perdue).
+  // La nouvelle version s'applique tout de suite : les fichiers de l'ancienne version disparaissent du serveur a chaque deploiement.
+  self.skipWaiting();
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE.map(at))).catch(() => undefined));
 });
 
@@ -40,7 +41,7 @@ self.addEventListener('fetch', (event) => {
     // Pages : toujours le réseau d'abord (version à jour) ; hors connexion, l'enveloppe gardée puis la page claire.
     event.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req, { cache: 'no-store' });
         if (res.ok) (await caches.open(SHELL)).put(at('./'), res.clone());
         return res;
       } catch (e) {
@@ -56,8 +57,16 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(ASSETS);
       const hit = await cache.match(req);
-      const refresh = fetch(req).then((res) => { if (res.ok && res.type === 'basic') cache.put(req, res.clone()); return res; });
-      if (hit) { if (!hashed) refresh.catch(() => undefined); return hit; }
+      const refresh = fetch(req).then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        // Un fichier introuvable ne doit jamais etre garde ni servi comme du code : une page HTML a la place d'un script ou d'un style est refusee.
+        if (hashed && ct.includes('text/html')) return Response.error();
+        if (res.ok && res.type === 'basic' && !ct.includes('text/html')) cache.put(req, res.clone());
+        return res;
+      });
+      const poisoned = hit && hashed && (hit.headers.get('content-type') || '').includes('text/html');
+      if (poisoned) await cache.delete(req);
+      if (hit && !poisoned) { if (!hashed) refresh.catch(() => undefined); return hit; }
       return refresh;
     })());
   }
