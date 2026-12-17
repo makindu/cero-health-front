@@ -2,7 +2,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Input, Select, Textarea } from '@/components/forms/controls';
+import { DateField, Input, Select, Textarea } from '@/components/forms/controls';
 import { SearchInput } from '@/components/forms/search-input';
 import { FormField } from '@/components/forms/form-field';
 import { useToast } from '@/components/feedback/toast';
@@ -129,8 +129,8 @@ function ContractForm({ initial, organizations, onClose }: { initial: ApiContrac
       </div>
       <FormField label={t('insurance.contract.label')} required>{(c) => <Input {...c} value={v.label} maxLength={120} onChange={(e) => set('label', e.target.value)} />}</FormField>
       <div className="grid gap-3 sm:grid-cols-3">
-        <FormField label={t('insurance.contract.from')} required>{(c) => <Input {...c} type="date" value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
-        <FormField label={t('insurance.contract.to')} required>{(c) => <Input {...c} type="date" value={v.validTo} min={v.validFrom} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.from')} required>{(c) => <DateField {...c} value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.to')} required>{(c) => <DateField {...c} value={v.validTo} min={v.validFrom} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
         {initial && <FormField label={t('columns.status')}>{(c) => <Select {...c} value={v.status} onChange={(e) => set('status', e.target.value)}>{CONTRACT_STATUSES.map((s) => <option key={s} value={s}>{t(`insurance.contractStatus.${s}`, { defaultValue: STATUS_LABEL[s] })}</option>)}</Select>}</FormField>}
         <FormField label={t('insurance.contract.franchise')}>{(c) => <Input {...c} inputMode="decimal" value={v.franchise} onChange={(e) => set('franchise', e.target.value)} />}</FormField>
         <FormField label={t('insurance.contract.ceiling')}>{(c) => <Input {...c} inputMode="decimal" value={v.ceiling} onChange={(e) => set('ceiling', e.target.value)} />}</FormField>
@@ -226,8 +226,8 @@ function SubscriptionForm({ initial, onClose }: { initial: ApiSubscription | nul
         <FormField label={t('insurance.sub.type')}>{(c) => <Select {...c} value={v.type} disabled={initial !== null} onChange={(e) => set('type', e.target.value)}>{SUB_TYPES.map((x) => <option key={x} value={x}>{t(`insurance.subType.${x}`, { defaultValue: TYPE_LABEL[x] })}</option>)}</Select>}</FormField>
         <FormField label={t('insurance.sub.price')} required>{(c) => <Input {...c} inputMode="decimal" value={v.price} onChange={(e) => set('price', e.target.value)} />}</FormField>
         <CurrencyField value={v.currency} locked={initial !== null} currencies={currencies} onChange={(code) => set('currency', code)} />
-        <FormField label={t('insurance.contract.from')} required>{(c) => <Input {...c} type="date" value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
-        <FormField label={t('insurance.contract.to')} required>{(c) => <Input {...c} type="date" value={v.validTo} min={v.validFrom} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.from')} required>{(c) => <DateField {...c} value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.to')} required>{(c) => <DateField {...c} value={v.validTo} min={v.validFrom} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
         {initial && <FormField label={t('columns.status')}>{(c) => <Select {...c} value={v.status} onChange={(e) => set('status', e.target.value)}>{SUB_STATUSES.map((x) => <option key={x} value={x}>{t(`insurance.subStatus.${x}`, { defaultValue: STATUS_LABEL[x] })}</option>)}</Select>}</FormField>}
         <FormField label={t('insurance.sub.free')}>{(c) => <Input {...c} inputMode="numeric" value={v.free} onChange={(e) => set('free', e.target.value)} />}</FormField>
         <FormField label={t('insurance.sub.labDiscount')}>{(c) => <Input {...c} inputMode="decimal" value={v.labDiscount} onChange={(e) => set('labDiscount', e.target.value)} />}</FormField>
@@ -348,8 +348,8 @@ function CoverageForm({ initial, organizations, contracts, onClose }: { initial:
         </FormField>
         <FormField label={t('insurance.cov.kind')}>{(c) => <Select {...c} value={v.kind} disabled={initial !== null} onChange={(e) => set('kind', e.target.value)}>{COVERAGE_KINDS.map((k) => <option key={k} value={k}>{t(`insurance.covKind.${k}`, { defaultValue: KIND_LABEL[k] })}</option>)}</Select>}</FormField>
         <FormField label={t('insurance.cov.priority')} hint={t('insurance.cov.priorityHint')}>{(c) => <Input {...c} inputMode="numeric" value={v.priority} onChange={(e) => set('priority', e.target.value)} />}</FormField>
-        <FormField label={t('insurance.contract.from')} required>{(c) => <Input {...c} type="date" value={v.validFrom} disabled={initial !== null} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
-        <FormField label={t('insurance.contract.to')} required>{(c) => <Input {...c} type="date" value={v.validTo} min={v.validFrom} disabled={initial !== null} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.from')} required>{(c) => <DateField {...c} value={v.validFrom} disabled={initial !== null} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
+        <FormField label={t('insurance.contract.to')} required>{(c) => <DateField {...c} value={v.validTo} min={v.validFrom} disabled={initial !== null} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
         <FormField label={t('insurance.cov.policy')}>{(c) => <Input {...c} value={v.policy} maxLength={40} onChange={(e) => set('policy', e.target.value)} />}</FormField>
         <FormField label={t('insurance.cov.card')}>{(c) => <Input {...c} value={v.card} maxLength={40} onChange={(e) => set('card', e.target.value)} />}</FormField>
         <FormField label={t('insurance.cov.member')}>{(c) => <Input {...c} value={v.member} maxLength={40} onChange={(e) => set('member', e.target.value)} />}</FormField>

@@ -379,8 +379,22 @@
         "flags": {
           "normal": "Normal",
           "abnormal": "Abnormal"
+        },
+        "dosage": "Dosage",
+        "duration": "Duration",
+        "quantity": "Quantity",
+        "acts": "Care and procedures to perform",
+        "noActs": "No procedure prescribed from this consultation.",
+        "actCancelled": "Cancelled",
+        "actPay": {
+          "paid": "Paid",
+          "waived": "Deferred payment (category)",
+          "credit": "On credit",
+          "unpaid": "Awaiting payment",
+          "invoiceCancelled": "Invoice cancelled"
         }
-      }
+      },
+      "actOrder": "Prescribe care and procedures"
     },
     "conclusion": {
       "decision": "Medical decision",

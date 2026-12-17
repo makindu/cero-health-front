@@ -9,19 +9,20 @@ import type { Unit } from '@/core/local/unit-of-work';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { money } from '@/core/money/money';
 import { priceLines } from '@/core/pricing/engine';
-import { emptyUsage, type CatalogItem, type Contract, type CoverageBundle, type Organization, type PatientCoverage, type PricingContext, type PricingResult, type Subscription, type UsageDelta, type ValidationStatus } from '@/core/pricing/types';
+import { emptyUsage, type ServiceCategory, type CatalogItem, type Contract, type CoverageBundle, type Organization, type PatientCoverage, type PricingContext, type PricingResult, type Subscription, type UsageDelta, type ValidationStatus } from '@/core/pricing/types';
 import { applyUsage } from '@/core/pricing/engine';
 import { labelKey } from '../catalog/catalog-rules';
+import { ageGroupOf, priceItemFor, type AgeGroup, type PriceRule } from '../tariffs/price-grid';
 import { BusinessRuleError } from '../_shared/business-error';
 import {
-  authorizationsRef, catalogRef, contractsRef, coveragesRef, feeConfigRef, feePaymentsRef, invoicesRef, ledgerRef, organizationsRef, subscriptionsRef,
+  authorizationsRef, catalogRef, contractsRef, coveragesRef, feeConfigRef, feePaymentsRef, invoicesRef, ledgerRef, organizationsRef, priceRulesRef, subscriptionsRef,
   type AuthorizationGrant, type FeeConfigDoc,
 } from './collections';
 
 /** Codes de prestation dont le paiement ouvre la période de validité des frais de consultation (générale ou spécialisée). */
 export const CONSULTATION_FEE_CODES: readonly string[] = ['CONS-GEN', 'CONS-SPE'];
 
-export interface PatientRef { id: string; fullName: string; mergedInto?: string; status?: string }
+export interface PatientRef { id: string; fullName: string; mergedInto?: string; status?: string; categoryId?: string; birthDate?: string }
 
 export interface FinanceDeps {
   run: <R>(fn: (unit: Unit) => Promise<R>) => Promise<R>;
@@ -122,7 +123,7 @@ export function createFinanceService(deps: FinanceDeps) {
     if (req.lines.length === 0) refuse('invoiceEmpty');
     if (req.forcePrivate) deps.require(P.insurance.authorize);
     const catalog = await u.list(catalogRef);
-    const items = req.lines.map((l) => {
+    const listed = req.lines.map((l) => {
       const item = catalog.find((c) => c.id === l.itemId);
       if (!item) refuse('itemNotFound', { item: l.itemId });
       if (!item!.active) refuse('itemInactive', { item: item!.label });
@@ -131,9 +132,13 @@ export function createFinanceService(deps: FinanceDeps) {
       if (!Number.isInteger(bp) || bp < 0 || bp > 10000) refuse('discountInvalid');
       return (bp > 0 ? { ...item!, price: money(Math.floor((item!.price.minor * (10000 - bp) + 5000) / 10000), item!.price.currency) } : item) as CatalogItem;
     });
-    const currency = items[0]!.price.currency;
-    if (items.some((i) => i.price.currency !== currency)) refuse('currencyMismatch');
+    const currency = listed[0]!.price.currency;
+    if (listed.some((i) => i.price.currency !== currency)) refuse('currencyMismatch');
     const date = today(u);
+    // Grille de tarifs : prix selon la catégorie du patient, son âge et la date ; sans règle applicable, le prix du catalogue reste valable.
+    const priceRules = await u.list(priceRulesRef);
+    const priceCtx = { date, categoryId: patient!.categoryId, age: ageGroupOf(patient!.birthDate, date) };
+    const items = listed.map((i) => priceItemFor(i, priceRules, priceCtx).item);
     const coverages = await bundlesFor(u, req.patientId);
     for (const id of [req.primaryCoverageId, req.secondaryCoverageId]) {
       if (id && !coverages.some((c) => c.coverage.id === id)) refuse('coverageNotFound');
@@ -476,13 +481,66 @@ export function createFinanceService(deps: FinanceDeps) {
       return { created, updated };
     }),
 
+    /**
+     * Importation d'un tarif complet (tous services) : prestations (création / mise à jour du prix de référence) et règles de la grille
+     * (prix par catégorie de patient, âge, période). Tout ou rien. Montants en unités mineures de la devise du catalogue.
+     */
+    importTariffs: (input: {
+      items: { id?: string; code: string; label: string; category: ServiceCategory; price: number; unit?: string }[];
+      rules: { itemCode: string; categoryId?: string; age?: AgeGroup; price: number; validFrom: string; validTo?: string; note?: string }[];
+    }): Promise<{ created: number; updated: number; rules: number }> => deps.run(async (u) => {
+      deps.require(P.billing.configure);
+      if (input.items.length + input.rules.length === 0 || input.items.length > 2000 || input.rules.length > 4000) refuse('tariffImportSize');
+      const rows = [...(await u.list(catalogRef))];
+      const currency = rows[0]?.price.currency ?? 'USD';
+      let created = 0;
+      let updated = 0;
+      for (const it of input.items) {
+        if (!(Number.isSafeInteger(it.price) && it.price > 0)) refuse('amountInvalid');
+        const label = it.label.trim().replace(/\s+/g, ' ');
+        const code = it.code.trim().toUpperCase();
+        if (label.length < 2 || label.length > 120) refuse('catalogLabelLength');
+        if (!/^[A-Z0-9-]{2,20}$/.test(code)) refuse('catalogCodeInvalid');
+        const current = it.id ? rows.find((r) => r.id === it.id) : undefined;
+        if (it.id && !current) refuse('itemNotFound', { item: it.id });
+        const others = rows.filter((r) => r.id !== current?.id);
+        if (others.some((r) => r.code.toUpperCase() === code)) refuse('catalogCodeTaken', { code }, 'conflict');
+        if (others.some((r) => r.category === it.category && labelKey(r.label) === labelKey(label))) refuse('catalogLabelTaken', { label }, 'conflict');
+        if (current && current.code.toUpperCase() !== code) refuse('catalogCodeInvalid');
+        const unit = it.unit?.trim() || undefined;
+        const next: CatalogItem = current
+          ? { ...current, label, price: money(it.price, current.price.currency), ...(unit && !current.unit ? { unit } : {}) }
+          : { id: deps.newId('cat'), code, label, category: it.category, price: money(it.price, currency), active: true, ...(unit ? { unit } : {}) };
+        await u.put(catalogRef, next, { action: current ? 'catalog:import:update' : 'catalog:import:create' });
+        if (current) { updated += 1; rows[rows.indexOf(current)] = next; } else { created += 1; rows.push(next); }
+      }
+      const existingRules = [...(await u.list(priceRulesRef))];
+      let written = 0;
+      for (const r of input.rules) {
+        if (!(Number.isSafeInteger(r.price) && r.price > 0)) refuse('amountInvalid');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.validFrom) || (r.validTo !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(r.validTo) || r.validTo < r.validFrom))) refuse('periodInvalid');
+        if (r.age !== undefined && r.age !== 'child' && r.age !== 'adult') refuse('priceRuleInvalid');
+        const code = r.itemCode.trim().toUpperCase();
+        if (!rows.some((i) => i.code.toUpperCase() === code)) refuse('itemNotFound', { item: code });
+        const same = existingRules.find((x) => x.itemCode === code && x.categoryId === r.categoryId && x.age === r.age && x.validFrom === r.validFrom);
+        const next: PriceRule = { id: same?.id ?? deps.newId('prc'), itemCode: code, price: r.price, validFrom: r.validFrom,
+          ...(r.categoryId ? { categoryId: r.categoryId } : {}), ...(r.age ? { age: r.age } : {}), ...(r.validTo ? { validTo: r.validTo } : {}), ...(r.note ? { note: r.note } : {}) };
+        await u.put(priceRulesRef, next, { action: same ? 'price-rule:update' : 'price-rule:create' });
+        if (same) existingRules[existingRules.indexOf(same)] = next; else existingRules.push(next);
+        written += 1;
+      }
+      return { created, updated, rules: written };
+    }),
+
     /** Tout ce dont les écrans ont besoin, en une seule lecture cohérente. */
     snapshot: (): Promise<{
+      priceRules: PriceRule[];
       day: string; invoices: InvoiceView[]; ledger: LedgerEntry[]; catalog: CatalogItem[]; organizations: Organization[]; contracts: Contract[];
       coverages: PatientCoverage[]; subscriptions: Subscription[]; feePayments: FeePayment[]; feeHistory: ValidityConfig[]; authorizations: AuthorizationGrant[];
     }> => deps.run(async (u) => {
       const [invoices, ledger] = await Promise.all([u.list(invoicesRef), u.list(ledgerRef)]);
       return {
+        priceRules: await u.list(priceRulesRef),
         day: today(u),
         invoices: invoices.map((i) => view(i, ledger)).sort((a, b) => b.invoice.createdAt.localeCompare(a.invoice.createdAt)),
         ledger: [...ledger].sort((a, b) => b.at.localeCompare(a.at)),

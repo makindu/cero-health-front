@@ -1,4 +1,4 @@
-import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios';
+import axios, { type AxiosAdapter, type AxiosInstance, type AxiosRequestConfig } from 'axios';
 import { installErrorInterceptor } from './interceptors/error-interceptor';
 import { installRequestInterceptor } from './interceptors/request-interceptor';
 import { isIdempotentCreate, keepKeyAfter, pendingKey, releaseKey, requestId } from './idempotency';
@@ -22,6 +22,8 @@ export interface ApiClientOptions {
   timeoutMs: number;
   normalize: ResponseNormalizer;
   headers?: () => Record<string, string | undefined>;
+  /** Remplace le transport réseau (mode local : faux serveur sur l'appareil). Absent = HTTP normal. */
+  adapter?: AxiosAdapter;
 }
 
 export interface ApiClient {
@@ -41,12 +43,13 @@ export interface ApiClient {
  * Les composants React ne l'utilisent jamais directement : ils passent par des services métier.
  */
 export function createApiClient(options: ApiClientOptions): ApiClient {
-  const { source, baseURL, timeoutMs, normalize, headers } = options;
+  const { source, baseURL, timeoutMs, normalize, headers, adapter } = options;
 
   const instance = axios.create({
     baseURL: baseURL ?? undefined,
     timeout: timeoutMs,
     headers: { Accept: 'application/json' },
+    ...(adapter ? { adapter } : {}),
   });
 
   installRequestInterceptor(instance, { source, headers });

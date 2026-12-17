@@ -9,7 +9,8 @@ export type ReceiptFormat = (typeof RECEIPT_FORMATS)[number];
 export interface ReceiptLine { label: string; value: string; strong?: boolean }
 export interface ReceiptData {
   title: string;
-  facility: { name: string; address?: string; phone?: string; taxNumber?: string };
+  /** `logo` (image en base64) et `extra` (e-mail, numéros légaux…) : renseignés seulement en démo hors ligne. */
+  facility: { name: string; address?: string; phone?: string; taxNumber?: string; logo?: string; extra?: string[] };
   number: string;
   dateTime: string;
   lines: ReceiptLine[];
@@ -37,7 +38,8 @@ export function receiptHtml(d: ReceiptData, format: ReceiptFormat): string {
   const banner = duplicate
     ? `<div class="dup">${esc(d.duplicateLabel.replace('{n}', String(d.copyNumber)))}${d.firstPrintedLabel ? `<small>${esc(d.firstPrintedLabel)}</small>` : ''}</div>`
     : '';
-  const head = [d.facility.name, d.facility.address, d.facility.phone, d.facility.taxNumber].filter((x): x is string => Boolean(x && x.trim())).map((x, i) => (i === 0 ? `<div class="fac">${esc(x)}</div>` : `<div class="sub">${esc(x)}</div>`)).join('');
+  const logo = d.facility.logo ? `<div class="c"><img src="${esc(d.facility.logo)}" alt="" style="max-height:${format === 'a4' ? 22 : 14}mm;max-width:${format === 'a4' ? 48 : 40}mm;object-fit:contain"></div>` : '';
+  const head = logo + [d.facility.name, d.facility.address, d.facility.phone, d.facility.taxNumber, ...(d.facility.extra ?? [])].filter((x): x is string => Boolean(x && x.trim())).map((x, i) => (i === 0 ? `<div class="fac">${esc(x)}</div>` : `<div class="sub">${esc(x)}</div>`)).join('');
   const rows = d.lines.map((l) => `<div class="row${l.strong ? ' strong' : ''}"><span>${esc(l.label)}</span><span class="v">${esc(l.value)}</span></div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(d.number)}${duplicate ? ' — DUPLICATA' : ''}</title><style>
   @page{size:${spec.page}}

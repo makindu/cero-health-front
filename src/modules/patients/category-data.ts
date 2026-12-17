@@ -20,6 +20,8 @@ const CATEGORY_API: ApiMapping<PatientCategory> = {
     payConsultation: r.pay_consultation === true,
     payLab: r.pay_lab === true,
     payMedication: r.pay_medication === true,
+    // Le serveur ne connaît pas encore ce réglage : sans lui, on suit la règle des médicaments.
+    payCare: r.pay_care === undefined ? r.pay_medication === true : r.pay_care === true,
     active: r.is_active !== false,
   }),
   toApi: (i) => {

@@ -79,7 +79,8 @@
     "label": "Active facility",
     "none": "No facility",
     "notConnected": "Not signed in",
-    "select": "Choose a facility"
+    "select": "Choose a facility",
+    "local": "Local demo"
   },
   "notifications": {
     "title": "Notifications",
@@ -100,7 +101,9 @@
   "user": {
     "menu": "User menu",
     "guest": "Signed-out user",
-    "authPending": "Sign-in through CERO ID CORE will be enabled in phase 2."
+    "authPending": "Sign-in through CERO ID CORE will be enabled in phase 2.",
+    "facility": "Facility",
+    "signOut": "Sign out"
   },
   "preview": {
     "badge": "Preview",
@@ -251,6 +254,8 @@
     "notAvailable": "Not available",
     "conflict": "The action conflicts with other data (e.g. slot already taken). Refresh and try again.",
     "proceedAnyway": "Proceed anyway",
+    "confirmNeeded": "Please confirm",
+    "backToForm": "Back to the form",
     "patientNoMatch": "No patient found. Check the spelling or the file number.",
     "patientSearchPlaceholder": "Type a name or file number…",
     "itemNoMatch": "No result. Check the spelling or the code.",
@@ -352,6 +357,8 @@
     "patientBirthInvalid": "The date of birth is invalid.",
     "patientBirthFuture": "The date of birth cannot be in the future.",
     "patientFileNumberFormat": "File number format is invalid (3–30 characters: letters, digits, . _ / -).",
+    "patientAlreadyRegistered": "{{name}} is already registered (file {{fileNumber}}): find them in the search instead of registering them twice.",
+    "consultationAlreadyOpen": "A consultation is already open for {{name}}'s appointment: resume it.",
     "patientFileNumberTaken": "File number {{fileNumber}} is already assigned to {{name}}.",
     "patientMerged": "This record was merged into another one and can no longer be edited.",
     "mergeReasonRequired": "A reason for the merge is required.",
@@ -417,7 +424,9 @@
       "settlementExceedsDue": "The settlement exceeds the payer's remaining share ({{due}}).",
       "totalsMismatch": "The invoice totals are inconsistent: invoice refused.",
       "validityInvalid": "The validity period is invalid (1 to 120 months).",
-      "catalogImportSize": "An import file must contain between 1 and 500 rows."
+      "catalogImportSize": "An import file must contain between 1 and 500 rows.",
+      "priceRuleInvalid": "The special price is invalid.",
+      "tariffImportSize": "An imported price list must contain 1 to 2000 services and up to 4000 special prices."
     },
     "lab": {
       "testsRequired": "Choose at least one test.",
@@ -588,6 +597,33 @@
       "subjectRequired": "The subject is required (200 characters max).",
       "bodyRequired": "The message is required (5000 characters max).",
       "alreadyQueued": "This reminder is already in the outbox."
+    },
+    "care": {
+      "rxNotFound": "Prescription not found.",
+      "notDispensed": "This prescription has not been handed over by the pharmacy yet: no care can be given.",
+      "lineNotFound": "Prescription line not found.",
+      "quantityInvalid": "The quantity must be a positive number (2 decimals at most).",
+      "exceedsPrescription": "Exceeds the prescription: {{label}} — {{prescribed}} prescribed, {{given}} already given, {{remaining}} left. Contact the doctor for a supplement.",
+      "confirmRequired": "Alerts must be confirmed before recording this care.",
+      "frequencyExceeded": "{{label}}: {{today}} dose(s) already recorded today, for a prescribed frequency of {{max}} per day.",
+      "durationExceeded": "{{label}}: the prescribed duration ({{days}} day(s)) is over, this would be day {{elapsed}} of treatment.",
+      "exceedsAllowed": "Exceeds the prescription: {{label}} — {{prescribed}} prescribed, {{given}} already given, {{remaining}} left. Your facility allows this excess: it will be traced.",
+      "notPaid": "This procedure is not paid yet: the patient's insurance, then their category, decide what is left to pay at the cashier."
+    },
+    "act": {
+      "patientNotFound": "Patient not found.",
+      "patientMerged": "This record was merged: use the kept record.",
+      "linesRequired": "Add at least one procedure.",
+      "actRequired": "Line {{line}}: choose a procedure.",
+      "duplicateAct": "Line {{line}}: this procedure is already in the prescription.",
+      "quantityInvalid": "Line {{line}}: the quantity must be a whole number from 1 to {{max}}.",
+      "actNotInCatalog": "Line {{line}}: this procedure is not in the price catalogue.",
+      "actInactive": "Line {{line}}: this procedure is disabled in the catalogue.",
+      "reasonRequired": "A reason is required.",
+      "alreadyCancelled": "Prescription already cancelled.",
+      "alreadyGiven": "Cannot cancel: at least one procedure has already been performed.",
+      "paidAlready": "Cannot cancel: the invoice is already paid. Contact the cashier for the refund.",
+      "notFound": "Prescription not found."
     }
   },
   "unsaved": {
@@ -636,5 +672,13 @@
     },
     "unavailable": "Connection unavailable",
     "unavailableText": "Data will appear automatically as soon as the connection is back."
+  },
+  "pwa": {
+    "install": "Install CERO HEALTH on this device for quick access.",
+    "installAction": "Install",
+    "ios": "To install: tap Share, then \"Add to Home Screen\".",
+    "later": "Later",
+    "refresh": "Refresh",
+    "update": "A new version is available."
   }
 }

@@ -73,4 +73,14 @@ describe('rendez-vous — règles locales', () => {
     const done = { ...a, status: 'done' as const };
     expect(() => applyAppointmentUpdate(done, {}, ctx, [done])).toThrow(/invalidTransition/);
   });
+  it('prise en charge : le médecin devient le praticien d\'un patient arrivé sans praticien', () => {
+    const walk = { patient: 'DOS-0001', service: 'generalMedicine', reason: 'Fièvre', urgency: 'standard', walkIn: 'true' };
+    const a = buildAppointment(walk, ctx, [patient], [], 'A-1');
+    const taken = applyAppointmentCommand(a, 'assign', { practitioner: 'Médecin (démo)' }, ctx, [a]);
+    expect(taken).toMatchObject({ status: 'arrived', practitioner: 'Médecin (démo)' });
+    expect(taken.history.at(-1)?.type).toBe('assigned');
+    expect(() => applyAppointmentCommand(a, 'assign', { practitioner: ' ' }, ctx, [a])).toThrow(/practitionerRequired/);
+    const started = applyAppointmentCommand(taken, 'start', {}, ctx, [taken]);
+    expect(() => applyAppointmentCommand(started, 'assign', { practitioner: 'X' }, ctx, [started])).toThrow(/invalidTransition/);
+  });
 });

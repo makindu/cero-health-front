@@ -104,7 +104,8 @@
     "inUzishaTitle": "Hifadhi inasimamiwa ndani ya UZISHA",
     "inUzishaBody": "Mapokezi, makundi (lots), tarehe za kuisha na marekebisho ya hesabu hufanywa ndani ya UZISHA. Hapa duka la dawa huandaa na kukabidhi dawa zilizoandikwa: seva huchagua makundi na hukataa hifadhi isiyotosha. Dawa, bei zake na vipimo vya kuuza husimamiwa kwenye kichupo cha « Orodha na bei ».",
     "catalogCount_one": "Bidhaa {{count}} kwenye orodha.",
-    "catalogCount_other": "Bidhaa {{count}} kwenye orodha."
+    "catalogCount_other": "Bidhaa {{count}} kwenye orodha.",
+    "catalogCount": "Bidhaa {{count}} kwenye katalogi."
   },
   "columns": {
     "prescription": "Agizo",
@@ -163,7 +164,14 @@
     "deviation": {
       "reduced": "Kiasi ni kidogo kuliko kilichoagizwa",
       "substituted": "Bidhaa tofauti na agizo"
-    }
+    },
+    "box": "sanduku",
+    "careUnit": "Famasia inayohudumia",
+    "careUnitPlaceholder": "Chagua kitengo",
+    "derived": "imetolewa kwenye sanduku",
+    "noticeApi": "Seva huchagua bechi (zinazokaribia kuisha muda kwanza) na hukataa maandalizi ikiwa hisa inayotumika haitoshi.",
+    "packaging": "1 {{unit}} = {{count}} {{base}}",
+    "unitBase": "vipimo"
   },
   "dispensation": {
     "title": "Utoaji",
@@ -191,7 +199,9 @@
     "exceptionBody": "Ubaguzi kwa dharura pekee, unarekodiwa na jina lako na sababu.",
     "cancelTitle": "Ghairi utoaji huu?",
     "cancelBody": "Inawezekana kabla ya kukabidhi. Ankara isiyolipwa inaghairiwa; malipo yanarejeshwa kwa mhasibu.",
-    "empty": "Hakuna utoaji"
+    "empty": "Hakuna utoaji",
+    "noWitness": "Hakuna",
+    "witness": "Shahidi wa pili (bidhaa inayodhibitiwa)"
   },
   "movementKind": {
     "receive": "Kuingia",

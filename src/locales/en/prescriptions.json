@@ -21,7 +21,10 @@
     "status": "Status",
     "allStatuses": "All statuses"
   },
-  "drugSource": {"catalog": "Pharmacy", "prescribed": "Already prescribed"},
+  "drugSource": {
+    "catalog": "Pharmacy",
+    "prescribed": "Already prescribed"
+  },
   "create": {
     "button": "New prescription",
     "title": "Write a prescription",
@@ -48,7 +51,9 @@
     "instructions": "Instructions",
     "dosage": "Dosage",
     "frequency": "Frequency",
-    "duration": "Duration"
+    "duration": "Duration",
+    "unit": "Unit (optional)",
+    "unitPlaceholder": "tablet, box, ml…"
   },
   "detail": {
     "prescription": "Prescription",

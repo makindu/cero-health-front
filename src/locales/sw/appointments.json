@@ -63,7 +63,8 @@
     "noActions": "Hakuna kitendo kinachowezekana: miadi hii imefungwa.",
     "toAssign": "Apangiwe daktari",
     "waited": "Muda wa kusubiri",
-    "visit": "Ziara"
+    "visit": "Ziara",
+    "doctorTakes": "Daktari atamchukua mgonjwa huyu kutoka kwenye dashibodi yake."
   },
   "actions": {
     "confirm": "Thibitisha",

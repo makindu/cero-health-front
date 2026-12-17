@@ -1,4 +1,5 @@
 import { decimalsOf } from '@/core/money/money';
+import { localLetterheadHtml } from '../administration/facility-letterhead';
 import { apiTreasury, type CashBook, type CashBookRow } from './treasury-api';
 
 /** Export du livre de caisse : Excel (.xlsx écrit sans bibliothèque) et PDF (fenêtre d'impression). Toutes les lignes de la période, pas seulement la page affichée. */
@@ -130,6 +131,7 @@ export function buildXlsx(full: CashBookFull, from: string, to: string): Uint8Ar
 const fmt = (minor: number, cur: string): string => major(minor, cur).toLocaleString('fr-FR', { minimumFractionDigits: decimalsOf(cur), maximumFractionDigits: decimalsOf(cur) });
 
 export function buildPrintHtml(full: CashBookFull, from: string, to: string, facility: string): string {
+  const lh = localLetterheadHtml(false);
   const { book, rows } = full;
   const cur = book.currency;
   const body = rows.map((r) => `<tr><td>${esc(dateFr(r.date))}</td><td>${esc(r.motif || '—')}</td><td class="n">${r.type === 'entry' ? fmt(r.amountMinor, cur) : ''}</td><td class="n">${r.type === 'exit' ? fmt(r.amountMinor, cur) : ''}</td><td class="n">${fmt(r.balanceMinor, cur)}</td></tr>`).join('');
@@ -137,7 +139,7 @@ export function buildPrintHtml(full: CashBookFull, from: string, to: string, fac
 @page{size:A4;margin:14mm}body{font:12px/1.4 Arial,Helvetica,sans-serif;color:#111}h1{font-size:18px;margin:0 0 4px}p{margin:2px 0}
 table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left}th{background:#eee}.n{text-align:right;white-space:nowrap}
 tfoot td{font-weight:bold;background:#f6f6f6}thead{display:table-header-group}tr{page-break-inside:avoid}.note{color:#a00;margin-top:8px}</style></head><body>
-<h1>Livre de caisse</h1>${facility ? `<p>${esc(facility)}</p>` : ''}
+${lh ?? ''}<h1>Livre de caisse</h1>${!lh && facility ? `<p>${esc(facility)}</p>` : ''}
 <p><b>Caisse :</b> ${esc(`${book.fund.description || '—'} · ${book.fund.userName || ''} · ${cur}`)}</p>
 <p><b>Période :</b> ${esc(from ? dateFr(from) : 'début')} → ${esc(to ? dateFr(to) : "aujourd'hui")}</p>
 <p><b>Solde d’ouverture :</b> ${fmt(book.openingMinor, cur)} ${esc(cur)}</p>

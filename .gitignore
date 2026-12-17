@@ -10,6 +10,8 @@ node_modules/
 
 # React / Vite build
 dist/
+dist-demo/
+dist-local/
 coverage/
 .vite/
 *.local

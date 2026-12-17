@@ -2,15 +2,13 @@ import { ChevronDown } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { cn } from '@/utils/cn';
 
+export { DateField } from './date-field';
+
 const controlBase =
   'w-full rounded-md border border-border-strong bg-surface px-3 text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger';
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input className={cn(controlBase, 'h-10', className)} {...props} />;
-}
-
-export function DateField({ className, ...props }: ComponentProps<'input'>) {
-  return <input type="date" className={cn(controlBase, 'h-10', className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {

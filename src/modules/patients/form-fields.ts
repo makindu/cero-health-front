@@ -1,17 +1,19 @@
+import { createElement } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SERVICE_KEYS } from '../_shared/demo-people';
 import { referenceFromApi } from '../_shared/reference-data';
 import type { FieldDef } from '../_shared/dynamic-form';
 import { usePatientCategories } from './category-data';
 import { FILE_NUMBER_PATTERN } from './duplicates';
+import { NameSuggestions } from './NameSuggestions';
 
 /** Champs administratifs d'un patient, communs à la création et à la modification (aucune donnée clinique). */
-export function usePatientFields(): FieldDef[] {
+export function usePatientFields(selfId?: string): FieldDef[] {
   const { t } = useTranslation('patients');
   const categories = usePatientCategories();
   const serviceOptions = SERVICE_KEYS.map((key) => ({ value: key, label: t(`services.${key}`) }));
   return [
-    { name: 'fullName', label: t('fields.fullName'), type: 'text', required: true, span: 2 },
+    { name: 'fullName', label: t('fields.fullName'), type: 'text', required: true, span: 2, below: (value) => createElement(NameSuggestions, { value, selfId }) },
     { name: 'sex', label: t('fields.sex'), type: 'select', required: true, options: [{ value: 'F', label: t('sex.F') }, { value: 'M', label: t('sex.M') }] },
     { name: 'birthDate', label: t('fields.birthDate'), type: 'date', required: true },
     { name: 'phone', label: t('fields.phone'), type: 'tel' },

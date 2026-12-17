@@ -33,5 +33,29 @@
     "read": "Imesomwa",
     "readBy": "Imesomwa na {{count}}"
   },
-  "you": "Wewe"
+  "you": "Wewe",
+  "alerts": {
+    "blocked": "Arifa zimezuiwa kwenye kivinjari: ziruhusu kwenye mipangilio ya tovuti.",
+    "desktop": "Arifa",
+    "notifyBody": "Fungua ujumbe ili kuusoma.",
+    "notifyTitle": "Ujumbe mpya kutoka kwa {{name}}",
+    "sound": "Sauti"
+  },
+  "group": {
+    "add": "Ongeza wanachama",
+    "addAction": "Ongeza",
+    "cancel": "Ghairi",
+    "create": "Unda kikundi",
+    "members": "Wanachama",
+    "name": "Jina la kikundi",
+    "namePlaceholder": "Mf. Zamu ya usiku — Tiba",
+    "new": "Kikundi kipya"
+  },
+  "moveHint": "Buruta kuhamisha",
+  "noteApi": "Hii si faili ya matibabu: mtaje mgonjwa kwa nambari ya faili, bila maelezo ya kitabibu.",
+  "older": "Onyesha jumbe za awali",
+  "typing": {
+    "many": "{{names}} wanaandika…",
+    "one": "{{name}} anaandika…"
+  }
 }

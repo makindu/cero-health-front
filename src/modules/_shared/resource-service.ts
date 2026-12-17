@@ -288,7 +288,7 @@ export function createResourceService<T extends { id: string }>(
         const ctx = writeContext();
         const row = await creator(input, ctx, localRepo);
         await localRepo.insert(row, { action: 'create' });
-        return { isDemo: false };
+        return { isDemo: false, id: row.id };
       }
       if (mode === 'api' && api) {
         const created = await client.post<Record<string, unknown> | undefined>(api.createPath ? api.createPath(input) : api.endpoint, api.toApi(input));

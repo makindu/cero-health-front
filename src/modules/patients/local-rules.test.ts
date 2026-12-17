@@ -15,7 +15,7 @@ describe('patients — règles locales', () => {
     expect(first.fullName).toBe('Neema Bravo');
     expect(first.fileNumber).toBe('DOS-LOC-2026-0001');
     expect(first.registeredAt).toBe(civilDay(NOW));
-    const second = buildPatient(input, [base, first], NOW, 'P-3');
+    const second = buildPatient({ ...input, birthDate: '2001-06-06' }, [base, first], NOW, 'P-3');
     expect(second.fileNumber).toBe('DOS-LOC-2026-0002');
     expect(nextFileNumber([], 2026)).toBe('DOS-LOC-2026-0001');
   });

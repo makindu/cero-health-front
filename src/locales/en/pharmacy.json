@@ -104,7 +104,8 @@
     "inUzishaTitle": "Stock is managed in UZISHA",
     "inUzishaBody": "Receipts, lots, expiry dates and inventory corrections are done in UZISHA. Here the pharmacy prepares and hands over prescriptions: the server picks the lots and refuses insufficient stock. Medicines, their prices and sale units are managed in the “Catalogue and prices” tab.",
     "catalogCount_one": "{{count}} product in the catalogue.",
-    "catalogCount_other": "{{count}} products in the catalogue."
+    "catalogCount_other": "{{count}} products in the catalogue.",
+    "catalogCount": "{{count}} products in the catalogue."
   },
   "columns": {
     "prescription": "Prescription",
@@ -163,7 +164,14 @@
     "deviation": {
       "reduced": "Quantity lower than prescribed",
       "substituted": "Product differs from the prescription"
-    }
+    },
+    "box": "box",
+    "careUnit": "Serving pharmacy",
+    "careUnitPlaceholder": "Choose a unit",
+    "derived": "served from the box",
+    "noticeApi": "The server picks the batches (closest to expiry first) and refuses the preparation if the usable stock is insufficient.",
+    "packaging": "1 {{unit}} = {{count}} {{base}}",
+    "unitBase": "units"
   },
   "dispensation": {
     "title": "Dispensation",
@@ -191,7 +199,9 @@
     "exceptionBody": "Exception reserved for emergencies, traced with your name and the reason.",
     "cancelTitle": "Cancel this dispensation?",
     "cancelBody": "Possible before hand-over. An unpaid invoice is cancelled; a payment must be refunded at the cashier.",
-    "empty": "No dispensations"
+    "empty": "No dispensations",
+    "noWitness": "None",
+    "witness": "Second witness (controlled product)"
   },
   "movementKind": {
     "receive": "Receipt",

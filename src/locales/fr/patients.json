@@ -56,7 +56,8 @@
       "prescriptions": "Prescriptions",
       "hospitalizations": "Hospitalisations",
       "position": "Position",
-      "mail": "E-mails"
+      "mail": "E-mails",
+      "care": "Soins à donner"
     },
     "section": {
       "civil": "État civil",
@@ -86,7 +87,8 @@
     "reason": {
       "phone": "Même téléphone",
       "fileNumber": "Même numéro de dossier",
-      "label": "Motif de la fusion"
+      "label": "Motif de la fusion",
+      "name": "Nom semblable"
     },
     "createAnyway": "Créer quand même",
     "saveAnyway": "Enregistrer quand même",
@@ -99,7 +101,14 @@
     "issue": {
       "missing": "numéro de dossier absent",
       "format": "format non conforme"
-    }
+    },
+    "suggestTitle": "Dossiers existants au nom semblable — ouvrez-en un pour vérifier s'il s'agit du même patient :",
+    "suggestView": "Voir les détails",
+    "suggestHint": "Si c'est le même patient, ouvrez son dossier au lieu d'en créer un second.",
+    "confirmTitle": "Ce patient existe peut-être déjà",
+    "suggestSame": "C'est le même patient : ouvrir son dossier",
+    "suggestNotSame": "Ce n'est pas le même patient",
+    "suggestDraft": "Dossier ouvert depuis la liste : ce que vous avez saisi est conservé en brouillon."
   },
   "edit": {
     "button": "Modifier",
@@ -141,7 +150,9 @@
     "addTitle": "Nouvelle catégorie",
     "editTitle": "Modifier « {{name}} »",
     "save": "Enregistrer",
-    "hospitalizedNote": "Les patients hospitalisés ne paient jamais avant consommation du laboratoire ou des médicaments : leur facture est réglée en une fois."
+    "hospitalizedNote": "Les patients hospitalisés ne paient jamais avant consommation du laboratoire ou des médicaments : leur facture est réglée en une fois.",
+    "payCare": "Paiement des actes et soins obligatoire avant",
+    "care": "Actes et soins"
   },
   "mail": {
     "title": "E-mails au patient",

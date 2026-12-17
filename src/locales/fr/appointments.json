@@ -63,7 +63,8 @@
     "noActions": "Aucune action possible : ce rendez-vous est clôturé.",
     "toAssign": "À orienter",
     "waited": "Temps d'attente",
-    "visit": "Visite"
+    "visit": "Visite",
+    "doctorTakes": "Le médecin prendra ce patient en charge depuis son tableau de bord."
   },
   "actions": {
     "confirm": "Confirmer",

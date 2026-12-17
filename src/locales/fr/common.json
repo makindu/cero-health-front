@@ -79,7 +79,8 @@
     "label": "Établissement actif",
     "none": "Aucun établissement",
     "notConnected": "Non connecté",
-    "select": "Choisir un établissement"
+    "select": "Choisir un établissement",
+    "local": "Démo locale"
   },
   "notifications": {
     "title": "Notifications",
@@ -100,7 +101,9 @@
   "user": {
     "menu": "Menu utilisateur",
     "guest": "Utilisateur non connecté",
-    "authPending": "La connexion via CERO ID CORE sera activée en phase 2."
+    "authPending": "La connexion via CERO ID CORE sera activée en phase 2.",
+    "facility": "Établissement",
+    "signOut": "Se déconnecter"
   },
   "preview": {
     "badge": "Aperçu",
@@ -251,6 +254,8 @@
     "notAvailable": "Non disponible",
     "conflict": "L'action est en conflit avec une autre donnée (ex. créneau déjà pris). Actualisez et réessayez.",
     "proceedAnyway": "Continuer malgré tout",
+    "confirmNeeded": "Veuillez confirmer",
+    "backToForm": "Revenir au formulaire",
     "patientNoMatch": "Aucun patient trouvé. Vérifiez l’orthographe ou le numéro de dossier.",
     "patientSearchPlaceholder": "Tapez un nom, un numéro de dossier…",
     "itemNoMatch": "Aucun résultat. Vérifiez l’orthographe ou le code.",
@@ -352,6 +357,8 @@
     "patientBirthInvalid": "La date de naissance est invalide.",
     "patientBirthFuture": "La date de naissance ne peut pas être dans le futur.",
     "patientFileNumberFormat": "Le numéro de dossier est hors format (3 à 30 caractères : lettres, chiffres, . _ / -).",
+    "patientAlreadyRegistered": "{{name}} est déjà enregistré(e) (dossier {{fileNumber}}) : retrouvez-le dans la recherche au lieu de l’encoder une seconde fois.",
+    "consultationAlreadyOpen": "Une consultation est déjà ouverte pour le rendez-vous de {{name}} : reprenez-la.",
     "patientFileNumberTaken": "Le numéro de dossier {{fileNumber}} est déjà attribué à {{name}}.",
     "patientMerged": "Ce dossier a été fusionné dans un autre : il ne peut plus être modifié.",
     "mergeReasonRequired": "Le motif de la fusion est obligatoire.",
@@ -417,7 +424,9 @@
       "settlementExceedsDue": "Le règlement dépasse la part restante de l'organisme ({{due}}).",
       "totalsMismatch": "Les totaux de la facture sont incohérents : facture refusée.",
       "validityInvalid": "La durée de validité est invalide (1 à 120 mois).",
-      "catalogImportSize": "Un fichier d'importation doit contenir entre 1 et 500 lignes."
+      "catalogImportSize": "Un fichier d'importation doit contenir entre 1 et 500 lignes.",
+      "priceRuleInvalid": "Le prix particulier est invalide.",
+      "tariffImportSize": "Un tarif importé doit contenir entre 1 et 2000 prestations et 4000 prix particuliers."
     },
     "lab": {
       "testsRequired": "Choisissez au moins un examen.",
@@ -588,6 +597,33 @@
       "subjectRequired": "L'objet est obligatoire (200 caractères maximum).",
       "bodyRequired": "Le message est obligatoire (5000 caractères maximum).",
       "alreadyQueued": "Ce rappel est déjà en boîte d'envoi."
+    },
+    "care": {
+      "rxNotFound": "Ordonnance introuvable.",
+      "notDispensed": "Cette ordonnance n'a pas encore été remise par la pharmacie : aucun soin ne peut être donné.",
+      "lineNotFound": "Ligne d'ordonnance introuvable.",
+      "quantityInvalid": "La quantité doit être un nombre positif (2 décimales au plus).",
+      "exceedsPrescription": "Dépasse la prescription : {{label}} — {{prescribed}} prescrit(s), {{given}} déjà donné(s), il en reste {{remaining}}. Contactez le médecin pour un complément.",
+      "confirmRequired": "Des alertes doivent être confirmées avant d'enregistrer ce soin.",
+      "frequencyExceeded": "{{label}} : {{today}} prise(s) déjà enregistrée(s) aujourd'hui, pour une fréquence prescrite de {{max}} par jour.",
+      "durationExceeded": "{{label}} : la durée prescrite ({{days}} jour(s)) est dépassée, ce serait le jour {{elapsed}} du traitement.",
+      "exceedsAllowed": "Dépasse la prescription : {{label}} — {{prescribed}} prescrit(s), {{given}} déjà donné(s), il en reste {{remaining}}. Votre établissement autorise ce dépassement : il sera tracé.",
+      "notPaid": "Cet acte n'est pas encore réglé : l'assurance du patient puis sa catégorie déterminent ce qui reste à payer à la caisse."
+    },
+    "act": {
+      "patientNotFound": "Patient introuvable.",
+      "patientMerged": "Ce dossier a été fusionné : utilisez le dossier conservé.",
+      "linesRequired": "Ajoutez au moins un acte.",
+      "actRequired": "Ligne {{line}} : choisissez un acte.",
+      "duplicateAct": "Ligne {{line}} : cet acte est déjà dans la prescription.",
+      "quantityInvalid": "Ligne {{line}} : la quantité doit être un nombre entier de 1 à {{max}}.",
+      "actNotInCatalog": "Ligne {{line}} : cet acte n'est pas dans le catalogue des tarifs.",
+      "actInactive": "Ligne {{line}} : cet acte est désactivé au catalogue.",
+      "reasonRequired": "Le motif est obligatoire.",
+      "alreadyCancelled": "Prescription déjà annulée.",
+      "alreadyGiven": "Annulation impossible : au moins un acte a déjà été réalisé.",
+      "paidAlready": "Annulation impossible : la facture est déjà payée. Contactez la caisse pour le remboursement.",
+      "notFound": "Prescription introuvable."
     }
   },
   "unsaved": {
@@ -636,5 +672,13 @@
     },
     "unavailable": "Connexion indisponible",
     "unavailableText": "Les données s'afficheront automatiquement dès que la connexion sera rétablie."
+  },
+  "pwa": {
+    "install": "Installer CERO HEALTH sur cet appareil pour un accès rapide.",
+    "installAction": "Installer",
+    "ios": "Pour installer : touchez Partager, puis « Sur l’écran d’accueil ».",
+    "later": "Plus tard",
+    "refresh": "Actualiser",
+    "update": "Une nouvelle version est disponible."
   }
 }

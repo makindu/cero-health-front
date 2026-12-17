@@ -7,7 +7,9 @@ import { useToast } from '@/components/feedback/toast';
 import { ApiError } from '@/core/api';
 import { useFormatters } from '@/core/i18n/useFormatters';
 import { usePreferences } from '@/core/preferences/preferences-store';
+import { env } from '@/core/config/env';
 import { useFacilityProfile } from '../../administration/facility-api';
+import { identityLines } from '../../administration/facility-letterhead';
 import { ActionDialog } from '../../finance/ActionDialog';
 import { printDocument } from '../../finance/print';
 import { describeBusinessError } from '../business-error';
@@ -39,7 +41,7 @@ export function ReceiptPrintDialog({ kind, id, content, reprint = false, onClose
       const p = profile.data;
       printDocument(receiptHtml({
         ...content,
-        facility: { name: p?.name || t('receipt.facilityFallback', { defaultValue: 'Établissement' }), address: p?.address, phone: p?.phone, taxNumber: p?.taxNumber ? `${t('receipt.taxNumber', { defaultValue: 'N° impôt' })} ${p.taxNumber}` : undefined },
+        facility: { name: p?.name || t('receipt.facilityFallback', { defaultValue: 'Établissement' }), address: p?.address, phone: p?.phone, taxNumber: p?.taxNumber ? `${t('receipt.taxNumber', { defaultValue: 'N° impôt' })} ${p.taxNumber}` : undefined, ...(env.localMode && p ? { logo: p.logo || undefined, extra: identityLines({ ...p, taxNumber: '' }) } : {}) },
         copyNumber: copy.copyNumber,
         duplicateLabel: t('receipt.duplicate', { defaultValue: 'DUPLICATA — copie n° {n}' }),
         firstPrintedLabel: copy.firstPrintedAt ? t('receipt.firstPrinted', { defaultValue: 'Original imprimé le {{date}}', date: f.dateTime(copy.firstPrintedAt) }) : undefined,

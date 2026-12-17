@@ -5,7 +5,15 @@
     "facility": "Facility",
     "users": "Staff",
     "services": "Departments",
-    "deposits": "Deposits"
+    "deposits": "Deposits",
+    "consultations": "Consultations",
+    "care": "Nursing care",
+    "billing": "Billing",
+    "reportScope": "Reports by department",
+    "lab": "Laboratory",
+    "fx": "Exchange rates",
+    "cashFunds": "Cash funds",
+    "review": "To review"
   },
   "facility": {
     "title": "Facility settings",
@@ -38,7 +46,22 @@
     "taxNumber": "Tax number",
     "authorization": "Operating authorisation",
     "logoAlt": "Logo of {{name}}",
-    "unavailable": "Facility information is not available right now."
+    "unavailable": "Facility information is not available right now.",
+    "local": {
+      "title": "Facility profile (demo)",
+      "description": "Enter the details of the organisation you are presenting: they appear on printed documents. They stay on this device.",
+      "name": "Facility name",
+      "category": "Category",
+      "about": "Description",
+      "logo": "Logo",
+      "logoChoose": "Choose a logo",
+      "logoRemove": "Remove the logo",
+      "logoHint": "PNG or JPEG image. It is shrunk to fit on the device.",
+      "logoInvalid": "This file is not a readable image.",
+      "save": "Save",
+      "saved": "Profile saved",
+      "failed": "Could not save: storage is full."
+    }
   },
   "users": {
     "name": "Name",
@@ -223,7 +246,8 @@
         "cancel": "Cancel an expense"
       }
     },
-    "reset": "Reset"
+    "reset": "Reset",
+    "editNote": "Tick or untick a right: the change applies immediately to users of this role. The Administrator role keeps all rights. Local mode: settings are kept on this device; in production, roles will come from CERO ID CORE."
   },
   "services": {
     "name": "Department",
@@ -381,5 +405,77 @@
     "derivedHint": "Derived unit: 1 {{label}} = {{count}} base units of the main product; the entry is added to the main product's stock.",
     "unitCostPer": "Purchase price per {{label}}",
     "willAdd": "Will add {{count}} {{base}} to the deposit stock."
+  },
+  "scope": {
+    "title": "Financial reports by department",
+    "hint": "Choose the departments whose income (invoices, payments) and outgoings (expenses) each user can see. With none chosen, they see everything.",
+    "all": "All departments",
+    "edit": "Choose departments",
+    "saved": "Departments saved",
+    "failed": "Could not save",
+    "dialogHint": "No department ticked: this user sees all departments.",
+    "save": "Save"
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "cashFunds": {
+    "failed": "Action failed",
+    "title": "Cashiers' cash funds",
+    "hint": "Each fund has a holder and a currency. A fund is created automatically on its first movement; you can also open it here or hand it to another cashier (its balance and history go with it).",
+    "open": "Open a fund",
+    "none": "No cash fund yet.",
+    "balance": "Balance",
+    "edit": "Edit",
+    "opened": "Fund opened",
+    "editTitle": "Edit {{currency}} fund",
+    "updated": "Fund updated",
+    "confirm": "Confirm",
+    "holder": "Cashier in charge",
+    "currency": "Currency",
+    "description": "Description",
+    "descriptionHint": "Left empty, it is filled in automatically (e.g. \"Marie's fund (USD)\")."
+  },
+  "lab": {
+    "saved": "Setting saved",
+    "saveFailed": "Could not save",
+    "on": "yes",
+    "off": "no",
+    "title": "Result validation",
+    "hint": "Must someone else validate an entered result? People with the \"validate own results\" right are exempt.",
+    "distinct": "Validator different from the person who entered",
+    "optDefault": "Platform default rule (currently: {{value}})",
+    "optYes": "Yes: another person must validate",
+    "optNo": "No: the same person can enter and validate",
+    "save": "Save"
+  },
+  "review": {
+    "intro": "These items were added by staff while typing. Confirm them, correct their name, or link them to a catalogue item. Prescriptions and requests already recorded never change.",
+    "confirmed": "Medicine confirmed",
+    "drugName": "Medicine",
+    "uses": "Prescriptions",
+    "confirm": "Confirm",
+    "correct": "Correct…",
+    "drugsTitle": "Medicines to review",
+    "noDrugs": "No medicine to review",
+    "examConfirmed": "Test confirmed",
+    "examLabel": "Test",
+    "code": "Code",
+    "linked": "Price",
+    "priced": "Linked to the catalogue",
+    "noPrice": "No price",
+    "examsTitle": "Tests to review",
+    "noExams": "No test to review",
+    "saved": "Saved and confirmed",
+    "correctDrug": "Correct the medicine",
+    "correctExam": "Correct the test",
+    "saveConfirm": "Save and confirm",
+    "name": "Name",
+    "catalogSearch": "Link to a catalogue item (optional)",
+    "linkedTo": "Linked item: no. {{id}}",
+    "catalogPlaceholder": "Type at least 2 letters",
+    "catalogResults": "Items found",
+    "noLink": "No link",
+    "unlink": "Remove link"
   }
 }

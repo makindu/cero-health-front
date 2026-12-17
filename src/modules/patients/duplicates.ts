@@ -1,6 +1,8 @@
 import type { Patient } from './data';
 
 export type DuplicateReason = 'phone' | 'fileNumber';
+/** Motif d'un rapprochement à l'encodage : les deux précédents, ou un nom semblable. */
+export type MatchReason = DuplicateReason | 'name';
 
 export interface DuplicateGroup {
   reason: DuplicateReason;
@@ -53,12 +55,35 @@ export function findDuplicateGroups(patients: readonly Patient[]): DuplicateGrou
   return groups;
 }
 
+/** Nom sans accents ni casse ni ponctuation : « Amáni  ALPHA » → « amani alpha ». */
+export function normalizeName(name: string): string {
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+/**
+ * Dossiers actifs dont le nom ressemble à la saisie : chaque mot saisi (2 lettres ou plus) doit commencer un mot du
+ * dossier, dans n'importe quel ordre (« alpha ama » retrouve « Amani Alpha »). Les noms identiques passent en premier.
+ */
+export function findNameMatches(name: string, patients: readonly Patient[], selfId?: string): Patient[] {
+  const query = normalizeName(name);
+  if (query.replace(/ /g, '').length < 3) return [];
+  const words = query.split(' ').filter((w) => w.length >= 2);
+  if (words.length === 0) return [];
+  const hits = patients.filter((p) => {
+    if (p.id === selfId || p.mergedInto || p.status !== 'active') return false;
+    const theirs = normalizeName(p.fullName).split(' ');
+    return words.every((w) => theirs.some((x) => x.startsWith(w)));
+  });
+  return hits.sort((a, b) => Number(normalizeName(b.fullName) === query) - Number(normalizeName(a.fullName) === query));
+}
+
 /** Dossiers existants qui pourraient correspondre à un candidat (saisie en cours ou fiche ouverte). */
 export function findDuplicatesOf(
-  candidate: Pick<Patient, 'phone' | 'fileNumber'> & { id?: string },
+  candidate: Pick<Patient, 'phone' | 'fileNumber'> & { id?: string; fullName?: string },
   patients: readonly Patient[],
-): { reason: DuplicateReason; patient: Patient }[] {
-  const found: { reason: DuplicateReason; patient: Patient }[] = [];
+): { reason: MatchReason; patient: Patient }[] {
+  const found: { reason: MatchReason; patient: Patient }[] = [];
+  for (const patient of findNameMatches(candidate.fullName ?? '', patients, candidate.id)) found.push({ reason: 'name', patient });
   for (const reason of ['fileNumber', 'phone'] as const) {
     const key = keyOf(candidate, reason);
     if (!key) continue;

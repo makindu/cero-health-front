@@ -10,6 +10,7 @@ import { unreadCount } from '@/modules/notifications/notification-rules';
 import { formatQty } from '@/utils/numbers';
 import { PersonName } from '@/components/ui/avatar';
 import { referenceFromApi } from '@/modules/_shared/reference-data';
+import { useFacilityProfile } from '@/modules/administration/facility-api';
 import { ApiNotificationCenter } from '@/modules/notifications/ApiNotificationCenter';
 
 /** Sélecteur d'établissement : squelette. Liste réelle et changement : phase 2 (dépend de CERO ID CORE). */
@@ -46,6 +47,9 @@ function SsoFacilitySwitcher() {
 
 function DemoFacilitySwitcher() {
   const { t } = useTranslation();
+  const profile = useFacilityProfile(undefined);
+  // Démo : le nom saisi dans Administration remplace l'intitulé générique.
+  const label = env.localMode ? profile.data?.name || t('facility.local', { defaultValue: 'Démo locale' }) : t('facility.notConnected');
   return (
     <Dropdown
       label={t('facility.label')}
@@ -53,7 +57,7 @@ function DemoFacilitySwitcher() {
       trigger={
         <>
           <Building2 aria-hidden className="size-5" />
-          <span className="hidden max-w-40 truncate text-sm sm:inline">{t('facility.notConnected')}</span>
+          <span className="hidden max-w-40 truncate text-sm sm:inline">{label}</span>
         </>
       }
     >

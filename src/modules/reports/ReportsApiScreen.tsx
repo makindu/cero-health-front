@@ -7,13 +7,16 @@ import { EmptyState } from '@/components/feedback/empty-state';
 import { PageHeader } from '@/components/layout/page-header';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Input } from '@/components/forms/controls';
+import { DateField } from '@/components/forms/controls';
 import { queryKeys } from '@/core/api/query-client';
 import { useFormatters } from '@/core/i18n/useFormatters';
 import { Can, usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { useAuth } from '@/core/auth/cero-id';
 import { usePreferences } from '@/core/preferences/preferences-store';
+import { env } from '@/core/config/env';
+import { useFacilityProfile } from '../administration/facility-api';
+import { legalLines } from '../administration/facility-letterhead';
 import { describeBusinessError } from '../_shared/business-error';
 import { buildDocumentPdf } from '../_shared/export/document-pdf';
 import { PDF_MIME, XLSX_MIME, downloadBytes, safeFilename } from '../_shared/export/download';
@@ -42,7 +45,8 @@ export function ReportsApiScreen() {
   const [period, setPeriod] = useState(defaultPeriod);
   const [selected, setSelected] = useState<ApiReportId | 'daily' | null>(null);
   const { canAny } = usePermissions();
-  const canDaily = canAny([PERMISSIONS.billing.viewAll, PERMISSIONS.treasury.manage]);
+  const canDaily = !env.localMode && canAny([PERMISSIONS.billing.viewAll, PERMISSIONS.treasury.manage]);
+  const localProfile = useFacilityProfile(undefined);
   const invalid = periodError(period.from, period.to);
   const [units, setUnits] = useState<string[]>([]);
   const careUnits = useCareUnits();
@@ -87,11 +91,13 @@ export function ReportsApiScreen() {
 
   const exportPdf = (result: ReportResult) => {
     const title = t(`items.${result.report}.title`);
-    const name = activeFacility?.name ?? '';
+    const lp = env.localMode ? localProfile.data : undefined;
+    const name = lp?.name || (activeFacility?.name ?? '');
+    const lines = lp ? [[lp.address, lp.phone, lp.mail].filter(Boolean).join(' · '), legalLines(lp).join(' · ')].filter((x) => x !== '') : [];
     const bytes = buildDocumentPdf(reportBlocks(result, labels(result)), {
       title,
       footer: `${title} ${result.from} – ${result.to}`,
-      letterhead: name !== '' ? { name, lines: [] } : undefined,
+      letterhead: name !== '' ? { name, lines } : undefined,
       confidential: t('pdfConfidential'),
       pageLabel: t('pdfPage'),
     });
@@ -107,11 +113,11 @@ export function ReportsApiScreen() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex flex-col text-sm">
             {t('fields.from')}
-            <Input type="date" value={period.from} onChange={(e) => setPeriod((p) => ({ ...p, from: e.target.value }))} />
+            <DateField value={period.from} onChange={(e) => setPeriod((p) => ({ ...p, from: e.target.value }))} />
           </label>
           <label className="flex flex-col text-sm">
             {t('fields.to')}
-            <Input type="date" value={period.to} onChange={(e) => setPeriod((p) => ({ ...p, to: e.target.value }))} />
+            <DateField value={period.to} onChange={(e) => setPeriod((p) => ({ ...p, to: e.target.value }))} />
           </label>
           {invalid && <p role="alert" className="text-sm text-danger-ink">{t(`period.${invalid}`)}</p>}
         </div>

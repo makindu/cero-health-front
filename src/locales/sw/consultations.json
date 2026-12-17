@@ -379,8 +379,22 @@
         "flags": {
           "normal": "Kawaida",
           "abnormal": "Si kawaida"
+        },
+        "dosage": "Kipimo",
+        "duration": "Muda",
+        "quantity": "Kiasi",
+        "acts": "Huduma na taratibu za kufanya",
+        "noActs": "Hakuna utaratibu ulioagizwa kutoka mashauriano haya.",
+        "actCancelled": "Imeghairiwa",
+        "actPay": {
+          "paid": "Imelipwa",
+          "waived": "Malipo ya baadaye (kundi)",
+          "credit": "Mkopo",
+          "unpaid": "Inasubiri malipo",
+          "invoiceCancelled": "Ankara imeghairiwa"
         }
-      }
+      },
+      "actOrder": "Agiza huduma na taratibu"
     },
     "conclusion": {
       "decision": "Uamuzi wa kitabibu",

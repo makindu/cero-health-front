@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/spinner';
 import { useToast } from '@/components/feedback/toast';
-import { Input } from '@/components/forms/controls';
+import { DateField, Input } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { NumberInput } from '@/components/forms/number-input';
 import { Button } from '@/components/ui/button';
@@ -103,7 +103,7 @@ function RateDialog({ base, known, onClose }: { base: string; known: string[]; o
           {(p) => <NumberInput {...p} decimal maxDecimals={8} value={rate} onValueChange={setRate} />}
         </FormField>
         <FormField label={t('fx.date', { defaultValue: 'Valable à partir du' })}>
-          {(p) => <Input {...p} type="date" max={localToday()} value={date} onChange={(e) => setDate(e.target.value)} />}
+          {(p) => <DateField {...p} max={localToday()} value={date} onChange={(e) => setDate(e.target.value)} />}
         </FormField>
       </div>
     </Dialog>

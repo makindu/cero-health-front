@@ -25,7 +25,8 @@
     "inTriage": "In triage",
     "inCare": "In care",
     "transferred": "Transferred",
-    "discharged": "Discharged"
+    "discharged": "Discharged",
+    "awaitingValidation": "Triage — to be validated by the doctor"
   },
   "columns": {
     "priority": "Priority",
@@ -58,7 +59,10 @@
     "care": "Care pathway",
     "noActions": "No further step: this visit is finished.",
     "noVitals": "No vital signs recorded for this visit.",
-    "vitalsBodyLocal": "Vital signs are saved on this device (local mode) and linked to this visit. They are shown as entered, without interpretation."
+    "vitalsBodyLocal": "Vital signs are saved on this device (local mode) and linked to this visit. They are shown as entered, without interpretation.",
+    "awaitingValidation": "Waiting for the doctor's validation: care cannot start.",
+    "careInstructions": "Doctor's instruction",
+    "careValidated": "Care validated by"
   },
   "vitals": {
     "title": "Vital signs entry",
@@ -99,5 +103,83 @@
     "hint": "Triage for {{name}} is done. Choose the doctor who will see them: the patient will join that doctor's queue.",
     "submit": "Send to doctor",
     "doctor": "Doctor"
+  },
+  "validateCare": {
+    "button": "Validate care",
+    "hint": "You authorize the nurse to start {{name}}'s care. The instruction is optional.",
+    "instructions": "Instruction for the nurse",
+    "submit": "Validate",
+    "title": "Validate care"
+  },
+  "care": {
+    "title": "Care to give",
+    "intro": "What the doctor prescribed (medicines already handed over by the pharmacy, paid care and procedures), what has been given and what is left. The total given can never exceed the prescription; to go beyond it, the doctor must prescribe a supplement.",
+    "empty": "No care to give: no prescription handed over by the pharmacy for this patient.",
+    "apiUnavailable": "Care tracking is not available with the real server yet.",
+    "columns": {
+      "item": "Medicine or act",
+      "prescribed": "Quantity prescribed",
+      "given": "Already given",
+      "remaining": "Left",
+      "last": "Last care",
+      "prescriber": "Doctor · prescription",
+      "when": "Date",
+      "quantity": "Quantity",
+      "by": "Given by",
+      "note": "Note",
+      "consultation": "Consultation"
+    },
+    "posology": "Dosage {{dosage}} · frequency {{frequency}} · duration {{duration}}",
+    "finished": "Done",
+    "give": "Give",
+    "history": "Care already given",
+    "historyEmpty": "No care recorded yet.",
+    "dialogTitle": "Give: {{label}}",
+    "dialogHint": "Prescribed: {{prescribed}} · {{remaining}} left.",
+    "quantityLabel": "Quantity given now",
+    "noteLabel": "Note (optional)",
+    "submit": "Record the care",
+    "saved": "Care recorded",
+    "warnTitle": "Check before continuing",
+    "confirmGive": "I confirm, give anyway",
+    "noConsultation": "No consultation",
+    "exceededBadge": "Excess allowed",
+    "settings": {
+      "title": "Nursing care: exceeding the prescription",
+      "hint": "By default, the nurse can never give more than the quantity prescribed by the doctor. You can allow exceeding it: the entry will then require confirmation and the excess stays traced.",
+      "stateStrict": "Current setting: strict refusal (recommended).",
+      "stateAllowed": "Current setting: excess allowed with confirmation.",
+      "change": "Change",
+      "field": "When the prescribed quantity is reached",
+      "optStrict": "Refuse (recommended)",
+      "optAllowed": "Allow with confirmation",
+      "save": "Save setting"
+    },
+    "actKind": "Prescribed procedure",
+    "filters": {
+      "label": "Filter care",
+      "all": "All",
+      "rx": "Medicines",
+      "act": "Procedures and care",
+      "remaining": "Still to give",
+      "search": "Search a care item or prescription",
+      "noMatch": "No care item matches this filter."
+    },
+    "waitingPayment": "Prescribed procedures awaiting payment (they will appear here once paid, or if the patient category allows it):"
+  },
+  "act": {
+    "created": "Procedures prescribed and invoice created",
+    "dialogTitle": "Prescribe care and procedures",
+    "dialogHint": "Choose procedures from the price catalogue and a quantity. The invoice is calculated with the patient's insurance if any, otherwise by their category.",
+    "cancel": "Cancel",
+    "submit": "Prescribe",
+    "item": "Procedure",
+    "pick": "Choose a procedure…",
+    "quantity": "Quantity",
+    "remove": "Remove this line",
+    "addLine": "Add a procedure",
+    "note": "Note (optional)",
+    "noCatalog": "No procedure in the price catalogue: add some in the pricing section first.",
+    "invoiceNotice": "An invoice is created at the same time. The nurse can only perform the procedure once it is paid, or if the patient's category allows it."
   }
 }

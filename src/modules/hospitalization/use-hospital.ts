@@ -6,7 +6,7 @@ import { usePreferences } from '@/core/preferences/preferences-store';
 import { describeBusinessError } from '../_shared/business-error';
 import { FINANCE_AVAILABLE } from '../finance/use-finance';
 import { ApiError } from '@/core/api';
-import { referenceFromApi } from '../_shared/reference-data';
+import { referenceFromApi, serverFeatures } from '../_shared/reference-data';
 import { hospital, hospitalAccount, visits } from './hospital';
 import { apiHospital } from './hospital-api';
 
@@ -23,7 +23,7 @@ export function useAdmissionRequests() {
   return useQuery({
     queryKey: queryKeys.scoped(activeFacilityId, 'hospital', 'requests'),
     queryFn: () => apiHospital.requests(),
-    enabled: HOSPITAL_AVAILABLE && referenceFromApi(),
+    enabled: HOSPITAL_AVAILABLE && serverFeatures(),
     refetchInterval: 30_000,
   });
 }
@@ -44,7 +44,7 @@ export function useHospRequests() {
   return useQuery({
     queryKey: queryKeys.scoped(activeFacilityId, 'hospital', 'hosp-requests'),
     queryFn: () => apiHospital.hospRequests(),
-    enabled: HOSPITAL_AVAILABLE && referenceFromApi(),
+    enabled: HOSPITAL_AVAILABLE && serverFeatures(),
     refetchInterval: 30_000,
   });
 }

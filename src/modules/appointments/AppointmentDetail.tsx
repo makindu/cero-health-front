@@ -1,4 +1,4 @@
-import { CalendarClock, CalendarX2, CheckCheck, CirclePlay, CircleCheck, Hourglass, LogIn, Pencil, UserX } from 'lucide-react';
+import { CalendarClock, CalendarX2, CheckCheck, CircleCheck, Hourglass, LogIn, Pencil, UserX } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -19,6 +19,7 @@ import { appointmentService, type Appointment } from './data';
 import { NEXT_ACTIONS } from './scheduling';
 import { fetchAppointmentHistory } from './history-api';
 import { AssignPractitionerButton } from './AssignPractitionerButton';
+import { StartConsultationButton } from './StartConsultationButton';
 import { isUnassigned } from './start-consultation';
 import { referenceFromApi } from '../_shared/reference-data';
 import { useServiceLabel } from './service-options';
@@ -42,9 +43,23 @@ export function AppointmentDetail({ appointment: a }: { appointment: Appointment
     enabled: fromApi,
     staleTime: 0,
   });
-  const events = fromApi ? historyQuery.data ?? [] : a.history;
+  const rawEvents = fromApi ? historyQuery.data ?? [] : a.history;
+  // Une arrivée sans rendez-vous crée la visite ET enregistre l'arrivée au même instant : une seule ligne suffit.
+  const events = walkIn ? rawEvents.filter((e) => !(e.type === 'checkedIn' && rawEvents.some((c) => c.type === 'created' && c.at === e.at))) : rawEvents;
   const inQueue = a.status === 'arrived' || a.status === 'waiting';
   const allowed = NEXT_ACTIONS[a.status];
+  // Seul le médecin ouvre la consultation (création + appel du patient) ; la réception oriente et met en attente.
+  // Visite en cours chez le médecin : seul le médecin la clôture (en terminant la consultation).
+  const completeAction = (): ReactNode => {
+    const button = command('complete', t('actions.complete'), P.update, <CircleCheck className="size-4" />);
+    return a.status === 'inProgress' ? <Can permission={PERMISSIONS.consultations.create}>{button}</Can> : button;
+  };
+
+  const startAction = (): ReactNode => (
+    <Can permission={PERMISSIONS.consultations.create} fallback={<p className="text-sm text-muted-foreground">{t('detail.doctorTakes')}</p>}>
+      <StartConsultationButton appointment={a} hasConsultation={a.status === 'inProgress'} />
+    </Can>
+  );
   const has = (action: (typeof allowed)[number]) => allowed.includes(action);
   const command = (action: string, label: string, permission: string, icon: ReactNode, variant?: ButtonVariant) => (
     <CommandButton
@@ -85,9 +100,9 @@ export function AppointmentDetail({ appointment: a }: { appointment: Appointment
           <div className="flex flex-wrap items-center gap-2">
             {has('start') && (fromApi && unassigned
               ? <AssignPractitionerButton appointment={a} label={t('actions.start')} />
-              : command('start', t('actions.start'), P.update, <CirclePlay className="size-4" />, 'primary'))}
+              : startAction())}
             {fromApi && inQueue && !unassigned && <AssignPractitionerButton appointment={a} change />}
-            {has('complete') && command('complete', t('actions.complete'), P.update, <CircleCheck className="size-4" />)}
+            {has('complete') && completeAction()}
             {has('cancel') && (
               <Can permission={P.cancel}>
                 <Button variant="ghost" size="sm" className="ms-auto text-red-600 dark:text-red-400" leftIcon={<CalendarX2 className="size-4" />} onClick={() => setDialog('cancel')}>
@@ -102,8 +117,8 @@ export function AppointmentDetail({ appointment: a }: { appointment: Appointment
             {has('checkIn') && command('check-in', t('actions.checkIn'), P.checkIn, <LogIn className="size-4" />)}
             {has('wait') && command('wait', t('actions.wait'), P.checkIn, <Hourglass className="size-4" />)}
             {has('start') && referenceFromApi() && isUnassigned(a) && <AssignPractitionerButton appointment={a} label={t('actions.start')} />}
-            {has('start') && !(referenceFromApi() && isUnassigned(a)) && command('start', t('actions.start'), P.update, <CirclePlay className="size-4" />)}
-            {has('complete') && command('complete', t('actions.complete'), P.update, <CircleCheck className="size-4" />)}
+            {has('start') && !(referenceFromApi() && isUnassigned(a)) && startAction()}
+            {has('complete') && completeAction()}
             {has('noShow') && command('no-show', t('actions.noShow'), P.update, <UserX className="size-4" />)}
             {has('edit') && (
               <Can permission={P.update}>

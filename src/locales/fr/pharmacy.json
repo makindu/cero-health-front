@@ -104,7 +104,8 @@
     "inUzishaTitle": "Le stock se gère dans UZISHA",
     "inUzishaBody": "Les réceptions, lots, péremptions et corrections d'inventaire se font dans UZISHA. Ici, la pharmacie prépare et remet les ordonnances : le serveur choisit les lots et refuse un stock insuffisant. Les médicaments, leurs prix et leurs unités de vente se gèrent dans l'onglet « Catalogue et prix ».",
     "catalogCount_one": "{{count}} produit au catalogue.",
-    "catalogCount_other": "{{count}} produits au catalogue."
+    "catalogCount_other": "{{count}} produits au catalogue.",
+    "catalogCount": "{{count}} produits au catalogue."
   },
   "columns": {
     "prescription": "Prescription",
@@ -163,7 +164,14 @@
     "deviation": {
       "reduced": "Quantité inférieure à la prescription",
       "substituted": "Produit différent de la prescription"
-    }
+    },
+    "box": "boîte",
+    "careUnit": "Pharmacie qui sert",
+    "careUnitPlaceholder": "Choisir une unité",
+    "derived": "servi depuis la boîte",
+    "noticeApi": "Le serveur choisit les lots (le plus proche de la péremption d'abord) et refuse la préparation si le stock utilisable est insuffisant.",
+    "packaging": "1 {{unit}} = {{count}} {{base}}",
+    "unitBase": "unités"
   },
   "dispensation": {
     "title": "Dispensation",
@@ -191,7 +199,9 @@
     "exceptionBody": "Exception réservée aux urgences, tracée avec votre nom et le motif.",
     "cancelTitle": "Annuler cette dispensation ?",
     "cancelBody": "Possible avant la remise. La facture non payée est annulée ; un paiement reste à rembourser en caisse.",
-    "empty": "Aucune dispensation"
+    "empty": "Aucune dispensation",
+    "noWitness": "Aucun",
+    "witness": "Second témoin (produit contrôlé)"
   },
   "movementKind": {
     "receive": "Entrée",

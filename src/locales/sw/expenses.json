@@ -37,7 +37,8 @@
     "allAccounts": "Makundi yote",
     "allUnits": "Idara zote",
     "search": "Sababu ina",
-    "periodInvalid": "Tarehe ya mwisho iko kabla ya tarehe ya kuanza."
+    "periodInvalid": "Tarehe ya mwisho iko kabla ya tarehe ya kuanza.",
+    "reset": "Weka upya"
   },
   "empty": "Hakuna matumizi",
   "emptyHint": "Badilisha kipindi au vichujio, au rekodi matumizi mapya.",
@@ -61,7 +62,9 @@
     "noAccount": "Hakuna kundi la matumizi lililowekwa kwenye hesabu.",
     "unitHint": "Si lazima: idara iliyotumia.",
     "noUnit": "Hakuna idara",
-    "currency": "Sarafu"
+    "currency": "Sarafu",
+    "addAccount": "Ongeza kategoria \"{{name}}\"",
+    "fund": "Sanduku linalolipa"
   },
   "validate": {
     "title": "Kuthibitisha matumizi haya?",

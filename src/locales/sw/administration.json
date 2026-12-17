@@ -5,7 +5,15 @@
     "facility": "Kituo",
     "users": "Wafanyakazi",
     "services": "Idara",
-    "deposits": "Maghala"
+    "deposits": "Maghala",
+    "consultations": "Mashauriano",
+    "care": "Huduma za uuguzi",
+    "billing": "Ankara",
+    "reportScope": "Ripoti kwa idara",
+    "lab": "Maabara",
+    "fx": "Viwango vya kubadilisha fedha",
+    "cashFunds": "Sanduku za fedha",
+    "review": "Za kuthibitisha"
   },
   "facility": {
     "title": "Mipangilio ya kituo",
@@ -38,7 +46,22 @@
     "taxNumber": "Namba ya kodi",
     "authorization": "Kibali cha kufanya kazi",
     "logoAlt": "Nembo ya {{name}}",
-    "unavailable": "Taarifa za kituo hazipatikani kwa sasa."
+    "unavailable": "Taarifa za kituo hazipatikani kwa sasa.",
+    "local": {
+      "title": "Wasifu wa kituo (onyesho)",
+      "description": "Weka taarifa za taasisi unayoiwasilisha: zinaonekana kwenye nyaraka zilizochapishwa. Zinabaki kwenye kifaa hiki.",
+      "name": "Jina la kituo",
+      "category": "Kategoria",
+      "about": "Maelezo",
+      "logo": "Nembo",
+      "logoChoose": "Chagua nembo",
+      "logoRemove": "Ondoa nembo",
+      "logoHint": "Picha ya PNG au JPEG. Inapunguzwa ili ikae kwenye kifaa.",
+      "logoInvalid": "Faili hii si picha inayosomeka.",
+      "save": "Hifadhi",
+      "saved": "Wasifu umehifadhiwa",
+      "failed": "Imeshindwa kuhifadhi: hifadhi imejaa."
+    }
   },
   "users": {
     "name": "Jina",
@@ -223,7 +246,8 @@
         "cancel": "Kufuta matumizi"
       }
     },
-    "reset": "Weka upya"
+    "reset": "Weka upya",
+    "editNote": "Weka au ondoa alama kwenye haki: mabadiliko yanatumika mara moja kwa watumiaji wa jukumu hili. Jukumu la Msimamizi linabaki na haki zote. Hali ya ndani: mipangilio inahifadhiwa kwenye kifaa hiki; kwenye uzalishaji, majukumu yatatoka CERO ID CORE."
   },
   "services": {
     "name": "Idara",
@@ -381,5 +405,77 @@
     "derivedHint": "Kipimo kinachotokana: 1 {{label}} = vipimo {{count}} vya msingi vya bidhaa kuu; uingizaji huongezwa kwenye hisa ya bidhaa kuu.",
     "unitCostPer": "Bei ya ununuzi kwa {{label}}",
     "willAdd": "Itaongeza {{count}} {{base}} kwenye hisa ya ghala."
+  },
+  "scope": {
+    "title": "Ripoti za fedha kwa idara",
+    "hint": "Chagua idara ambazo kila mtumiaji anaona mapato (ankara, malipo) na matumizi (gharama). Bila idara iliyochaguliwa, anaona yote.",
+    "all": "Idara zote",
+    "edit": "Chagua idara",
+    "saved": "Idara zimehifadhiwa",
+    "failed": "Imeshindwa kuhifadhi",
+    "dialogHint": "Hakuna idara iliyotiwa alama: mtumiaji huyu anaona idara zote.",
+    "save": "Hifadhi"
+  },
+  "common": {
+    "cancel": "Ghairi"
+  },
+  "cashFunds": {
+    "failed": "Kitendo kimeshindwa",
+    "title": "Sanduku za fedha za watunza fedha",
+    "hint": "Kila sanduku lina mmiliki na sarafu. Sanduku hufunguliwa kiotomatiki kwa harakati ya kwanza; unaweza pia kulifungua hapa au kulikabidhi kwa mtunza fedha mwingine (salio na historia yake huhamia naye).",
+    "open": "Fungua sanduku",
+    "none": "Hakuna sanduku la fedha bado.",
+    "balance": "Salio",
+    "edit": "Hariri",
+    "opened": "Sanduku limefunguliwa",
+    "editTitle": "Hariri sanduku la {{currency}}",
+    "updated": "Sanduku limehaririwa",
+    "confirm": "Thibitisha",
+    "holder": "Mtunza fedha mwenye dhamana",
+    "currency": "Sarafu",
+    "description": "Maelezo",
+    "descriptionHint": "Ikiachwa wazi, hujazwa kiotomatiki (mf. \"Sanduku la Marie (USD)\")."
+  },
+  "lab": {
+    "saved": "Mpangilio umehifadhiwa",
+    "saveFailed": "Imeshindwa kuhifadhi",
+    "on": "ndiyo",
+    "off": "hapana",
+    "title": "Uthibitishaji wa matokeo",
+    "hint": "Je, mtu mwingine lazima athibitishe matokeo yaliyoingizwa? Wenye haki ya \"kuthibitisha matokeo yao wenyewe\" wameondolewa.",
+    "distinct": "Mthibitishaji tofauti na aliyeingiza",
+    "optDefault": "Kanuni chaguomsingi ya jukwaa (kwa sasa: {{value}})",
+    "optYes": "Ndiyo: mtu mwingine lazima athibitishe",
+    "optNo": "Hapana: mtu yuleyule anaweza kuingiza na kuthibitisha",
+    "save": "Hifadhi"
+  },
+  "review": {
+    "intro": "Vitu hivi viliongezwa na wafanyakazi wakati wa kuandika. Vithibitishe, sahihisha jina lao, au viunganishe na bidhaa ya katalogi. Maagizo na maombi yaliyorekodiwa hayabadiliki kamwe.",
+    "confirmed": "Dawa imethibitishwa",
+    "drugName": "Dawa",
+    "uses": "Maagizo ya dawa",
+    "confirm": "Thibitisha",
+    "correct": "Sahihisha…",
+    "drugsTitle": "Dawa za kuthibitisha",
+    "noDrugs": "Hakuna dawa ya kuthibitisha",
+    "examConfirmed": "Kipimo kimethibitishwa",
+    "examLabel": "Kipimo",
+    "code": "Msimbo",
+    "linked": "Bei",
+    "priced": "Imeunganishwa na katalogi",
+    "noPrice": "Hakuna bei",
+    "examsTitle": "Vipimo vya kuthibitisha",
+    "noExams": "Hakuna kipimo cha kuthibitisha",
+    "saved": "Imehifadhiwa na kuthibitishwa",
+    "correctDrug": "Sahihisha dawa",
+    "correctExam": "Sahihisha kipimo",
+    "saveConfirm": "Hifadhi na thibitisha",
+    "name": "Jina",
+    "catalogSearch": "Unganisha na bidhaa ya katalogi (hiari)",
+    "linkedTo": "Bidhaa iliyounganishwa: nambari {{id}}",
+    "catalogPlaceholder": "Andika angalau herufi 2",
+    "catalogResults": "Bidhaa zilizopatikana",
+    "noLink": "Hakuna kiungo",
+    "unlink": "Ondoa kiungo"
   }
 }

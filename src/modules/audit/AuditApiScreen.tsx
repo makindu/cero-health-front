@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { CircleCheck, ShieldX, TriangleAlert } from 'lucide-react';
-import { Input, Select } from '@/components/forms/controls';
+import { DateField, Input, Select } from '@/components/forms/controls';
 import { PageHeader } from '@/components/layout/page-header';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge } from '@/components/ui/badge';
@@ -56,8 +56,8 @@ export function AuditApiScreen() {
           <label className="flex flex-col text-sm">{t('columns.action')}
             <Input value={filters.action} maxLength={80} placeholder={t('apiAudit.actionHint', { defaultValue: 'ex. login' })} onChange={(e) => set({ action: e.target.value })} className="mt-1 w-48" />
           </label>
-          <label className="flex flex-col text-sm">{t('apiAudit.from', { defaultValue: 'Du' })}<Input type="date" value={filters.from} max={filters.to || undefined} onChange={(e) => set({ from: e.target.value })} className="mt-1" /></label>
-          <label className="flex flex-col text-sm">{t('apiAudit.to', { defaultValue: 'Au' })}<Input type="date" value={filters.to} min={filters.from || undefined} onChange={(e) => set({ to: e.target.value })} className="mt-1" /></label>
+          <label className="flex flex-col text-sm">{t('apiAudit.from', { defaultValue: 'Du' })}<DateField value={filters.from} max={filters.to || undefined} onChange={(e) => set({ from: e.target.value })} className="mt-1" /></label>
+          <label className="flex flex-col text-sm">{t('apiAudit.to', { defaultValue: 'Au' })}<DateField value={filters.to} min={filters.from || undefined} onChange={(e) => set({ to: e.target.value })} className="mt-1" /></label>
           {filtered && <Button variant="outline" size="sm" onClick={() => set(NO_AUDIT_FILTER)}>{t('apiAudit.reset', { defaultValue: 'Effacer les filtres' })}</Button>}
         </div>
         {bad && <p role="alert" className="mt-2 text-sm text-danger-ink">{t('apiAudit.badPeriod', { defaultValue: 'La date de fin doit suivre la date de début.' })}</p>}

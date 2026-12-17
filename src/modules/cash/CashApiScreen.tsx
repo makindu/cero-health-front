@@ -2,7 +2,7 @@ import { Banknote, CreditCard, Smartphone, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Input, Select } from '@/components/forms/controls';
+import { DateField, Select } from '@/components/forms/controls';
 import { PageHeader } from '@/components/layout/page-header';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge } from '@/components/ui/badge';
@@ -117,7 +117,7 @@ function CashPayments({ noHeader = false }: { noHeader?: boolean }) {
         <Card>
           <div className="flex flex-wrap items-end gap-3 border-b border-border p-4">
             <label className="text-sm">{t('cash.day')}
-              <Input type="date" value={day} onChange={(e) => { if (e.target.value) { setDay(e.target.value); setPage(1); } }} className="mt-1 w-44" />
+              <DateField value={day} onChange={(e) => { if (e.target.value) { setDay(e.target.value); setPage(1); } }} className="mt-1 w-44" />
             </label>
             <label className="text-sm">{t('columns.cashier')}
               <Select value={cashier} onChange={(e) => { setCashier(e.target.value); setPage(1); }} className="mt-1 w-56">

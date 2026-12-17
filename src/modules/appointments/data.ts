@@ -117,6 +117,7 @@ const COMMAND_PERMISSIONS: Record<string, string> = {
   'check-in': A.checkIn,
   wait: A.checkIn,
   start: A.update,
+  assign: A.update,
   complete: A.update,
   'no-show': A.update,
   cancel: A.cancel,

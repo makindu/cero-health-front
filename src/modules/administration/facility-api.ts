@@ -21,6 +21,8 @@ export interface FacilityProfile {
   instagram: string;
   linkedin: string;
   status: string;
+  /** Mode démo uniquement : logo choisi par l'utilisateur, conservé sur l'appareil (image en base64). */
+  logo?: string;
 }
 
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
@@ -64,12 +66,56 @@ export async function fetchFacilityProfile(facilityId: number): Promise<Facility
   return profileFrom(body.data ?? {});
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Mode local (démo hors ligne) : pas de CERO ID, la fiche de la structure à présenter se saisit sur l'appareil.
+// Elle alimente l'écran Administration et les documents imprimés, comme la fiche CERO ID en mode connecté.
+// ---------------------------------------------------------------------------------------------------------------
+export const LOCAL_FACILITY_ID = 1;
+const LOCAL_PROFILE_KEY = 'cero-health.local.facility-profile';
+export const LOCAL_PROFILE_QUERY_KEY = ['local', 'facility-profile'] as const;
+
+export const EMPTY_LOCAL_PROFILE: FacilityProfile = {
+  id: LOCAL_FACILITY_ID,
+  name: '',
+  description: '',
+  category: '',
+  phone: '',
+  mail: '',
+  address: '',
+  website: '',
+  rccm: '',
+  nationalId: '',
+  taxNumber: '',
+  authorization: '',
+  facebook: '',
+  instagram: '',
+  linkedin: '',
+  status: '',
+};
+
+export function readLocalProfile(): FacilityProfile {
+  try {
+    const raw = localStorage.getItem(LOCAL_PROFILE_KEY);
+    if (!raw) return EMPTY_LOCAL_PROFILE;
+    const saved = JSON.parse(raw) as Partial<FacilityProfile>;
+    return { ...EMPTY_LOCAL_PROFILE, ...saved, id: LOCAL_FACILITY_ID };
+  } catch {
+    return EMPTY_LOCAL_PROFILE;
+  }
+}
+
+/** Lève une erreur si le stockage est plein : l'appelant l'annonce à l'utilisateur. */
+export function saveLocalProfile(profile: FacilityProfile): void {
+  localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({ ...profile, id: LOCAL_FACILITY_ID }));
+}
+
 export function useFacilityProfile(facilityId: number | undefined) {
+  const local = env.localMode;
   // La clé suit l'établissement demandé (celui de l'en-tête), pas un état annexe : changer d'établissement change la clé.
   return useQuery({
-    queryKey: queryKeys.scoped(facilityId ? String(facilityId) : null, 'reference', 'facility-profile', facilityId ?? 0),
-    queryFn: () => fetchFacilityProfile(facilityId as number),
-    enabled: Boolean(facilityId && env.api.idCore),
-    staleTime: 60_000,
+    queryKey: local ? LOCAL_PROFILE_QUERY_KEY : queryKeys.scoped(facilityId ? String(facilityId) : null, 'reference', 'facility-profile', facilityId ?? 0),
+    queryFn: () => (local ? Promise.resolve(readLocalProfile()) : fetchFacilityProfile(facilityId as number)),
+    enabled: local || Boolean(facilityId && env.api.idCore),
+    staleTime: local ? Infinity : 60_000,
   });
 }

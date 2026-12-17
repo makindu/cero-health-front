@@ -37,6 +37,7 @@ function CategoriesDialog({ onClose }: { onClose: () => void }) {
     { name: 'payConsultation', label: t('categories.payConsultation'), type: 'select', required: true, options: yesNo },
     { name: 'payLab', label: t('categories.payLab'), type: 'select', required: true, options: yesNo },
     { name: 'payMedication', label: t('categories.payMedication'), type: 'select', required: true, options: yesNo },
+    { name: 'payCare', label: t('categories.payCare'), type: 'select', required: true, options: yesNo },
     ...(editing && editing !== 'new' ? [{ name: 'active', label: t('categories.active'), type: 'select' as const, required: true, options: yesNo }] : []),
   ];
   const flag = (v: boolean) => (v ? 'true' : 'false');
@@ -57,6 +58,7 @@ function CategoriesDialog({ onClose }: { onClose: () => void }) {
                 <span>{t('categories.consultation')} : {obligation(c.payConsultation)}</span>
                 <span>{t('categories.lab')} : {obligation(c.payLab)}</span>
                 <span>{t('categories.medication')} : {obligation(c.payMedication)}</span>
+                <span>{t('categories.care')} : {obligation(c.payCare ?? c.payMedication)}</span>
               </div>
             </li>
           ))}
@@ -74,8 +76,8 @@ function CategoriesDialog({ onClose }: { onClose: () => void }) {
           submitLabel={t('categories.save')}
           fields={fields}
           defaultValues={row
-            ? { label: row.label, description: row.description, payConsultation: flag(row.payConsultation), payLab: flag(row.payLab), payMedication: flag(row.payMedication), active: flag(row.active) }
-            : { payConsultation: 'true', payLab: 'true', payMedication: 'true' }}
+            ? { label: row.label, description: row.description, payConsultation: flag(row.payConsultation), payLab: flag(row.payLab), payMedication: flag(row.payMedication), payCare: flag(row.payCare ?? row.payMedication), active: flag(row.active) }
+            : { payConsultation: 'true', payLab: 'true', payMedication: 'true', payCare: 'true' }}
           execute={(v) => (row ? patientCategoryService.update(row.apiId ?? row.id, v) : patientCategoryService.create(v))}
         />
       )}

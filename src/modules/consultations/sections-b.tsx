@@ -10,6 +10,8 @@ import { PERMISSIONS } from '@/core/permissions/permissions';
 import { NewLabOrderDialog } from '../laboratory/NewLabOrderDialog';
 import { LabStatusBadge } from '../laboratory/LabStatusBadge';
 import { LAB_AVAILABLE, useLabOrders } from '../laboratory/use-lab';
+import { NewActOrderDialog } from '../nursing/NewActOrderDialog';
+import { ACT_AVAILABLE, useActOrders } from '../nursing/use-act';
 import { NewRxDialog } from '../prescriptions/NewRxDialog';
 import { RxStatusBadge } from '../prescriptions/RxStatusBadge';
 import { quantityWithUnit } from '../prescriptions/rx-rules';
@@ -208,7 +210,9 @@ function LinkedOrders({ consultationId }: { consultationId?: string }) {
   const f = useFormatters();
   const labs = useLabOrders();
   const rxs = useRxList();
+  const acts = useActOrders();
   if (!consultationId) return null;
+  const myActs = (acts.data ?? []).filter((v) => v.order.consultationId === consultationId);
   const myLabs = (labs.data ?? []).filter((v) => v.order.consultationId === consultationId);
   const myRx = (rxs.data ?? []).filter((r) => r.consultationId === consultationId);
   return (
@@ -279,6 +283,25 @@ function LinkedOrders({ consultationId }: { consultationId?: string }) {
             </ul>
           )}
         </div>
+        {ACT_AVAILABLE && (
+          <div className="md:col-span-2">
+            <h4 className="mb-1 text-sm font-medium">{t('clinical.plan.linked.acts')}</h4>
+            {myActs.length === 0 ? <p className="text-sm text-muted-foreground">{t('clinical.plan.linked.noActs')}</p> : (
+              <ul className="space-y-2">
+                {myActs.map((v) => (
+                  <li key={v.order.id} className="rounded-md border border-border p-2 text-sm">
+                    <p className="flex flex-wrap items-center gap-2">
+                      <code className="text-xs">{v.order.number}</code>
+                      <StatusBadge tone={v.order.status === 'cancelled' ? 'neutral' : v.cleared ? 'success' : 'warning'}>{v.order.status === 'cancelled' ? t('clinical.plan.linked.actCancelled') : t(`clinical.plan.linked.actPay.${v.paymentState}`)}</StatusBadge>
+                      <span className="text-xs text-muted-foreground">{f.dateTime(v.order.prescribedAt)}</span>
+                    </p>
+                    <p className="text-muted-foreground">{v.order.lines.map((l) => `${l.label} × ${l.quantity}`).join(', ')}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
     </Panel>
   );
@@ -287,7 +310,7 @@ function LinkedOrders({ consultationId }: { consultationId?: string }) {
 // ───────────── F. Conduite à tenir ─────────────
 export function PlanSection({ draft, update, readOnly, patientId, consultationId }: { draft: ConsultationDraft; update: Update; readOnly: boolean; patientId?: string; consultationId?: string }) {
   const { t } = useTranslation('consultations');
-  const [ordering, setOrdering] = useState<'lab' | 'rx' | null>(null);
+  const [ordering, setOrdering] = useState<'lab' | 'rx' | 'act' | null>(null);
   const careUnits = useCareUnits();
   const serviceSuggestions = referenceFromApi() ? (careUnits.data ?? []).map((u) => ({ value: u.name })) : SERVICE_KEYS.map((k) => ({ value: t(`services.${k}`) }));
   const p = draft.plan;
@@ -319,6 +342,9 @@ export function PlanSection({ draft, update, readOnly, patientId, consultationId
           {RX_AVAILABLE && patientId && !readOnly && (
             <Can permission={PERMISSIONS.prescriptions.create}><Button variant="primary" onClick={() => setOrdering('rx')}>{t('clinical.plan.rxOrder')}</Button></Can>
           )}
+          {ACT_AVAILABLE && patientId && !readOnly && (
+            <Can permission={PERMISSIONS.consultations.update}><Button variant="primary" onClick={() => setOrdering('act')}>{t('clinical.plan.actOrder')}</Button></Can>
+          )}
           <Link to="/laboratory" className={buttonVariants('outline')}><Link2 aria-hidden className="size-4" />{t('clinical.plan.labLink')}</Link>
           <Link to="/prescriptions" className={buttonVariants('outline')}><Link2 aria-hidden className="size-4" />{t('clinical.plan.rxLink')}</Link>
           <Link to="/hospitalization" className={buttonVariants('outline')}><Link2 aria-hidden className="size-4" />{t('clinical.plan.admissionLink')}</Link>
@@ -326,6 +352,7 @@ export function PlanSection({ draft, update, readOnly, patientId, consultationId
       </Panel>
       <LinkedOrders consultationId={consultationId} />
       {ordering === 'lab' && patientId && <NewLabOrderDialog initialPatientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}
+      {ordering === 'act' && patientId && <NewActOrderDialog patientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}
       {ordering === 'rx' && patientId && <NewRxDialog initialPatientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}
       <RichField label={t('clinical.plan.actions')} target="plan" value={p.actions} onChange={(v) => set('actions', v)} disabled={readOnly} />
       <Panel title={t('clinical.plan.orientationTitle')}>

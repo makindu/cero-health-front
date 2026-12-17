@@ -1,5 +1,6 @@
+import { env } from '@/core/config/env';
 import { isoDay } from '@/utils/dates';
-import { createResourceService } from '../_shared/resource-service';
+import { createResourceService, type ResourceServiceOptions } from '../_shared/resource-service';
 import { pick } from '../_shared/demo-people';
 
 export type ProductCategory = 'pharmacy' | 'consumables' | 'reagents' | 'equipment';
@@ -52,13 +53,26 @@ export const DEMO_PRODUCTS: readonly Product[] = Array.from({ length: 30 }, (_, 
  * Source : application de stock CERO UZISHA. Ses routes ne sont pas connues (routes/api.php non fourni) :
  * AUCUN endpoint n'est supposé. Tant qu'il n'est pas confirmé, seule la démonstration est disponible.
  */
-export const productService = createResourceService<Product>({
-  source: 'uzisha',
-  endpoint: undefined,
+const productOptions: Omit<ResourceServiceOptions<Product>, 'source' | 'endpoint'> = {
   demoRows: DEMO_PRODUCTS,
   searchText: (p) => `${p.name} ${p.id} ${p.supplier}`,
   matchFilter: (p, filter, value) =>
     filter === 'level' ? stockLevel(p) === value : String((p as unknown as Record<string, unknown>)[filter]) === value,
   sortValue: (p, column) =>
     column === 'quantity' ? p.quantity : String((p as unknown as Record<string, unknown>)[column] ?? ''),
+};
+
+const unconfiguredProducts = createResourceService<Product>({ ...productOptions, source: 'uzisha', endpoint: undefined });
+
+/**
+ * Mode local (hors ligne) : même jeu fictif, copié dans le stockage de l'appareil sous une collection dédiée, en lecture.
+ * Le point d'accès ci-dessous n'est jamais appelé : en mode local aucune requête réseau ne part.
+ */
+const localProducts = createResourceService<Product>({
+  ...productOptions,
+  source: 'health',
+  endpoint: '/local-products',
+  local: { collection: 'local-products' },
 });
+
+export const productService = env.localMode ? localProducts : unconfiguredProducts;

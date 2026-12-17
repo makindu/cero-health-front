@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyCategoryUpdate, buildCategory, categoryIdFor, DEFAULT_CATEGORIES, mustPayBefore } from './categories';
+import { applyCategoryUpdate, buildCategory, categoryIdFor, DEFAULT_CATEGORIES, mustPayBefore, type PatientCategory } from './categories';
 
 describe('catégories de patients', () => {
   const [priv, subscriber, indigent] = DEFAULT_CATEGORIES;
@@ -9,6 +9,15 @@ describe('catégories de patients', () => {
     expect(mustPayBefore(priv, 'medication')).toBe(true);
     expect(mustPayBefore(subscriber, 'lab')).toBe(false);
     expect(mustPayBefore(indigent, 'medication')).toBe(false);
+  });
+  it('actes et soins : privé paie avant, les autres non ; une catégorie ancienne suit les médicaments', () => {
+    expect(mustPayBefore(priv, 'care')).toBe(true);
+    expect(mustPayBefore(subscriber, 'care')).toBe(false);
+    expect(mustPayBefore(indigent, 'care')).toBe(false);
+    const legacy: PatientCategory = { id: 'OLD', label: 'Ancienne', description: '', payConsultation: false, payLab: false, payMedication: true, active: true };
+    expect(mustPayBefore(legacy, 'care')).toBe(true);
+    expect(buildCategory({ label: 'Mutuelle X', payCare: 'false' }, DEFAULT_CATEGORIES).payCare).toBe(false);
+    expect(applyCategoryUpdate(subscriber!, { payCare: 'true' }, DEFAULT_CATEGORIES).payCare).toBe(true);
   });
   it('sans catégorie connue : traité comme privé', () => {
     expect(mustPayBefore(undefined, 'consultation')).toBe(true);

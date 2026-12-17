@@ -1,7 +1,8 @@
-import { Ban, Building2, ClipboardCheck, FileWarning, ShieldCheck, Users } from 'lucide-react';
-import { useMemo } from 'react';
+import { Ban, Building2, ChevronDown, ChevronUp, ClipboardCheck, FileWarning, ShieldCheck, Users } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/layout/page-header';
+import { Button } from '@/components/ui/button';
 import { Tabs } from '@/components/ui/tabs';
 import { StatCard, StatGrid } from '@/components/ui/stat-card';
 import { Card } from '@/components/ui/card';
@@ -20,6 +21,15 @@ import { InsuranceApiScreen } from './InsuranceApiScreen';
 import { insuranceIndicators } from './indicators';
 import { referenceFromApi } from '../_shared/reference-data';
 
+const SUMMARY_KEY = 'health.insurance.summary';
+/** Préférence d'affichage des synthèses (propre à cet appareil) ; affichées par défaut, jamais bloquante si le stockage est indisponible. */
+function readSummaryPref(): boolean {
+  try { return globalThis.localStorage?.getItem(SUMMARY_KEY) !== 'hidden'; } catch { return true; }
+}
+function writeSummaryPref(visible: boolean): void {
+  try { globalThis.localStorage?.setItem(SUMMARY_KEY, visible ? 'shown' : 'hidden'); } catch { /* préférence non conservée */ }
+}
+
 export default function InsurancePage() {
   const { t } = useTranslation('finance');
   if (referenceFromApi()) return <InsuranceApiScreen />;
@@ -36,12 +46,20 @@ function InsuranceScreen() {
   const ind = useMemo(() => (data ? insuranceIndicators(data) : null), [data]);
   const currency = data?.invoices[0]?.invoice.currency ?? 'USD';
   const manage = can(P.insurance.manage);
+  const [showSummary, setShowSummary] = useState(readSummaryPref);
+  const toggleSummary = (): void => { setShowSummary((v) => { writeSummaryPref(!v); return !v; }); };
 
   return (
     <>
-      <PageHeader title={t('insurance.title')} description={t('insurance.subtitle')} />
+      <PageHeader title={t('insurance.title')} description={t('insurance.subtitle')} actions={ind ? (
+        <Button type="button" size="sm" variant="outline" aria-expanded={showSummary} aria-controls="insurance-summary" onClick={toggleSummary}
+          leftIcon={showSummary ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}>
+          {showSummary ? t('insurance.summary.hide') : t('insurance.summary.show')}
+        </Button>
+      ) : undefined} />
       {ind && (
         <div className="space-y-4">
+          <div id="insurance-summary" hidden={!showSummary} className="space-y-4">
           <StatGrid>
             <StatCard icon={ShieldCheck} tone="success" label={t('insurance.kpi.insured')} value={ind.activeInsured} />
             <StatCard icon={Users} label={t('insurance.kpi.mutuelle')} value={ind.mutuelleMembers} />
@@ -62,6 +80,7 @@ function InsuranceScreen() {
               </ul>
             )}
           </Card>
+          </div>
           <Tabs ariaLabel={t('insurance.title')} tabs={[
             { id: 'coverages', label: t('insurance.tabs.coverages'), content: <CoveragesTab data={data!} spent={ind.spentByCoverage} /> },
             { id: 'statement', label: t('insurance.tabs.statement'), content: <InsurerStatementTab data={data!} /> },

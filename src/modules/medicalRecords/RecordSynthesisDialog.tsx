@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Input, Select } from '@/components/forms/controls';
+import { DateField, Select } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { useToast } from '@/components/feedback/toast';
 import { ApiError } from '@/core/api';
@@ -76,8 +76,8 @@ export function RecordSynthesisDialog({ record, onClose }: { record: ApiRecord; 
         </Select>}
       </FormField>
       <div className="grid grid-cols-2 gap-3">
-        <FormField label={t('synthesis.from', { defaultValue: 'Du (facultatif)' })}>{(c) => <Input {...c} type="date" value={period.from} max={period.to || undefined} onChange={(e) => setPeriod({ ...period, from: e.target.value })} />}</FormField>
-        <FormField label={t('synthesis.to', { defaultValue: 'Au (facultatif)' })}>{(c) => <Input {...c} type="date" value={period.to} min={period.from || undefined} onChange={(e) => setPeriod({ ...period, to: e.target.value })} />}</FormField>
+        <FormField label={t('synthesis.from', { defaultValue: 'Du (facultatif)' })}>{(c) => <DateField {...c} value={period.from} max={period.to || undefined} onChange={(e) => setPeriod({ ...period, from: e.target.value })} />}</FormField>
+        <FormField label={t('synthesis.to', { defaultValue: 'Au (facultatif)' })}>{(c) => <DateField {...c} value={period.to} min={period.from || undefined} onChange={(e) => setPeriod({ ...period, to: e.target.value })} />}</FormField>
       </div>
       {bad && <p role="alert" className="text-sm text-danger-ink">{t('synthesis.badPeriod', { defaultValue: 'La date de fin doit suivre la date de début.' })}</p>}
     </ActionDialog>

@@ -5,13 +5,13 @@ import { Skeleton } from '@/components/feedback/spinner';
 import { PersonName } from '@/components/ui/avatar';
 import { StatusBadge, type StatusTone } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { useAuth } from '@/core/auth/cero-id';
 import { useFormatters } from '@/core/i18n/useFormatters';
 import { useNow } from '@/hooks/useNow';
 import { appointmentService } from '../appointments/data';
 import { StartConsultationButton } from '../appointments/StartConsultationButton';
 import { consultationService } from '../consultations/data';
-import { useStaffMembers } from '../_shared/reference-data';
+import { env } from '@/core/config/env';
+import { useMyAccountId, useStaffMembers } from '../_shared/reference-data';
 import { useResourceList } from '../_shared/use-resource';
 import { findMyStaff, myConsultations, myQueue, unassignedQueue } from './my-queue';
 
@@ -30,11 +30,11 @@ function UrgencyBadge({ urgency }: { urgency?: string }) {
 
 export function DoctorQueue() {
   const { t } = useTranslation('dashboard');
-  const { user } = useAuth();
+  const myId = useMyAccountId();
   const staff = useStaffMembers();
   if (staff.isPending) return <Skeleton className="mb-5 h-40" />;
   if (staff.error) return <div className="mb-5"><ErrorState error={staff.error} onRetry={() => void staff.refetch()} /></div>;
-  const me = findMyStaff(staff.data ?? [], user?.id);
+  const me = findMyStaff(staff.data ?? [], myId);
   if (!me) return <p className="mb-5 rounded-card border border-border bg-surface p-4 text-sm text-muted-foreground">{t('doctor.noProfile')}</p>;
   return <MyQueue staffId={me.id} unitId={me.careUnitId} />;
 }
@@ -45,18 +45,20 @@ function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
   const f = useFormatters();
   const now = useNow();
   const appointments = useResourceList('appointments', appointmentService, {
-    page: 1, perPage: 100, search: '', filters: { period: 'today', practitioner: staffId }, sort: { columnId: 'startsAt', direction: 'asc' },
+    page: 1, perPage: 100, search: '', filters: env.localMode ? { period: 'today' } : { period: 'today', practitioner: staffId }, sort: { columnId: 'startsAt', direction: 'asc' },
   });
   // Patients du service sans médecin assigné (sans service rattaché au profil : tous ceux de l'établissement).
   const unassigned = useResourceList('appointments', appointmentService, {
     page: 1, perPage: 100, search: '', filters: unitId ? { period: 'today', service: unitId } : { period: 'today' }, sort: { columnId: 'startsAt', direction: 'asc' },
   });
   const consultations = useResourceList('consultations', consultationService, {
-    page: 1, perPage: 50, search: '', filters: { practitioner_staff_id: staffId }, sort: null,
+    page: 1, perPage: 50, search: '', filters: env.localMode ? {} : { practitioner_staff_id: staffId }, sort: null,
   });
   const queue = myQueue(appointments.data?.rows ?? []);
   const free = unassignedQueue(unassigned.data?.rows ?? []);
   const { open, toSign } = myConsultations(consultations.data?.rows ?? []);
+  // Rendez-vous dont la consultation existe déjà : seuls ceux-là se « reprennent ».
+  const opened = new Set((consultations.data?.rows ?? []).map((c) => c.appointmentId).filter((x): x is string => Boolean(x)));
 
   return (
     <div className="mb-5 grid gap-4 lg:grid-cols-3">
@@ -73,7 +75,7 @@ function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
                   {ta(`reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
                 </p>
               </div>
-              <StartConsultationButton appointment={a} />
+              <StartConsultationButton appointment={a} hasConsultation={opened.has(a.id)} />
             </li>
           ))}
         </ul>
@@ -90,7 +92,7 @@ function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
                       {ta(`reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
                     </p>
                   </div>
-                  <StartConsultationButton appointment={a} />
+                  <StartConsultationButton appointment={a} hasConsultation={opened.has(a.id)} />
                 </li>
               ))}
             </ul>

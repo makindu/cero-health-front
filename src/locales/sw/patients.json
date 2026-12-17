@@ -56,7 +56,8 @@
       "prescriptions": "Maagizo",
       "hospitalizations": "Kulazwa",
       "position": "Mahali",
-      "mail": "Barua pepe"
+      "mail": "Barua pepe",
+      "care": "Huduma za kutoa"
     },
     "section": {
       "civil": "Taarifa binafsi",
@@ -86,7 +87,8 @@
     "reason": {
       "phone": "Simu ileile",
       "fileNumber": "Namba ya faili ileile",
-      "label": "Sababu ya kuunganisha"
+      "label": "Sababu ya kuunganisha",
+      "name": "Jina linalofanana"
     },
     "createAnyway": "Unda hata hivyo",
     "saveAnyway": "Hifadhi hata hivyo",
@@ -99,7 +101,14 @@
     "issue": {
       "missing": "namba ya faili haipo",
       "format": "muundo si sahihi"
-    }
+    },
+    "suggestTitle": "Mafaili yaliyopo yenye jina linalofanana — fungua moja ili kuthibitisha kama ni mgonjwa yuleyule:",
+    "suggestView": "Tazama maelezo",
+    "suggestHint": "Kama ni mgonjwa yuleyule, fungua faili lake badala ya kuunda la pili.",
+    "confirmTitle": "Mgonjwa huyu huenda tayari yupo",
+    "suggestSame": "Ni mgonjwa yuleyule: fungua faili lake",
+    "suggestNotSame": "Si mgonjwa yuleyule",
+    "suggestDraft": "Ulichoandika kimehifadhiwa kama rasimu."
   },
   "edit": {
     "button": "Hariri",
@@ -141,7 +150,9 @@
     "addTitle": "Kundi jipya",
     "editTitle": "Hariri “{{name}}”",
     "save": "Hifadhi",
-    "hospitalizedNote": "Wagonjwa waliolazwa hawalipi kabla ya maabara au dawa: ankara hulipwa mara moja."
+    "hospitalizedNote": "Wagonjwa waliolazwa hawalipi kabla ya maabara au dawa: ankara hulipwa mara moja.",
+    "payCare": "Malipo ya huduma na taratibu yanahitajika kwanza",
+    "care": "Huduma na taratibu"
   },
   "mail": {
     "title": "Barua pepe kwa mgonjwa",

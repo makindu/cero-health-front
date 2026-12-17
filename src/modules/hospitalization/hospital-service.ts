@@ -35,7 +35,10 @@ export function createHospitalService(deps: FinanceDeps, hooks: HospitalHooks = 
 
   return {
     board: (): Promise<{ beds: BedView[]; admissions: Admission[]; day: string }> => deps.run(async (u) => {
-      const [beds, rooms, adms] = await Promise.all([u.list(bedsRef), u.list(roomsRef), u.list(admissionsRef)]);
+      const [allBeds, allRooms, adms] = await Promise.all([u.list(bedsRef), u.list(roomsRef), u.list(admissionsRef)]);
+      // Chambres et lits supprimés : retirés du plan (l'historique des séjours reste lisible).
+      const rooms = allRooms.filter((r) => !r.retired);
+      const beds = allBeds.filter((b) => !b.retired && rooms.some((r) => r.id === b.roomId));
       return { beds: view(beds, rooms, adms), admissions: adms.sort((a, b) => b.admittedAt.localeCompare(a.admittedAt)), day: deps.day(u.now) };
     }),
 

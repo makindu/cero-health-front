@@ -4,7 +4,9 @@
   "search": "Tafuta (mgonjwa, kitanda, namba)",
   "tabs": {
     "beds": "Ramani ya vitanda",
-    "admissions": "Waliolazwa"
+    "admissions": "Waliolazwa",
+    "config": "Usanidi",
+    "requests": "Za kulaza"
   },
   "columns": {
     "patient": "Mgonjwa",
@@ -45,7 +47,9 @@
     "open": "Fungua",
     "endMaintenance": "Maliza matengenezo",
     "maintenance": "Matengenezo",
-    "maintenanceTitle": "Weka kitanda kwenye matengenezo"
+    "maintenanceTitle": "Weka kitanda kwenye matengenezo",
+    "noMatch": "Hakuna kitanda kinacholingana na utafutaji.",
+    "searchPlaceholder": "Tafuta…"
   },
   "create": {
     "button": "Kulazwa kwa mgonjwa",
@@ -78,8 +82,19 @@
     "submit": "Tuma ombi",
     "requestedAt": "Limeombwa tarehe",
     "waiting": "Linasubiri daktari wa {{service}}",
-    "status": { "pending": "Linasubiri", "approved": "Limekubaliwa", "rejected": "Limekataliwa", "cancelled": "Limeondolewa", "admitted": "Amelazwa" },
-    "actions": { "approve": "Kubali", "reject": "Kataa", "cancel": "Ondoa", "admit": "Laza" },
+    "status": {
+      "pending": "Linasubiri",
+      "approved": "Limekubaliwa",
+      "rejected": "Limekataliwa",
+      "cancelled": "Limeondolewa",
+      "admitted": "Amelazwa"
+    },
+    "actions": {
+      "approve": "Kubali",
+      "reject": "Kataa",
+      "cancel": "Ondoa",
+      "admit": "Laza"
+    },
     "approveTitle": "Kubali kulazwa",
     "approveBody": "Unathibitisha kuwa {{patient}} anapaswa kulazwa katika {{service}}. Utakuwa daktari msimamizi wake.",
     "rejectTitle": "Kataa kulazwa",
@@ -88,7 +103,11 @@
     "cancelBody": "Ombi la {{patient}} halitatumika tena kumlaza mgonjwa.",
     "noteLabel": "Sababu ya uamuzi",
     "noteHint": "Angalau herufi 5. Huhifadhiwa kwenye kumbukumbu ya ukaguzi.",
-    "done": { "created": "Ombi limetumwa kwa madaktari wa wodi.", "decided": "Uamuzi umehifadhiwa.", "cancelled": "Ombi limeondolewa." },
+    "done": {
+      "created": "Ombi limetumwa kwa madaktari wa wodi.",
+      "decided": "Uamuzi umehifadhiwa.",
+      "cancelled": "Ombi limeondolewa."
+    },
     "admit": {
       "description": "Kulazwa huanza daima na uamuzi wa daktari: ombi la daktari wakati wa mashauriano, au ombi lililokubaliwa na daktari wa wodi.",
       "pick": "Ombi la kushughulikia",
@@ -125,7 +144,9 @@
     "dischargeNotice": "Kuruhusiwa kwa kweli (hesabu ya fedha, kuachilia kitanda) hushughulikiwa na akaunti ya hospitali.",
     "note": "Maelezo",
     "dischargeRequest": "Ombi la kuruhusiwa",
-    "cancelled": "Kughairi"
+    "cancelled": "Kughairi",
+    "validateBody": "Mgonjwa anaondoka kitandani, ambacho kinaenda kusafishwa. Ufungaji wa kifedha unafuata.",
+    "validateTitle": "Thibitisha kuruhusiwa kwa mgonjwa"
   },
   "common": {
     "cancel": "Ghairi"
@@ -147,7 +168,8 @@
     "dischargeRevoke": "Ombi la kuruhusiwa limeondolewa",
     "bedState": "Hali ya kitanda imesasishwa",
     "roomDays": "Siku za chumba zimetozwa",
-    "discharged": "Kuruhusiwa kumerekodiwa"
+    "discharged": "Kuruhusiwa kumerekodiwa",
+    "discharge": "Kuruhusiwa kumethibitishwa."
   },
   "account": {
     "title": "Akaunti ya hospitali",
@@ -273,5 +295,47 @@
       "afterSaveHint": "Baada ya kuhifadhi ziara, tumia vitufe vya “Omba vipimo” na “Andika dawa” kama kwenye mashauriano.",
       "noOrders": "Hakuna vipimo wala maagizo ya dawa kwa ziara hii."
     }
+  },
+  "config": {
+    "activate": "Washa tena",
+    "addBed": "Ongeza kitanda",
+    "bedAdded": "Kitanda kimeongezwa.",
+    "deactivate": "Zima",
+    "delete": "Futa",
+    "deleteBedBody": "Kitanda hiki kitafutwa. Haiwezekani ikiwa kimeshampokea mgonjwa: kizime badala yake.",
+    "deleteRoomBody": "Chumba na vitanda vyake vyote vitafutwa. Haiwezekani ikiwa kitanda kimeshampokea mgonjwa: zima chumba badala yake.",
+    "deleteTitle": "Kufuta kabisa?",
+    "deleted": "Kimefutwa.",
+    "edit": "Hariri",
+    "editBed": "Badilisha jina la kitanda",
+    "editRoom": "Hariri chumba",
+    "empty": "Hakuna chumba bado.",
+    "emptyHint": "Ongeza chumba na vitanda vyake ili uweze kulaza wagonjwa.",
+    "hint": "Chumba au kitanda kilichozimwa hakipendekezwi tena kwa kulazwa. Kitanda chenye mgonjwa hakiwezi kuzimwa.",
+    "inactive": "kimezimwa",
+    "newBed": "Kitanda kipya",
+    "save": "Hifadhi",
+    "saved": "Mabadiliko yamehifadhiwa."
+  },
+  "requests": {
+    "admit": "Laza",
+    "at": "Imeombwa tarehe",
+    "doctor": "Daktari",
+    "empty": "Hakuna ombi la kulazwa linalosubiri.",
+    "hint": "Wagonjwa ambao daktari ameomba walazwe. Chagua kitanda ili kukamilisha kulazwa.",
+    "target": "Idara inayotakiwa"
+  },
+  "setup": {
+    "beds": "Idadi ya vitanda",
+    "button": "Ongeza chumba",
+    "chooseUnit": "Chagua idara",
+    "close": "Funga",
+    "code": "Msimbo wa chumba",
+    "description": "Chagua idara, mpe chumba msimbo na weka idadi ya vitanda.",
+    "done": "Chumba na vitanda vimeongezwa.",
+    "kind": "Aina",
+    "noUnits": "Hakuna idara: tengeneza kwanza kitengo cha huduma katika Utawala.",
+    "submit": "Ongeza",
+    "title": "Ongeza chumba na vitanda vyake"
   }
 }

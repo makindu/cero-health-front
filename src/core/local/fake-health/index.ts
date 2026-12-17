@@ -1,0 +1,1 @@
+export { fakeHealthAdapter } from './adapter';

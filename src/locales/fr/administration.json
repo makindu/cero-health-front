@@ -5,7 +5,15 @@
     "facility": "Établissement",
     "users": "Personnel",
     "services": "Services",
-    "deposits": "Dépôts"
+    "deposits": "Dépôts",
+    "consultations": "Consultations",
+    "care": "Soins infirmiers",
+    "billing": "Facturation",
+    "reportScope": "Rapports par service",
+    "lab": "Laboratoire",
+    "fx": "Taux de change",
+    "cashFunds": "Caisses",
+    "review": "À valider"
   },
   "facility": {
     "title": "Paramètres de l'établissement",
@@ -38,7 +46,22 @@
     "taxNumber": "Numéro d’impôt",
     "authorization": "Autorisation de fonctionnement",
     "logoAlt": "Logo de {{name}}",
-    "unavailable": "Les informations de l’établissement ne sont pas disponibles pour le moment."
+    "unavailable": "Les informations de l’établissement ne sont pas disponibles pour le moment.",
+    "local": {
+      "title": "Profil de l'établissement (démo)",
+      "description": "Saisissez les informations de la structure à présenter : elles apparaissent sur les documents imprimés. Elles restent sur cet appareil.",
+      "name": "Nom de l'établissement",
+      "category": "Catégorie",
+      "about": "Description",
+      "logo": "Logo",
+      "logoChoose": "Choisir un logo",
+      "logoRemove": "Retirer le logo",
+      "logoHint": "Image PNG ou JPEG. Elle est réduite pour tenir sur l'appareil.",
+      "logoInvalid": "Ce fichier n'est pas une image lisible.",
+      "save": "Enregistrer",
+      "saved": "Profil enregistré",
+      "failed": "Enregistrement impossible : espace de stockage plein."
+    }
   },
   "users": {
     "name": "Nom",
@@ -223,7 +246,8 @@
         "cancel": "Annuler une dépense"
       }
     },
-    "reset": "Rétablir"
+    "reset": "Rétablir",
+    "editNote": "Cochez ou décochez un droit : le changement est appliqué immédiatement aux utilisateurs de ce rôle. Le rôle Administrateur garde tous les droits. Mode local : les réglages sont conservés sur cet appareil ; en production, les rôles viendront de CERO ID CORE."
   },
   "services": {
     "name": "Service",
@@ -381,5 +405,77 @@
     "derivedHint": "Unité dérivée : 1 {{label}} = {{count}} unités de base du produit principal ; l'entrée est ajoutée au stock du produit principal.",
     "unitCostPer": "Prix d'achat par {{label}}",
     "willAdd": "Ajoutera {{count}} {{base}} au stock du dépôt."
+  },
+  "scope": {
+    "title": "Rapports financiers par service",
+    "hint": "Choisissez les services dont chaque utilisateur voit les entrées (factures, paiements) et les sorties (dépenses). Sans service choisi, il voit tout.",
+    "all": "Tous les services",
+    "edit": "Choisir les services",
+    "saved": "Services enregistrés",
+    "failed": "Enregistrement impossible",
+    "dialogHint": "Aucun service coché : cet utilisateur voit tous les services.",
+    "save": "Enregistrer"
+  },
+  "common": {
+    "cancel": "Annuler"
+  },
+  "cashFunds": {
+    "failed": "Action impossible",
+    "title": "Caisses des caissiers",
+    "hint": "Chaque caisse a un titulaire et une devise. Une caisse est créée automatiquement au premier mouvement ; vous pouvez aussi l’ouvrir ici ou la confier à un autre caissier (son solde et son historique la suivent).",
+    "open": "Ouvrir une caisse",
+    "none": "Aucune caisse pour le moment.",
+    "balance": "Solde",
+    "edit": "Modifier",
+    "opened": "Caisse ouverte",
+    "editTitle": "Modifier la caisse {{currency}}",
+    "updated": "Caisse modifiée",
+    "confirm": "Confirmer",
+    "holder": "Caissier titulaire",
+    "currency": "Devise",
+    "description": "Description",
+    "descriptionHint": "Laissée vide, elle est complétée automatiquement (ex. « Caisse Marie (USD) »)."
+  },
+  "lab": {
+    "saved": "Réglage enregistré",
+    "saveFailed": "Enregistrement impossible",
+    "on": "oui",
+    "off": "non",
+    "title": "Validation des résultats",
+    "hint": "Faut-il qu'une autre personne valide un résultat saisi ? Les personnes qui ont le droit « valider ses propres résultats » en sont dispensées.",
+    "distinct": "Valideur différent de la personne qui a saisi",
+    "optDefault": "Règle par défaut de la plateforme (actuellement : {{value}})",
+    "optYes": "Oui : une autre personne doit valider",
+    "optNo": "Non : la même personne peut saisir et valider",
+    "save": "Enregistrer"
+  },
+  "review": {
+    "intro": "Ces éléments ont été ajoutés en cours de saisie par le personnel. Confirmez-les, corrigez leur nom ou reliez-les à un article du catalogue. Les ordonnances et demandes déjà enregistrées ne changent jamais.",
+    "confirmed": "Médicament confirmé",
+    "drugName": "Médicament",
+    "uses": "Prescriptions",
+    "confirm": "Confirmer",
+    "correct": "Corriger…",
+    "drugsTitle": "Médicaments à valider",
+    "noDrugs": "Aucun médicament à valider",
+    "examConfirmed": "Examen confirmé",
+    "examLabel": "Examen",
+    "code": "Code",
+    "linked": "Prix",
+    "priced": "Relié au catalogue",
+    "noPrice": "Sans prix",
+    "examsTitle": "Examens à valider",
+    "noExams": "Aucun examen à valider",
+    "saved": "Enregistré et confirmé",
+    "correctDrug": "Corriger le médicament",
+    "correctExam": "Corriger l'examen",
+    "saveConfirm": "Enregistrer et confirmer",
+    "name": "Nom",
+    "catalogSearch": "Relier à un article du catalogue (facultatif)",
+    "linkedTo": "Article relié : n° {{id}}",
+    "catalogPlaceholder": "Tapez au moins 2 lettres",
+    "catalogResults": "Articles trouvés",
+    "noLink": "Aucun lien",
+    "unlink": "Retirer le lien"
   }
 }

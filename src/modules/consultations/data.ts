@@ -5,7 +5,8 @@ import { ApiError } from '@/core/api';
 import { createResourceService, localRepositoryFor, type ApiMapping, type LocalWriteContext, type ResourceService } from '../_shared/resource-service';
 import { ensureReference, findStaff, findUnit, staffById, unitById } from '../_shared/reference-data';
 import { CONSULTATION_DURATION_KEY, DEFAULT_CONSULTATION_DAYS, readSetting } from '../settings/app-settings';
-import { staffRepo } from '../administration/data';
+import { staffRepo, type UserAccount } from '../administration/data';
+import { LOCAL_USERS } from '@/core/local/roles';
 import { finance } from '../finance/finance';
 import { patientRepo } from '../patients/data';
 import { resolvePatient } from '../patients/local-rules';
@@ -121,23 +122,28 @@ export const CONSULTATION_API: ApiMapping<Consultation> = {
   mapFilter: (id, value) => (id === 'service' ? { care_unit_id: findUnit(value)?.id ?? '0' } : undefined),
 };
 
+/** Mode local : le nom est celui du profil de personnel (sans « (démo) »), comme dans fake-health/reference.ts. Les médecins connectables peuvent prendre un patient en charge même s'ils ne figurent pas dans l'annuaire du personnel. */
+const loginDoctors = (): UserAccount[] =>
+  LOCAL_USERS.filter((u) => u.role === 'doctor').map((u) => ({ id: u.id, name: u.name.replace(' (démo)', ''), email: '', role: 'doctor', status: 'active', lastLogin: null }));
+
 const baseConsultationService = createResourceService<Consultation>({
   source: 'health',
   endpoint: HEALTH_ENDPOINTS.consultationsList.collection,
   api: CONSULTATION_API,
   demoRows: DEMO_CONSULTATIONS,
   local: {
-    create: async (input, ctx: LocalWriteContext) => {
+    create: async (input, ctx: LocalWriteContext, repo) => {
       const patients = await patientRepo.list();
       const patient = resolvePatient(input.patient ?? '', patients);
       const fee = await finance.feeStatusFor(patient.id);
       const configured = Number(await readSetting(CONSULTATION_DURATION_KEY, String(DEFAULT_CONSULTATION_DAYS)));
-      return buildConsultation(input, patients, fee, ctx.now, `CONS-${globalThis.crypto.randomUUID().slice(0, 8).toUpperCase()}`, await staffRepo.list(), configured);
+      return buildConsultation(input, patients, fee, ctx.now, `CONS-${globalThis.crypto.randomUUID().slice(0, 8).toUpperCase()}`, [...(await staffRepo.list()), ...loginDoctors()], configured, await repo.list());
     },
     commands: Object.fromEntries(Object.keys(COMMAND_TARGET).map((a) => [a, async (row: Consultation) => applyConsultationCommand(row, a)])),
     permissions: { create: P.consultations.create, commands: { start: P.consultations.update, 'await-results': P.consultations.update, submit: P.consultations.update, sign: P.consultations.sign, close: P.consultations.close } },
   },
   searchText: (c) => `${c.patientName} ${c.patientId} ${c.practitioner} ${c.id}`,
+  matchFilter: (c, filter, value) => (filter === 'appointment_id' ? c.appointmentId === value : String((c as unknown as Record<string, unknown>)[filter]) === value),
   sortValue: (c, column) => String((c as unknown as Record<string, unknown>)[column] ?? ''),
 });
 

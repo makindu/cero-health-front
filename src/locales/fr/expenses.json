@@ -37,7 +37,8 @@
     "allAccounts": "Toutes les catégories",
     "allUnits": "Tous les services",
     "search": "Motif contient",
-    "periodInvalid": "La date de fin précède la date de début."
+    "periodInvalid": "La date de fin précède la date de début.",
+    "reset": "Réinitialiser"
   },
   "empty": "Aucune dépense",
   "emptyHint": "Modifiez la période ou les filtres, ou enregistrez une nouvelle dépense.",
@@ -61,7 +62,9 @@
     "noAccount": "Aucune catégorie de dépense n'est définie dans la comptabilité.",
     "unitHint": "Facultatif : le service qui a engagé la dépense.",
     "noUnit": "Aucun service",
-    "currency": "Devise"
+    "currency": "Devise",
+    "addAccount": "Ajouter la catégorie « {{name}} »",
+    "fund": "Caisse qui paie"
   },
   "validate": {
     "title": "Valider cette dépense ?",

@@ -25,7 +25,8 @@
     "inTriage": "Kwenye uchambuzi",
     "inCare": "Anahudumiwa",
     "transferred": "Amehamishwa",
-    "discharged": "Ametoka"
+    "discharged": "Ametoka",
+    "awaitingValidation": "Triage — inasubiri uthibitisho wa daktari"
   },
   "columns": {
     "priority": "Kipaumbele",
@@ -58,7 +59,10 @@
     "care": "Mkondo wa huduma",
     "noActions": "Hakuna hatua nyingine: ziara hii imekwisha.",
     "noVitals": "Hakuna vipimo vilivyorekodiwa kwa ziara hii.",
-    "vitalsBodyLocal": "Vipimo huhifadhiwa kwenye kifaa hiki (hali ya ndani) na kuunganishwa na ziara hii. Huonyeshwa kama vilivyoingizwa, bila tafsiri."
+    "vitalsBodyLocal": "Vipimo huhifadhiwa kwenye kifaa hiki (hali ya ndani) na kuunganishwa na ziara hii. Huonyeshwa kama vilivyoingizwa, bila tafsiri.",
+    "awaitingValidation": "Inasubiri uthibitisho wa daktari: huduma haziwezi kuanza.",
+    "careInstructions": "Maelekezo ya daktari",
+    "careValidated": "Huduma zimethibitishwa na"
   },
   "vitals": {
     "title": "Uingizaji wa vipimo vya msingi",
@@ -99,5 +103,83 @@
     "hint": "Triage ya {{name}} imekamilika. Chagua daktari atakayemwona: mgonjwa ataingia kwenye foleni yake.",
     "submit": "Tuma kwa daktari",
     "doctor": "Daktari"
+  },
+  "validateCare": {
+    "button": "Thibitisha huduma",
+    "hint": "Unamruhusu muuguzi kuanza huduma za {{name}}. Maelekezo ni hiari.",
+    "instructions": "Maelekezo kwa muuguzi",
+    "submit": "Thibitisha",
+    "title": "Thibitisha huduma"
+  },
+  "care": {
+    "title": "Huduma za kutoa",
+    "intro": "Alichoagiza daktari (dawa zilizokabidhiwa na duka la dawa, huduma na taratibu zilizolipwa), kilichotolewa na kilichobaki. Jumla iliyotolewa haiwezi kuzidi agizo; ili kuzidi, daktari lazima aandike nyongeza.",
+    "empty": "Hakuna huduma za kutoa: hakuna agizo lililokabidhiwa na duka la dawa kwa mgonjwa huyu.",
+    "apiUnavailable": "Ufuatiliaji wa huduma bado haupatikani na seva halisi.",
+    "columns": {
+      "item": "Dawa au huduma",
+      "prescribed": "Kiasi kilichoagizwa",
+      "given": "Imekwisha tolewa",
+      "remaining": "Imebaki",
+      "last": "Huduma ya mwisho",
+      "prescriber": "Daktari · agizo",
+      "when": "Tarehe",
+      "quantity": "Kiasi",
+      "by": "Ametoa",
+      "note": "Maelezo",
+      "consultation": "Mashauriano"
+    },
+    "posology": "Kipimo {{dosage}} · mara {{frequency}} · muda {{duration}}",
+    "finished": "Imekamilika",
+    "give": "Toa",
+    "history": "Huduma zilizokwisha tolewa",
+    "historyEmpty": "Hakuna huduma iliyorekodiwa bado.",
+    "dialogTitle": "Toa: {{label}}",
+    "dialogHint": "Imeagizwa: {{prescribed}} · imebaki {{remaining}}.",
+    "quantityLabel": "Kiasi kinachotolewa sasa",
+    "noteLabel": "Maelezo (hiari)",
+    "submit": "Rekodi huduma",
+    "saved": "Huduma imerekodiwa",
+    "warnTitle": "Hakiki kabla ya kuendelea",
+    "confirmGive": "Nathibitisha, toa hata hivyo",
+    "noConsultation": "Nje ya mashauriano",
+    "exceededBadge": "Kuzidi kumeruhusiwa",
+    "settings": {
+      "title": "Huduma za uuguzi: kuzidi agizo",
+      "hint": "Kwa chaguo-msingi, muuguzi hawezi kamwe kutoa zaidi ya kiasi alichoagiza daktari. Unaweza kuruhusu kuzidi: usajili utahitaji uthibitisho na ziada itafuatiliwa.",
+      "stateStrict": "Mpangilio wa sasa: kukataa kabisa (inapendekezwa).",
+      "stateAllowed": "Mpangilio wa sasa: kuzidi kunaruhusiwa kwa uthibitisho.",
+      "change": "Badilisha",
+      "field": "Kiasi kilichoagizwa kikifikiwa",
+      "optStrict": "Kataa (inapendekezwa)",
+      "optAllowed": "Ruhusu kwa uthibitisho",
+      "save": "Hifadhi mpangilio"
+    },
+    "actKind": "Utaratibu ulioagizwa",
+    "filters": {
+      "label": "Chuja huduma",
+      "all": "Zote",
+      "rx": "Dawa",
+      "act": "Taratibu na huduma",
+      "remaining": "Zilizobaki",
+      "search": "Tafuta huduma au dawa",
+      "noMatch": "Hakuna huduma inayolingana na kichujio hiki."
+    },
+    "waitingPayment": "Taratibu zilizoagizwa zinazosubiri malipo (zitaonekana hapa zikilipwa, au kundi la mgonjwa likiruhusu):"
+  },
+  "act": {
+    "created": "Taratibu zimeagizwa na ankara imetengenezwa",
+    "dialogTitle": "Agiza huduma na taratibu",
+    "dialogHint": "Chagua taratibu kutoka orodha ya bei na kiasi. Ankara inahesabiwa na bima ya mgonjwa ikiwa anayo, vinginevyo kwa kundi lake.",
+    "cancel": "Ghairi",
+    "submit": "Agiza",
+    "item": "Utaratibu",
+    "pick": "Chagua utaratibu…",
+    "quantity": "Kiasi",
+    "remove": "Ondoa mstari huu",
+    "addLine": "Ongeza utaratibu",
+    "note": "Maelezo (hiari)",
+    "noCatalog": "Hakuna utaratibu kwenye orodha ya bei: ongeza kwanza katika sehemu ya bei.",
+    "invoiceNotice": "Ankara inatengenezwa wakati huo huo. Muuguzi anaweza kufanya utaratibu baada ya ankara kulipwa, au kundi la mgonjwa likiruhusu."
   }
 }

@@ -21,7 +21,10 @@
     "status": "Hali",
     "allStatuses": "Hali zote"
   },
-  "drugSource": {"catalog": "Famasia", "prescribed": "Tayari imeandikwa"},
+  "drugSource": {
+    "catalog": "Famasia",
+    "prescribed": "Tayari imeandikwa"
+  },
   "create": {
     "button": "Agizo jipya",
     "title": "Andika agizo",
@@ -48,7 +51,9 @@
     "instructions": "Maelekezo",
     "dosage": "Kipimo cha dawa",
     "frequency": "Mzunguko",
-    "duration": "Muda"
+    "duration": "Muda",
+    "unit": "Kipimo (hiari)",
+    "unitPlaceholder": "kidonge, sanduku, ml…"
   },
   "detail": {
     "prescription": "Agizo",

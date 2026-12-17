@@ -1,4 +1,5 @@
 import { renderDocToHtml } from './richtext/doc';
+import { localLetterheadHtml } from '../administration/facility-letterhead';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -35,11 +36,12 @@ section{break-inside:avoid-page}
 /** HTML complet et autonome du compte rendu. Tous les textes sont échappés ; le contenu riche passe par `renderDocToHtml`. */
 export function buildReportHtml(r: ReportData): string {
   const list = (lines: string[]) => lines.map((l) => `<div>${esc(l)}</div>`).join('');
+  const lh = localLetterheadHtml(false);
   const sections = r.sections
     .map((s) => `<section><h2>${esc(s.title)}</h2>${s.doc !== undefined ? renderDocToHtml(s.doc) : `<p>${esc(s.text ?? '')}</p>`}</section>`)
     .join('');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(r.title)}</title><style>${CSS}</style></head><body>
-<header><h1>${esc(r.facility)}</h1><div>${esc(r.title)}</div></header>
+<header>${lh ? `${lh}<h1>${esc(r.title)}</h1>` : `<h1>${esc(r.facility)}</h1><div>${esc(r.title)}</div>`}</header>
 ${r.demoMark ? `<div class="demo">${esc(r.demoMark)}</div>` : ''}
 <div class="meta"><div>${list(r.patientLines)}</div><div>${list(r.practitionerLines)}</div></div>
 ${sections}

@@ -21,7 +21,10 @@
     "status": "Statut",
     "allStatuses": "Tous les statuts"
   },
-  "drugSource": {"catalog": "Pharmacie", "prescribed": "Déjà prescrit"},
+  "drugSource": {
+    "catalog": "Pharmacie",
+    "prescribed": "Déjà prescrit"
+  },
   "create": {
     "button": "Nouvelle prescription",
     "title": "Rédiger une prescription",
@@ -48,7 +51,9 @@
     "instructions": "Instructions",
     "dosage": "Posologie",
     "frequency": "Fréquence",
-    "duration": "Durée"
+    "duration": "Durée",
+    "unit": "Unité (facultatif)",
+    "unitPlaceholder": "comprimé, boîte, ml…"
   },
   "detail": {
     "prescription": "Prescription",

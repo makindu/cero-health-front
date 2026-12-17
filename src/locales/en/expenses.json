@@ -37,7 +37,8 @@
     "allAccounts": "All categories",
     "allUnits": "All units",
     "search": "Reason contains",
-    "periodInvalid": "The end date is before the start date."
+    "periodInvalid": "The end date is before the start date.",
+    "reset": "Reset"
   },
   "empty": "No expenses",
   "emptyHint": "Change the period or the filters, or record a new expense.",
@@ -61,7 +62,9 @@
     "noAccount": "No expense category is defined in the accounts.",
     "unitHint": "Optional: the unit that incurred the expense.",
     "noUnit": "No unit",
-    "currency": "Currency"
+    "currency": "Currency",
+    "addAccount": "Add the category \"{{name}}\"",
+    "fund": "Paying fund"
   },
   "validate": {
     "title": "Approve this expense?",

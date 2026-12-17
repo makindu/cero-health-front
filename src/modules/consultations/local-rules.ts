@@ -37,7 +37,7 @@ export function expiryOf(from: Date, days: number): string {
 }
 
 export function buildConsultation(
-  input: Record<string, string>, patients: readonly Patient[], fee: FeeGate, now: Date, id: string, staff: readonly UserAccount[], defaultDays = 20,
+  input: Record<string, string>, patients: readonly Patient[], fee: FeeGate, now: Date, id: string, staff: readonly UserAccount[], defaultDays = 20, existing: readonly Consultation[] = [],
 ): Consultation {
   const patient = resolvePatient(input.patient ?? '', patients);
   const service = input.service as Consultation['service'];
@@ -49,11 +49,16 @@ export function buildConsultation(
   const asked = (input.durationDays ?? '').trim();
   const durationDays = asked === '' ? defaultDays : Number(asked);
   if (!Number.isInteger(durationDays) || durationDays < 1 || durationDays > 365) throw new BusinessRuleError('consultationDurationInvalid');
+  // Une seule consultation par rendez-vous (comme le serveur) : la reprendre au lieu d'en ouvrir une seconde.
+  const appointmentId = (input.appointmentId ?? '').trim();
+  if (appointmentId && existing.some((c) => c.appointmentId === appointmentId)) throw new BusinessRuleError('consultationAlreadyOpen', { name: patient.fullName }, 'conflict');
   if (fee.state === 'expired') throw new BusinessRuleError('consultationFeeExpired', { name: patient.fullName }, 'conflict');
   if (fee.state !== 'valid') throw new BusinessRuleError('consultationFeeRequired', { name: patient.fullName }, 'conflict');
   return {
     id, patientId: patient.id, patientName: patient.fullName, practitioner: doctor.name, practitionerId: doctor.id,
-    service, date: now.toISOString(), reason, status: 'draft', origin: 'walkIn', durationDays, expiresAt: expiryOf(now, durationDays),
+    service, date: now.toISOString(), reason, status: 'draft', origin: appointmentId ? 'appointment' : 'walkIn', durationDays, expiresAt: expiryOf(now, durationDays),
+    ...(appointmentId ? { appointmentId } : {}),
+    ...((input.triageEntryId ?? '').trim() ? { triageEntryId: input.triageEntryId.trim() } : {}),
   };
 }
 

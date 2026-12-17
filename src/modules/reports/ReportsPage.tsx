@@ -20,7 +20,7 @@ import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { FormDialog } from '../_shared/form-dialog';
 import { ReportsApiScreen } from './ReportsApiScreen';
-import { referenceFromApi } from '../_shared/reference-data';
+import { serverFeatures } from '../_shared/reference-data';
 import { createResourceService } from '../_shared/resource-service';
 
 type ReportId = 'activity' | 'appointments' | 'stock' | 'finance' | 'cash' | 'laboratory' | 'hospitalization' | 'audit';
@@ -39,7 +39,7 @@ const REPORTS: readonly { id: ReportId; icon: LucideIcon }[] = [
 /** Catalogue de rapports. La génération dépend d'un endpoint de rapport (contrat à valider). */
 export default function ReportsPage() {
   // API réelle : rapports calculés par le serveur (comptages et totaux, sans donnée clinique).
-  return referenceFromApi() ? <ReportsApiScreen /> : <ReportsScreen />;
+  return serverFeatures() ? <ReportsApiScreen /> : <ReportsScreen />;
 }
 
 function ReportsScreen() {

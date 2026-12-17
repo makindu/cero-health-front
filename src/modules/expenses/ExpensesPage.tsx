@@ -3,7 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Autocomplete } from '@/components/forms/autocomplete';
-import { Input, Select, Textarea } from '@/components/forms/controls';
+import { DateField, Input, Select, Textarea } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { useToast } from '@/components/feedback/toast';
 import { PageHeader } from '@/components/layout/page-header';
@@ -23,7 +23,7 @@ import { dayOf } from '../billing/billing-rules';
 import { LocalOnly } from '../finance/LocalOnly';
 import { useMoney } from '../finance/use-finance';
 import { FundSelect, useFundChoice } from '../treasury/fund-choice';
-import { referenceFromApi, useCareUnits } from '../_shared/reference-data';
+import { serverFeatures, useCareUnits } from '../_shared/reference-data';
 import {
   EXPENSE_PAGE, EXPENSE_STATES, apiExpenses, checkExpense, defaultCurrency,
   type Expense, type ExpenseState,
@@ -45,7 +45,7 @@ const firstOfMonth = (): string => { const d = new Date(); return dayOf(new Date
 
 export default function ExpensesPage() {
   const { t } = useTranslation('expenses');
-  return referenceFromApi() ? <ExpensesScreen /> : <LocalOnly title={t('title')} />;
+  return serverFeatures() ? <ExpensesScreen /> : <LocalOnly title={t('title')} />;
 }
 
 /** Dépenses de l'établissement : saisie, validation par un responsable, annulation motivée. Les montants et les totaux viennent du serveur. */
@@ -123,10 +123,10 @@ function ExpensesScreen() {
         <Card>
           <div className="grid gap-x-4 gap-y-3 border-b border-border p-4 sm:grid-cols-2 lg:grid-cols-4">
             <FilterField label={t('filters.from')}>
-              <Input type="date" value={from} max={to || undefined} onChange={(e) => { setFrom(e.target.value); reset(); }} className="w-full" />
+              <DateField value={from} max={to || undefined} onChange={(e) => { setFrom(e.target.value); reset(); }} className="w-full" />
             </FilterField>
             <FilterField label={t('filters.to')}>
-              <Input type="date" value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); reset(); }} className="w-full" />
+              <DateField value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); reset(); }} className="w-full" />
             </FilterField>
             <FilterField label={t('columns.status')}>
               <Select value={state} onChange={(e) => { setState(e.target.value as ExpenseState | ''); reset(); }} className="w-full">
@@ -271,7 +271,7 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
         </div>
         <FundSelect choice={fund} label={t('new.fund', { defaultValue: 'Caisse qui paie' })} />
         <FormField label={t('columns.date')} required>
-          {(c) => <Input {...c} type="date" value={doneOn} max={dayOf(new Date())} onChange={(e) => setDoneOn(e.target.value || dayOf(new Date()))} />}
+          {(c) => <DateField {...c} value={doneOn} max={dayOf(new Date())} onChange={(e) => setDoneOn(e.target.value || dayOf(new Date()))} />}
         </FormField>
         <FormField label={t('columns.motif')} required error={err('motif')}>
           {(c) => <Textarea {...c} value={motif} maxLength={255} onChange={(e) => setMotif(e.target.value)} />}

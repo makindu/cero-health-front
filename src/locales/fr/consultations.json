@@ -379,8 +379,22 @@
         "flags": {
           "normal": "Normal",
           "abnormal": "Anormal"
+        },
+        "dosage": "Posologie",
+        "duration": "Durée",
+        "quantity": "Quantité",
+        "acts": "Actes et soins à réaliser",
+        "noActs": "Aucun acte prescrit depuis cette consultation.",
+        "actCancelled": "Annulé",
+        "actPay": {
+          "paid": "Réglé",
+          "waived": "Paiement différé (catégorie)",
+          "credit": "À crédit",
+          "unpaid": "En attente de paiement",
+          "invoiceCancelled": "Facture annulée"
         }
-      }
+      },
+      "actOrder": "Prescrire des actes et soins"
     },
     "conclusion": {
       "decision": "Décision médicale",

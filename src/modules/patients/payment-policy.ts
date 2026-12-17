@@ -16,6 +16,8 @@ export interface PaymentPolicy {
   consultation: boolean;
   lab: boolean;
   medication: boolean;
+  /** Actes et soins (pansement, injection…) : à régler avant leur réalisation. */
+  care: boolean;
   /** Patient hospitalisé : il règle sa facture une fois pour toutes à la sortie, donc aucun paiement préalable. */
   hospitalized: boolean;
 }
@@ -30,5 +32,6 @@ export async function paymentPolicy(u: Unit, patientId: string): Promise<Payment
     consultation: mustPayBefore(category, 'consultation'),
     lab: mustPayBefore(category, 'lab') && !hospitalized,
     medication: mustPayBefore(category, 'medication') && !hospitalized,
+    care: mustPayBefore(category, 'care') && !hospitalized,
   };
 }

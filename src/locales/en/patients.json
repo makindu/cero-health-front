@@ -56,7 +56,8 @@
       "prescriptions": "Prescriptions",
       "hospitalizations": "Hospitalizations",
       "position": "Position",
-      "mail": "Emails"
+      "mail": "Emails",
+      "care": "Care to give"
     },
     "section": {
       "civil": "Personal details",
@@ -86,7 +87,8 @@
     "reason": {
       "phone": "Same phone",
       "fileNumber": "Same file number",
-      "label": "Reason for the merge"
+      "label": "Reason for the merge",
+      "name": "Similar name"
     },
     "createAnyway": "Create anyway",
     "saveAnyway": "Save anyway",
@@ -99,7 +101,14 @@
     "issue": {
       "missing": "file number missing",
       "format": "invalid format"
-    }
+    },
+    "suggestTitle": "Existing files with a similar name — open one to check whether it is the same patient:",
+    "suggestView": "View details",
+    "suggestHint": "If it is the same patient, open the existing file instead of creating a second one.",
+    "confirmTitle": "This patient may already exist",
+    "suggestSame": "Same patient: open the existing file",
+    "suggestNotSame": "Not the same patient",
+    "suggestDraft": "What you typed is kept as a draft."
   },
   "edit": {
     "button": "Edit",
@@ -141,7 +150,9 @@
     "addTitle": "New category",
     "editTitle": "Edit “{{name}}”",
     "save": "Save",
-    "hospitalizedNote": "Admitted patients never pay before lab or medication use: their bill is settled once."
+    "hospitalizedNote": "Admitted patients never pay before lab or medication use: their bill is settled once.",
+    "payCare": "Care and procedures payment required first",
+    "care": "Care and procedures"
   },
   "mail": {
     "title": "Emails to the patient",

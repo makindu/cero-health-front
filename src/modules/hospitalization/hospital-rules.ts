@@ -15,6 +15,9 @@ export interface Room {
   kind: RoomKind;
   /** Prestation du catalogue facturée par jour (le compte hospitalier la facturera en phase 8). */
   dailyItemId: string;
+  /** Mode local : chambre mise hors service (ses lits libres passent en maintenance) ou supprimée (retirée du plan, historique conservé). */
+  inactive?: boolean;
+  retired?: boolean;
 }
 export interface Bed {
   id: string;
@@ -24,6 +27,8 @@ export interface Bed {
   /** Admission qui occupe le lit (présent ssi status = occupied). */
   admissionId?: string;
   maintenanceReason?: string;
+  /** Mode local : lit supprimé (retiré du plan, historique conservé). */
+  retired?: boolean;
 }
 export interface Stay {
   bedId: string;

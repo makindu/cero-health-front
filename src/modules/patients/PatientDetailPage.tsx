@@ -23,6 +23,7 @@ import { PatientMail } from '../patient-mail/PatientMail';
 import { PatientConsultations } from '../consultations/PatientConsultations';
 import { PatientAdmissions } from '../hospitalization/PatientAdmissions';
 import { PatientPrescriptions } from '../prescriptions/PatientPrescriptions';
+import { CareToGive } from '../nursing/CareToGive';
 import { DemoNotice } from '../_shared/demo-notice';
 import { DescriptionList, DetailSection } from '../_shared/detail-view';
 import { useResourceItem } from '../_shared/use-resource';
@@ -186,6 +187,15 @@ export default function PatientDetailPage() {
             content: (
               <GatedHistory permission={PERMISSIONS.prescriptions.view}>
                 <PatientPrescriptions patientId={patient.id} caption={t('detail.tabs.prescriptions')} />
+              </GatedHistory>
+            ),
+          },
+          {
+            id: 'care',
+            label: t('detail.tabs.care'),
+            content: (
+              <GatedHistory permission={PERMISSIONS.nursing.view}>
+                <CareToGive patientId={patient.id} />
               </GatedHistory>
             ),
           },

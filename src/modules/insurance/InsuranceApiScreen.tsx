@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { FileText, Mail, Printer } from 'lucide-react';
-import { Input, Select, Textarea } from '@/components/forms/controls';
+import { DateField, Input, Select, Textarea } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { useToast } from '@/components/feedback/toast';
 import { PageHeader } from '@/components/layout/page-header';
@@ -136,8 +136,8 @@ function OrgForm({ initial, onClose }: { initial: ApiOrganization | null; onClos
         <FormField label={t('insurance.org.phone')}>{(c) => <Input {...c} value={v.phone} maxLength={30} onChange={(e) => set('phone', e.target.value)} />}</FormField>
         <FormField label={t('apiInsurance.email', { defaultValue: 'E-mail' })}>{(c) => <Input {...c} type="email" value={v.email} maxLength={120} onChange={(e) => set('email', e.target.value)} />}</FormField>
         {initial && <FormField label={t('columns.status')}>{(c) => <Select {...c} value={v.status} onChange={(e) => set('status', e.target.value as OrgStatus)}>{ORG_STATUSES.map((k) => <option key={k} value={k}>{t(`insurance.orgStatus.${k}`, { defaultValue: STATUS_LABEL[k] })}</option>)}</Select>}</FormField>}
-        <FormField label={t('apiInsurance.validFrom', { defaultValue: 'Valable depuis' })} required>{(c) => <Input {...c} type="date" value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
-        <FormField label={t('apiInsurance.validTo', { defaultValue: 'Valable jusqu\'au' })}>{(c) => <Input {...c} type="date" value={v.validTo} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
+        <FormField label={t('apiInsurance.validFrom', { defaultValue: 'Valable depuis' })} required>{(c) => <DateField {...c} value={v.validFrom} onChange={(e) => set('validFrom', e.target.value)} />}</FormField>
+        <FormField label={t('apiInsurance.validTo', { defaultValue: 'Valable jusqu\'au' })}>{(c) => <DateField {...c} value={v.validTo} onChange={(e) => set('validTo', e.target.value)} />}</FormField>
       </div>
       <FormField label={t('apiInsurance.conditions', { defaultValue: 'Conditions' })}>{(c) => <Textarea {...c} value={v.conditions} maxLength={1000} onChange={(e) => set('conditions', e.target.value)} />}</FormField>
     </ActionDialog>
@@ -200,8 +200,8 @@ function Receivables() {
             {(orgs.data ?? []).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
           </Select>
         </label>
-        <label className="flex flex-col text-sm">{t('apiInsurance.from', { defaultValue: 'Du' })}<Input type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="mt-1" /></label>
-        <label className="flex flex-col text-sm">{t('apiInsurance.to', { defaultValue: 'Au' })}<Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="mt-1" /></label>
+        <label className="flex flex-col text-sm">{t('apiInsurance.from', { defaultValue: 'Du' })}<DateField value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="mt-1" /></label>
+        <label className="flex flex-col text-sm">{t('apiInsurance.to', { defaultValue: 'Au' })}<DateField value={to} min={from} onChange={(e) => setTo(e.target.value)} className="mt-1" /></label>
         <div className="ms-auto flex flex-wrap gap-2">
           <Select aria-label={t('apiInsurance.statementKind', { defaultValue: 'Type de relevé' })} value={kind} onChange={(e) => setKind(e.target.value === 'detailed' ? 'detailed' : 'synthetic')} className="w-44">
             <option value="synthetic">{t('apiInsurance.kindSynthetic', { defaultValue: 'Relevé synthétique' })}</option>
@@ -320,7 +320,7 @@ function SettleDialog({ orgId, dues, totals, onClose, onSettled }: { orgId: stri
       </FormField>
       <FormField label={t('apiInsurance.paymentMethod', { defaultValue: 'Mode de paiement' })} required>{(c) => <Select {...c} value={method} onChange={(e) => setMethod(e.target.value as PaymentMethod)}>{PAYMENT_METHODS.map((m) => <option key={m} value={m}>{t(`apiInsurance.methods.${m}`, { defaultValue: METHOD_LABEL[m] })}</option>)}</Select>}</FormField>
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label={t('apiInsurance.paidOn', { defaultValue: 'Reçu le' })} required>{(c) => <Input {...c} type="date" value={paidOn} max={dayOf(new Date())} onChange={(e) => setPaidOn(e.target.value)} />}</FormField>
+        <FormField label={t('apiInsurance.paidOn', { defaultValue: 'Reçu le' })} required>{(c) => <DateField {...c} value={paidOn} max={dayOf(new Date())} onChange={(e) => setPaidOn(e.target.value)} />}</FormField>
         <FormField label={t('apiInsurance.reference', { defaultValue: 'Référence' })}>{(c) => <Input {...c} value={reference} maxLength={60} onChange={(e) => setReference(e.target.value)} />}</FormField>
       </div>
       <FormField label={t('apiInsurance.note', { defaultValue: 'Note' })}>{(c) => <Input {...c} value={note} maxLength={255} onChange={(e) => setNote(e.target.value)} />}</FormField>

@@ -4,7 +4,9 @@
   "search": "Search (patient, bed, number)",
   "tabs": {
     "beds": "Bed map",
-    "admissions": "Admissions"
+    "admissions": "Admissions",
+    "config": "Configuration",
+    "requests": "To admit"
   },
   "columns": {
     "patient": "Patient",
@@ -45,7 +47,9 @@
     "open": "Open",
     "endMaintenance": "End maintenance",
     "maintenance": "Maintenance",
-    "maintenanceTitle": "Put the bed under maintenance"
+    "maintenanceTitle": "Put the bed under maintenance",
+    "noMatch": "No bed matches the search.",
+    "searchPlaceholder": "Search…"
   },
   "create": {
     "button": "New admission",
@@ -78,8 +82,19 @@
     "submit": "Send request",
     "requestedAt": "Requested on",
     "waiting": "Waiting for a doctor of {{service}}",
-    "status": { "pending": "To approve", "approved": "Approved", "rejected": "Rejected", "cancelled": "Withdrawn", "admitted": "Admitted" },
-    "actions": { "approve": "Approve", "reject": "Reject", "cancel": "Withdraw", "admit": "Admit" },
+    "status": {
+      "pending": "To approve",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "cancelled": "Withdrawn",
+      "admitted": "Admitted"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "cancel": "Withdraw",
+      "admit": "Admit"
+    },
     "approveTitle": "Approve hospitalization",
     "approveBody": "You confirm the indication to hospitalize {{patient}} in {{service}}. You become the attending physician.",
     "rejectTitle": "Reject hospitalization",
@@ -88,7 +103,11 @@
     "cancelBody": "The request for {{patient}} will no longer allow admitting the patient.",
     "noteLabel": "Reason for the decision",
     "noteHint": "At least 5 characters. Kept in the audit log.",
-    "done": { "created": "Request sent to the doctors of the ward.", "decided": "Decision saved.", "cancelled": "Request withdrawn." },
+    "done": {
+      "created": "Request sent to the doctors of the ward.",
+      "decided": "Decision saved.",
+      "cancelled": "Request withdrawn."
+    },
     "admit": {
       "description": "An admission always starts from a medical decision: the doctor's request during a consultation, or a request approved by a doctor of the ward.",
       "pick": "Request to process",
@@ -125,7 +144,9 @@
     "dischargeNotice": "Actual discharge (financial settlement, bed release) is handled with the hospital account.",
     "note": "Note",
     "dischargeRequest": "Discharge request",
-    "cancelled": "Cancellation"
+    "cancelled": "Cancellation",
+    "validateBody": "The patient leaves the bed, which goes to cleaning. Financial closure follows.",
+    "validateTitle": "Validate the patient's discharge"
   },
   "common": {
     "cancel": "Cancel"
@@ -147,7 +168,8 @@
     "dischargeRevoke": "Discharge request withdrawn",
     "bedState": "Bed status updated",
     "roomDays": "Room days billed",
-    "discharged": "Discharge recorded"
+    "discharged": "Discharge recorded",
+    "discharge": "Discharge validated."
   },
   "account": {
     "title": "Hospital account",
@@ -273,5 +295,47 @@
       "afterSaveHint": "After saving the visit, use the “Order tests” and “Prescribe” buttons on the visit, as in consultation.",
       "noOrders": "No tests or prescriptions for this visit."
     }
+  },
+  "config": {
+    "activate": "Reactivate",
+    "addBed": "Add a bed",
+    "bedAdded": "Bed added.",
+    "deactivate": "Deactivate",
+    "delete": "Delete",
+    "deleteBedBody": "This bed will be deleted. Not possible if it has already hosted a patient: deactivate it instead.",
+    "deleteRoomBody": "The room and all its beds will be deleted. Not possible if a bed has already hosted a patient: deactivate it instead.",
+    "deleteTitle": "Delete permanently?",
+    "deleted": "Deleted.",
+    "edit": "Edit",
+    "editBed": "Rename the bed",
+    "editRoom": "Edit the room",
+    "empty": "No room yet.",
+    "emptyHint": "Add a room and its beds so you can admit patients.",
+    "hint": "A deactivated room or bed is no longer offered for admissions. An occupied bed cannot be deactivated.",
+    "inactive": "deactivated",
+    "newBed": "New bed",
+    "save": "Save",
+    "saved": "Change saved."
+  },
+  "requests": {
+    "admit": "Admit",
+    "at": "Requested on",
+    "doctor": "Doctor",
+    "empty": "No hospitalization request pending.",
+    "hint": "Patients for whom a doctor requested hospitalization. Choose the bed to complete the admission.",
+    "target": "Requested department"
+  },
+  "setup": {
+    "beds": "Number of beds",
+    "button": "Add a room",
+    "chooseUnit": "Choose a department",
+    "close": "Close",
+    "code": "Room code",
+    "description": "Choose the department, give the room a code and enter the number of beds.",
+    "done": "Room and beds added.",
+    "kind": "Type",
+    "noUnits": "No department: first create a care unit in Administration.",
+    "submit": "Add",
+    "title": "Add a room and its beds"
   }
 }

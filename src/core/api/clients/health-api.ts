@@ -1,3 +1,4 @@
+import type { InternalAxiosRequestConfig } from 'axios';
 import { env } from '@/core/config/env';
 import { apiContext } from '../api-context';
 import { createApiClient } from '../create-api-client';
@@ -12,7 +13,9 @@ import { resourceNormalizer } from '../normalizers';
  */
 export const healthClient = createApiClient({
   source: 'health',
-  baseURL: env.api.health,
+  // Mode local : « serveur » fictif sur l'appareil (core/local/fake-health) ; aucune requête ne sort du navigateur.
+  baseURL: env.localMode ? 'local://health' : env.api.health,
+  ...(env.localMode ? { adapter: (config: InternalAxiosRequestConfig) => import('@/core/local/fake-health').then((m) => m.fakeHealthAdapter(config)) } : {}),
   timeoutMs: env.apiTimeoutMs,
   normalize: resourceNormalizer,
   // Établissement actif : INDICATION envoyée au serveur, qui revérifie toujours l'accès et les droits (X-Enterprise-Id).

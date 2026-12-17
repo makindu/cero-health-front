@@ -33,5 +33,29 @@
     "read": "Lu",
     "readBy": "Lu par {{count}}"
   },
-  "you": "Vous"
+  "you": "Vous",
+  "alerts": {
+    "blocked": "Notifications bloquées dans le navigateur : autorisez-les dans les réglages du site.",
+    "desktop": "Notifications",
+    "notifyBody": "Ouvrez la messagerie pour le lire.",
+    "notifyTitle": "Nouveau message de {{name}}",
+    "sound": "Son"
+  },
+  "group": {
+    "add": "Ajouter des membres",
+    "addAction": "Ajouter",
+    "cancel": "Annuler",
+    "create": "Créer le groupe",
+    "members": "Membres",
+    "name": "Nom du groupe",
+    "namePlaceholder": "Ex. : Garde de nuit — Médecine",
+    "new": "Nouveau groupe"
+  },
+  "moveHint": "Glissez pour déplacer",
+  "noteApi": "Ce n’est pas un dossier médical : désignez un patient par son numéro de dossier, sans détail clinique.",
+  "older": "Voir les messages précédents",
+  "typing": {
+    "many": "{{names}} écrivent…",
+    "one": "{{name}} est en train d’écrire…"
+  }
 }

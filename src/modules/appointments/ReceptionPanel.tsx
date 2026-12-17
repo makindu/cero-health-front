@@ -106,9 +106,7 @@ export function ReceptionPanel() {
         return (
           <div className="flex flex-wrap justify-end gap-2">
             {fromApi && isUnassigned(a) && (a.status === 'arrived' || a.status === 'waiting') && <AssignPractitionerButton appointment={a} />}
-            {fromApi
-              ? canOpenConsultation(a) && <StartConsultationButton appointment={a} />
-              : a.status !== 'inProgress' && cmd(a, 'start', t('actions.start'), P.update, <Stethoscope className="size-4" />)}
+            {canOpenConsultation(a) && <StartConsultationButton appointment={a} />}
             {open(a)}
           </div>
         );

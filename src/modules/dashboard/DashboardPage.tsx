@@ -32,7 +32,7 @@ import { DoctorQueue } from './DoctorQueue';
 import { NurseQueue } from './NurseQueue';
 import { CashClosureCard } from '../billing/CashClosureCard';
 import { TreasuryCard } from '../treasury/TreasuryCard';
-import { referenceFromApi } from '../_shared/reference-data';
+import { referenceFromApi, serverFeatures } from '../_shared/reference-data';
 import { PersonName } from '@/components/ui/avatar';
 
 interface Tile {
@@ -131,9 +131,9 @@ export default function DashboardPage() {
   const { can } = usePermissions();
   const { activeFacilityId } = usePreferences();
   // Le médecin a sa propre file (ci-dessus) : les listes générales feraient double emploi.
-  const doctorDesk = referenceFromApi() && can(PERMISSIONS.consultations.create);
+  const doctorDesk = serverFeatures() && can(PERMISSIONS.consultations.create);
   // L'infirmier a sa file de triage complète avec ses actions (ci-dessous) : la mini-liste ferait double emploi.
-  const nurseDesk = referenceFromApi() && !doctorDesk && can(PERMISSIONS.nursing.record);
+  const nurseDesk = serverFeatures() && !doctorDesk && can(PERMISSIONS.nursing.record);
   const query = useQuery({
     queryKey: queryKeys.scoped(activeFacilityId, 'dashboard'),
     queryFn: () => dashboardService.get(),
@@ -142,8 +142,8 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader title={t('title')} description={t('subtitle')} />
-      {referenceFromApi() && can(PERMISSIONS.billing.pay) && <CashClosureCard />}
-      {referenceFromApi() && (can(PERMISSIONS.treasury.manage) || can(PERMISSIONS.billing.pay)) && <TreasuryCard finance={can(PERMISSIONS.treasury.manage)} />}
+      {serverFeatures() && can(PERMISSIONS.billing.pay) && <CashClosureCard />}
+      {serverFeatures() && (can(PERMISSIONS.treasury.manage) || can(PERMISSIONS.billing.pay)) && <TreasuryCard finance={can(PERMISSIONS.treasury.manage)} />}
       {doctorDesk && <DoctorQueue />}
       {nurseDesk && <NurseQueue />}
       {query.data?.isDemo && <DemoNotice endpoint="/health/reports/dashboard" />}

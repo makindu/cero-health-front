@@ -7,14 +7,13 @@ import { useToast } from '@/components/feedback/toast';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/dialog';
 import { ApiError, queryKeys } from '@/core/api';
-import { useAuth } from '@/core/auth/cero-id';
 import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { describeBusinessError } from '../_shared/business-error';
 import { consultationService } from '../consultations/data';
 import { appointmentService, type Appointment } from './data';
-import { useStaffMembers } from '../_shared/reference-data';
+import { referenceFromApi, useMyAccountId, useStaffMembers } from '../_shared/reference-data';
 import { findMyStaff } from '../dashboard/my-queue';
 import { consultationInputFor, isUnassigned } from './start-consultation';
 
@@ -28,7 +27,7 @@ async function existingConsultationId(appointmentId: string): Promise<string | u
  * « Ouvrir la consultation » : crée la consultation liée au rendez-vous, appelle le patient (statut « en cours »), puis
  * ouvre le dossier clinique. Si la consultation existe déjà, on la reprend. Le serveur revérifie droits et statuts.
  */
-export function StartConsultationButton({ appointment }: { appointment: Appointment }) {
+export function StartConsultationButton({ appointment, hasConsultation }: { appointment: Appointment; /** La consultation de ce rendez-vous existe déjà (connu de l'appelant) : « Reprendre » ; sinon « Ouvrir ». */ hasConsultation?: boolean }) {
   const { t } = useTranslation('appointments');
   const { t: tc } = useTranslation();
   const toast = useToast();
@@ -36,23 +35,28 @@ export function StartConsultationButton({ appointment }: { appointment: Appointm
   const queryClient = useQueryClient();
   const { activeFacilityId } = usePreferences();
   const [confirming, setConfirming] = useState(false);
-  const resume = appointment.status === 'inProgress';
+  // « Reprendre » seulement si une consultation existe réellement : un patient simplement « appelé » n'a pas encore de consultation.
+  const resume = hasConsultation ?? false;
   const unassigned = isUnassigned(appointment);
-  const { user } = useAuth();
+  // Identité du soignant : même source que le poste du médecin (mode local comme API).
+  const myId = useMyAccountId();
   const staff = useStaffMembers();
-  const me = findMyStaff(staff.data ?? [], user?.id);
+  const me = findMyStaff(staff.data ?? [], myId);
 
   const mutation = useMutation({
     mutationFn: async (): Promise<string | 'demo'> => {
       // Patient sans médecin : le soignant qui le prend en charge devient son médecin (avant d'ouvrir la consultation).
       if (unassigned && !resume && me) await appointmentService.command(appointment.id, 'assign', { practitioner: me.name });
-      const existing = resume ? await existingConsultationId(appointment.id) : undefined;
-      if (existing) return existing;
+      const existing = await existingConsultationId(appointment.id);
+      if (existing) {
+        if (appointment.status !== 'inProgress') await appointmentService.command(appointment.id, 'start');
+        return existing;
+      }
       let id: string | undefined;
       try {
-        const created = await consultationService.create(consultationInputFor(appointment, me?.id));
+        const created = await consultationService.create(consultationInputFor(appointment, referenceFromApi() ? me?.id : me?.name));
         if (created.isDemo) return 'demo';
-        id = created.id;
+        id = created.id ?? (await existingConsultationId(appointment.id));
       } catch (error) {
         // Déjà ouverte (par un collègue ou lors d'un essai précédent) : on la reprend au lieu d'échouer.
         if ((error as { status?: number } | null)?.status === 409) id = await existingConsultationId(appointment.id);

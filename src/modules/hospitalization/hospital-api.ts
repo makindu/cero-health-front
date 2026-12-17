@@ -1,4 +1,5 @@
 import { healthClient } from '@/core/api';
+import { env } from '@/core/config/env';
 import { ensureReference, findStaff, staffById, staffByUserId } from '../_shared/reference-data';
 import type { Admission, AdmissionStatus, DischargeOutcome, Bed, BedStatus, Room, RoomKind, Stay, WardKey } from './hospital-rules';
 import type { BedView } from './hospital-service';
@@ -110,6 +111,9 @@ export function hospRequestFrom(r: Row): HospRequestRow {
 
 export interface ConfigBed { id: string; label: string; status: string; active: boolean }
 export interface ConfigRoom { id: string; careUnitId: string; code: string; kind: RoomKind; active: boolean; beds: ConfigBed[] }
+
+/** Identifiant envoyé au serveur : numérique avec l'API réelle, texte avec le faux serveur du mode local. */
+const idArg = (id: string): number | string => (env.localMode ? id : Number(id));
 
 const oneAdmission = (res: { data: unknown }): Admission => admissionFrom(res.data as Row);
 
@@ -229,7 +233,7 @@ export const apiHospital = {
   },
   createRequest: async (input: { patientId: string; careUnitId: string; reason: string }): Promise<HospRequestRow> => {
     await ensureReference();
-    const res = await healthClient.post('/hospitalization-requests', { patient_id: Number(input.patientId), care_unit_id: Number(input.careUnitId), reason: input.reason.trim() });
+    const res = await healthClient.post('/hospitalization-requests', { patient_id: idArg(input.patientId), care_unit_id: idArg(input.careUnitId), reason: input.reason.trim() });
     return hospRequestFrom(res.data as Row);
   },
   /** Un médecin du service d'accueil valide ou refuse, avec un motif. */
@@ -274,10 +278,10 @@ export const apiHospital = {
 
   /** Crée une chambre puis ses lits (« 101-1 », « 101-2 »…). Si un lit échoue, la chambre reste et on peut compléter. */
   setupRoom: async (input: { careUnitId: string; code: string; kind: RoomKind; beds: number }): Promise<{ roomId: string; beds: number }> => {
-    const room = (await healthClient.post('/rooms', { care_unit_id: Number(input.careUnitId), code: input.code.trim(), kind: input.kind })).data as Row;
+    const room = (await healthClient.post('/rooms', { care_unit_id: idArg(input.careUnitId), code: input.code.trim(), kind: input.kind })).data as Row;
     const roomId = str(room.id);
     const code = str(room.code) || input.code.trim();
-    for (let i = 1; i <= input.beds; i += 1) await healthClient.post('/beds', { room_id: Number(roomId), label: `${code}-${i}` });
+    for (let i = 1; i <= input.beds; i += 1) await healthClient.post('/beds', { room_id: idArg(roomId), label: `${code}-${i}` });
     return { roomId, beds: input.beds };
   },
 
@@ -317,7 +321,7 @@ export const apiHospital = {
     await healthClient.patch(`/rooms/${input.roomId}`, { is_active: input.active });
   },
   addBed: async (input: { roomId: string; label: string }): Promise<void> => {
-    await healthClient.post('/beds', { room_id: Number(input.roomId), label: input.label.trim() });
+    await healthClient.post('/beds', { room_id: idArg(input.roomId), label: input.label.trim() });
   },
   setBedActive: async (input: { bedId: string; active: boolean }): Promise<void> => {
     await healthClient.patch(`/beds/${input.bedId}`, { is_active: input.active });

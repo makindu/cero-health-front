@@ -7,6 +7,9 @@ export interface PatientLite {
   fileNumber?: string;
   status?: 'active' | 'inactive';
   mergedInto?: string;
+  /** Catégorie du patient et date de naissance : servent à choisir le prix de la grille de tarifs. */
+  categoryId?: string;
+  birthDate?: string;
 }
 
 export const patientsSeedForFinance: readonly PatientLite[] = DEMO_PATIENTS;

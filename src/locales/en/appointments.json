@@ -63,7 +63,8 @@
     "noActions": "No action possible: this appointment is closed.",
     "toAssign": "To be assigned",
     "waited": "Waiting time",
-    "visit": "Visit"
+    "visit": "Visit",
+    "doctorTakes": "The doctor will take this patient from their dashboard."
   },
   "actions": {
     "confirm": "Confirm",

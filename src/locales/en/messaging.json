@@ -33,5 +33,29 @@
     "read": "Read",
     "readBy": "Read by {{count}}"
   },
-  "you": "You"
+  "you": "You",
+  "alerts": {
+    "blocked": "Notifications are blocked in the browser: allow them in the site settings.",
+    "desktop": "Notifications",
+    "notifyBody": "Open messaging to read it.",
+    "notifyTitle": "New message from {{name}}",
+    "sound": "Sound"
+  },
+  "group": {
+    "add": "Add members",
+    "addAction": "Add",
+    "cancel": "Cancel",
+    "create": "Create the group",
+    "members": "Members",
+    "name": "Group name",
+    "namePlaceholder": "E.g. Night duty — Medicine",
+    "new": "New group"
+  },
+  "moveHint": "Drag to move",
+  "noteApi": "This is not a medical record: refer to a patient by file number, without clinical detail.",
+  "older": "Show earlier messages",
+  "typing": {
+    "many": "{{names}} are typing…",
+    "one": "{{name}} is typing…"
+  }
 }

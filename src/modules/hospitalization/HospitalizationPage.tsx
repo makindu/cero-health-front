@@ -22,7 +22,8 @@ import { HospRequestDialog } from './HospRequestDialog';
 import { ActionDialog } from '../finance/ActionDialog';
 import { FormField } from '@/components/forms/form-field';
 import { Textarea } from '@/components/forms/controls';
-import { referenceFromApi } from '../_shared/reference-data';
+import { env } from '@/core/config/env';
+import { referenceFromApi, serverFeatures } from '../_shared/reference-data';
 import { currentStay, type Admission, type AdmissionStatus } from './hospital-rules';
 import { ADMISSION_STATUSES, AdmissionStatusBadge, RequestStatusBadge } from './StatusBadges';
 import { HOSPITAL_AVAILABLE, useAdmissionRequests, useHospRequests, useHospitalBoard, useHospitalMutation } from './use-hospital';
@@ -97,9 +98,9 @@ function HospitalizationScreen() {
   ];
   return (
     <>
-      <PageHeader title={t('title')} description={t('subtitle')} actions={<Can permission={P.hospitalization.create}>{referenceFromApi() ? <Button leftIcon={<Plus className="size-4" />} onClick={() => setAsking(true)}>{t('hospReq.button')}</Button> : <Button leftIcon={<Plus className="size-4" />} onClick={() => setAdmitting({})}>{t('create.button')}</Button>}</Can>} />
+      <PageHeader title={t('title')} description={t('subtitle')} actions={<Can permission={P.hospitalization.create}>{referenceFromApi() ? <Button leftIcon={<Plus className="size-4" />} onClick={() => setAsking(true)}>{t('hospReq.button')}</Button> : <><Button leftIcon={<Plus className="size-4" />} onClick={() => setAdmitting({})}>{t('create.button')}</Button>{env.localMode && <Button variant="outline" leftIcon={<Plus className="size-4" />} onClick={() => setAsking(true)}>{t('hospReq.button')}</Button>}</>}</Can>} />
       <Tabs ariaLabel={t('title')} tabs={[
-        ...(referenceFromApi() && can(P.hospitalization.create) ? [{ id: 'requests', label: `${t('tabs.requests', { defaultValue: 'À admettre' })}${(requests.data?.length ?? 0) + (hospReqs.data?.filter((r) => r.status === 'approved' || r.canDecide).length ?? 0) ? ` (${(requests.data?.length ?? 0) + (hospReqs.data?.filter((r) => r.status === 'approved' || r.canDecide).length ?? 0)})` : ''}`, content: (
+        ...(serverFeatures() && can(P.hospitalization.create) ? [{ id: 'requests', label: `${t('tabs.requests', { defaultValue: 'À admettre' })}${(requests.data?.length ?? 0) + (hospReqs.data?.filter((r) => r.status === 'approved' || r.canDecide).length ?? 0) ? ` (${(requests.data?.length ?? 0) + (hospReqs.data?.filter((r) => r.status === 'approved' || r.canDecide).length ?? 0)})` : ''}`, content: (
           <>
           <Card>
             <p className="border-b border-border p-4 text-sm text-muted-foreground">{t('hospReq.hint')}</p>
@@ -128,7 +129,7 @@ function HospitalizationScreen() {
               emptyTitle={t('empty')} emptyDescription={t('emptyHint')} pagination={{ page, perPage: PER_PAGE, total: rows.length, onPageChange: setPage }} />
           </Card>
         ) },
-        ...(referenceFromApi() && can(P.hospitalization.assignBed) ? [{ id: 'config', label: t('tabs.config', { defaultValue: 'Configuration' }), content: <RoomsConfig /> }] : []),
+        ...(serverFeatures() && can(P.hospitalization.assignBed) ? [{ id: 'config', label: t('tabs.config', { defaultValue: 'Configuration' }), content: <RoomsConfig /> }] : []),
       ]} />
       {asking && <HospRequestDialog onClose={() => setAsking(false)} />}
       {deciding && (

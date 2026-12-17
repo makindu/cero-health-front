@@ -3,6 +3,9 @@ import { healthClient } from '@/core/api';
 import { apiContext } from '@/core/api/api-context';
 import { queryKeys } from '@/core/api/query-client';
 import { env } from '@/core/config/env';
+import { useAuth } from '@/core/auth/cero-id';
+import { LOCAL_USERS } from '@/core/local/roles';
+import { useLocalUser } from '@/core/local/session';
 import { usePreferences } from '@/core/preferences/preferences-store';
 
 /**
@@ -52,6 +55,9 @@ export const mapStaff = (r: Record<string, unknown>): StaffMember => ({
 /** Vrai quand les données viennent de l'API réelle (ni mode local, ni aperçu fictif). */
 export const referenceFromApi = (): boolean => !env.localMode && Boolean(env.api.health);
 
+/** Fonctions servies par l'API réelle OU par le faux serveur du mode local (dépenses, taux, caisses…). */
+export const serverFeatures = (): boolean => env.localMode || referenceFromApi();
+
 export async function fetchCareUnits(activeOnly = true): Promise<CareUnit[]> {
   const params: Record<string, string | number> = { per_page: 100 };
   if (activeOnly) params.is_active = 'true';
@@ -67,13 +73,32 @@ export async function fetchStaff(staffType?: string, activeOnly = true): Promise
   return (Array.isArray(res.data) ? res.data : []).map(mapStaff);
 }
 
+/** Identifiant du compte connecté tel que le profil de personnel le référence (mode local : numéro de l'utilisateur de démonstration). */
+// AuthProvider n'existe que si la connexion SSO est active : sans lui, useAuth() lève une erreur.
+// La condition est une constante de build, le choix se fait donc une seule fois, au chargement du module.
+function useSsoUserId(): string | undefined {
+  const { user } = useAuth();
+  return user?.id === undefined ? undefined : String(user.id);
+}
+function useNoSsoUserId(): string | undefined {
+  return undefined;
+}
+const useAccountUserId = env.ssoEnabled ? useSsoUserId : useNoSsoUserId;
+
+export function useMyAccountId(): string | undefined {
+  const ssoId = useAccountUserId();
+  const local = useLocalUser();
+  if (env.localMode) return String(LOCAL_USERS.findIndex((u) => u.id === local.id) + 1);
+  return ssoId;
+}
+
 /** Unités de soin actives de l'établissement (API uniquement). */
 export function useCareUnits() {
   const { activeFacilityId } = usePreferences();
   return useQuery({
     queryKey: queryKeys.scoped(activeFacilityId, 'reference', 'care-units'),
     queryFn: () => fetchCareUnits(),
-    enabled: referenceFromApi(),
+    enabled: serverFeatures(),
     staleTime: 10_000,
   });
 }
@@ -84,7 +109,7 @@ export function useStaffMembers(staffType?: string) {
   return useQuery({
     queryKey: queryKeys.scoped(activeFacilityId, 'reference', 'staff', staffType ?? 'all'),
     queryFn: () => fetchStaff(staffType),
-    enabled: referenceFromApi(),
+    enabled: serverFeatures(),
     staleTime: 60_000,
   });
 }

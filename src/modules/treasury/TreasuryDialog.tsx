@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/spinner';
 import { useToast } from '@/components/feedback/toast';
-import { Input } from '@/components/forms/controls';
+import { DateField, Input } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { NumberInput } from '@/components/forms/number-input';
 import { Button } from '@/components/ui/button';
@@ -155,7 +155,7 @@ export function CloseTab() {
 
   return (
     <div className="space-y-4">
-      <FormField label={t('treasury.day', { defaultValue: 'Journée à clôturer' })}>{(p) => <Input {...p} type="date" max={localToday()} value={date} onChange={(e) => { setDate(e.target.value); setCounted({}); }} />}</FormField>
+      <FormField label={t('treasury.day', { defaultValue: 'Journée à clôturer' })}>{(p) => <DateField {...p} max={localToday()} value={date} onChange={(e) => { setDate(e.target.value); setCounted({}); }} />}</FormField>
       {summary.isPending && <Skeleton className="h-32 w-full" />}
       {summary.isError && <ErrorState error={summary.error} onRetry={() => void summary.refetch()} />}
       {summary.data && unsettled > 0 && <p role="alert" className="rounded-lg border border-danger p-3 text-sm text-danger">{t('treasury.unsettled', { defaultValue: '{{count}} versement(s) restent à recevoir ou à régler avant de clôturer.', count: unsettled })}</p>}

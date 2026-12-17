@@ -212,12 +212,12 @@ describe('écran de facturation (API)', () => {
     renderScreen();
     await openFirst();
     await userEvent.click(await screen.findByRole('button', { name: /Paiement mixte/ }));
-    const form = screen.getByRole('form', { name: 'Paiement mixte' });
+    const form = screen.getByRole('form', { name: 'Mixed payment' });
     const inputs = within(form).getAllByRole('textbox');
     await userEvent.type(inputs[0], '10');
     await userEvent.type(inputs[1], '112000');          // 112 000 CDF = 40 USD
     expect(within(form).getByText('0.00 USD')).toBeInTheDocument();   // reste après paiement
-    await userEvent.click(within(form).getByRole('button', { name: 'Enregistrer le paiement mixte' }));
+    await userEvent.click(within(form).getByRole('button', { name: 'Record the mixed payment' }));
     await waitFor(() => expect(mocked.payMixed).toHaveBeenCalledTimes(1));
     expect(mocked.payMixed).toHaveBeenCalledWith('1', [
       { currency: 'USD', minor: 1000, method: 'cash' }, { currency: 'CDF', minor: 11200000, method: 'cash' },
@@ -230,11 +230,11 @@ describe('écran de facturation (API)', () => {
     renderScreen();
     await openFirst();
     await userEvent.click(await screen.findByRole('button', { name: /Paiement mixte/ }));
-    const form = screen.getByRole('form', { name: 'Paiement mixte' });
+    const form = screen.getByRole('form', { name: 'Mixed payment' });
     await userEvent.selectOptions(within(form).getAllByRole('combobox')[1], 'card');
     await userEvent.type(within(form).getAllByRole('textbox')[0], '60');
-    expect(within(form).getByRole('button', { name: 'Enregistrer le paiement mixte' })).toBeDisabled();
-    expect(within(form).getByRole('alert')).toHaveTextContent('espèces');
+    expect(within(form).getByRole('button', { name: 'Record the mixed payment' })).toBeDisabled();
+    expect(within(form).getByRole('alert')).toHaveTextContent('cash');
   });
 
 });

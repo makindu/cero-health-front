@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useForm, type FieldErrors, type Resolver } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
@@ -29,6 +29,8 @@ export interface FieldDef {
   patternMessage?: string;
   /** 2 = occupe toute la largeur sur écran large. */
   span?: 1 | 2;
+  /** Contenu affiché sous le champ, recalculé à chaque saisie (ex. propositions de dossiers existants). */
+  below?: (value: string) => ReactNode;
 }
 
 type Values = Record<string, string>;
@@ -185,6 +187,14 @@ export function DynamicForm({
     setSubmitted(true);
   });
 
+  const withBelow = (field: FieldDef, node: ReactNode): ReactNode =>
+    field.below ? (
+      <>
+        {node}
+        {field.below(watch(field.name) ?? '')}
+      </>
+    ) : node;
+
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
       {restored && <DraftNotice onDiscard={discardDraft} />}
@@ -198,7 +208,7 @@ export function DynamicForm({
             error={errors[field.name]?.message}
             className={field.span === 2 ? 'md:col-span-2' : undefined}
           >
-            {(control) => {
+            {(control) => withBelow(field, (() => {
               const bound = register(field.name);
               if (field.type === 'textarea') {
                 return <Textarea {...control} {...bound} placeholder={field.placeholder} />;
@@ -257,7 +267,7 @@ export function DynamicForm({
                   placeholder={field.placeholder}
                 />
               );
-            }}
+            })())}
           </FormField>
         ))}
       </div>

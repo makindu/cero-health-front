@@ -92,11 +92,23 @@ export function assertFileNumberFree(fileNumber: string, existing: readonly Pati
   if (clash) throw new BusinessRuleError('patientFileNumberTaken', { fileNumber, name: clash.fullName }, 'conflict');
 }
 
+/** Identité d'un patient : nom (sans accents ni casse) + date de naissance + sexe. Deux dossiers actifs ne peuvent pas la partager. */
+const identityKey = (p: Pick<Patient, 'fullName' | 'birthDate' | 'sex'>): string =>
+  `${p.fullName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${p.birthDate}|${p.sex}`;
+
+/** Un patient déjà enregistré ne s'encode pas deux fois : on le retrouve (recherche) au lieu de créer un second dossier. */
+export function assertNotRegistered(draft: Pick<Patient, 'fullName' | 'birthDate' | 'sex'>, existing: readonly Patient[], selfId?: string): void {
+  const key = identityKey(draft);
+  const clash = existing.find((p) => p.id !== selfId && !p.mergedInto && p.status === 'active' && identityKey(p) === key);
+  if (clash) throw new BusinessRuleError('patientAlreadyRegistered', { name: clash.fullName, fileNumber: clash.fileNumber }, 'conflict');
+}
+
 export function buildPatient(input: Record<string, string>, existing: readonly Patient[], now: Date, id: string): Patient {
   const today = civilDay(now);
   const draft = validatePatientInput(input, today);
   const fileNumber = draft.fileNumber || nextFileNumber(existing, now.getFullYear());
   assertFileNumberFree(fileNumber, existing);
+  assertNotRegistered(draft, existing);
   return { id, ...draft, fileNumber, status: 'active', registeredAt: today, lastVisit: null };
 }
 
@@ -106,6 +118,8 @@ export function applyPatientUpdate(row: Patient, input: Record<string, string>, 
   const fileNumber = draft.fileNumber || row.fileNumber;
   // Un doublon DÉJÀ présent (hérité) ne bloque pas la correction du dossier : seul un changement de numéro est contrôlé.
   if (normalizeFileNumber(fileNumber) !== normalizeFileNumber(row.fileNumber)) assertFileNumberFree(fileNumber, existing, row.id);
+  // Même contrôle d'identité, seulement si l'identité change (un doublon hérité ne bloque pas une autre correction).
+  if (identityKey(draft) !== identityKey(row)) assertNotRegistered(draft, existing, row.id);
   const { birthWeightGrams: _ignored, ...rest } = row;
   return { ...rest, ...draft, fileNumber };
 }

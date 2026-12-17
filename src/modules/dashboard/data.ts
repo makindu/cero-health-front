@@ -66,7 +66,8 @@ export async function liveSummary(): Promise<Partial<DashboardSummary>> {
 
 export const dashboardService = {
   async get(): Promise<DashboardResult> {
-    if (referenceFromApi()) return { summary: await liveSummary(), isDemo: false };
+    // Mode local : compteurs calculés sur les données de l'appareil (rendez-vous, file d'attente).
+    if (env.localMode || referenceFromApi()) return { summary: await liveSummary(), isDemo: false };
     if (env.api.health) {
       const result = await healthClient.get<DashboardSummary>(HEALTH_ENDPOINTS.reports.dashboard);
       return { summary: result.data, isDemo: false };

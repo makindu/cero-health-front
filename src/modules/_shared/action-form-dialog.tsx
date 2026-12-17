@@ -14,6 +14,8 @@ export interface ValidationProblem {
   message: ReactNode;
   /** Vrai : l'utilisateur peut passer outre après lecture (ex. doublon probable). Faux : bloquant (ex. conflit). */
   overridable?: boolean;
+  /** Titre de la fenêtre de confirmation (cas « overridable »). */
+  title?: string;
 }
 
 interface ActionFormDialogProps {
@@ -112,16 +114,30 @@ export function ActionFormDialog({
     <Dialog open={open} onClose={close} title={title} description={description}>
       {open && (
         <div className="space-y-4">
-          {problem && (
+          {problem && !pending && (
             <div role="alert" className="space-y-3 rounded-md border border-warning bg-warning-soft px-3 py-2 text-sm text-warning-ink">
               <div>{problem.message}</div>
-              {pending && (
-                <Button size="sm" variant="outline" loading={mutation.isPending} onClick={() => void send(pending)}>
-                  {overrideLabel ?? t('module.proceedAnyway')}
-                </Button>
-              )}
             </div>
           )}
+          {/* Avertissement dont on peut passer outre : fenêtre de confirmation au premier plan (jamais une bannière hors de vue). */}
+          <Dialog
+            open={Boolean(problem && pending)}
+            onClose={() => { setProblem(null); setPending(null); }}
+            title={problem?.title ?? t('module.confirmNeeded')}
+            guard={false}
+            footer={
+              <>
+                <Button variant="outline" disabled={mutation.isPending} onClick={() => { setProblem(null); setPending(null); }}>
+                  {t('module.backToForm')}
+                </Button>
+                <Button loading={mutation.isPending} onClick={() => pending && void send(pending)}>
+                  {overrideLabel ?? t('module.proceedAnyway')}
+                </Button>
+              </>
+            }
+          >
+            <div className="text-sm">{problem?.message}</div>
+          </Dialog>
           <DynamicForm
             fields={fields}
             defaultValues={defaultValues}

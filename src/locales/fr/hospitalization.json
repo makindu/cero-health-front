@@ -4,7 +4,9 @@
   "search": "Rechercher (patient, lit, numéro)",
   "tabs": {
     "beds": "Plan des lits",
-    "admissions": "Admissions"
+    "admissions": "Admissions",
+    "config": "Configuration",
+    "requests": "À admettre"
   },
   "columns": {
     "patient": "Patient",
@@ -45,7 +47,9 @@
     "open": "Ouvrir",
     "endMaintenance": "Fin de maintenance",
     "maintenance": "Maintenance",
-    "maintenanceTitle": "Mettre le lit en maintenance"
+    "maintenanceTitle": "Mettre le lit en maintenance",
+    "noMatch": "Aucun lit ne correspond à la recherche.",
+    "searchPlaceholder": "Rechercher…"
   },
   "create": {
     "button": "Nouvelle admission",
@@ -78,8 +82,19 @@
     "submit": "Envoyer la demande",
     "requestedAt": "Demandée le",
     "waiting": "En attente d’un médecin de {{service}}",
-    "status": { "pending": "À valider", "approved": "Validée", "rejected": "Refusée", "cancelled": "Retirée", "admitted": "Admis" },
-    "actions": { "approve": "Valider", "reject": "Refuser", "cancel": "Retirer", "admit": "Admettre" },
+    "status": {
+      "pending": "À valider",
+      "approved": "Validée",
+      "rejected": "Refusée",
+      "cancelled": "Retirée",
+      "admitted": "Admis"
+    },
+    "actions": {
+      "approve": "Valider",
+      "reject": "Refuser",
+      "cancel": "Retirer",
+      "admit": "Admettre"
+    },
     "approveTitle": "Valider l’hospitalisation",
     "approveBody": "Vous confirmez l’indication d’hospitaliser {{patient}} dans le service {{service}}. Vous deviendrez son médecin référent.",
     "rejectTitle": "Refuser l’hospitalisation",
@@ -88,7 +103,11 @@
     "cancelBody": "La demande pour {{patient}} ne servira plus à admettre le patient.",
     "noteLabel": "Motif de la décision",
     "noteHint": "5 caractères au moins. Conservé dans le journal d’audit.",
-    "done": { "created": "Demande envoyée aux médecins du service.", "decided": "Décision enregistrée.", "cancelled": "Demande retirée." },
+    "done": {
+      "created": "Demande envoyée aux médecins du service.",
+      "decided": "Décision enregistrée.",
+      "cancelled": "Demande retirée."
+    },
     "admit": {
       "description": "Une admission part toujours d’une décision médicale : demande du médecin en consultation, ou demande validée par un médecin du service.",
       "pick": "Demande à traiter",
@@ -125,7 +144,9 @@
     "dischargeNotice": "La sortie effective (bilan financier, libération du lit) est traitée avec le compte hospitalier.",
     "note": "Note",
     "dischargeRequest": "Demande de sortie",
-    "cancelled": "Annulation"
+    "cancelled": "Annulation",
+    "validateBody": "Le patient quitte le lit, qui passe en nettoyage. La clôture financière se fait ensuite.",
+    "validateTitle": "Valider la sortie du patient"
   },
   "common": {
     "cancel": "Annuler"
@@ -147,7 +168,8 @@
     "dischargeRevoke": "Demande de sortie retirée",
     "bedState": "État du lit mis à jour",
     "roomDays": "Jours de chambre facturés",
-    "discharged": "Sortie enregistrée"
+    "discharged": "Sortie enregistrée",
+    "discharge": "Sortie validée."
   },
   "account": {
     "title": "Compte hospitalier",
@@ -273,5 +295,47 @@
       "afterSaveHint": "Après l’enregistrement de la visite, utilisez les boutons « Demander des examens » et « Prescrire » de la visite, comme en consultation.",
       "noOrders": "Aucun examen ni prescription pour cette visite."
     }
+  },
+  "config": {
+    "activate": "Réactiver",
+    "addBed": "Ajouter un lit",
+    "bedAdded": "Lit ajouté.",
+    "deactivate": "Désactiver",
+    "delete": "Supprimer",
+    "deleteBedBody": "Ce lit sera supprimé. Impossible s’il a déjà accueilli un patient : désactivez-le alors.",
+    "deleteRoomBody": "La chambre et tous ses lits seront supprimés. Impossible si un lit a déjà accueilli un patient : désactivez-la alors.",
+    "deleteTitle": "Supprimer définitivement ?",
+    "deleted": "Supprimé.",
+    "edit": "Modifier",
+    "editBed": "Renommer le lit",
+    "editRoom": "Modifier la chambre",
+    "empty": "Aucune chambre pour le moment.",
+    "emptyHint": "Ajoutez une chambre et ses lits pour pouvoir admettre des patients.",
+    "hint": "Une chambre ou un lit désactivé n’est plus proposé pour les admissions. Un lit occupé ne peut pas être désactivé.",
+    "inactive": "désactivée",
+    "newBed": "Nouveau lit",
+    "save": "Enregistrer",
+    "saved": "Modification enregistrée."
+  },
+  "requests": {
+    "admit": "Admettre",
+    "at": "Demandée le",
+    "doctor": "Médecin",
+    "empty": "Aucune demande d’hospitalisation en attente.",
+    "hint": "Patients pour lesquels un médecin a demandé une hospitalisation. Choisissez le lit pour terminer l’admission.",
+    "target": "Service souhaité"
+  },
+  "setup": {
+    "beds": "Nombre de lits",
+    "button": "Ajouter une chambre",
+    "chooseUnit": "Choisir un service",
+    "close": "Fermer",
+    "code": "Code de la chambre",
+    "description": "Choisissez le service, donnez un code à la chambre et indiquez le nombre de lits.",
+    "done": "Chambre et lits ajoutés.",
+    "kind": "Type",
+    "noUnits": "Aucun service : créez d’abord une unité de soin dans Administration.",
+    "submit": "Ajouter",
+    "title": "Ajouter une chambre et ses lits"
   }
 }

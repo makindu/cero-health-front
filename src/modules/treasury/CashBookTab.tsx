@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErrorState } from '@/components/feedback/error-state';
 import { Skeleton } from '@/components/feedback/spinner';
-import { Input, Select } from '@/components/forms/controls';
+import { DateField, Select } from '@/components/forms/controls';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -71,8 +71,8 @@ export function CashBookTab({ mine = false }: { mine?: boolean }) {
             {funds.data.map((f) => <option key={f.id} value={f.id}>{`${f.description || '—'} · ${f.userName || `#${f.userId}`} · ${f.currency}`}</option>)}
           </Select>
         </label>
-        <label className="text-sm">{t('treasury.from', { defaultValue: 'Du' })}<Input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} className="mt-1 w-40" /></label>
-        <label className="text-sm">{t('treasury.to', { defaultValue: 'Au' })}<Input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} className="mt-1 w-40" /></label>
+        <label className="text-sm">{t('treasury.from', { defaultValue: 'Du' })}<DateField value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }} className="mt-1 w-40" /></label>
+        <label className="text-sm">{t('treasury.to', { defaultValue: 'Au' })}<DateField value={to} onChange={(e) => { setTo(e.target.value); setPage(1); }} className="mt-1 w-40" /></label>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" loading={exporting === 'xlsx'} disabled={exporting !== null || chosen === ''} onClick={() => void exportBook('xlsx')} leftIcon={<FileSpreadsheet className="size-4" />}>{t('treasury.exportExcel', { defaultValue: 'Excel' })}</Button>
           <Button variant="outline" size="sm" loading={exporting === 'pdf'} disabled={exporting !== null || chosen === ''} onClick={() => void exportBook('pdf')} leftIcon={<Printer className="size-4" />}>{t('treasury.exportPdf', { defaultValue: 'PDF' })}</Button>

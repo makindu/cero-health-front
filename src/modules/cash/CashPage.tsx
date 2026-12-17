@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
-import { Input, Select } from '@/components/forms/controls';
+import { DateField, Select } from '@/components/forms/controls';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge } from '@/components/ui/badge';
 import { StatCard, StatGrid } from '@/components/ui/stat-card';
@@ -62,7 +62,7 @@ function CashScreen() {
         </StatGrid>
         <Card>
           <div className="flex flex-wrap items-end gap-3 border-b border-border p-4">
-            <label className="flex flex-col text-sm">{t('cash.day')}<Input type="date" value={day} onChange={(e) => { setDayFilter(e.target.value); setPage(1); }} className="mt-1 w-44" /></label>
+            <label className="flex flex-col text-sm">{t('cash.day')}<DateField value={day} onChange={(e) => { setDayFilter(e.target.value); setPage(1); }} className="mt-1 w-44" /></label>
             <label className="flex flex-col text-sm">{t('columns.cashier')}
               <Select value={cashier} onChange={(e) => { setCashier(e.target.value); setPage(1); }} className="mt-1 w-56"><option value="">{t('cash.allCashiers')}</option>{cashiers.map((c) => <option key={c} value={c}>{c}</option>)}</Select>
             </label>

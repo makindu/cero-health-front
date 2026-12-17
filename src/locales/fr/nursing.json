@@ -25,7 +25,8 @@
     "inTriage": "En triage",
     "inCare": "En soins",
     "transferred": "Transféré",
-    "discharged": "Sorti"
+    "discharged": "Sorti",
+    "awaitingValidation": "Triage — à valider par le médecin"
   },
   "columns": {
     "priority": "Priorité",
@@ -58,7 +59,10 @@
     "care": "Circuit de prise en charge",
     "noActions": "Aucune étape suivante : ce passage est terminé.",
     "noVitals": "Aucune constante enregistrée pour ce passage.",
-    "vitalsBodyLocal": "Les constantes sont enregistrées sur cet appareil (mode local), rattachées à ce passage. Elles sont affichées telles que saisies, sans interprétation."
+    "vitalsBodyLocal": "Les constantes sont enregistrées sur cet appareil (mode local), rattachées à ce passage. Elles sont affichées telles que saisies, sans interprétation.",
+    "awaitingValidation": "En attente de la validation du médecin : les soins ne peuvent pas commencer.",
+    "careInstructions": "Consigne du médecin",
+    "careValidated": "Soins validés par"
   },
   "vitals": {
     "title": "Saisie des constantes vitales",
@@ -99,5 +103,83 @@
     "hint": "Le triage de {{name}} est terminé. Choisissez le médecin qui le verra : le patient arrivera dans sa file d'attente.",
     "submit": "Envoyer au médecin",
     "doctor": "Médecin"
+  },
+  "validateCare": {
+    "button": "Valider les soins",
+    "hint": "Vous autorisez l'infirmier à démarrer les soins de {{name}}. La consigne est facultative.",
+    "instructions": "Consigne pour l'infirmier",
+    "submit": "Valider",
+    "title": "Valider les soins"
+  },
+  "care": {
+    "title": "Soins à donner",
+    "intro": "Ce que le médecin a prescrit (médicaments déjà remis par la pharmacie, actes et soins réglés), ce qui a été donné et ce qu'il reste. Le total donné ne peut jamais dépasser la prescription ; pour aller au-delà, le médecin doit prescrire un complément.",
+    "empty": "Aucun soin à donner : aucune ordonnance remise par la pharmacie pour ce patient.",
+    "apiUnavailable": "Le suivi des soins n'est pas encore disponible avec le serveur réel.",
+    "columns": {
+      "item": "Médicament ou acte",
+      "prescribed": "Quantité prescrite",
+      "given": "Déjà donné",
+      "remaining": "Reste",
+      "last": "Dernier soin",
+      "prescriber": "Médecin · ordonnance",
+      "when": "Date",
+      "quantity": "Quantité",
+      "by": "Donné par",
+      "note": "Remarque",
+      "consultation": "Consultation"
+    },
+    "posology": "Posologie {{dosage}} · fréquence {{frequency}} · durée {{duration}}",
+    "finished": "Terminé",
+    "give": "Donner",
+    "history": "Soins déjà donnés",
+    "historyEmpty": "Aucun soin enregistré pour le moment.",
+    "dialogTitle": "Donner : {{label}}",
+    "dialogHint": "Prescrit : {{prescribed}} · il reste {{remaining}}.",
+    "quantityLabel": "Quantité donnée maintenant",
+    "noteLabel": "Remarque (facultatif)",
+    "submit": "Enregistrer le soin",
+    "saved": "Soin enregistré",
+    "warnTitle": "Vérifiez avant de continuer",
+    "confirmGive": "Je confirme, donner quand même",
+    "noConsultation": "Hors consultation",
+    "exceededBadge": "Dépassement autorisé",
+    "settings": {
+      "title": "Soins infirmiers : dépassement de l'ordonnance",
+      "hint": "Par défaut, l'infirmier ne peut jamais donner plus que la quantité prescrite par le médecin. Vous pouvez l'autoriser à dépasser : l'enregistrement demandera alors une confirmation et le dépassement restera tracé.",
+      "stateStrict": "Réglage actuel : refus strict (recommandé).",
+      "stateAllowed": "Réglage actuel : dépassement autorisé avec confirmation.",
+      "change": "Modifier",
+      "field": "Quand la quantité prescrite est atteinte",
+      "optStrict": "Refuser (recommandé)",
+      "optAllowed": "Autoriser avec confirmation",
+      "save": "Enregistrer le réglage"
+    },
+    "actKind": "Acte prescrit",
+    "filters": {
+      "label": "Filtrer les soins",
+      "all": "Tout",
+      "rx": "Médicaments",
+      "act": "Actes et soins",
+      "remaining": "Reste à donner",
+      "search": "Rechercher un soin ou une ordonnance",
+      "noMatch": "Aucun soin ne correspond à ce filtre."
+    },
+    "waitingPayment": "Actes prescrits en attente de paiement (ils apparaîtront ici une fois réglés ou si la catégorie du patient le permet) :"
+  },
+  "act": {
+    "created": "Actes prescrits et facture créée",
+    "dialogTitle": "Prescrire des actes et soins",
+    "dialogHint": "Choisissez les actes dans le catalogue des tarifs et la quantité. La facture est calculée avec l'assurance du patient s'il en a une, sinon selon sa catégorie.",
+    "cancel": "Annuler",
+    "submit": "Prescrire",
+    "item": "Acte",
+    "pick": "Choisir un acte…",
+    "quantity": "Quantité",
+    "remove": "Retirer cette ligne",
+    "addLine": "Ajouter un acte",
+    "note": "Remarque (facultatif)",
+    "noCatalog": "Aucun acte dans le catalogue des tarifs : ajoutez-en d'abord dans la partie tarifs.",
+    "invoiceNotice": "Une facture est créée en même temps. L'infirmier ne pourra réaliser l'acte qu'une fois la facture réglée, ou si la catégorie du patient le permet."
   }
 }

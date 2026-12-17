@@ -150,6 +150,13 @@ export function applyAppointmentCommand(
   ctx: RuleContext,
   existing: readonly Appointment[],
 ): Appointment {
+  // Prise en charge d'un patient sans praticien : le médecin qui le prend devient son praticien (arrivé ou en attente seulement).
+  if (action === 'assign') {
+    const who = (payload.practitioner ?? '').trim();
+    if (!who) throw new BusinessRuleError('practitionerRequired');
+    if (row.status !== 'arrived' && row.status !== 'waiting') throw new BusinessRuleError('invalidTransition', { status: row.status }, 'conflict');
+    return { ...row, practitioner: who, history: [...row.history, event('assigned', ctx)] };
+  }
   const key = ACTION_KEY[action];
   if (!key) throw new BusinessRuleError('unknownAction', { action });
   if (!NEXT_ACTIONS[row.status].includes(key)) throw new BusinessRuleError('invalidTransition', { status: row.status }, 'conflict');

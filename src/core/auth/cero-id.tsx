@@ -291,10 +291,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+/**
+ * Mode local (hors ligne) : pas de CERO ID, donc pas d'AuthProvider. Les écrans qui lisent la session
+ * reçoivent une session vide (aucun établissement serveur) ; l'utilisateur de démonstration vient de core/local/session.
+ */
+const LOCAL_SESSION: AuthValue = {
+  status: 'authenticated',
+  user: null,
+  facilities: [],
+  activeFacility: null,
+  permissions: [],
+  login: async () => {},
+  completeLogin: async () => '/',
+  logout: async () => {},
+  selectFacility: () => {},
+};
+
 export function useAuth(): AuthValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth doit être utilisé dans <AuthProvider>.');
-  return ctx;
+  if (ctx) return ctx;
+  if (env.localMode) return LOCAL_SESSION;
+  throw new Error('useAuth doit être utilisé dans <AuthProvider>.');
 }
 
 /** Jeton courant (jamais à journaliser). */

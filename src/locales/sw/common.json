@@ -79,7 +79,8 @@
     "label": "Kituo kinachotumika",
     "none": "Hakuna kituo",
     "notConnected": "Hujaingia",
-    "select": "Chagua kituo"
+    "select": "Chagua kituo",
+    "local": "Onyesho la ndani"
   },
   "notifications": {
     "title": "Arifa",
@@ -100,7 +101,9 @@
   "user": {
     "menu": "Menyu ya mtumiaji",
     "guest": "Mtumiaji ambaye hajaingia",
-    "authPending": "Kuingia kupitia CERO ID CORE kutawezeshwa katika awamu ya 2."
+    "authPending": "Kuingia kupitia CERO ID CORE kutawezeshwa katika awamu ya 2.",
+    "facility": "Kituo",
+    "signOut": "Toka"
   },
   "preview": {
     "badge": "Onyesho",
@@ -251,6 +254,8 @@
     "notAvailable": "Haipatikani",
     "conflict": "Kitendo kinakinzana na data nyingine (mf. muda umeshachukuliwa). Onyesha upya na ujaribu tena.",
     "proceedAnyway": "Endelea hata hivyo",
+    "confirmNeeded": "Tafadhali thibitisha",
+    "backToForm": "Rudi kwenye fomu",
     "patientNoMatch": "Hakuna mgonjwa aliyepatikana. Angalia tahajia au namba ya faili.",
     "patientSearchPlaceholder": "Andika jina au namba ya faili…",
     "itemNoMatch": "Hakuna matokeo. Angalia tahajia au msimbo.",
@@ -352,6 +357,8 @@
     "patientBirthInvalid": "Tarehe ya kuzaliwa si sahihi.",
     "patientBirthFuture": "Tarehe ya kuzaliwa haiwezi kuwa ya baadaye.",
     "patientFileNumberFormat": "Muundo wa nambari ya faili si sahihi (herufi 3–30).",
+    "patientAlreadyRegistered": "{{name}} tayari amesajiliwa (faili {{fileNumber}}): mtafute kwenye utafutaji badala ya kumsajili mara ya pili.",
+    "consultationAlreadyOpen": "Mashauriano tayari yamefunguliwa kwa miadi ya {{name}}: yaendelee.",
     "patientFileNumberTaken": "Nambari ya faili {{fileNumber}} tayari ni ya {{name}}.",
     "patientMerged": "Faili hili liliunganishwa na jingine; haliwezi kubadilishwa tena.",
     "mergeReasonRequired": "Sababu ya kuunganisha inahitajika.",
@@ -417,7 +424,9 @@
       "settlementExceedsDue": "Malipo yanazidi sehemu iliyobaki ya mlipaji ({{due}}).",
       "totalsMismatch": "Jumla za ankara hazilingani: ankara imekataliwa.",
       "validityInvalid": "Muda wa uhalali si sahihi (miezi 1 hadi 120).",
-      "catalogImportSize": "Faili la kuingiza lazima liwe na mistari 1 hadi 500."
+      "catalogImportSize": "Faili la kuingiza lazima liwe na mistari 1 hadi 500.",
+      "priceRuleInvalid": "Bei maalum si sahihi.",
+      "tariffImportSize": "Orodha ya bei iliyoingizwa lazima iwe na huduma 1 hadi 2000 na bei maalum hadi 4000."
     },
     "lab": {
       "testsRequired": "Chagua angalau kipimo kimoja.",
@@ -588,6 +597,33 @@
       "subjectRequired": "Mada inahitajika (herufi 200 juu).",
       "bodyRequired": "Ujumbe unahitajika (herufi 5000 juu).",
       "alreadyQueued": "Kikumbusho hiki tayari kiko kwenye foleni."
+    },
+    "care": {
+      "rxNotFound": "Agizo halikupatikana.",
+      "notDispensed": "Agizo hili halijakabidhiwa na duka la dawa bado: hakuna huduma inayoweza kutolewa.",
+      "lineNotFound": "Mstari wa agizo haukupatikana.",
+      "quantityInvalid": "Kiasi lazima kiwe nambari chanya (desimali 2 kwa zaidi).",
+      "exceedsPrescription": "Inazidi agizo: {{label}} — {{prescribed}} imeagizwa, {{given}} imekwisha tolewa, imebaki {{remaining}}. Wasiliana na daktari kwa nyongeza.",
+      "confirmRequired": "Tahadhari lazima zithibitishwe kabla ya kurekodi huduma hii.",
+      "frequencyExceeded": "{{label}}: dozi {{today}} zimerekodiwa leo, wakati mara iliyoagizwa ni {{max}} kwa siku.",
+      "durationExceeded": "{{label}}: muda ulioagizwa (siku {{days}}) umekwisha, hii ingekuwa siku ya {{elapsed}} ya matibabu.",
+      "exceedsAllowed": "Inazidi agizo: {{label}} — {{prescribed}} imeagizwa, {{given}} imekwisha tolewa, imebaki {{remaining}}. Kituo chako kinaruhusu ziada hii: itafuatiliwa.",
+      "notPaid": "Utaratibu huu bado haujalipwa: bima ya mgonjwa, kisha kundi lake, huamua kinachobaki kulipwa kwa keshia."
+    },
+    "act": {
+      "patientNotFound": "Mgonjwa hakupatikana.",
+      "patientMerged": "Faili hili liliunganishwa: tumia faili lililobaki.",
+      "linesRequired": "Ongeza angalau utaratibu mmoja.",
+      "actRequired": "Mstari {{line}}: chagua utaratibu.",
+      "duplicateAct": "Mstari {{line}}: utaratibu huu tayari umo kwenye agizo.",
+      "quantityInvalid": "Mstari {{line}}: kiasi lazima kiwe nambari nzima kutoka 1 hadi {{max}}.",
+      "actNotInCatalog": "Mstari {{line}}: utaratibu huu haumo kwenye orodha ya bei.",
+      "actInactive": "Mstari {{line}}: utaratibu huu umezimwa kwenye orodha.",
+      "reasonRequired": "Sababu inahitajika.",
+      "alreadyCancelled": "Agizo tayari limeghairiwa.",
+      "alreadyGiven": "Haiwezi kughairi: angalau utaratibu mmoja umeshafanywa.",
+      "paidAlready": "Haiwezi kughairi: ankara tayari imelipwa. Wasiliana na keshia kwa marejesho.",
+      "notFound": "Agizo halikupatikana."
     }
   },
   "unsaved": {
@@ -636,5 +672,13 @@
     },
     "unavailable": "Muunganisho haupatikani",
     "unavailableText": "Data itaonekana yenyewe muunganisho ukirudi."
+  },
+  "pwa": {
+    "install": "Sakinisha CERO HEALTH kwenye kifaa hiki kwa ufikiaji wa haraka.",
+    "installAction": "Sakinisha",
+    "ios": "Kusakinisha: gusa Shiriki, kisha \"Ongeza kwenye Skrini ya Kwanza\".",
+    "later": "Baadaye",
+    "refresh": "Onyesha upya",
+    "update": "Toleo jipya linapatikana."
   }
 }

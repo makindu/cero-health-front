@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { queryKeys } from '@/core/api/query-client';
 import { decimalsOf } from '@/core/money/money';
 import { usePreferences } from '@/core/preferences/preferences-store';
-import { referenceFromApi } from '../_shared/reference-data';
+import { serverFeatures } from '../_shared/reference-data';
 import { apiFx } from './fx-api';
 import { convertMajor, parseAmount, pressKey, prettyAmount, rateMap } from './fx-math';
 
@@ -36,7 +36,7 @@ function loadPos(): Pos {
 export function ConverterButton() {
   const { t } = useTranslation('finance');
   const [open, setOpen] = useState(false);
-  if (!referenceFromApi()) return null;
+  if (!serverFeatures()) return null;
 
   return (
     <>
