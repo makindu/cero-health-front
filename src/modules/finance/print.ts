@@ -65,14 +65,23 @@ export function invoiceHtml(invoice: Invoice, paid: number, balance: number, org
 /** Reçu étroit (imprimante thermique 80 mm). */
 export function receiptHtml(entry: LedgerEntry, invoice: Invoice, balance: number, L: PrintLabels, money: (n: number) => string, dateTime: (iso: string) => string): string {
   const lh = localLetterheadHtml(true);
+  const lines = invoice.lines.map((l) => {
+    const unit = l.quantity > 1 && l.billable % l.quantity === 0 ? `${l.quantity} × ${money(l.billable / l.quantity)}` : l.quantity > 1 ? `${l.quantity} ×` : '';
+    return `<div class="ln"><div>${esc(l.label)}</div><div class="row"><span>${esc(unit)}</span><span>${esc(money(l.billable))}</span></div></div>`;
+  }).join('');
+  const share = (label: string, amount: number): string => (amount > 0 ? `<div class="row"><span>${esc(label)}</span><span>${esc(money(amount))}</span></div>` : '');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(entry.id)}</title><style>
   body{font:11px/1.35 ui-monospace,Menlo,monospace;width:72mm;margin:0 auto;color:#000} h1{font-size:13px;text-align:center;margin:4px 0} hr{border:0;border-top:1px dashed #000}
-  .row{display:flex;justify-content:space-between;gap:6px} .c{text-align:center} @page{size:80mm auto;margin:4mm}</style></head><body>
+  .row{display:flex;justify-content:space-between;gap:6px} .c{text-align:center} .ln{margin:3px 0} .ln .row{padding-left:8px} @page{size:80mm auto;margin:4mm}</style></head><body>
   ${lh ?? ''}<h1>${esc(L.receipt)}</h1>${lh ? '' : `<div class="c">${esc(L.facility)}</div>`}<hr>
   <div class="row"><span>${esc(L.number)}</span><span>${esc(entry.id)}</span></div>
   <div class="row"><span>${esc(L.invoice)}</span><span>${esc(invoice.number)}</span></div>
   <div class="row"><span>${esc(L.date)}</span><span>${esc(dateTime(entry.at))}</span></div>
   <div>${esc(L.patient)} : ${esc(invoice.patientName)}</div><hr>
+  ${lines}<hr>
+  <div class="row"><b>${esc(L.total)}</b><b>${esc(money(invoice.totals.billable))}</b></div>
+  ${share(L.insurer, invoice.totals.insurer)}${share(L.subscription, invoice.totals.subscription)}
+  <div class="row"><span>${esc(L.patientShare)}</span><span>${esc(money(invoice.totals.patient))}</span></div><hr>
   <div class="row"><b>${esc(L.paid)}</b><b>${esc(money(entry.amount))}</b></div>
   <div class="row"><span>${esc(L.method)}</span><span>${esc(L.methods[entry.method ?? 'cash'] ?? entry.method ?? '')}</span></div>
   ${entry.reference ? `<div class="row"><span>${esc(L.reference)}</span><span>${esc(entry.reference)}</span></div>` : ''}
