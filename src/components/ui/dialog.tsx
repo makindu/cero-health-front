@@ -110,13 +110,16 @@ export function Dialog({
       aria-label={title ? undefined : ariaLabel}
       aria-describedby={description ? descriptionId : undefined}
       onCancel={(event) => {
+        // Une fenêtre imbriquée (enfant React) fait remonter ses événements : seul l'événement de CETTE fenêtre compte.
+        if (event.target !== ref.current) return;
         // Échap avec une saisie en cours : on garde la fenêtre et on demande confirmation.
         if (guarded) {
           event.preventDefault();
           setConfirming(true);
         }
       }}
-      onClose={() => {
+      onClose={(event) => {
+        if (event.target !== ref.current) return;
         if (!open) return;
         if (guarded) {
           // Certains navigateurs ferment malgré tout au second Échap : on rouvre pour ne rien perdre.

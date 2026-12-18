@@ -293,7 +293,8 @@
       "prescribe": "Prescrire",
       "evolutionDetail": "Précisions sur l’évolution",
       "afterSaveHint": "Après l’enregistrement de la visite, utilisez les boutons « Demander des examens » et « Prescrire » de la visite, comme en consultation.",
-      "noOrders": "Aucun examen ni prescription pour cette visite."
+      "noOrders": "Aucun examen ni prescription pour cette visite.",
+      "orderActs": "Actes et matériel"
     }
   },
   "config": {
@@ -337,5 +338,11 @@
     "noUnits": "Aucun service : créez d’abord une unité de soin dans Administration.",
     "submit": "Ajouter",
     "title": "Ajouter une chambre et ses lits"
+  },
+  "careSection": {
+    "title": "Soins et constantes",
+    "hint": "Les soins prescrits par le médecin se donnent ici, sans quitter la fiche. Les constantes vitales se saisissent à la demande.",
+    "open": "Soins à donner",
+    "vitals": "Constantes vitales"
   }
 }

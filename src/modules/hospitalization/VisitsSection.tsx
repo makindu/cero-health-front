@@ -17,6 +17,8 @@ import { EMPTY_DOC, docToText, type RichDoc } from '../consultations/richtext/do
 import { RichTextEditor } from '../consultations/richtext/RichTextEditor';
 import { NewLabOrderDialog } from '../laboratory/NewLabOrderDialog';
 import { useLabOrders } from '../laboratory/use-lab';
+import { NewActOrderDialog } from '../nursing/NewActOrderDialog';
+import { ACT_AVAILABLE } from '../nursing/use-act';
 import { NewRxDialog } from '../prescriptions/NewRxDialog';
 import { useRxList } from '../prescriptions/use-rx';
 import { visits } from './hospital';
@@ -56,6 +58,8 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
   const canClinical = can(P.hospitalization.visitClinical);
   const [labFor, setLabFor] = useState<Visit | null>(null);
   const [rxFor, setRxFor] = useState<Visit | null>(null);
+  const [actFor, setActFor] = useState<Visit | null>(null);
+  const canOrderActs = can(P.consultations.update) || can(P.hospitalization.visitRecord);
   // Volet clinique du formulaire de visite : 1 plaintes, 2 examen, 3 diagnostic, 4 plan.
   // Brouillon automatique de la visite en cours de saisie (survit à une fermeture involontaire, un rechargement ou une coupure).
   const [vf, setVf, vDraft] = usePersistentState(`visit:${admissionId}`, EMPTY_VISIT);
@@ -84,12 +88,12 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
     vDraft.discard(); setFormKey((k) => k + 1);
   };
   /** Suite demandée dans la fenêtre de visite : la visite est d'abord enregistrée, puis la fenêtre d'examens/prescription s'ouvre, liée à CETTE visite. */
-  const afterSave = useRef<'lab' | 'rx' | null>(null);
+  const afterSave = useRef<'lab' | 'rx' | 'act' | null>(null);
   const mVisit = useHospitalMutation(visits.recordVisit, { successTitle: t('visits.done.recorded'), onDone: (ledgerAfter) => {
     const next = afterSave.current; afterSave.current = null;
     closeAll();
     const created = ledgerAfter?.visits?.[ledgerAfter.visits.length - 1];
-    if (next && created) { if (next === 'lab') setLabFor(created); else setRxFor(created); }
+    if (next && created) { if (next === 'lab') setLabFor(created); else if (next === 'act') setActFor(created); else setRxFor(created); }
   } });
   const mReverse = useHospitalMutation(visits.reverse, { successTitle: t('visits.done.reversed'), onDone: closeAll });
   const mBill = useHospitalMutation(visits.bill, { successTitle: t('visits.done.billed'), onDone: closeAll });
@@ -215,6 +219,7 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
                       <div className="flex flex-wrap gap-2">
                         <Button size="sm" variant="primary" disabled={!can(P.laboratory.order)} title={can(P.laboratory.order) ? undefined : t('visits.clinical.noOrderRight', { defaultValue: "Vous n'avez pas le droit de demander des examens." })} onClick={() => setLabFor(x)}>{t('visits.clinical.orderLabs')}</Button>
                         <Button size="sm" variant="primary" disabled={!can(P.prescriptions.create)} title={can(P.prescriptions.create) ? undefined : t('visits.clinical.noRxRight', { defaultValue: "Vous n'avez pas le droit de prescrire." })} onClick={() => setRxFor(x)}>{t('visits.clinical.prescribe')}</Button>
+                        {ACT_AVAILABLE && <Button size="sm" variant="primary" disabled={!canOrderActs} onClick={() => setActFor(x)}>{t('visits.clinical.orderActs')}</Button>}
                       </div>
                     )}
                   </div>
@@ -225,6 +230,7 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
         </div>
       )}
       {labFor && <NewLabOrderDialog initialPatientId={v.admission.patientId} consultationId={labFor.id} onClose={() => setLabFor(null)} onCreated={() => setLabFor(null)} />}
+      {actFor && <NewActOrderDialog patientId={v.admission.patientId} consultationId={actFor.id} onClose={() => setActFor(null)} onCreated={() => setActFor(null)} />}
       {rxFor && <NewRxDialog initialPatientId={v.admission.patientId} consultationId={rxFor.id} onClose={() => setRxFor(null)} onCreated={() => setRxFor(null)} />}
       <div className="flex flex-wrap gap-2 pt-1">
         {active && <Can permission={P.hospitalization.visitRecord}><Button onClick={() => setDialog('visit')}>{t('visits.newVisit')}</Button></Can>}
@@ -295,6 +301,8 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
               onClick={() => { afterSave.current = 'lab'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.orderLabs')}</Button>
             <Button size="sm" variant="outline" disabled={!can(P.prescriptions.create) || clinicalProblem !== null || mVisit.isPending}
               onClick={() => { afterSave.current = 'rx'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.prescribe')}</Button>
+            {ACT_AVAILABLE && <Button size="sm" variant="outline" disabled={!canOrderActs || clinicalProblem !== null || mVisit.isPending}
+              onClick={() => { afterSave.current = 'act'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.orderActs')}</Button>}
           </div>
           {clinicalProblem && <p className="text-xs text-danger">{t(`business.visit.${clinicalProblem.code}`, { ns: 'common', ...clinicalProblem.params })}</p>}
           {!clinicalProblem && !can(P.laboratory.order) && !can(P.prescriptions.create) && <p className="text-xs text-muted-foreground">{t('visits.clinical.noOrderRight', { defaultValue: "Vous n'avez pas le droit de demander des examens ni de prescrire." })}</p>}

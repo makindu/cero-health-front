@@ -293,7 +293,8 @@
       "prescribe": "Prescribe",
       "evolutionDetail": "Details on the progress",
       "afterSaveHint": "After saving the visit, use the “Order tests” and “Prescribe” buttons on the visit, as in consultation.",
-      "noOrders": "No tests or prescriptions for this visit."
+      "noOrders": "No tests or prescriptions for this visit.",
+      "orderActs": "Procedures and supplies"
     }
   },
   "config": {
@@ -337,5 +338,11 @@
     "noUnits": "No department: first create a care unit in Administration.",
     "submit": "Add",
     "title": "Add a room and its beds"
+  },
+  "careSection": {
+    "title": "Care and vital signs",
+    "hint": "Care prescribed by the doctor is given here, without leaving the admission. Vital signs are recorded on request.",
+    "open": "Care to give",
+    "vitals": "Vital signs"
   }
 }

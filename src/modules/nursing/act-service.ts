@@ -8,8 +8,8 @@ import * as R from './act-rules';
 import { ActError, type ActOrder, type ActPaymentState } from './act-rules';
 import { actOrdersRef, administrationRef } from './care-collections';
 
-/** Catégories du catalogue des tarifs qui sont des actes réalisés par le personnel soignant. */
-export const ACT_CATEGORIES: readonly string[] = ['nursing', 'procedure'];
+/** Catégories du catalogue des tarifs prescriptibles ici : actes et soins du personnel soignant, et matériel utilisé (consommables). */
+export const ACT_CATEGORIES: readonly string[] = ['nursing', 'procedure', 'consumable'];
 
 export interface ActOrderView {
   order: ActOrder;
@@ -63,7 +63,7 @@ export function createActService(deps: FinanceDeps, finance: FinanceService) {
 
     /** Prescription d'actes + facture (tarification complète) dans UNE transaction : les deux existent ou aucune. */
     order: (input: { patientId: string; lines: { catalogItemId: string; quantity: number }[]; note: string; consultationId?: string }): Promise<ActOrderView> => deps.run(async (u) => {
-      deps.require(P.consultations.update);
+      try { deps.require(P.consultations.update); } catch { deps.require(P.hospitalization.visitRecord); } // le médecin, ou le soignant qui enregistre la visite d'hospitalisation
       const patient = await deps.patient(u, input.patientId);
       if (!patient) refuse('patientNotFound');
       if (patient!.mergedInto) refuse('patientMerged');

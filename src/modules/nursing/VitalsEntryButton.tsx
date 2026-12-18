@@ -14,7 +14,7 @@ import { VITALS_COLLECTION } from './VitalsHistory';
 import { vitalsApi } from './vitals-api';
 
 /** Saisie des constantes d'un patient de la file, sans passer par la page « Triage ». */
-export function VitalsEntryButton({ entry }: { entry: TriageEntry }) {
+export function VitalsEntryButton({ entry }: { entry: Pick<TriageEntry, 'id' | 'patientId'> }) {
   const { t } = useTranslation('nursing');
   const [open, setOpen] = useState(false);
   const service = useMemo(

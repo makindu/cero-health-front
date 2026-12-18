@@ -293,7 +293,8 @@
       "prescribe": "Andika dawa",
       "evolutionDetail": "Maelezo ya maendeleo",
       "afterSaveHint": "Baada ya kuhifadhi ziara, tumia vitufe vya “Omba vipimo” na “Andika dawa” kama kwenye mashauriano.",
-      "noOrders": "Hakuna vipimo wala maagizo ya dawa kwa ziara hii."
+      "noOrders": "Hakuna vipimo wala maagizo ya dawa kwa ziara hii.",
+      "orderActs": "Taratibu na vifaa"
     }
   },
   "config": {
@@ -337,5 +338,11 @@
     "noUnits": "Hakuna idara: tengeneza kwanza kitengo cha huduma katika Utawala.",
     "submit": "Ongeza",
     "title": "Ongeza chumba na vitanda vyake"
+  },
+  "careSection": {
+    "title": "Huduma na dalili muhimu",
+    "hint": "Huduma alizoagiza daktari hutolewa hapa, bila kuondoka kwenye faili. Dalili muhimu hurekodiwa inapohitajika.",
+    "open": "Huduma za kutoa",
+    "vitals": "Dalili muhimu"
   }
 }

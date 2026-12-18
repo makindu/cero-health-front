@@ -16,6 +16,7 @@ import type { BedView } from './hospital-service';
 import { referenceFromApi } from '../_shared/reference-data';
 import { wardLabel } from './ward';
 import { AccountSection } from './AccountSection';
+import { AdmissionCareSection } from './AdmissionCareSection';
 import { ApiAccountSection } from './ApiAccountSection';
 import { VisitsSection } from './VisitsSection';
 import { ApiVisitsSection } from './ApiVisitsSection';
@@ -67,6 +68,7 @@ export function AdmissionDetail({ admission, onClose }: { admission: Admission |
             ))}
           </ol>
         </DetailSection>
+        {!referenceFromApi() && a.status !== 'cancelled' && <Can permission={P.hospitalization.visitView}><AdmissionCareSection admission={a} /></Can>}
         {!referenceFromApi() && a.status !== 'cancelled' && <Can permission={P.hospitalization.visitView}><VisitsSection admissionId={a.id} /></Can>}
         {referenceFromApi() && a.status !== 'cancelled' && <Can permission={P.hospitalization.visitView}><ApiVisitsSection admission={a} /></Can>}
         {!referenceFromApi() && a.status !== 'cancelled' && <AccountSection admissionId={a.id} />}
