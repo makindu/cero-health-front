@@ -21,7 +21,8 @@
     "status": "Statut",
     "service": "Service",
     "registeredFrom": "Inscrit à partir du",
-    "registeredTo": "Inscrit jusqu'au"
+    "registeredTo": "Inscrit jusqu'au",
+    "category": "Catégorie"
   },
   "create": {
     "button": "Nouveau patient",

@@ -21,7 +21,8 @@
     "status": "Status",
     "service": "Department",
     "registeredFrom": "Registered from",
-    "registeredTo": "Registered until"
+    "registeredTo": "Registered until",
+    "category": "Category"
   },
   "create": {
     "button": "New patient",

@@ -106,7 +106,7 @@ export default function PatientsPage() {
         filters={[
           { id: 'sex', label: t('filters.sex'), options: [{ value: 'F', label: t('sex.F') }, { value: 'M', label: t('sex.M') }] },
           { id: 'status', label: t('filters.status'), options: [{ value: 'active', label: t('status.active') }, { value: 'inactive', label: t('status.inactive') }] },
-          ...(referenceFromApi() ? [] : [{ id: 'service', label: t('filters.service'), options: serviceOptions }]),
+          ...(referenceFromApi() ? [] : [{ id: 'service', label: t('filters.service'), options: serviceOptions }, { id: 'categoryId', label: t('filters.category'), options: categories.all.map((c) => ({ value: c.id, label: c.label })) }]),
           { id: 'registeredFrom', type: 'date', label: t('filters.registeredFrom') },
           { id: 'registeredTo', type: 'date', label: t('filters.registeredTo') },
         ]}

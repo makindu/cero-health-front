@@ -21,7 +21,8 @@
     "status": "Hali",
     "service": "Idara",
     "registeredFrom": "Alisajiliwa kuanzia",
-    "registeredTo": "Alisajiliwa hadi"
+    "registeredTo": "Alisajiliwa hadi",
+    "category": "Kundi"
   },
   "create": {
     "button": "Mgonjwa mpya",

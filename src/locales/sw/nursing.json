@@ -180,6 +180,7 @@
     "addLine": "Ongeza utaratibu",
     "note": "Maelezo (hiari)",
     "noCatalog": "Hakuna utaratibu kwenye orodha ya bei: ongeza kwanza katika sehemu ya bei.",
-    "invoiceNotice": "Ankara inatengenezwa wakati huo huo. Muuguzi anaweza kufanya utaratibu baada ya ankara kulipwa, au kundi la mgonjwa likiruhusu."
+    "invoiceNotice": "Ankara inatengenezwa wakati huo huo. Muuguzi anaweza kufanya utaratibu baada ya ankara kulipwa, au kundi la mgonjwa likiruhusu.",
+    "noMatch": "Hakuna utaratibu unaolingana. Tafuta kwa jina au msimbo."
   }
 }

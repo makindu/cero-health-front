@@ -180,6 +180,7 @@
     "addLine": "Add a procedure",
     "note": "Note (optional)",
     "noCatalog": "No procedure in the price catalogue: add some in the pricing section first.",
-    "invoiceNotice": "An invoice is created at the same time. The nurse can only perform the procedure once it is paid, or if the patient's category allows it."
+    "invoiceNotice": "An invoice is created at the same time. The nurse can only perform the procedure once it is paid, or if the patient's category allows it.",
+    "noMatch": "No procedure matches. Search by name or code."
   }
 }

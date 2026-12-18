@@ -180,6 +180,7 @@
     "addLine": "Ajouter un acte",
     "note": "Remarque (facultatif)",
     "noCatalog": "Aucun acte dans le catalogue des tarifs : ajoutez-en d'abord dans la partie tarifs.",
-    "invoiceNotice": "Une facture est créée en même temps. L'infirmier ne pourra réaliser l'acte qu'une fois la facture réglée, ou si la catégorie du patient le permet."
+    "invoiceNotice": "Une facture est créée en même temps. L'infirmier ne pourra réaliser l'acte qu'une fois la facture réglée, ou si la catégorie du patient le permet.",
+    "noMatch": "Aucun acte ne correspond. Cherchez par nom ou par code."
   }
 }

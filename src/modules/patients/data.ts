@@ -114,7 +114,7 @@ const PATIENT_API: ApiMapping<Patient> = {
     if (orNull(i.categoryId)) body.category_code = i.categoryId;
     return Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined));
   },
-  filterMap: { sex: 'sex', status: 'status', registeredFrom: 'registered_from', registeredTo: 'registered_to', service: null },
+  filterMap: { sex: 'sex', status: 'status', registeredFrom: 'registered_from', registeredTo: 'registered_to', service: null, categoryId: null },
   sortMap: { fullName: 'full_name', registeredAt: 'registered_on', age: 'birth_date' },
 };
 
@@ -147,6 +147,8 @@ export const patientService = createResourceService<Patient>({
     // Dates d'inscription : bornes incluses, au format AAAA-MM-JJ.
     if (filter === 'registeredFrom') return p.registeredAt.slice(0, 10) >= value;
     if (filter === 'registeredTo') return p.registeredAt.slice(0, 10) <= value;
+    // Sans catégorie enregistrée, le patient est « privé » (même règle que l'affichage de la liste).
+    if (filter === 'categoryId') return (p.categoryId ?? 'PRIVATE') === value;
     return String((p as unknown as Record<string, unknown>)[filter]) === value;
   },
   sortValue: (p, column) => (column === 'age' ? p.birthDate : String((p as unknown as Record<string, unknown>)[column] ?? '')),

@@ -1,7 +1,8 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Input, Select, Textarea } from '@/components/forms/controls';
+import { Autocomplete } from '@/components/forms/autocomplete';
+import { Input, Textarea } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -9,6 +10,7 @@ import { act } from './act';
 import type { ActOrderView } from './act-service';
 import { useActCatalog, useActMutation } from './use-act';
 
+interface ActChoice { id: string; code: string; label: string }
 interface Row { key: number; itemId: string; quantity: string }
 
 /** Le médecin prescrit des actes du catalogue (pansement, injection…) avec une quantité ; la facture est créée avec la prescription. */
@@ -31,10 +33,10 @@ export function NewActOrderDialog({ patientId, consultationId, onClose, onCreate
           <div key={r.key} className="grid items-end gap-3 sm:grid-cols-[1fr_7rem_auto]">
             <FormField label={t('act.item')} required>
               {(c) => (
-                <Select {...c} value={r.itemId} onChange={(e) => set(r.key, { itemId: e.target.value })}>
-                  <option value="">{t('act.pick')}</option>
-                  {(catalog.data ?? []).map((i) => <option key={i.id} value={i.id} disabled={rows.some((o) => o.key !== r.key && o.itemId === i.id)}>{i.label}</option>)}
-                </Select>
+                <Autocomplete<ActChoice> {...c} items={(catalog.data ?? []).filter((i) => i.id === r.itemId || !rows.some((o) => o.itemId === i.id))} value={r.itemId}
+                  onChange={(key) => set(r.key, { itemId: key })} getKey={(i) => i.id} getLabel={(i) => i.label} getSearch={(i) => `${i.label} ${i.code}`}
+                  renderOption={(i) => <span className="flex w-full items-baseline justify-between gap-3"><span>{i.label}</span><code className="text-xs text-muted-foreground">{i.code}</code></span>}
+                  emptyText={t('act.noMatch')} placeholder={t('act.pick')} maxResults={10} />
               )}
             </FormField>
             <FormField label={t('act.quantity')} required>{(c) => <Input {...c} type="number" min={1} max={99} step={1} value={r.quantity} onChange={(e) => set(r.key, { quantity: e.target.value })} />}</FormField>
