@@ -94,7 +94,8 @@
     "unit": "Unit",
     "reference": "Reference range",
     "flag": "Interpretation",
-    "comment": "Comment"
+    "comment": "Comment",
+    "releasedNote": "Tests paid for by the patient: sample collection allowed for this request. Unpaid tests are in another, blocked request."
   },
   "actions": {
     "collect": "Mark as collected",
@@ -131,7 +132,8 @@
     "reopen": "Entry reopened",
     "validate": "Results validated",
     "amend": "Amendment recorded",
-    "cancel": "Order cancelled"
+    "cancel": "Order cancelled",
+    "release": "Tests unlocked; the others stay blocked"
   },
   "payment": {
     "paid": "Paid",
@@ -147,7 +149,55 @@
     "abnormal": "Abnormal"
   },
   "tabs": {
-    "orders": "Orders",
-    "catalog": "Catalogue and prices"
+    "orders": "Requests",
+    "catalog": "Catalogue and prices",
+    "specs": "Test sheets"
+  },
+  "specs": {
+    "title": "Test sheets",
+    "hint": "Fill in the unit and reference values of each test: they are suggested when entering results and used to flag abnormal values automatically. A composite test (e.g. complete blood count) groups several tests; it is billed once at its own price.",
+    "search": "Search a test",
+    "exam": "Test",
+    "kind": "Type",
+    "simple": "Simple",
+    "composite_one": "Made of {{count}} test",
+    "composite_other": "Made of {{count}} tests",
+    "composition": "Components",
+    "state": "Sheet",
+    "complete": "Complete",
+    "toComplete": "To complete",
+    "fill": "Fill in",
+    "empty": "No test in the catalogue.",
+    "dialogTitle": "Sheet: {{exam}}",
+    "dialogBody": "Existing requests keep the values in force when they were requested.",
+    "save": "Save",
+    "saved": "Sheet saved",
+    "makeComposite": "Test made of several other tests",
+    "usedAsPart": "This test is already a component of a composite test: it cannot be composite itself.",
+    "components": "Component tests",
+    "componentsHint": "Each component gets its own value, unit and reference when results are entered.",
+    "low": "Minimum value",
+    "high": "Maximum value",
+    "boundHint": "Number, comma or point",
+    "boundsBad": "Invalid values (minimum must be below maximum).",
+    "refText": "Reference as text",
+    "refTextHint": "Used when there are no numeric bounds (e.g. “Negative”).",
+    "composite": "Made of {{count}} tests"
+  },
+  "entry": {
+    "notNumber": "Enter a number.",
+    "referenceHint": "E.g. 4.0 - 10.0",
+    "normal": "Within reference values",
+    "high": "Above reference values ↑",
+    "low": "Below reference values ↓",
+    "noReference": "No numeric reference values: no automatic check.",
+    "remember": "Remember the unit and reference values entered in the test sheet"
+  },
+  "release": {
+    "title": "Partial payment: tests paid for",
+    "hint": "Collected: {{paid}} · available for more tests: {{available}}. Tick the tests the patient pays for; the others stay blocked until paid.",
+    "selected": "Selection: {{cost}}",
+    "over": "Selection {{cost}} exceeds the available amount ({{available}}).",
+    "action": "Unlock ticked tests"
   }
 }

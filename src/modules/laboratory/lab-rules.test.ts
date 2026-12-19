@@ -84,3 +84,70 @@ describe('règles du laboratoire', () => {
     expect(code(() => R.cancel(R.collect(make(), { by: 't', now: 'n', sampleNote: '' }, paid), { by: 'a', now: 'n', reason: 'x', refundPending: false }))).toBe('cannotCancelAfterCollect');
   });
 });
+
+describe('valeurs de référence et examens composés', () => {
+  const part = (code: string, low: number | null, high: number | null, unit = '', refText = '') => ({ code, label: code, itemId: `i-${code}`, unit, low, high, refText });
+  const order = (): LabOrder => R.buildOrder({
+    id: 'l1', number: 'LAB-2026-00002', patientId: 'p', patientName: 'P', priority: 'routine', clinicalNote: '', by: 'doc', now: 'n', invoiceId: 'inv',
+    tests: [{ code: 'HEMO', label: 'Hémogramme complet', catalogItemId: 'c1', lineRef: 'l1:HEMO', parts: [part('GB', 4, 10, '10^9/L'), part('HB', 12, 16, 'g/dL')] }],
+  });
+  const started = (): LabOrder => R.start(R.collect(order(), { by: 't', now: 'n', sampleNote: '' }, { patientBalance: 0, creditAuthorized: false, cancelledInvoice: false }), { by: 't', now: 'n' });
+  const entry = (c: string, v: string, extra: Partial<LabResultValue> = {}): LabResultValue => ({ code: c, value: v, unit: '', referenceRange: '', flag: 'unspecified', comment: '', ...extra });
+
+  it('l’examen composé se saisit par composant ; il faut tous les composants pour passer à « résultat saisi »', () => {
+    const half = R.enterResults(started(), [entry('GB', '7')], { by: 't', now: 'n' });
+    expect(half.status).toBe('inProgress');
+    const full = R.enterResults(half, [entry('GB', '7'), entry('HB', '13')], { by: 't', now: 'n' });
+    expect(full.status).toBe('resultEntered');
+  });
+  it('un code qui n’est ni un examen ni un composant de la demande est refusé', () => {
+    expect(code(() => R.enterResults(started(), [entry('HEMO', '1')], { by: 't', now: 'n' }))).toBe('unknownTest');
+  });
+  it('la valeur saisie est comparée aux valeurs de référence : normal, bas, haut ; unité complétée par la fiche', () => {
+    const r = R.enterResults(started(), [entry('GB', '7'), entry('HB', '9'), ], { by: 't', now: 'n' }).results;
+    expect(r.find((x) => x.code === 'GB')!.flag).toBe('normal');
+    expect(r.find((x) => x.code === 'GB')!.unit).toBe('10^9/L');
+    expect(r.find((x) => x.code === 'GB')!.referenceRange).toBe('4 – 10');
+    const hb = r.find((x) => x.code === 'HB')!;
+    expect(hb.flag).toBe('abnormal');
+    expect(hb.direction).toBe('low');
+    const hi = R.enterResults(started(), [entry('GB', '12,5')], { by: 't', now: 'n' }).results[0]!;
+    expect(hi.direction).toBe('high');
+  });
+  it('les bornes sont incluses et la virgule décimale est acceptée', () => {
+    expect(R.enterResults(started(), [entry('GB', '4')], { by: 't', now: 'n' }).results[0]!.flag).toBe('normal');
+    expect(R.enterResults(started(), [entry('GB', '10')], { by: 't', now: 'n' }).results[0]!.flag).toBe('normal');
+  });
+  it('une valeur non numérique est refusée quand des bornes existent', () => {
+    expect(code(() => R.enterResults(started(), [entry('GB', 'beaucoup')], { by: 't', now: 'n' }))).toBe('valueNotNumber');
+  });
+  it('sans fiche, les bornes tapées par le laborantin servent au contrôle', () => {
+    const o = R.start(R.collect(R.buildOrder({ id: 'l2', number: 'n', patientId: 'p', patientName: 'P', priority: 'routine', clinicalNote: '', by: 'a', now: 'n', invoiceId: 'i', tests }), { by: 't', now: 'n', sampleNote: '' }, paid), { by: 't', now: 'n' });
+    const r = R.enterResults(o, [entry('LAB-GLY', '1,4', { referenceRange: '0,7 - 1,1' })], { by: 't', now: 'n' }).results[0]!;
+    expect(r.flag).toBe('abnormal');
+    expect(r.direction).toBe('high');
+  });
+});
+
+describe('paiement partiel : scission de la demande', () => {
+  const two = (): LabOrder => R.buildOrder({ id: 'l1', number: 'LAB-2026-00001', patientId: 'p', patientName: 'P', tests, priority: 'routine', clinicalNote: '', by: 'doc', now: 'n', invoiceId: 'inv' });
+  it('les examens réglés partent dans une demande débloquée, les autres restent bloqués', () => {
+    const { released, remaining } = R.splitForPayment(two(), ['LAB-GLY'], { newId: 'l2', newNumber: 'LAB-2026-00002' });
+    expect(released.tests.map((t) => t.code)).toEqual(['LAB-GLY']);
+    expect(R.paymentCleared(released, unpaid)).toBe(true);
+    expect(remaining!.tests.map((t) => t.code)).toEqual(['LAB-NFS']);
+    expect(R.paymentCleared(remaining!, unpaid)).toBe(false);
+    expect(released.invoiceId).toBe(remaining!.invoiceId);
+  });
+  it('tout débloquer ne crée pas de seconde demande', () => {
+    const r = R.splitForPayment(two(), ['LAB-GLY', 'LAB-NFS'], { newId: 'x', newNumber: 'y' });
+    expect(r.remaining).toBeNull();
+    expect(r.released.id).toBe('l1');
+    expect(r.released.released).toBe(true);
+  });
+  it('refuse sans examen, avec un examen inconnu, ou après le prélèvement', () => {
+    expect(code(() => R.splitForPayment(two(), [], { newId: 'x', newNumber: 'y' }))).toBe('releaseNothing');
+    expect(code(() => R.splitForPayment(two(), ['ZZ'], { newId: 'x', newNumber: 'y' }))).toBe('unknownTest');
+    expect(code(() => R.splitForPayment(inProgress(), ['LAB-GLY'], { newId: 'x', newNumber: 'y' }))).toBe('wrongStatus');
+  });
+});

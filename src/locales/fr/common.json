@@ -445,7 +445,21 @@
       "patientNotFound": "Patient introuvable.",
       "patientMerged": "Ce dossier a été fusionné : utilisez le dossier conservé.",
       "testNotInCatalog": "Examen absent du catalogue.",
-      "testInactive": "Examen inactif dans le catalogue."
+      "testInactive": "Examen inactif dans le catalogue.",
+      "valueNotNumber": "« {{label}} » : saisissez une valeur numérique (ex. 7,2).",
+      "alreadyReleased": "Cette demande est déjà débloquée.",
+      "releaseNothing": "Cochez au moins un examen réglé.",
+      "noInvoice": "Aucune facture liée à cette demande.",
+      "alreadyCleared": "Cette demande n’est pas bloquée par le paiement.",
+      "releaseExceedsPaid": "Les examens cochés coûtent {{cost}} mais seuls {{available}} sont disponibles sur les paiements encaissés.",
+      "specBoundsOrder": "La valeur minimale doit être inférieure à la valeur maximale.",
+      "specBoundInvalid": "Valeur de référence invalide.",
+      "specSelfComponent": "Un examen ne peut pas être son propre composant.",
+      "specComponentNotLab": "Un composant doit être un examen actif du catalogue.",
+      "specComponentIsComposite": "Un composant ne peut pas être lui-même un examen composé.",
+      "specIsComponentOfOther": "Cet examen est déjà composant d’un examen composé.",
+      "specDuplicateComponent": "Un composant ne peut être choisi qu’une fois.",
+      "specCompositeHasRange": "Un examen composé n’a ni unité ni valeurs de référence : elles sont portées par ses composants."
     },
     "rx": {
       "itemsRequired": "Ajoutez au moins une ligne.",
@@ -496,7 +510,12 @@
       "packagingLocked": "Le contenu d'une boîte ne peut pas changer tant qu'il reste du stock : videz d'abord le stock (ajustement).",
       "catalogLabelLength": "Le nom doit avoir entre 2 et 120 caractères.",
       "catalogCodeInvalid": "Code invalide (2 à 20 caractères : lettres, chiffres, tirets).",
-      "amountInvalid": "Montant invalide."
+      "amountInvalid": "Montant invalide.",
+      "alreadyReleased": "Cette dispensation est déjà débloquée.",
+      "releaseNothing": "Cochez au moins un médicament réglé.",
+      "noInvoice": "Aucune facture liée à cette dispensation.",
+      "alreadyCleared": "Cette dispensation n’est pas bloquée par le paiement.",
+      "releaseExceedsPaid": "Les médicaments cochés coûtent {{cost}} mais seuls {{available}} sont disponibles sur les paiements encaissés."
     },
     "hospital": {
       "alreadyAdmitted": "Ce patient est déjà hospitalisé ({{number}}).",

@@ -445,7 +445,21 @@
       "patientNotFound": "Mgonjwa hapatikani.",
       "patientMerged": "Faili hili liliunganishwa: tumia faili lililobaki.",
       "testNotInCatalog": "Kipimo hakimo kwenye orodha.",
-      "testInactive": "Kipimo si hai kwenye orodha."
+      "testInactive": "Kipimo si hai kwenye orodha.",
+      "valueNotNumber": "“{{label}}”: weka thamani ya nambari (mf. 7,2).",
+      "alreadyReleased": "Ombi hili tayari limefunguliwa.",
+      "releaseNothing": "Chagua angalau kipimo kimoja kilicholipiwa.",
+      "noInvoice": "Hakuna ankara iliyoambatanishwa na ombi hili.",
+      "alreadyCleared": "Ombi hili halijafungwa na malipo.",
+      "releaseExceedsPaid": "Vipimo vilivyochaguliwa vinagharimu {{cost}} lakini {{available}} tu vinapatikana kutoka malipo yaliyopokelewa.",
+      "specBoundsOrder": "Ya chini lazima iwe chini ya ya juu.",
+      "specBoundInvalid": "Thamani ya rejea si sahihi.",
+      "specSelfComponent": "Kipimo hakiwezi kuwa kipengele chake chenyewe.",
+      "specComponentNotLab": "Kipengele lazima kiwe kipimo hai kwenye orodha.",
+      "specComponentIsComposite": "Kipengele hakiwezi kuwa kipimo mchanganyiko.",
+      "specIsComponentOfOther": "Kipimo hiki tayari ni kipengele cha kipimo mchanganyiko.",
+      "specDuplicateComponent": "Kipengele kinaweza kuchaguliwa mara moja tu.",
+      "specCompositeHasRange": "Kipimo mchanganyiko hakina kipimo wala viwango vya rejea: vinabebwa na vipengele vyake."
     },
     "rx": {
       "itemsRequired": "Ongeza angalau mstari mmoja.",
@@ -496,7 +510,12 @@
       "packagingLocked": "Idadi ndani ya boksi haiwezi kubadilika hisa ikiwepo: futa hisa kwanza (marekebisho).",
       "catalogLabelLength": "Jina liwe na herufi 2 hadi 120.",
       "catalogCodeInvalid": "Msimbo si sahihi (herufi 2-20: herufi, tarakimu, vistari).",
-      "amountInvalid": "Kiasi si sahihi."
+      "amountInvalid": "Kiasi si sahihi.",
+      "alreadyReleased": "Utoaji huu tayari umefunguliwa.",
+      "releaseNothing": "Chagua angalau dawa moja iliyolipiwa.",
+      "noInvoice": "Hakuna ankara iliyoambatanishwa na utoaji huu.",
+      "alreadyCleared": "Utoaji huu haujafungwa na malipo.",
+      "releaseExceedsPaid": "Dawa zilizochaguliwa zinagharimu {{cost}} lakini {{available}} tu vinapatikana kutoka malipo yaliyopokelewa."
     },
     "hospital": {
       "alreadyAdmitted": "Mgonjwa huyu tayari amelazwa ({{number}}).",

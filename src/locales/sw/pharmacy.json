@@ -147,7 +147,8 @@
     "exception": "Ubaguzi umerekodiwa",
     "cancel": "Utoaji umeghairiwa",
     "receive": "Kundi limepokelewa",
-    "adjust": "Hisa imerekebishwa"
+    "adjust": "Hisa imerekebishwa",
+    "release": "Dawa zimefunguliwa; zingine zinabaki zimefungwa"
   },
   "prepare": {
     "title": "Andaa utoaji — {{number}}",
@@ -201,12 +202,20 @@
     "cancelBody": "Inawezekana kabla ya kukabidhi. Ankara isiyolipwa inaghairiwa; malipo yanarejeshwa kwa mhasibu.",
     "empty": "Hakuna utoaji",
     "noWitness": "Hakuna",
-    "witness": "Shahidi wa pili (bidhaa inayodhibitiwa)"
+    "witness": "Shahidi wa pili (bidhaa inayodhibitiwa)",
+    "releasedNote": "Dawa zilizolipiwa na mgonjwa: kukabidhi kunaruhusiwa kwa utoaji huu. Dawa zisizolipiwa ziko kwenye utoaji mwingine uliofungwa."
   },
   "movementKind": {
     "receive": "Kuingia",
     "dispense": "Utoaji",
     "adjust": "Marekebisho",
     "dispenseCancel": "Kughairi"
+  },
+  "release": {
+    "title": "Malipo ya sehemu: dawa zilizolipiwa",
+    "hint": "Kilicholipwa: {{paid}} · kinachopatikana kwa dawa zaidi: {{available}}. Weka alama dawa anazolipia mgonjwa; zingine zinabaki zimefungwa hadi zilipwe.",
+    "selected": "Uteuzi: {{cost}}",
+    "over": "Uteuzi {{cost}} unazidi kiasi kinachopatikana ({{available}}).",
+    "action": "Fungua dawa zilizochaguliwa"
   }
 }

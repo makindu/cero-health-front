@@ -445,7 +445,21 @@
       "patientNotFound": "Patient not found.",
       "patientMerged": "This record was merged: use the surviving record.",
       "testNotInCatalog": "Test not in the catalogue.",
-      "testInactive": "Test inactive in the catalogue."
+      "testInactive": "Test inactive in the catalogue.",
+      "valueNotNumber": "“{{label}}”: enter a numeric value (e.g. 7.2).",
+      "alreadyReleased": "This request is already unlocked.",
+      "releaseNothing": "Tick at least one paid test.",
+      "noInvoice": "No invoice linked to this request.",
+      "alreadyCleared": "This request is not blocked by payment.",
+      "releaseExceedsPaid": "The ticked tests cost {{cost}} but only {{available}} is available from collected payments.",
+      "specBoundsOrder": "The minimum must be below the maximum.",
+      "specBoundInvalid": "Invalid reference value.",
+      "specSelfComponent": "A test cannot be its own component.",
+      "specComponentNotLab": "A component must be an active catalogue test.",
+      "specComponentIsComposite": "A component cannot itself be a composite test.",
+      "specIsComponentOfOther": "This test is already a component of a composite test.",
+      "specDuplicateComponent": "A component can only be chosen once.",
+      "specCompositeHasRange": "A composite test has no unit or reference values: its components carry them."
     },
     "rx": {
       "itemsRequired": "Add at least one line.",
@@ -496,7 +510,12 @@
       "packagingLocked": "The pack size cannot change while stock remains: clear the stock first (adjustment).",
       "catalogLabelLength": "The name must be 2 to 120 characters.",
       "catalogCodeInvalid": "Invalid code (2-20 characters: letters, digits, dashes).",
-      "amountInvalid": "Invalid amount."
+      "amountInvalid": "Invalid amount.",
+      "alreadyReleased": "This dispensation is already unlocked.",
+      "releaseNothing": "Tick at least one paid medicine.",
+      "noInvoice": "No invoice linked to this dispensation.",
+      "alreadyCleared": "This dispensation is not blocked by payment.",
+      "releaseExceedsPaid": "The ticked medicines cost {{cost}} but only {{available}} is available from collected payments."
     },
     "hospital": {
       "alreadyAdmitted": "This patient is already admitted ({{number}}).",

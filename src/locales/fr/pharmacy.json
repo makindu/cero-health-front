@@ -147,7 +147,8 @@
     "exception": "Exception enregistrée",
     "cancel": "Dispensation annulée",
     "receive": "Lot reçu",
-    "adjust": "Stock ajusté"
+    "adjust": "Stock ajusté",
+    "release": "Médicaments débloqués ; les autres restent bloqués"
   },
   "prepare": {
     "title": "Préparer la dispensation — {{number}}",
@@ -201,12 +202,20 @@
     "cancelBody": "Possible avant la remise. La facture non payée est annulée ; un paiement reste à rembourser en caisse.",
     "empty": "Aucune dispensation",
     "noWitness": "Aucun",
-    "witness": "Second témoin (produit contrôlé)"
+    "witness": "Second témoin (produit contrôlé)",
+    "releasedNote": "Médicaments réglés par le patient : remise autorisée pour cette dispensation. Les médicaments non réglés sont dans une autre dispensation, bloquée."
   },
   "movementKind": {
     "receive": "Entrée",
     "dispense": "Dispensation",
     "adjust": "Ajustement",
     "dispenseCancel": "Annulation"
+  },
+  "release": {
+    "title": "Paiement partiel : médicaments réglés",
+    "hint": "Encaissé : {{paid}} · disponible pour d’autres médicaments : {{available}}. Cochez les médicaments que le patient règle ; les autres restent bloqués jusqu’à leur paiement.",
+    "selected": "Sélection : {{cost}}",
+    "over": "Sélection {{cost}} supérieure au montant disponible ({{available}}).",
+    "action": "Débloquer les médicaments cochés"
   }
 }

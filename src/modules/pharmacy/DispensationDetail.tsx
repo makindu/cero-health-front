@@ -30,9 +30,11 @@ export function DispensationDetail({ view, onClose }: { view: DispensationView |
   const staff = useStaffMembers().data ?? [];
   const witnesses = staff.filter((m) => ['doctor', 'nurse', 'midwife', 'pharmacist'].includes(m.type));
   const [witness, setWitness] = useState('');
+  const [picked, setPicked] = useState<number[]>([]);
   const mDispense = usePharmacyMutation(pharmacy.dispense, { successTitle: t('done.dispense'), onDone: () => setWitness('') });
   const mException = usePharmacyMutation(pharmacy.grantPaymentException, { successTitle: t('done.exception'), onDone: done });
   const mCancel = usePharmacyMutation(pharmacy.cancel, { successTitle: t('done.cancel'), onDone: done });
+  const mRelease = usePharmacyMutation(pharmacy.release, { successTitle: t('done.release'), onDone: () => { setPicked([]); onClose(); } });
   if (!view) return <Dialog open={false} onClose={onClose} ariaLabel={t('dispensation.title')} />;
   const { dispensation: d, invoice } = view;
   return (
@@ -72,6 +74,34 @@ export function DispensationDetail({ view, onClose }: { view: DispensationView |
           ) : api ? (
             <p className="text-sm"><StatusBadge tone={view.paymentCleared ? 'success' : 'warning'}>{t(`payment.${view.paymentState}`, { defaultValue: view.paymentState === 'waived' ? 'Sans paiement préalable' : view.paymentState === 'noInvoice' ? 'Pas de facture' : view.paymentState })}</StatusBadge></p>
           ) : <p className="text-sm text-danger-ink">{t('dispensation.noInvoice')}</p>}
+          {d.released && <p className="rounded-md bg-info-soft p-3 text-sm text-info-ink">{t('dispensation.releasedNote')}</p>}
+          {view.allocation && invoice && !api && (
+            <div className="space-y-2 rounded-md border border-border p-3">
+              <p className="text-sm font-medium">{t('release.title')}</p>
+              <p className="text-xs text-muted-foreground">{t('release.hint', { paid: money(view.allocation.paid, invoice.invoice.currency), available: money(view.allocation.available, invoice.invoice.currency) })}</p>
+              <ul className="space-y-1">
+                {view.allocation.lines.map((l) => (
+                  <li key={l.index}>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input type="checkbox" checked={picked.includes(l.index)} onChange={(e) => setPicked(e.target.checked ? [...picked, l.index] : picked.filter((x) => x !== l.index))} />
+                      <span className="flex-1">{l.label}</span>
+                      <span className="tabular-nums text-muted-foreground">{money(l.share, invoice.invoice.currency)}</span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              {(() => {
+                const cost = view.allocation!.lines.filter((l) => picked.includes(l.index)).reduce((s, l) => s + l.share, 0);
+                const over = cost > view.allocation!.available;
+                return (
+                  <>
+                    <p className={over ? 'text-xs text-danger-ink' : 'text-xs text-muted-foreground'}>{over ? t('release.over', { cost: money(cost, invoice.invoice.currency), available: money(view.allocation!.available, invoice.invoice.currency) }) : t('release.selected', { cost: money(cost, invoice.invoice.currency) })}</p>
+                    <Can permission={P.pharmacy.dispense}><Button size="sm" disabled={picked.length === 0 || over} loading={mRelease.isPending} onClick={() => mRelease.mutate({ id: d.id, lines: picked })}>{t('release.action')}</Button></Can>
+                  </>
+                );
+              })()}
+            </div>
+          )}
           {d.paymentException && <p className="rounded-md bg-warning-soft p-3 text-sm text-warning-ink">{t('dispensation.exceptionBy', { by: d.paymentException.by, reason: d.paymentException.reason })}</p>}
           {d.cancellation && <p className="text-sm">{t('dispensation.cancelledBy', { by: d.cancellation.by, reason: d.cancellation.reason })}{d.cancellation.refundPending ? ` — ${t('dispensation.refundPending')}` : ''}</p>}
         </DetailSection>

@@ -147,7 +147,8 @@
     "exception": "Exception recorded",
     "cancel": "Dispensation cancelled",
     "receive": "Lot received",
-    "adjust": "Stock adjusted"
+    "adjust": "Stock adjusted",
+    "release": "Medicines unlocked; the others stay blocked"
   },
   "prepare": {
     "title": "Prepare dispensation — {{number}}",
@@ -201,12 +202,20 @@
     "cancelBody": "Possible before hand-over. An unpaid invoice is cancelled; a payment must be refunded at the cashier.",
     "empty": "No dispensations",
     "noWitness": "None",
-    "witness": "Second witness (controlled product)"
+    "witness": "Second witness (controlled product)",
+    "releasedNote": "Medicines paid for by the patient: handover allowed for this dispensation. Unpaid medicines are in another, blocked dispensation."
   },
   "movementKind": {
     "receive": "Receipt",
     "dispense": "Dispensation",
     "adjust": "Adjustment",
     "dispenseCancel": "Cancellation"
+  },
+  "release": {
+    "title": "Partial payment: medicines paid for",
+    "hint": "Collected: {{paid}} · available for more medicines: {{available}}. Tick the medicines the patient pays for; the others stay blocked until paid.",
+    "selected": "Selection: {{cost}}",
+    "over": "Selection {{cost}} exceeds the available amount ({{available}}).",
+    "action": "Unlock ticked medicines"
   }
 }

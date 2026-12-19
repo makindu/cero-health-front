@@ -8,6 +8,7 @@ import { FINANCE_AVAILABLE } from '../finance/use-finance';
 import { ApiError } from '@/core/api';
 import { referenceFromApi } from '../_shared/reference-data';
 import { lab } from './lab';
+import { labSpecs } from './lab-specs-store';
 
 export const LAB_AVAILABLE = FINANCE_AVAILABLE || referenceFromApi();
 
@@ -41,4 +42,10 @@ export function useLabMutation<I, R>(run: (input: I) => Promise<R>, options: { s
       toast({ tone: 'danger', title: business ?? server ?? t('module.saveFailed'), description: business || server ? undefined : t('module.saveFailedHint') });
     },
   });
+}
+
+/** Fiches techniques des examens (mode local seulement : sur l'API, le serveur fait foi). */
+export function useLabSpecs() {
+  const { activeFacilityId } = usePreferences();
+  return useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'laboratory', 'specs'), queryFn: () => labSpecs.list(), enabled: LAB_AVAILABLE && !referenceFromApi() });
 }

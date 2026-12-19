@@ -94,7 +94,8 @@
     "unit": "Kizio",
     "reference": "Thamani za rejea",
     "flag": "Tafsiri",
-    "comment": "Maoni"
+    "comment": "Maoni",
+    "releasedNote": "Vipimo vilivyolipiwa na mgonjwa: kuchukua sampuli kunaruhusiwa kwa ombi hili. Vipimo visivyolipiwa viko kwenye ombi lingine lililofungwa."
   },
   "actions": {
     "collect": "Weka kama imechukuliwa",
@@ -131,7 +132,8 @@
     "reopen": "Uingizaji umefunguliwa tena",
     "validate": "Matokeo yamethibitishwa",
     "amend": "Marekebisho yamerekodiwa",
-    "cancel": "Ombi limeghairiwa"
+    "cancel": "Ombi limeghairiwa",
+    "release": "Vipimo vimefunguliwa; vingine vinabaki vimefungwa"
   },
   "payment": {
     "paid": "Imelipwa",
@@ -147,7 +149,55 @@
     "abnormal": "Si kawaida"
   },
   "tabs": {
-    "orders": "Maagizo",
-    "catalog": "Orodha na bei"
+    "orders": "Maombi",
+    "catalog": "Orodha na bei",
+    "specs": "Kadi za vipimo"
+  },
+  "specs": {
+    "title": "Kadi za vipimo",
+    "hint": "Jaza kipimo na viwango vya rejea vya kila kipimo: vinapendekezwa wakati wa kuingiza matokeo na hutumika kuonyesha thamani zisizo za kawaida moja kwa moja. Kipimo mchanganyiko (mf. hesabu kamili ya damu) huunganisha vipimo kadhaa; hutozwa mara moja kwa bei yake.",
+    "search": "Tafuta kipimo",
+    "exam": "Kipimo",
+    "kind": "Aina",
+    "simple": "Rahisi",
+    "composite_one": "Kina kipimo {{count}}",
+    "composite_other": "Kina vipimo {{count}}",
+    "composition": "Vipengele",
+    "state": "Kadi",
+    "complete": "Kamili",
+    "toComplete": "Ya kukamilisha",
+    "fill": "Kamilisha",
+    "empty": "Hakuna kipimo kwenye orodha.",
+    "dialogTitle": "Kadi: {{exam}}",
+    "dialogBody": "Maombi yaliyopo yanabaki na thamani zilizokuwepo wakati wa ombi.",
+    "save": "Hifadhi",
+    "saved": "Kadi imehifadhiwa",
+    "makeComposite": "Kipimo kinachoundwa na vipimo vingine",
+    "usedAsPart": "Kipimo hiki tayari ni kipengele cha kipimo mchanganyiko: hakiwezi kuwa mchanganyiko.",
+    "components": "Vipimo vya kipengele",
+    "componentsHint": "Kila kipengele kina thamani, kipimo na rejea yake wakati wa kuingiza matokeo.",
+    "low": "Thamani ya chini",
+    "high": "Thamani ya juu",
+    "boundHint": "Nambari, koma au nukta",
+    "boundsBad": "Thamani si sahihi (ya chini lazima iwe chini ya ya juu).",
+    "refText": "Rejea kwa maandishi",
+    "refTextHint": "Hutumika pasipo mipaka ya nambari (mf. “Hasi”).",
+    "composite": "Kina vipimo {{count}}"
+  },
+  "entry": {
+    "notNumber": "Weka nambari.",
+    "referenceHint": "Mf. 4,0 - 10,0",
+    "normal": "Ndani ya viwango vya rejea",
+    "high": "Juu ya viwango vya rejea ↑",
+    "low": "Chini ya viwango vya rejea ↓",
+    "noReference": "Hakuna viwango vya rejea vya nambari: hakuna ukaguzi wa moja kwa moja.",
+    "remember": "Kumbuka kipimo na viwango vya rejea vilivyowekwa kwenye kadi ya kipimo"
+  },
+  "release": {
+    "title": "Malipo ya sehemu: vipimo vilivyolipiwa",
+    "hint": "Kilicholipwa: {{paid}} · kinachopatikana kwa vipimo zaidi: {{available}}. Weka alama vipimo anavyolipia mgonjwa; vingine vinabaki vimefungwa hadi vilipwe.",
+    "selected": "Uteuzi: {{cost}}",
+    "over": "Uteuzi {{cost}} unazidi kiasi kinachopatikana ({{available}}).",
+    "action": "Fungua vipimo vilivyochaguliwa"
   }
 }

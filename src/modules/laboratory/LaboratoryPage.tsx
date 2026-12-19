@@ -17,6 +17,7 @@ import type { LabOrderView } from './lab-service';
 import { LabOrderDetail } from './LabOrderDetail';
 import { LAB_STATUSES, LabStatusBadge } from './LabStatusBadge';
 import { NewLabOrderDialog } from './NewLabOrderDialog';
+import { LabSpecsTab } from './LabSpecsTab';
 import { CatalogManager } from '../catalog/CatalogManager';
 import { LabCatalogTab } from './LabCatalogTab';
 import { Tabs } from '@/components/ui/tabs';
@@ -76,6 +77,7 @@ function LaboratoryScreen() {
         pagination={{ page, perPage: PER_PAGE, total: rows.length, onPageChange: setPage }} />
         </>) },
         { id: 'catalog', label: t('tabs.catalog'), content: apiMode ? <LabCatalogTab /> : <CatalogManager category="laboratory" /> },
+        ...(apiMode ? [] : [{ id: 'specs', label: t('tabs.specs'), content: <LabSpecsTab /> }]),
       ]} />
       {creating && <NewLabOrderDialog onClose={() => setCreating(false)} onCreated={(v) => { setCreating(false); setOpenId(v.order.id); }} />}
       {openId && <LabOrderDetail view={orders.data?.find((v) => v.order.id === openId)} onClose={() => setOpenId(null)} />}

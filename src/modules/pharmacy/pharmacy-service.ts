@@ -31,8 +31,17 @@ const refuse = (code: string): never => {
   throw new BusinessRuleError(`pharmacy.${code}`, {}, 'validation');
 };
 
+/** Paiement partiel : part patient de chaque médicament, encaissement disponible pour en débloquer. */
+export interface DispensationAllocation {
+  paid: number;
+  available: number;
+  lines: { index: number; label: string; share: number }[];
+}
+
 export interface DispensationView {
   dispensation: Dispensation;
+  /** Présent tant que la dispensation est bloquée par le paiement (mode local). */
+  allocation?: DispensationAllocation;
   /** Absent en mode API : la facture est tenue par le serveur (état du paiement seul). */
   invoice?: InvoiceView;
   paymentCleared: boolean;
@@ -72,7 +81,20 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
     const invoice = await finance.inUnit.invoiceState(u, d.invoiceId);
     const gate = gateFor(invoice, !(await paymentPolicy(u, d.patientId)).medication);
     const state: DispensationView['paymentState'] = gate.cancelledInvoice ? 'invoiceCancelled' : gate.patientBalance <= 0 ? 'paid' : gate.waived ? 'waived' : gate.creditAuthorized ? 'credit' : d.paymentException ? 'exception' : 'unpaid';
-    return { dispensation: d, invoice, paymentCleared: R.paymentCleared(d, gate), paymentState: state };
+    const cleared = R.paymentCleared(d, gate);
+    const view: DispensationView = { dispensation: d, invoice, paymentCleared: cleared, paymentState: state };
+    if (invoice && d.status === 'prepared' && !cleared && invoice.status !== 'cancelled') view.allocation = await allocationOf(u, d, invoice);
+    return view;
+  }
+
+  const shareOf = (invoice: InvoiceView, d: Dispensation, i: number): number =>
+    invoice.invoice.lines.find((l) => l.source?.ref === (d.lines[i]?.lineRef ?? `${d.id}:${i}`))?.patientShare ?? 0;
+
+  async function allocationOf(u: Parameters<Parameters<FinanceDeps['run']>[0]>[0], d: Dispensation, invoice: InvoiceView): Promise<DispensationAllocation> {
+    const siblings = (await u.list(dispensationsRef)).filter((x) => x.invoiceId === d.invoiceId && x.id !== d.id && x.released && x.status !== 'cancelled');
+    const used = siblings.reduce((s, x) => s + x.lines.reduce((n, _l, i) => n + shareOf(invoice, x, i), 0), 0);
+    const paid = invoice.balances.patientPaid;
+    return { paid, available: Math.max(0, paid - used), lines: d.lines.map((l, index) => ({ index, label: l.itemLabel, share: shareOf(invoice, d, index) })) };
   }
 
   return {
@@ -118,7 +140,8 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
       const [catalog, lots] = await Promise.all([u.list(catalogRef), u.list(lotsRef)]);
       const day = deps.day(u.now);
       const left = R.remaining(rx.items, all.filter((d) => d.prescriptionId === rx.id));
-      const lines = input.lines.map((l) => {
+      const id = deps.newId('dis');
+      const lines = input.lines.map((l, index) => {
         const item = catalog.find((c) => c.id === l.itemId && c.category === 'pharmacy');
         if (!item) return refuse('itemNotInCatalog');
         if (!item!.active) return refuse('itemInactive');
@@ -127,9 +150,8 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
         if (free < round2(l.quantity * factor)) throw new BusinessRuleError('pharmacy.insufficientStock', { available: Math.floor(free / factor) }, 'conflict');
         const rxLabel = rx.items[l.rxLineIndex]!.label;
         const deviation = wrap(() => R.checkDeviation(R.deviationKinds({ rxLabel, itemLabel: item!.label, quantity: l.quantity, remaining: left[l.rxLineIndex]! }), l.reason));
-        return { rxLineIndex: l.rxLineIndex, rxLabel, itemId: l.itemId, itemLabel: item!.label, quantity: l.quantity, lots: [], ...(deviation ? { deviation } : {}) };
+        return { rxLineIndex: l.rxLineIndex, rxLabel, itemId: l.itemId, itemLabel: item!.label, quantity: l.quantity, lineRef: `${id}:${index}`, lots: [], ...(deviation ? { deviation } : {}) };
       });
-      const id = deps.newId('dis');
       const invoice = await finance.inUnit.createInvoice(u, {
         patientId: rx.patientId,
         lines: lines.map((l) => ({ itemId: l.itemId, quantity: l.quantity })),
@@ -153,6 +175,31 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
         }), { action: 'notification:rxDeviation' });
       }
       return toView(u, d);
+    }),
+
+    /**
+     * Paiement partiel : on choisit les médicaments que le patient règle ; ils sont séparés dans une nouvelle dispensation débloquée.
+     * Les autres restent bloqués dans la dispensation d'origine jusqu'à leur paiement. Jamais plus que ce qui est encaissé.
+     */
+    release: (input: { id: string; lines: number[] }): Promise<DispensationView> => deps.run(async (u) => {
+      deps.require(P.pharmacy.dispense);
+      const d = await u.get(dispensationsRef, input.id);
+      if (!d) return refuse('notFound');
+      const view = await toView(u, d);
+      if (!view.invoice) return refuse('noInvoice');
+      if (view.paymentCleared) return refuse('alreadyCleared');
+      const allocation = view.allocation ?? await allocationOf(u, d, view.invoice);
+      const cost = input.lines.reduce((s, i) => s + (allocation.lines.find((l) => l.index === i)?.share ?? 0), 0);
+      if (cost > allocation.available) throw new BusinessRuleError('pharmacy.releaseExceedsPaid', { cost: (cost / 100).toFixed(2), available: (allocation.available / 100).toFixed(2) }, 'validation');
+      const all = await u.list(dispensationsRef);
+      const { released, remaining } = wrap(() => R.splitForPayment(d, input.lines, { newId: deps.newId('dis'), newNumber: R.nextNumber(all, Number(deps.day(u.now).slice(0, 4))) }));
+      if (remaining) {
+        await u.update(dispensationsRef, d.id, () => remaining, { action: 'dispensation:split-remaining' });
+        await u.insert(dispensationsRef, released, { action: 'dispensation:split-released' });
+      } else {
+        await u.update(dispensationsRef, d.id, () => released, { action: 'dispensation:release' });
+      }
+      return toView(u, released);
     }),
 
     grantPaymentException: (input: { id: string; reason: string }): Promise<DispensationView> => deps.run(async (u) => {
@@ -213,7 +260,8 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
       const view = await toView(u, d);
       const paid = (view.invoice?.balances.patientPaid ?? 0) > 0;
       const next = wrap(() => R.cancel(d, { by: u.ctx.actor.name, now: u.now.toISOString(), reason: input.reason, refundPending: paid }));
-      if (view.invoice && view.invoice.status !== 'cancelled' && !paid) await finance.inUnit.cancelInvoice(u, { invoiceId: d.invoiceId, reason: `${d.number} : ${input.reason}` });
+      const sharing = (await u.list(dispensationsRef)).some((x) => x.invoiceId === d.invoiceId && x.id !== d.id && x.status !== 'cancelled');
+      if (view.invoice && view.invoice.status !== 'cancelled' && !paid && !sharing) await finance.inUnit.cancelInvoice(u, { invoiceId: d.invoiceId, reason: `${d.number} : ${input.reason}` });
       await u.update(dispensationsRef, d.id, () => next, { action: 'dispensation:cancel', reason: input.reason });
       return toView(u, next);
     }),

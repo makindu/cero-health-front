@@ -94,7 +94,8 @@
     "unit": "Unité",
     "reference": "Valeurs de référence",
     "flag": "Interprétation",
-    "comment": "Commentaire"
+    "comment": "Commentaire",
+    "releasedNote": "Examens réglés par le patient : prélèvement autorisé pour cette demande. Les examens non réglés sont dans une autre demande, bloquée."
   },
   "actions": {
     "collect": "Marquer comme prélevé",
@@ -131,7 +132,8 @@
     "reopen": "Saisie rouverte",
     "validate": "Résultats validés",
     "amend": "Rectification enregistrée",
-    "cancel": "Demande annulée"
+    "cancel": "Demande annulée",
+    "release": "Examens débloqués ; les autres restent bloqués"
   },
   "payment": {
     "paid": "Payé",
@@ -148,6 +150,54 @@
   },
   "tabs": {
     "orders": "Demandes",
-    "catalog": "Catalogue et prix"
+    "catalog": "Catalogue et prix",
+    "specs": "Fiches techniques"
+  },
+  "specs": {
+    "title": "Fiches techniques des examens",
+    "hint": "Complétez l’unité et les valeurs de référence de chaque examen : elles sont proposées à la saisie des résultats et servent à signaler automatiquement les valeurs anormales. Un examen composé (ex. hémogramme complet) regroupe plusieurs examens ; il est facturé une seule fois à son propre prix.",
+    "search": "Rechercher un examen",
+    "exam": "Examen",
+    "kind": "Type",
+    "simple": "Simple",
+    "composite_one": "Composé de {{count}} examen",
+    "composite_other": "Composé de {{count}} examens",
+    "composition": "Composants",
+    "state": "Fiche",
+    "complete": "Complète",
+    "toComplete": "À compléter",
+    "fill": "Compléter",
+    "empty": "Aucun examen dans le catalogue.",
+    "dialogTitle": "Fiche : {{exam}}",
+    "dialogBody": "Les demandes déjà créées gardent les valeurs en vigueur au moment de la demande.",
+    "save": "Enregistrer",
+    "saved": "Fiche enregistrée",
+    "makeComposite": "Examen composé de plusieurs autres examens",
+    "usedAsPart": "Cet examen est déjà un composant d’un examen composé : il ne peut pas être lui-même composé.",
+    "components": "Examens composants",
+    "componentsHint": "Chaque composant aura sa propre valeur, unité et référence à la saisie.",
+    "low": "Valeur minimale",
+    "high": "Valeur maximale",
+    "boundHint": "Nombre, virgule ou point",
+    "boundsBad": "Valeurs invalides (le minimum doit être inférieur au maximum).",
+    "refText": "Référence en texte",
+    "refTextHint": "Utilisée quand il n’y a pas de bornes numériques (ex. « Négatif »).",
+    "composite": "Composé de {{count}} examens"
+  },
+  "entry": {
+    "notNumber": "Saisissez un nombre.",
+    "referenceHint": "Ex. 4,0 - 10,0",
+    "normal": "Dans les valeurs de référence",
+    "high": "Au-dessus des valeurs de référence ↑",
+    "low": "En dessous des valeurs de référence ↓",
+    "noReference": "Pas de valeurs de référence numériques : aucun contrôle automatique.",
+    "remember": "Mémoriser l’unité et les valeurs de référence saisies dans la fiche de l’examen"
+  },
+  "release": {
+    "title": "Paiement partiel : examens réglés",
+    "hint": "Encaissé : {{paid}} · disponible pour de nouveaux examens : {{available}}. Cochez les examens que le patient règle ; les autres restent bloqués jusqu’à leur paiement.",
+    "selected": "Sélection : {{cost}}",
+    "over": "Sélection {{cost}} supérieure au montant disponible ({{available}}).",
+    "action": "Débloquer les examens cochés"
   }
 }

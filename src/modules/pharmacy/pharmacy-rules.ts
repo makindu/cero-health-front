@@ -33,6 +33,8 @@ export interface DispensationLine {
   itemId: string;
   itemLabel: string;
   quantity: number;
+  /** Référence de la ligne de facture (« dispensation:rang ») : rattache le paiement à ce médicament. */
+  lineRef?: string;
   /** Lots réellement utilisés (renseigné à la dispensation). */
   lots: { lotId: string; lotNumber: string; quantity: number }[];
   /** Écart par rapport à la prescription (quantité réduite et/ou produit différent) : motif obligatoire, tracé avec le pharmacien. */
@@ -76,6 +78,9 @@ export interface Dispensation {
   preparedBy: string;
   preparedAt: string;
   paymentException?: { at: string; by: string; reason: string };
+  /** Médicaments réglés par le patient (paiement partiel) : remise autorisée pour cette dispensation. */
+  released?: boolean;
+  splitFrom?: string;
   dispensed?: { at: string; by: string };
   cancellation?: { at: string; by: string; reason: string; refundPending: boolean };
 }
@@ -152,7 +157,7 @@ export function checkPrepare(lines: readonly { rxLineIndex: number; quantity: nu
 }
 
 export interface PaymentGate { patientBalance: number; creditAuthorized: boolean; cancelledInvoice: boolean; /** Dispensé de payer avant remise (catégorie du patient ou patient hospitalisé). */ waived?: boolean }
-export const paymentCleared = (d: Dispensation, gate: PaymentGate): boolean => !gate.cancelledInvoice && (Boolean(gate.waived) || gate.patientBalance <= 0 || gate.creditAuthorized || Boolean(d.paymentException));
+export const paymentCleared = (d: Dispensation, gate: PaymentGate): boolean => !gate.cancelledInvoice && (Boolean(gate.waived) || gate.patientBalance <= 0 || gate.creditAuthorized || Boolean(d.paymentException) || Boolean(d.released));
 
 export function nextNumber(existing: readonly { number: string }[], year: number): string {
   const prefix = `DIS-${year}-`;
@@ -178,4 +183,22 @@ export function cancel(d: Dispensation, input: { by: string; now: string; reason
   if (d.status === 'cancelled') fail('alreadyCancelled');
   if (d.status === 'dispensed') fail('cannotCancelDispensed');
   return { ...d, status: 'cancelled', cancellation: { at: input.now, by: input.by, reason: input.reason.trim(), refundPending: input.refundPending } };
+}
+
+/**
+ * Paiement partiel : les médicaments réglés (positions `indexes` dans la dispensation) passent dans une nouvelle dispensation débloquée ;
+ * les autres restent dans la dispensation d'origine, bloquée jusqu'à leur paiement. Possible seulement avant la remise.
+ */
+export function splitForPayment(d: Dispensation, indexes: readonly number[], input: { newId: string; newNumber: string }): { released: Dispensation; remaining: Dispensation | null } {
+  if (d.status !== 'prepared') fail('wrongStatus', { status: d.status });
+  if (d.released) fail('alreadyReleased');
+  const chosen = new Set(indexes);
+  if (chosen.size === 0) fail('releaseNothing');
+  for (const i of chosen) if (!Number.isInteger(i) || i < 0 || i >= d.lines.length) fail('unknownLine');
+  const lines = d.lines.map((l, i) => ({ ...l, lineRef: l.lineRef ?? `${d.id}:${i}` }));
+  if (chosen.size === lines.length) return { released: { ...d, lines, released: true }, remaining: null };
+  return {
+    released: { ...d, id: input.newId, number: input.newNumber, lines: lines.filter((_l, i) => chosen.has(i)), released: true, splitFrom: d.id },
+    remaining: { ...d, lines: lines.filter((_l, i) => !chosen.has(i)) },
+  };
 }
