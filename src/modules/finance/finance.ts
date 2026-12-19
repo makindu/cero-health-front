@@ -6,6 +6,7 @@ import { patientsSeedForFinance, type PatientLite } from './patients-ref';
 import { createFinanceService } from './finance-service';
 import { paymentPolicy } from '../patients/payment-policy';
 import type { FeeStatus } from '@/core/billing/validity';
+import { unitResolverIn } from '../structure/org-links-ref';
 
 const patientsRef = defineCollection<PatientLite>(collectionNameFor(HEALTH_ENDPOINTS.patients.collection), patientsSeedForFinance);
 
@@ -19,6 +20,7 @@ const baseFinance = createFinanceService({
   patient: (unit, id) => unit.get(patientsRef, id),
   newId: (prefix) => `${prefix}-${globalThis.crypto.randomUUID().slice(0, 12)}`,
   day: civilDay,
+  unitFor: unitResolverIn,
 });
 
 /**

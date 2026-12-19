@@ -1,0 +1,221 @@
+{
+  "title": "Magasins",
+  "subtitle": "Stock par magasin, mouvements, transferts entre magasins et inventaires — séparés de la pharmacie, qui reste un magasin à part entière.",
+  "tabs": {
+    "stock": "Stock",
+    "transfers": "Transferts",
+    "inventories": "Inventaires",
+    "stores": "Magasins"
+  },
+  "common": {
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler"
+  },
+  "field": {
+    "store": "Magasin",
+    "item": "Article",
+    "lot": "N° de lot",
+    "quantity": "Quantité",
+    "quantityIn": "Quantité ({{unit}})",
+    "expiry": "Péremption",
+    "reference": "Référence",
+    "referenceHint": "Bon de livraison, facture…",
+    "note": "Note",
+    "reason": "Motif",
+    "detail": "Précision",
+    "choose": "Choisir…"
+  },
+  "item": {
+    "search": "Chercher un article",
+    "noMatch": "Aucun article de stock ne correspond."
+  },
+  "kind": {
+    "receive": "Entrée",
+    "issue": "Sortie",
+    "adjust": "Correction",
+    "transferOut": "Transfert sortant",
+    "transferIn": "Transfert entrant",
+    "inventory": "Inventaire"
+  },
+  "stock": {
+    "search": "Chercher un article ou un lot",
+    "total": "En stock",
+    "usable": "Utilisable",
+    "lots": "Lots",
+    "expired": "Périmé",
+    "issue": "Sortie",
+    "card": "Fiche",
+    "receive": "Entrée de stock",
+    "export": "Exporter (Excel)",
+    "empty": "Aucun stock dans ce magasin.",
+    "movements": "Derniers mouvements ({{count}})",
+    "pharmacyNote": "Le stock de la pharmacie est celui du module Pharmacie. Ses entrées et ses corrections s'y font ; ici, on le voit et il participe aux transferts et aux inventaires."
+  },
+  "receive": {
+    "title": "Entrée de stock",
+    "body": "Les quantités sont comptées dans l'unité de base de l'article (le comprimé, par exemple). Un lot reçu à nouveau s'ajoute au lot existant.",
+    "submit": "Enregistrer l'entrée"
+  },
+  "issue": {
+    "title": "Sortie de stock : {{item}}",
+    "body": "Lot {{lot}} — {{qty}} {{unit}} disponibles.",
+    "submit": "Enregistrer la sortie",
+    "reason": {
+      "consumption": "Consommation interne",
+      "expired": "Périmé",
+      "damaged": "Casse ou détérioration",
+      "lost": "Perte ou vol",
+      "return": "Retour fournisseur",
+      "other": "Autre (préciser)"
+    }
+  },
+  "card": {
+    "title": "Fiche de stock : {{item}}",
+    "body": "Tous les mouvements de l'article dans ce magasin, avec le solde après chacun (unité : {{unit}}).",
+    "empty": "Aucun mouvement pour cet article.",
+    "date": "Date",
+    "kind": "Mouvement",
+    "in": "Entrée",
+    "out": "Sortie",
+    "balance": "Solde",
+    "by": "Par",
+    "ref": "Référence / motif",
+    "entries": "Total des entrées",
+    "exits": "Total des sorties",
+    "initial": "Stock initial",
+    "after": "Stock après",
+    "qty": "Quantité"
+  },
+  "transfer": {
+    "number": "N°",
+    "route": "De → vers",
+    "lines": "Articles",
+    "statusLabel": "État",
+    "allStatuses": "Tous les états",
+    "date": "Date",
+    "empty": "Aucun transfert.",
+    "new": "Nouveau transfert",
+    "newTitle": "Demande de transfert",
+    "newBody": "La demande est validée par le magasin d'origine, qui prélève les lots les plus proches de la péremption (les lots périmés ne partent jamais). Le magasin de destination confirme ensuite la réception.",
+    "from": "Magasin d'origine",
+    "to": "Magasin de destination",
+    "addLine": "Ajouter un article",
+    "removeLine": "Retirer la ligne",
+    "send": "Envoyer la demande",
+    "requested": "Demandé",
+    "sent": "Envoyé",
+    "gotten": "Reçu",
+    "gap": "Écart",
+    "gapReason": "Motif du manque",
+    "approve": "Valider et envoyer",
+    "reject": "Refuser",
+    "rejectTitle": "Refuser la demande",
+    "cancel": "Annuler le transfert",
+    "cancelTitle": "Annuler le transfert",
+    "cancelBack": "Le stock déjà prélevé retourne au magasin d'origine.",
+    "receive": "Confirmer la réception",
+    "receiveTitle": "Réception du transfert",
+    "receiveBody": "Indiquez ce qui est réellement arrivé. Toute quantité manquante doit être expliquée ; elle reste tracée sur le transfert.",
+    "status": {
+      "pending": "À valider",
+      "inTransit": "En route",
+      "received": "Reçu",
+      "rejected": "Refusé",
+      "cancelled": "Annulé"
+    },
+    "hint": {
+      "pending": "En attente de validation par le magasin d'origine.",
+      "inTransit": "Le stock a quitté le magasin d'origine ; la destination doit confirmer la réception.",
+      "received": "Transfert terminé.",
+      "rejected": "Demande refusée : aucun stock n'a bougé.",
+      "cancelled": "Transfert annulé."
+    },
+    "ev": {
+      "created": "Demande",
+      "validated": "Validation",
+      "received": "Réception",
+      "rejected": "Refus",
+      "cancelled": "Annulation"
+    }
+  },
+  "inventory": {
+    "new": "Nouvel inventaire",
+    "newBody": "Le système fige le stock du magasin au moment de l'ouverture ; on compte ensuite physiquement chaque lot.",
+    "open": "Ouvrir l'inventaire",
+    "empty": "Aucun inventaire.",
+    "linesCount": "Lignes",
+    "gaps": "Écarts",
+    "expected": "Théorique",
+    "counted": "Compté",
+    "gap": "Écart",
+    "found": "Lots trouvés au comptage",
+    "foundHint": "Un lot présent dans le magasin mais absent du système : indiquez-le ici, il sera créé à la validation.",
+    "addFound": "Ajouter un lot trouvé",
+    "noLines": "Ce magasin n'avait aucun stock à l'ouverture.",
+    "save": "Enregistrer le comptage",
+    "submit": "Soumettre pour validation",
+    "submitHint": "Pour soumettre : toutes les lignes comptées, et chaque écart expliqué.",
+    "approve": "Valider l'inventaire",
+    "return": "Renvoyer au comptage",
+    "returnTitle": "Renvoyer au comptage",
+    "cancel": "Annuler l'inventaire",
+    "cancelTitle": "Annuler l'inventaire",
+    "cancelledBy": "Annulé par {{who}} : {{reason}}",
+    "status": {
+      "counting": "Comptage en cours",
+      "submitted": "À valider",
+      "validated": "Validé",
+      "cancelled": "Annulé"
+    },
+    "hint": {
+      "counting": "Comptez chaque lot ; le stock ne change qu'à la validation.",
+      "submitted": "Un valideur vérifie les écarts ; leur validation corrige le stock.",
+      "validated": "Inventaire validé : les écarts sont enregistrés dans la fiche de stock.",
+      "cancelled": "Inventaire annulé : le stock n'a pas changé."
+    }
+  },
+  "admin": {
+    "intro": "Les magasins de l'établissement. La pharmacie existe toujours ; ajoutez ici les autres magasins (central, matériel, laboratoire…).",
+    "new": "Nouveau magasin",
+    "editTitle": "Modifier le magasin",
+    "name": "Nom",
+    "code": "Code",
+    "kind": "Type",
+    "chief": "Responsable",
+    "description": "Description",
+    "references": "Références en stock",
+    "active": "Actif",
+    "inactive": "Désactivé",
+    "system": "Magasin du système",
+    "activate": "Réactiver",
+    "deactivate": "Désactiver",
+    "empty": "Aucun magasin.",
+    "kinds": {
+      "pharmacy": "Pharmacie",
+      "store": "Magasin"
+    }
+  },
+  "export": {
+    "stock": "Stock"
+  },
+  "done": {
+    "receive": "Entrée enregistrée",
+    "issue": "Sortie enregistrée",
+    "transferRequest": "Demande de transfert envoyée",
+    "transferApprove": "Transfert validé et envoyé",
+    "transferReject": "Demande refusée",
+    "transferCancel": "Transfert annulé",
+    "transferReceive": "Réception confirmée",
+    "inventoryOpen": "Inventaire ouvert",
+    "inventorySave": "Comptage enregistré",
+    "inventorySubmit": "Inventaire soumis pour validation",
+    "inventoryApprove": "Inventaire validé, stock corrigé",
+    "inventoryReturn": "Inventaire renvoyé au comptage",
+    "inventoryCancel": "Inventaire annulé",
+    "storeSave": "Magasin enregistré",
+    "storeActive": "État du magasin mis à jour"
+  }
+}

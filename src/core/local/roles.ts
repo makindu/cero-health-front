@@ -20,7 +20,7 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<LocalRole, readonly string[]> = {
   receptionist: [
     P.dashboard.view, P.patients.view, P.patients.create, P.patients.update,
     P.appointments.view, P.appointments.create, P.appointments.update, P.appointments.cancel, P.appointments.checkIn,
-    P.nursing.view, P.billing.view, P.insurance.view, P.insurance.manage,
+    P.nursing.view, P.billing.view, P.insurance.view, P.insurance.manage, P.socialCases.view, P.socialCases.request,
   ],
   cashier: [P.dashboard.view, P.patients.view, P.billing.view, P.billing.create, P.billing.pay, P.billing.settle, P.insurance.view, P.insurance.validate, P.cash.view, P.cash.record, P.cash.close, P.reports.view],
   doctor: [
@@ -29,11 +29,12 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<LocalRole, readonly string[]> = {
     P.prescriptions.view, P.prescriptions.create, P.laboratory.view, P.laboratory.order,
     P.hospitalization.view, P.hospitalization.create, P.hospitalization.decide, P.nursing.view, P.nursing.validateCare,
     P.hospitalization.visitView, P.hospitalization.visitRecord, P.hospitalization.visitClinical, P.hospitalization.consumptionReverse, P.medicalRecords.export,
+    P.socialCases.view, P.socialCases.request,
   ],
   nurse: [P.dashboard.view, P.patients.view, P.nursing.view, P.nursing.record, P.medicalRecords.view, P.consultations.view, P.prescriptions.view, P.prescriptions.create, P.laboratory.view, P.laboratory.order, P.hospitalization.view, P.pharmacy.view,
     P.hospitalization.visitView, P.hospitalization.visitRecord, P.hospitalization.visitClinical, P.hospitalization.consumptionReverse],
   labTech: [P.dashboard.view, P.patients.view, P.laboratory.view, P.laboratory.collect, P.laboratory.resultsEnter, P.laboratory.resultsValidate, P.laboratory.catalog],
-  pharmacist: [P.dashboard.view, P.pharmacy.view, P.pharmacy.dispense, P.pharmacy.catalog, P.prescriptions.view, P.prescriptions.validate, P.prescriptions.dispense, P.inventory.view, P.inventory.receive, P.inventory.adjust],
+  pharmacist: [P.dashboard.view, P.pharmacy.view, P.pharmacy.dispense, P.pharmacy.catalog, P.prescriptions.view, P.prescriptions.validate, P.prescriptions.dispense, P.inventory.view, P.inventory.receive, P.inventory.adjust, P.stores.view, P.stores.move],
   wardManager: [P.dashboard.view, P.patients.view, P.hospitalization.view, P.hospitalization.create, P.hospitalization.assignBed, P.hospitalization.discharge, P.medicalRecords.view, P.medicalRecords.manage, P.medicalRecords.export, P.billing.view, P.billing.credit, P.nursing.view, P.consultations.view,
     P.hospitalization.visitView, P.hospitalization.visitRecord, P.hospitalization.visitClinical, P.hospitalization.consumptionReverse, P.billing.discount],
   admin: ['health.*'],

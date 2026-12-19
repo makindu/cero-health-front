@@ -1,0 +1,156 @@
+{
+  "title": "Cas sociaux",
+  "subtitle": "Demandes de prise en charge sociale : enquête, décision, suivi. Un accord attribue au patient une catégorie et une couverture « fonds social » pour une période.",
+  "new": "Nouvelle demande",
+  "search": "Rechercher un cas (numéro, patient, motif)",
+  "allStatuses": "Tous les états",
+  "open": "Ouvrir",
+  "empty": "Aucun cas social.",
+  "emptyHint": "Créez une demande depuis ce bouton : elle suivra l’enquête sociale puis la décision.",
+  "toClose": "{{count}} accord(s) dont la période est terminée : clôturez-les pour rétablir la catégorie du patient.",
+  "showThem": "Les afficher",
+  "columns": {
+    "number": "Numéro",
+    "patient": "Patient",
+    "status": "État",
+    "requested": "Demandé le",
+    "period": "Période accordée"
+  },
+  "status": {
+    "requested": "Demandé",
+    "investigating": "Enquête en cours",
+    "approved": "Accordé",
+    "rejected": "Refusé",
+    "closed": "Clôturé",
+    "expired": "Période terminée"
+  },
+  "request": {
+    "title": "Nouvelle demande de cas social",
+    "hint": "Décrivez la situation du patient. L'assistant social conduira ensuite l'enquête.",
+    "patient": "Patient",
+    "patientPlaceholder": "Chercher par nom ou numéro de dossier",
+    "noPatient": "Aucun patient trouvé.",
+    "reason": "Situation et motif de la demande",
+    "reasonHint": "Au moins {{min}} caractères.",
+    "submit": "Envoyer la demande"
+  },
+  "inv": {
+    "household": "Composition du ménage",
+    "dependents": "Personnes à charge",
+    "income": "Ressources",
+    "housing": "Logement",
+    "observations": "Observations de l’enquête",
+    "recommendation": "Recommandation",
+    "rec": {
+      "grant": "Accorder la prise en charge",
+      "refuse": "Refuser"
+    }
+  },
+  "detail": {
+    "requestedOn": "Demandé le {{date}} par {{by}}",
+    "investigator": "Enquêteur : {{name}}",
+    "request": "Demande",
+    "investigation": "Enquête sociale",
+    "notStarted": "L'enquête n'a pas encore commencé.",
+    "inProgress": "L'enquête est en cours.",
+    "start": "Commencer l'enquête",
+    "saveInvestigation": "Enregistrer l'enquête",
+    "saveFirst": "Enregistrez d'abord l'enquête.",
+    "decide": "Décider",
+    "endCoverage": "Mettre fin à la prise en charge",
+    "withdraw": "Retirer la demande",
+    "close": "Fermer",
+    "decision": "Décision",
+    "decidedBy": "Décidé par",
+    "note": "Note",
+    "closedBy": "Clôturé par {{by}} le {{date}} : {{reason}}",
+    "expiredHint": "La période est terminée : clôturez ce cas pour arrêter la couverture et rétablir la catégorie d'origine du patient.",
+    "log": "Journal"
+  },
+  "event": {
+    "requested": "Demande",
+    "investigationStarted": "Enquête commencée",
+    "investigationSaved": "Enquête enregistrée",
+    "approved": "Accordé",
+    "rejected": "Refusé",
+    "closed": "Clôturé"
+  },
+  "decision": {
+    "title": "Décision — {{number}}",
+    "hint": "Patient : {{patient}}. Un accord enregistre la couverture et change la catégorie du patient.",
+    "outcome": "Décision",
+    "outcomeApprove": "Accorder la prise en charge",
+    "outcomeReject": "Refuser",
+    "approve": "Accorder",
+    "reject": "Refuser",
+    "category": "Catégorie du patient",
+    "categoryHint": "Définit les paiements avant consommation pendant la période.",
+    "contract": "Contrat du fonds social",
+    "contractHint": "Le contrat fixe le taux et les plafonds de prise en charge (menu Assurances et tarifs).",
+    "noContract": "Aucun contrat actif : créez d'abord, dans Assurances et tarifs, un organisme « fonds social » et son contrat.",
+    "choose": "Choisir…",
+    "validFrom": "Début",
+    "validTo": "Fin",
+    "period": "Période accordée",
+    "noteApprove": "Note (facultatif)",
+    "noteReject": "Motif du refus"
+  },
+  "close": {
+    "title": "Clôturer {{number}}",
+    "hintApproved": "La couverture est arrêtée à la date du jour et la catégorie d'origine du patient est rétablie.",
+    "hintOpen": "La demande est retirée sans aucune prise en charge.",
+    "reason": "Motif de la clôture",
+    "submit": "Clôturer"
+  },
+  "done": {
+    "requested": "Demande envoyée",
+    "started": "Enquête commencée",
+    "investigationSaved": "Enquête enregistrée",
+    "approved": "Prise en charge accordée",
+    "rejected": "Demande refusée",
+    "closed": "Cas clôturé"
+  },
+  "report": {
+    "title": "Suivi",
+    "period": "Période",
+    "all": "Depuis toujours",
+    "presets": {
+      "thisMonth": "Ce mois",
+      "lastMonth": "Mois dernier",
+      "thisYear": "Cette année"
+    },
+    "pending": "En attente de traitement",
+    "running": "Prises en charge en cours",
+    "rejected": "Refusés",
+    "closed": "Clôturés",
+    "covered": "Pris en charge par le fonds social (période choisie)",
+    "noneCovered": "Aucun montant sur cette période.",
+    "coveredDetail": "({{patients}} patient(s), {{lines}} ligne(s) de facture)"
+  },
+  "export": {
+    "button": "Exporter",
+    "file": "cas-sociaux",
+    "sheet": "Cas sociaux",
+    "header": {
+      "number": "Numéro",
+      "patient": "Patient",
+      "status": "État",
+      "requested": "Demandé le",
+      "requestedBy": "Demandé par",
+      "investigator": "Enquêteur",
+      "recommendation": "Recommandation",
+      "decidedAt": "Décidé le",
+      "decidedBy": "Décidé par",
+      "from": "Début",
+      "to": "Fin",
+      "category": "Catégorie accordée",
+      "note": "Note",
+      "closure": "Clôture"
+    }
+  },
+  "patientBox": {
+    "ask": "Demander un cas social",
+    "running": "Prise en charge sociale jusqu’au {{date}}",
+    "open": "Cas social en cours ({{number}})"
+  }
+}

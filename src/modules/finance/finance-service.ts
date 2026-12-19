@@ -31,6 +31,8 @@ export interface FinanceDeps {
   newId: (prefix: string) => string;
   /** Jour civil de l'établissement (AAAA-MM-JJ) pour un instant donné. */
   day: (now: Date) => string;
+  /** Rattachement des prestations aux unités de la structure (facultatif) : l'unité est enregistrée sur chaque ligne facturée. */
+  unitFor?: (u: Unit) => Promise<(target: { itemCode: string; category: string }) => string | undefined>;
 }
 
 export interface PriceRequest {
@@ -204,7 +206,12 @@ export function createFinanceService(deps: FinanceDeps) {
       if (isFeeItem(item) && priced.feeStatus.state === 'valid') refuse('feeStillValid', { until: priced.feeStatus.validUntil ?? '' }, 'conflict');
     });
     const existing = await u.list(invoicesRef);
-    const lines = priced.results.map((r, i) => toInvoiceLine(r, priced.items[i]!, deps.newId('line'), req.sources?.[i]));
+    const unitOf = deps.unitFor ? await deps.unitFor(u) : undefined;
+    const lines = priced.results.map((r, i) => {
+      const line = toInvoiceLine(r, priced.items[i]!, deps.newId('line'), req.sources?.[i]);
+      const unitId = unitOf?.({ itemCode: line.itemCode, category: line.category });
+      return unitId ? { ...line, unitId } : line;
+    });
     const invoice = wrap(() => buildInvoice({
       id: deps.newId('inv'), number: nextInvoiceNumber(existing, Number(priced.date.slice(0, 4))), patientId: req.patientId, patientName: priced.patient.fullName,
       currency: priced.currency, lines, now: u.now.toISOString(), actor: u.ctx.actor.name, episodeId: req.episodeId, usage: priced.usage, existing,

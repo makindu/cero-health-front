@@ -1,0 +1,156 @@
+{
+  "title": "Kesi za kijamii",
+  "subtitle": "Maombi ya msaada wa kijamii: uchunguzi, uamuzi, ufuatiliaji. Idhini humpa mgonjwa kundi na bima ya \"mfuko wa kijamii\" kwa kipindi fulani.",
+  "new": "Ombi jipya",
+  "search": "Tafuta kesi (nambari, mgonjwa, sababu)",
+  "allStatuses": "Hali zote",
+  "open": "Fungua",
+  "empty": "Hakuna kesi za kijamii.",
+  "emptyHint": "Tengeneza ombi kwa kitufe hiki: litapitia uchunguzi wa kijamii, kisha uamuzi.",
+  "toClose": "Idhini {{count}} zimemaliza muda: zifunge ili kurejesha kundi la mgonjwa.",
+  "showThem": "Zionyeshe",
+  "columns": {
+    "number": "Nambari",
+    "patient": "Mgonjwa",
+    "status": "Hali",
+    "requested": "Imeombwa tarehe",
+    "period": "Kipindi kilichotolewa"
+  },
+  "status": {
+    "requested": "Imeombwa",
+    "investigating": "Uchunguzi unaendelea",
+    "approved": "Imekubaliwa",
+    "rejected": "Imekataliwa",
+    "closed": "Imefungwa",
+    "expired": "Kipindi kimeisha"
+  },
+  "request": {
+    "title": "Ombi jipya la kesi ya kijamii",
+    "hint": "Eleza hali ya mgonjwa. Mfanyakazi wa jamii ataendesha uchunguzi.",
+    "patient": "Mgonjwa",
+    "patientPlaceholder": "Tafuta kwa jina au nambari ya faili",
+    "noPatient": "Hakuna mgonjwa aliyepatikana.",
+    "reason": "Hali na sababu ya ombi",
+    "reasonHint": "Angalau herufi {{min}}.",
+    "submit": "Tuma ombi"
+  },
+  "inv": {
+    "household": "Muundo wa kaya",
+    "dependents": "Wanaomtegemea",
+    "income": "Kipato",
+    "housing": "Makazi",
+    "observations": "Maelezo ya uchunguzi",
+    "recommendation": "Pendekezo",
+    "rec": {
+      "grant": "Kutoa msaada",
+      "refuse": "Kukataa"
+    }
+  },
+  "detail": {
+    "requestedOn": "Imeombwa {{date}} na {{by}}",
+    "investigator": "Mchunguzi: {{name}}",
+    "request": "Ombi",
+    "investigation": "Uchunguzi wa kijamii",
+    "notStarted": "Uchunguzi haujaanza.",
+    "inProgress": "Uchunguzi unaendelea.",
+    "start": "Anza uchunguzi",
+    "saveInvestigation": "Hifadhi uchunguzi",
+    "saveFirst": "Hifadhi uchunguzi kwanza.",
+    "decide": "Amua",
+    "endCoverage": "Maliza msaada",
+    "withdraw": "Ondoa ombi",
+    "close": "Funga",
+    "decision": "Uamuzi",
+    "decidedBy": "Ameamua",
+    "note": "Maelezo",
+    "closedBy": "Imefungwa na {{by}} tarehe {{date}}: {{reason}}",
+    "expiredHint": "Kipindi kimeisha: funga kesi hii ili kusimamisha bima na kurejesha kundi la awali la mgonjwa.",
+    "log": "Kumbukumbu"
+  },
+  "event": {
+    "requested": "Ombi",
+    "investigationStarted": "Uchunguzi umeanza",
+    "investigationSaved": "Uchunguzi umehifadhiwa",
+    "approved": "Imekubaliwa",
+    "rejected": "Imekataliwa",
+    "closed": "Imefungwa"
+  },
+  "decision": {
+    "title": "Uamuzi — {{number}}",
+    "hint": "Mgonjwa: {{patient}}. Idhini inarekodi bima na kubadilisha kundi la mgonjwa.",
+    "outcome": "Uamuzi",
+    "outcomeApprove": "Kutoa msaada",
+    "outcomeReject": "Kukataa",
+    "approve": "Kubali",
+    "reject": "Kataa",
+    "category": "Kundi la mgonjwa",
+    "categoryHint": "Huamua malipo yanayohitajika kabla ya huduma wakati wa kipindi.",
+    "contract": "Mkataba wa mfuko wa kijamii",
+    "contractHint": "Mkataba huweka kiwango na kikomo cha bima (menyu ya Bima na bei).",
+    "noContract": "Hakuna mkataba hai: kwanza tengeneza shirika la \"mfuko wa kijamii\" na mkataba wake kwenye Bima na bei.",
+    "choose": "Chagua…",
+    "validFrom": "Mwanzo",
+    "validTo": "Mwisho",
+    "period": "Kipindi kilichotolewa",
+    "noteApprove": "Maelezo (si lazima)",
+    "noteReject": "Sababu ya kukataa"
+  },
+  "close": {
+    "title": "Funga {{number}}",
+    "hintApproved": "Bima inasimamishwa leo na kundi la awali la mgonjwa linarejeshwa.",
+    "hintOpen": "Ombi linaondolewa bila msaada wowote.",
+    "reason": "Sababu ya kufunga",
+    "submit": "Funga"
+  },
+  "done": {
+    "requested": "Ombi limetumwa",
+    "started": "Uchunguzi umeanza",
+    "investigationSaved": "Uchunguzi umehifadhiwa",
+    "approved": "Msaada umetolewa",
+    "rejected": "Ombi limekataliwa",
+    "closed": "Kesi imefungwa"
+  },
+  "report": {
+    "title": "Muhtasari",
+    "period": "Kipindi",
+    "all": "Tangu mwanzo",
+    "presets": {
+      "thisMonth": "Mwezi huu",
+      "lastMonth": "Mwezi uliopita",
+      "thisYear": "Mwaka huu"
+    },
+    "pending": "Zinasubiri kushughulikiwa",
+    "running": "Misaada inayoendelea",
+    "rejected": "Zilizokataliwa",
+    "closed": "Zilizofungwa",
+    "covered": "Imegharamiwa na mfuko wa kijamii (kipindi kilichochaguliwa)",
+    "noneCovered": "Hakuna kiasi katika kipindi hiki.",
+    "coveredDetail": "(wagonjwa {{patients}}, mistari {{lines}} ya ankara)"
+  },
+  "export": {
+    "button": "Hamisha",
+    "file": "kesi-za-kijamii",
+    "sheet": "Kesi za kijamii",
+    "header": {
+      "number": "Nambari",
+      "patient": "Mgonjwa",
+      "status": "Hali",
+      "requested": "Imeombwa tarehe",
+      "requestedBy": "Imeombwa na",
+      "investigator": "Mchunguzi",
+      "recommendation": "Pendekezo",
+      "decidedAt": "Imeamuliwa tarehe",
+      "decidedBy": "Ameamua",
+      "from": "Mwanzo",
+      "to": "Mwisho",
+      "category": "Kundi lililotolewa",
+      "note": "Maelezo",
+      "closure": "Kufunga"
+    }
+  },
+  "patientBox": {
+    "ask": "Omba kesi ya kijamii",
+    "running": "Msaada wa kijamii hadi {{date}}",
+    "open": "Kesi ya kijamii inaendelea ({{number}})"
+  }
+}

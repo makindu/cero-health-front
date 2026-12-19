@@ -1,0 +1,221 @@
+{
+  "title": "Maghala",
+  "subtitle": "Akiba kwa kila ghala, mienendo, uhamisho kati ya maghala na ukaguzi wa akiba — vimetenganishwa na famasia, ambayo inabaki ghala lake lenyewe.",
+  "tabs": {
+    "stock": "Akiba",
+    "transfers": "Uhamisho",
+    "inventories": "Ukaguzi wa akiba",
+    "stores": "Maghala"
+  },
+  "common": {
+    "close": "Funga",
+    "open": "Fungua",
+    "edit": "Hariri",
+    "save": "Hifadhi",
+    "cancel": "Ghairi"
+  },
+  "field": {
+    "store": "Ghala",
+    "item": "Bidhaa",
+    "lot": "Nambari ya kundi",
+    "quantity": "Kiasi",
+    "quantityIn": "Kiasi ({{unit}})",
+    "expiry": "Kuisha muda",
+    "reference": "Marejeo",
+    "referenceHint": "Hati ya uwasilishaji, ankara…",
+    "note": "Maelezo",
+    "reason": "Sababu",
+    "detail": "Maelezo zaidi",
+    "choose": "Chagua…"
+  },
+  "item": {
+    "search": "Tafuta bidhaa",
+    "noMatch": "Hakuna bidhaa ya akiba inayolingana."
+  },
+  "kind": {
+    "receive": "Kupokea",
+    "issue": "Kutoa",
+    "adjust": "Marekebisho",
+    "transferOut": "Uhamisho kutoka",
+    "transferIn": "Uhamisho kuingia",
+    "inventory": "Ukaguzi wa akiba"
+  },
+  "stock": {
+    "search": "Tafuta bidhaa au kundi",
+    "total": "Katika akiba",
+    "usable": "Inayotumika",
+    "lots": "Makundi",
+    "expired": "Imeisha muda",
+    "issue": "Toa",
+    "card": "Kadi",
+    "receive": "Kupokea akiba",
+    "export": "Hamisha (Excel)",
+    "empty": "Hakuna akiba katika ghala hili.",
+    "movements": "Mienendo ya hivi karibuni ({{count}})",
+    "pharmacyNote": "Akiba ya famasia ni ile ya moduli ya Famasia. Kupokea na marekebisho hufanywa huko; hapa unaiona na inashiriki katika uhamisho na ukaguzi wa akiba."
+  },
+  "receive": {
+    "title": "Kupokea akiba",
+    "body": "Kiasi kinahesabiwa katika kipimo cha msingi cha bidhaa (kidonge, kwa mfano). Kundi lililopokelewa tena huongezwa kwenye kundi lililopo.",
+    "submit": "Hifadhi upokeaji"
+  },
+  "issue": {
+    "title": "Kutoa akiba: {{item}}",
+    "body": "Kundi {{lot}} — {{qty}} {{unit}} zinapatikana.",
+    "submit": "Hifadhi utoaji",
+    "reason": {
+      "consumption": "Matumizi ya ndani",
+      "expired": "Imeisha muda",
+      "damaged": "Kuvunjika au kuharibika",
+      "lost": "Kupotea au wizi",
+      "return": "Kurudisha kwa msambazaji",
+      "other": "Nyingine (eleza)"
+    }
+  },
+  "card": {
+    "title": "Kadi ya akiba: {{item}}",
+    "body": "Mienendo yote ya bidhaa katika ghala hili, pamoja na salio baada ya kila mmoja (kipimo: {{unit}}).",
+    "empty": "Hakuna mwenendo wa bidhaa hii.",
+    "date": "Tarehe",
+    "kind": "Mwenendo",
+    "in": "Kuingia",
+    "out": "Kutoka",
+    "balance": "Salio",
+    "by": "Na",
+    "ref": "Marejeo / sababu",
+    "entries": "Jumla ya kuingia",
+    "exits": "Jumla ya kutoka",
+    "initial": "Akiba ya awali",
+    "after": "Akiba baada ya",
+    "qty": "Kiasi"
+  },
+  "transfer": {
+    "number": "Na.",
+    "route": "Kutoka → kwenda",
+    "lines": "Bidhaa",
+    "statusLabel": "Hali",
+    "allStatuses": "Hali zote",
+    "date": "Tarehe",
+    "empty": "Hakuna uhamisho.",
+    "new": "Uhamisho mpya",
+    "newTitle": "Ombi la uhamisho",
+    "newBody": "Ghala la asili huidhinisha ombi na kuchukua makundi yaliyo karibu zaidi na kuisha muda (makundi yaliyoisha muda hayatoki kamwe). Ghala la kufikia kisha huthibitisha upokeaji.",
+    "from": "Ghala la asili",
+    "to": "Ghala la kufikia",
+    "addLine": "Ongeza bidhaa",
+    "removeLine": "Ondoa mstari",
+    "send": "Tuma ombi",
+    "requested": "Lililoombwa",
+    "sent": "Lililotumwa",
+    "gotten": "Lililopokelewa",
+    "gap": "Tofauti",
+    "gapReason": "Sababu ya upungufu",
+    "approve": "Idhinisha na utume",
+    "reject": "Kataa",
+    "rejectTitle": "Kataa ombi",
+    "cancel": "Ghairi uhamisho",
+    "cancelTitle": "Ghairi uhamisho",
+    "cancelBack": "Akiba iliyokwisha chukuliwa inarudi kwenye ghala la asili.",
+    "receive": "Thibitisha upokeaji",
+    "receiveTitle": "Upokeaji wa uhamisho",
+    "receiveBody": "Weka kilichofika kweli. Upungufu wowote lazima ueleweke; unabaki umerekodiwa kwenye uhamisho.",
+    "status": {
+      "pending": "Inasubiri idhini",
+      "inTransit": "Njiani",
+      "received": "Imepokelewa",
+      "rejected": "Imekataliwa",
+      "cancelled": "Imeghairiwa"
+    },
+    "hint": {
+      "pending": "Inasubiri idhini ya ghala la asili.",
+      "inTransit": "Akiba imetoka kwenye ghala la asili; ghala la kufikia lazima lithibitishe upokeaji.",
+      "received": "Uhamisho umekamilika.",
+      "rejected": "Ombi limekataliwa: hakuna akiba iliyosogezwa.",
+      "cancelled": "Uhamisho umeghairiwa."
+    },
+    "ev": {
+      "created": "Ombi",
+      "validated": "Idhini",
+      "received": "Upokeaji",
+      "rejected": "Kukataliwa",
+      "cancelled": "Kughairiwa"
+    }
+  },
+  "inventory": {
+    "new": "Ukaguzi mpya wa akiba",
+    "newBody": "Mfumo huganda akiba ya ghala wakati wa kufungua; kisha kila kundi huhesabiwa kimwili.",
+    "open": "Fungua ukaguzi",
+    "empty": "Hakuna ukaguzi wa akiba.",
+    "linesCount": "Mistari",
+    "gaps": "Tofauti",
+    "expected": "Inayotarajiwa",
+    "counted": "Iliyohesabiwa",
+    "gap": "Tofauti",
+    "found": "Makundi yaliyopatikana wakati wa kuhesabu",
+    "foundHint": "Kundi lililo ghalani lakini halimo kwenye mfumo: liweke hapa, litaundwa wakati wa idhini.",
+    "addFound": "Ongeza kundi lililopatikana",
+    "noLines": "Ghala hili halikuwa na akiba wakati wa kufungua.",
+    "save": "Hifadhi hesabu",
+    "submit": "Wasilisha kwa idhini",
+    "submitHint": "Ili kuwasilisha: kila mstari uhesabiwe na kila tofauti ielezwe.",
+    "approve": "Idhinisha ukaguzi",
+    "return": "Rudisha kuhesabu tena",
+    "returnTitle": "Rudisha kuhesabu tena",
+    "cancel": "Ghairi ukaguzi",
+    "cancelTitle": "Ghairi ukaguzi",
+    "cancelledBy": "Imeghairiwa na {{who}}: {{reason}}",
+    "status": {
+      "counting": "Inahesabiwa",
+      "submitted": "Inasubiri idhini",
+      "validated": "Imeidhinishwa",
+      "cancelled": "Imeghairiwa"
+    },
+    "hint": {
+      "counting": "Hesabu kila kundi; akiba hubadilika wakati wa idhini tu.",
+      "submitted": "Mwidhinishaji hukagua tofauti; kuidhinisha kunarekebisha akiba.",
+      "validated": "Ukaguzi umeidhinishwa: tofauti zimerekodiwa kwenye kadi ya akiba.",
+      "cancelled": "Ukaguzi umeghairiwa: akiba haikubadilika."
+    }
+  },
+  "admin": {
+    "intro": "Maghala ya kituo. Famasia ipo daima; ongeza hapa maghala mengine (kuu, vifaa, maabara…).",
+    "new": "Ghala jipya",
+    "editTitle": "Hariri ghala",
+    "name": "Jina",
+    "code": "Msimbo",
+    "kind": "Aina",
+    "chief": "Msimamizi",
+    "description": "Maelezo",
+    "references": "Bidhaa zilizo akibani",
+    "active": "Hai",
+    "inactive": "Limezimwa",
+    "system": "Ghala la mfumo",
+    "activate": "Washa tena",
+    "deactivate": "Zima",
+    "empty": "Hakuna maghala.",
+    "kinds": {
+      "pharmacy": "Famasia",
+      "store": "Ghala"
+    }
+  },
+  "export": {
+    "stock": "Akiba"
+  },
+  "done": {
+    "receive": "Upokeaji umehifadhiwa",
+    "issue": "Utoaji umehifadhiwa",
+    "transferRequest": "Ombi la uhamisho limetumwa",
+    "transferApprove": "Uhamisho umeidhinishwa na kutumwa",
+    "transferReject": "Ombi limekataliwa",
+    "transferCancel": "Uhamisho umeghairiwa",
+    "transferReceive": "Upokeaji umethibitishwa",
+    "inventoryOpen": "Ukaguzi umefunguliwa",
+    "inventorySave": "Hesabu imehifadhiwa",
+    "inventorySubmit": "Ukaguzi umewasilishwa kwa idhini",
+    "inventoryApprove": "Ukaguzi umeidhinishwa, akiba imerekebishwa",
+    "inventoryReturn": "Ukaguzi umerudishwa kuhesabiwa tena",
+    "inventoryCancel": "Ukaguzi umeghairiwa",
+    "storeSave": "Ghala limehifadhiwa",
+    "storeActive": "Hali ya ghala imesasishwa"
+  }
+}

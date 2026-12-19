@@ -20,6 +20,8 @@ import { FacilityForm } from './FacilityForm';
 import { careUnitTypeOptions, createCareUnitType, useCareUnitTypes, useRefreshCareUnitTypes } from './care-unit-types';
 import { ReviewQueue } from '../review/ReviewQueue';
 import { Can } from '@/core/permissions/PermissionsProvider';
+import { StructureTab } from '../structure/StructureTab';
+import { STRUCTURE_AVAILABLE } from '../structure/use-structure';
 import { BillingSettingsCard } from '../billing/BillingSettingsCard';
 import { DurationSettings } from '../consultations/DurationSettings';
 import { CareSettings } from '../nursing/CareSettings';
@@ -166,6 +168,7 @@ export default function AdministrationPage() {
           { id: 'facility', label: t('tabs.facility'), content: <FacilityForm /> },
           { id: 'users', label: t('tabs.users'), content: <UsersTab /> },
           { id: 'services', label: t('tabs.services'), content: <ServicesTab /> },
+          ...(STRUCTURE_AVAILABLE ? [{ id: 'structure', label: t('tabs.structure'), content: <StructureTab /> }] : []),
           { id: 'consultations', label: t('tabs.consultations', { defaultValue: 'Consultations' }), content: <DurationSettings /> },
           { id: 'care', label: t('tabs.care', { defaultValue: 'Soins infirmiers' }), content: <CareSettings /> },
           ...(serverFeatures() ? [{ id: 'billing', label: t('tabs.billing', { defaultValue: 'Facturation' }), content: <Can permission={PERMISSIONS.billing.configure}><BillingSettingsCard /></Can> }] : []),

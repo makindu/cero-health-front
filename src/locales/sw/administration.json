@@ -13,7 +13,8 @@
     "lab": "Maabara",
     "fx": "Viwango vya kubadilisha fedha",
     "cashFunds": "Sanduku za fedha",
-    "review": "Za kuthibitisha"
+    "review": "Za kuthibitisha",
+    "structure": "Muundo"
   },
   "facility": {
     "title": "Mipangilio ya kituo",
@@ -130,7 +131,9 @@
       "reports": "Ripoti",
       "administration": "Utawala",
       "audit": "Ukaguzi",
-      "expenses": "Matumizi"
+      "expenses": "Matumizi",
+      "socialCases": "Kesi za kijamii",
+      "stores": "Maghala"
     },
     "permissions": {
       "dashboard": {
@@ -244,6 +247,18 @@
         "create": "Kurekodi matumizi",
         "validate": "Kuthibitisha matumizi",
         "cancel": "Kufuta matumizi"
+      },
+      "socialCases": {
+        "view": "Kuona kesi za kijamii",
+        "request": "Kuwasilisha ombi la kesi ya kijamii",
+        "investigate": "Kuendesha uchunguzi wa kijamii",
+        "decide": "Kukubali, kukataa au kufunga kesi ya kijamii"
+      },
+      "stores": {
+        "view": "Kuona maghala na akiba yake",
+        "move": "Kupokea, kutoa, kuomba uhamisho, kuhesabu",
+        "validate": "Kuidhinisha uhamisho na ukaguzi wa akiba",
+        "manage": "Kuunda na kusimamia maghala"
       }
     },
     "reset": "Weka upya",
@@ -477,5 +492,263 @@
     "catalogResults": "Bidhaa zilizopatikana",
     "noLink": "Hakuna kiungo",
     "unlink": "Ondoa kiungo"
+  },
+  "structure": {
+    "title": "Muundo wa taasisi",
+    "hint": "Uongozi, idara, huduma, vitengo vidogo: kila taasisi hujenga muundo wake. Utatumika baadaye kwa ripoti za mapato na shughuli.",
+    "levelsLabel": "Ngazi:",
+    "levelsEdit": "Badilisha ngazi",
+    "levelsTitle": "Ngazi za muundo",
+    "levelsHint": "Jina moja kwa kila mstari, kutoka juu hadi chini (ngazi {{max}} kwa upeo). Ngazi ya kitengo ni kina chake kwenye mti.",
+    "levelsField": "Ngazi",
+    "levelsFieldHint": "Mfano: Uongozi, Idara, Huduma, Kitengo kidogo",
+    "levelsSave": "Hifadhi ngazi",
+    "level": "Ngazi {{n}}",
+    "search": "Tafuta kitengo, msimbo au msimamizi",
+    "count": "Vitengo: {{count}}",
+    "add": "Ongeza kitengo",
+    "addChild": "Kitengo kidogo",
+    "edit": "Badilisha",
+    "deactivate": "Zima",
+    "reactivate": "Washa tena",
+    "active": "Kimewashwa",
+    "inactive": "Kimezimwa",
+    "empty": "Bado hakuna muundo",
+    "emptyHint": "Anza kutoka kwa kiolezo cha muundo, ingiza faili ya Excel au ongeza kitengo chako cha kwanza (uongozi, kwa mfano).",
+    "noMatch": "Hakuna kitengo kinacholingana na utafutaji huu.",
+    "columns": {
+      "name": "Kitengo",
+      "code": "Msimbo",
+      "level": "Ngazi",
+      "head": "Msimamizi",
+      "parent": "Mzazi",
+      "status": "Hali"
+    },
+    "form": {
+      "createTitle": "Ongeza kitengo",
+      "editTitle": "Badilisha kitengo",
+      "level": "Ngazi: {{level}}",
+      "name": "Jina la kitengo",
+      "parent": "Kimeunganishwa na",
+      "root": "Hakuna (ngazi ya juu)",
+      "code": "Msimbo",
+      "codeHint": "Mfupi na wa kipekee (herufi, tarakimu, kistari). Hupendekezwa kutoka kwa jina.",
+      "head": "Msimamizi (hiari)",
+      "create": "Ongeza kitengo",
+      "save": "Hifadhi",
+      "headPlaceholder": "Tafuta mfanyakazi",
+      "headHint": "Chagua kutoka kwa wafanyakazi waliopo. Acha wazi kama hakuna msimamizi. Kuongeza mtu, tumia kichupo cha Wafanyakazi.",
+      "headNone": "Hakuna mfanyakazi hai anayelingana. Mwongeze kwanza kwenye kichupo cha Wafanyakazi.",
+      "headLegacy": "Msimamizi wa zamani aliyeandikwa kwa mkono: \"{{name}}\". Chagua mfanyakazi, au acha wazi kumfuta."
+    },
+    "problem": {
+      "nameRequired": "Jina la kitengo linahitajika.",
+      "nameLength": "Jina ni refu mno (herufi 120 kwa upeo).",
+      "headLength": "Jina la msimamizi ni refu mno.",
+      "codeInvalid": "Msimbo si sahihi: herufi, tarakimu, nukta, kistari au mstari wa chini, herufi 30 kwa upeo.",
+      "codeTaken": "Msimbo huu unatumiwa na kitengo kingine.",
+      "parentNotFound": "Mzazi aliyechaguliwa hakupatikana.",
+      "parentInactive": "Kitengo hakiwezi kuunganishwa na kitengo kilichozimwa.",
+      "cycle": "Kitengo hakiwezi kuunganishwa na chenyewe wala na kimoja cha vitengo vyake vidogo.",
+      "tooDeep": "Muundo ungekuwa mrefu mno (ngazi {{max}} kwa upeo).",
+      "tooMany": "Idadi ya juu ya vitengo imefikiwa (2,000)."
+    },
+    "template": {
+      "open": "Violezo",
+      "title": "Anza kutoka kwa kiolezo",
+      "hint": "Kiolezo ni mahali pa kuanzia tu: unaweza kubadilisha, kuongeza au kuzima chochote baadaye.",
+      "choose": "Kiolezo",
+      "count": "Vitengo {{count}} vitaundwa.",
+      "levels": "Ngazi: {{levels}}",
+      "apply": "Tumia kiolezo",
+      "notEmpty": "Kiolezo kinaweza kutumika kwenye muundo mtupu tu. Tumia uingizaji wa Excel kuongeza vitengo."
+    },
+    "templates": {
+      "rehab": {
+        "name": "Kituo cha ukarabati",
+        "desc": "Uongozi, idara za matibabu-jamii, utawala na fedha, ufundi na vifaa, elimu."
+      },
+      "hospital": {
+        "name": "Hospitali kuu",
+        "desc": "Uongozi, idara ya matibabu (ushauri, kulazwa, uzazi, dharura, maabara, picha, famasia), utawala na fedha."
+      }
+    },
+    "import": {
+      "open": "Ingiza",
+      "title": "Ingiza muundo",
+      "help": "Kila mstari ni kitengo. Mzazi hutajwa kwa msimbo wake. Vitengo vilivyopo (msimbo ule ule) husasishwa.",
+      "columns": "Safu: Msimbo, Jina, Mzazi (msimbo), Msimamizi (jina kamili la mfanyakazi hai, au wazi). Mstari usio na mzazi uko ngazi ya juu.",
+      "template": "Pakua kiolezo",
+      "templateFile": "kiolezo-muundo",
+      "drop": {
+        "title": "Weka faili ya Excel (.xlsx)",
+        "hint": "au tafuta kwenye faili zako",
+        "browse": "Tafuta",
+        "change": "Badilisha faili"
+      },
+      "read": {
+        "notXlsx": "Faili hii si faili ya Excel (.xlsx) inayosomeka.",
+        "unsupported": "Kivinjari hiki hakiwezi kusoma faili hii iliyobanwa. Ihifadhi tena kama .xlsx ya kawaida.",
+        "empty": "Faili ni tupu.",
+        "tooLarge": "Faili ni kubwa mno."
+      },
+      "fatal": {
+        "missingColumns": "Safu hazikupatikana: angalau \"Msimbo\" na \"Jina\" zinahitajika. Tumia kiolezo.",
+        "empty": "Faili haina mstari wa kuingiza.",
+        "tooMany": "Mistari mingi mno: vitengo {{max}} kwa upeo."
+      },
+      "summary": "{{file}}: {{created}} vya kuunda, {{updated}} vya kubadilisha, makosa {{errors}}.",
+      "errorsTitle": "Ya kurekebisha kwenye faili",
+      "fixFirst": "Rekebisha faili kisha uipakie tena: hakuna kinachohifadhiwa kosa likibaki.",
+      "preview": "Hakikisho la uingizaji",
+      "more": "… na mistari mingine {{count}}.",
+      "submit": "Ingiza ({{count}})",
+      "action": {
+        "create": "Kuunda",
+        "update": "Kubadilisha",
+        "unchanged": "Haijabadilika"
+      },
+      "problem": {
+        "codeMissing": "Mstari {{row}}: msimbo ni tupu.",
+        "codeInvalid": "Mstari {{row}}: msimbo \"{{value}}\" si sahihi.",
+        "nameRequired": "Mstari {{row}}: jina linahitajika kwa kitengo kipya \"{{value}}\".",
+        "nameLength": "Mstari {{row}}: jina la \"{{value}}\" ni refu mno.",
+        "headLength": "Mstari {{row}}: msimamizi wa \"{{value}}\" ni refu mno.",
+        "duplicateInFile": "Mstari {{row}}: msimbo \"{{value}}\" tayari umeonekana juu kwenye faili.",
+        "parentUnknown": "Mstari {{row}}: mzazi \"{{value}}\" hakupatikana (si kwenye faili wala kwenye muundo).",
+        "parentSelf": "Mstari {{row}}: kitengo hakiwezi kuwa mzazi wake mwenyewe (\"{{value}}\").",
+        "parentInactive": "Mstari {{row}}: mzazi \"{{value}}\" amezimwa.",
+        "cycle": "Mstari {{row}}: \"{{value}}\" ungeunda mzunguko kwenye ngazi.",
+        "tooDeep": "Mstari {{row}}: \"{{value}}\" unazidi ngazi {{max}}.",
+        "tooMany": "Vitengo vingi mno kwa jumla (2,000 kwa upeo).",
+        "headUnknown": "Mstari {{row}}: msimamizi \"{{value}}\" hayupo kwenye wafanyakazi hai (hakuna anayeongezwa kiotomatiki).",
+        "headAmbiguous": "Mstari {{row}}: wafanyakazi kadhaa wanaitwa \"{{value}}\"."
+      }
+    },
+    "export": {
+      "button": "Hamisha",
+      "file": "muundo",
+      "sheet": "Muundo",
+      "header": {
+        "code": "Msimbo",
+        "name": "Jina",
+        "parent": "Mzazi (msimbo)",
+        "head": "Msimamizi",
+        "level": "Ngazi",
+        "status": "Hali"
+      }
+    },
+    "done": {
+      "created": "Kitengo kimeongezwa",
+      "updated": "Kitengo kimebadilishwa",
+      "state": "Hali ya kitengo imebadilika",
+      "levels": "Ngazi zimehifadhiwa",
+      "template": "Kiolezo kimetumika",
+      "import": "Muundo umeingizwa"
+    },
+    "view": {
+      "label": "Mwonekano",
+      "table": "Jedwali",
+      "tree": "Mti",
+      "chart": "Chati ya muundo",
+      "expandAll": "Panua yote",
+      "collapseAll": "Kunja yote",
+      "expand": "Panua \"{{name}}\"",
+      "collapse": "Kunja \"{{name}}\"",
+      "subUnits": "Vitengo vidogo: {{count}}",
+      "chartHint": "Buruta kusogeza. Kukuza: Ctrl + gurudumu, kubana vidole, bofya mara mbili, vitufe vya + na − au kitelezi. Kitufe chini ya kitengo hukunja au kupanua vitengo vyake vidogo.",
+      "zoom": {
+        "in": "Kuza",
+        "out": "Punguza",
+        "level": "Kiwango cha kukuza",
+        "fit": "Linganisha na skrini",
+        "full": "Skrini nzima",
+        "exitFull": "Toka skrini nzima",
+        "ctrlHint": "Ctrl + gurudumu ili kukuza",
+        "keys": "Kibodi: + na − kukuza, mishale kusogeza (Shift kwa kasi zaidi), 0 kulinganisha na skrini."
+      },
+      "layout": {
+        "label": "Mpangilio",
+        "auto": "Otomatiki",
+        "spread": "Imetandazwa",
+        "compact": "Imebanwa",
+        "autoHint": "Huchagua mpangilio unaotoshea vizuri zaidi kwenye eneo la kuonyesha",
+        "spreadHint": "Safu moja kwa kila ngazi, kama chati ya kawaida",
+        "compactHint": "Vitengo vidogo kama orodha na vitengo kwenye safu kadhaa, kuokoa nafasi"
+      },
+      "move": {
+        "label": "Sogeza upau wa zana",
+        "hint": "Buruta kusogeza upau (pia vitufe vya mshale). Bofya mara mbili: nafasi ya awali."
+      }
+    },
+    "levelsButton": "Ngazi ({{count}})",
+    "links": {
+      "open": "Uhusishaji",
+      "title": "Husisha huduma na vitengo",
+      "hint": "Chagua kitengo kinachopokea mapato ya kila kundi la huduma. Chaguo hizi ni za HEALTH pekee: programu nyingine za kampuni zinahusisha kwa njia yake kwenye muundo ule ule.",
+      "families": "Makundi ya huduma",
+      "none": "Haijagawiwa (hakuna kitengo)",
+      "missing": "Makundi {{count}} hayana kitengo: mapato yake yataingia kwenye \"Haijagawiwa\".",
+      "exceptions": "Vighairi kwa huduma",
+      "exceptionsHint": "Huduma maalum inaweza kwenda kwenye kitengo tofauti na kundi lake (mf. kipimo kinachohusishwa na idara fulani).",
+      "noException": "Hakuna vighairi.",
+      "pickItem": "Tafuta huduma",
+      "pickUnit": "Chagua kitengo",
+      "noItem": "Hakuna huduma iliyopatikana.",
+      "addException": "Ongeza kighairi",
+      "remove": "Ondoa kighairi",
+      "save": "Hifadhi",
+      "saved": "Uhusishaji umehifadhiwa",
+      "unknownUnit": "Kitengo hakipatikani",
+      "family": {
+        "consultation": "Mashauriano",
+        "laboratory": "Maabara",
+        "pharmacy": "Duka la dawa",
+        "hospitalization": "Kulazwa",
+        "room": "Vyumba",
+        "procedure": "Taratibu",
+        "nursing": "Huduma za uuguzi",
+        "consumable": "Vifaa vya matumizi"
+      },
+      "groups": "Vikundi vya huduma",
+      "groupsHint": "Kusanya huduma za kundi lolote (mf. \"Tiba ya mazoezi\") na uhusishe kikundi na kitengo. Kipaumbele: kighairi, kisha kikundi, kisha kundi la huduma. Huduma iko kwenye kikundi kimoja tu.",
+      "noGroup": "Hakuna vikundi.",
+      "groupName": "Jina la kikundi",
+      "addGroup": "Ongeza kikundi",
+      "removeGroup": "Futa kikundi",
+      "addToGroup": "Ongeza huduma kwenye kikundi",
+      "removeFromGroup": "Ondoa kwenye kikundi",
+      "problem": {
+        "groupName": "Kila kikundi kinahitaji jina (herufi 60 kwa juu).",
+        "groupNameTaken": "Vikundi viwili vina jina moja.",
+        "groupItemTwice": "Huduma inaweza kuwa kwenye kikundi kimoja tu."
+      }
+    },
+    "revenue": {
+      "toggle": "Mapato",
+      "hint": "Onyesha mapato ya kila kitengo (pamoja na vitengo vidogo)",
+      "period": "Kipindi",
+      "currency": "Sarafu",
+      "range": "Kuanzia {{from}} hadi {{to}}",
+      "loading": "Inakokotoa mapato…",
+      "empty": "Hakuna ankara wala malipo katika kipindi hiki.",
+      "invoiced": "Imetozwa",
+      "collected": "Imekusanywa",
+      "unassigned": "Haijagawiwa",
+      "unassignedLine": "Haijagawiwa: imetozwa {{invoiced}}, imekusanywa {{collected}}.",
+      "fixLinks": "Rekebisha uhusishaji",
+      "liveNote": "Mistari {{count}} ya ankara za awali imewekwa kulingana na uhusishaji wa sasa (kiasi chake hakijabadilishwa).",
+      "cumulHint": "Jumla za kuongezeka: kitengo na vitengo vyake vyote vidogo. Imetozwa = ankara zisizofutwa; imekusanywa = malipo bila marejesho.",
+      "presets": {
+        "today": "Leo",
+        "thisMonth": "Mwezi huu",
+        "lastMonth": "Mwezi uliopita",
+        "thisYear": "Mwaka huu"
+      }
+    },
+    "menu": {
+      "label": "Mipangilio",
+      "data": "Data: violezo, kuingiza, kutoa"
+    }
   }
 }

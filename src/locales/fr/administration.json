@@ -13,7 +13,8 @@
     "lab": "Laboratoire",
     "fx": "Taux de change",
     "cashFunds": "Caisses",
-    "review": "À valider"
+    "review": "À valider",
+    "structure": "Structure"
   },
   "facility": {
     "title": "Paramètres de l'établissement",
@@ -130,7 +131,9 @@
       "reports": "Rapports",
       "administration": "Administration",
       "audit": "Audit",
-      "expenses": "Dépenses"
+      "expenses": "Dépenses",
+      "socialCases": "Cas sociaux",
+      "stores": "Magasins"
     },
     "permissions": {
       "dashboard": {
@@ -244,6 +247,18 @@
         "create": "Enregistrer une dépense",
         "validate": "Valider une dépense",
         "cancel": "Annuler une dépense"
+      },
+      "socialCases": {
+        "view": "Consulter les cas sociaux",
+        "request": "Déposer une demande de cas social",
+        "investigate": "Conduire l'enquête sociale",
+        "decide": "Accorder, refuser ou clôturer un cas social"
+      },
+      "stores": {
+        "view": "Consulter les magasins et leur stock",
+        "move": "Entrées, sorties, transferts demandés, comptages",
+        "validate": "Valider les transferts et les inventaires",
+        "manage": "Créer et gérer les magasins"
       }
     },
     "reset": "Rétablir",
@@ -477,5 +492,263 @@
     "catalogResults": "Articles trouvés",
     "noLink": "Aucun lien",
     "unlink": "Retirer le lien"
+  },
+  "structure": {
+    "title": "Structure de l'établissement",
+    "hint": "Direction, départements, services, sous-unités : chaque établissement construit son propre organigramme. Il servira ensuite aux rapports de recettes et d'activité.",
+    "levelsLabel": "Niveaux :",
+    "levelsEdit": "Modifier les niveaux",
+    "levelsTitle": "Niveaux de la structure",
+    "levelsHint": "Un nom par ligne, du plus haut au plus bas ({{max}} niveaux au plus). Le niveau d'une unité est celui de sa profondeur dans l'arbre.",
+    "levelsField": "Niveaux",
+    "levelsFieldHint": "Exemple : Direction, Département, Service, Sous-unité",
+    "levelsSave": "Enregistrer les niveaux",
+    "level": "Niveau {{n}}",
+    "search": "Rechercher une unité, un code ou un responsable",
+    "count": "Unités : {{count}}",
+    "add": "Ajouter une unité",
+    "addChild": "Sous-unité",
+    "edit": "Modifier",
+    "deactivate": "Désactiver",
+    "reactivate": "Réactiver",
+    "active": "Active",
+    "inactive": "Désactivée",
+    "empty": "Aucune structure pour l'instant",
+    "emptyHint": "Partez d'un modèle d'organigramme, importez un fichier Excel ou ajoutez votre première unité (la direction, par exemple).",
+    "noMatch": "Aucune unité ne correspond à cette recherche.",
+    "columns": {
+      "name": "Unité",
+      "code": "Code",
+      "level": "Niveau",
+      "head": "Responsable",
+      "parent": "Parent",
+      "status": "État"
+    },
+    "form": {
+      "createTitle": "Ajouter une unité",
+      "editTitle": "Modifier l'unité",
+      "level": "Niveau : {{level}}",
+      "name": "Nom de l'unité",
+      "parent": "Rattachée à",
+      "root": "Aucune (niveau le plus haut)",
+      "code": "Code",
+      "codeHint": "Court et unique (lettres, chiffres, tiret). Proposé automatiquement à partir du nom.",
+      "head": "Responsable (facultatif)",
+      "create": "Ajouter l'unité",
+      "save": "Enregistrer",
+      "headPlaceholder": "Rechercher un membre du personnel",
+      "headHint": "Choisissez parmi le personnel existant. Laissez vide s'il n'y a pas de responsable. Pour ajouter une personne, passez par l'onglet Personnel.",
+      "headNone": "Aucun membre du personnel actif ne correspond. Ajoutez-le d'abord dans l'onglet Personnel.",
+      "headLegacy": "Ancien responsable saisi à la main : « {{name}} ». Choisissez un membre du personnel, ou laissez vide pour l'effacer."
+    },
+    "problem": {
+      "nameRequired": "Le nom de l'unité est obligatoire.",
+      "nameLength": "Le nom est trop long (120 caractères au plus).",
+      "headLength": "Le nom du responsable est trop long.",
+      "codeInvalid": "Code invalide : lettres, chiffres, point, tiret ou souligné, 30 caractères au plus.",
+      "codeTaken": "Ce code est déjà utilisé par une autre unité.",
+      "parentNotFound": "Le rattachement choisi est introuvable.",
+      "parentInactive": "Une unité ne peut pas être rattachée à une unité désactivée.",
+      "cycle": "Une unité ne peut pas être rattachée à elle-même ni à une de ses sous-unités.",
+      "tooDeep": "La structure serait trop profonde ({{max}} niveaux au plus).",
+      "tooMany": "Nombre maximal d'unités atteint (2 000)."
+    },
+    "template": {
+      "open": "Modèles",
+      "title": "Partir d'un modèle",
+      "hint": "Un modèle est un simple point de départ : vous pourrez tout modifier, ajouter ou désactiver ensuite.",
+      "choose": "Modèle",
+      "count": "{{count}} unités seront créées.",
+      "levels": "Niveaux : {{levels}}",
+      "apply": "Appliquer le modèle",
+      "notEmpty": "Un modèle ne peut être appliqué que sur une structure vide. Utilisez l'importation Excel pour ajouter des unités."
+    },
+    "templates": {
+      "rehab": {
+        "name": "Centre de réadaptation",
+        "desc": "Direction, départements médico-social, administration et finances, technique et logistique, enseignement."
+      },
+      "hospital": {
+        "name": "Hôpital général",
+        "desc": "Direction, département médical (consultation, hospitalisation, maternité, urgences, laboratoire, imagerie, pharmacie), administration et finances."
+      }
+    },
+    "import": {
+      "open": "Importer",
+      "title": "Importer la structure",
+      "help": "Chaque ligne est une unité. Le parent est indiqué par son code. Les unités déjà existantes (même code) sont mises à jour.",
+      "columns": "Colonnes : Code, Nom, Parent (code), Responsable (nom exact d'un membre du personnel actif, ou vide). Une ligne sans parent est au niveau le plus haut.",
+      "template": "Télécharger le modèle",
+      "templateFile": "modele-structure",
+      "drop": {
+        "title": "Déposez un classeur Excel (.xlsx)",
+        "hint": "ou parcourez vos fichiers",
+        "browse": "Parcourir",
+        "change": "Changer de fichier"
+      },
+      "read": {
+        "notXlsx": "Ce fichier n'est pas un classeur Excel (.xlsx) lisible.",
+        "unsupported": "Ce navigateur ne peut pas lire ce classeur compressé. Enregistrez-le à nouveau au format .xlsx standard.",
+        "empty": "Le classeur est vide.",
+        "tooLarge": "Le fichier est trop volumineux."
+      },
+      "fatal": {
+        "missingColumns": "Colonnes introuvables : il faut au moins « Code » et « Nom ». Utilisez le modèle.",
+        "empty": "Le fichier ne contient aucune ligne à importer.",
+        "tooMany": "Trop de lignes : {{max}} unités au plus."
+      },
+      "summary": "{{file}} : {{created}} à créer, {{updated}} à modifier, {{errors}} erreur(s).",
+      "errorsTitle": "À corriger dans le fichier",
+      "fixFirst": "Corrigez le fichier puis rechargez-le : rien n'est enregistré tant qu'il reste une erreur.",
+      "preview": "Aperçu de l'importation",
+      "more": "… et {{count}} autres lignes.",
+      "submit": "Importer ({{count}})",
+      "action": {
+        "create": "Création",
+        "update": "Modification",
+        "unchanged": "Inchangée"
+      },
+      "problem": {
+        "codeMissing": "Ligne {{row}} : le code est vide.",
+        "codeInvalid": "Ligne {{row}} : le code « {{value}} » est invalide.",
+        "nameRequired": "Ligne {{row}} : le nom est obligatoire pour la nouvelle unité « {{value}} ».",
+        "nameLength": "Ligne {{row}} : le nom de « {{value}} » est trop long.",
+        "headLength": "Ligne {{row}} : le responsable de « {{value}} » est trop long.",
+        "duplicateInFile": "Ligne {{row}} : le code « {{value}} » apparaît déjà plus haut dans le fichier.",
+        "parentUnknown": "Ligne {{row}} : le parent « {{value}} » est introuvable (ni dans le fichier ni dans la structure).",
+        "parentSelf": "Ligne {{row}} : une unité ne peut pas être son propre parent (« {{value}} »).",
+        "parentInactive": "Ligne {{row}} : le parent « {{value}} » est désactivé.",
+        "cycle": "Ligne {{row}} : « {{value}} » créerait une boucle dans la hiérarchie.",
+        "tooDeep": "Ligne {{row}} : « {{value}} » dépasse {{max}} niveaux.",
+        "tooMany": "Trop d'unités au total (2 000 au plus).",
+        "headUnknown": "Ligne {{row}} : le responsable « {{value}} » n'est pas dans le personnel actif (aucun ajout automatique).",
+        "headAmbiguous": "Ligne {{row}} : plusieurs membres du personnel portent le nom « {{value}} »."
+      }
+    },
+    "export": {
+      "button": "Exporter",
+      "file": "structure",
+      "sheet": "Structure",
+      "header": {
+        "code": "Code",
+        "name": "Nom",
+        "parent": "Parent (code)",
+        "head": "Responsable",
+        "level": "Niveau",
+        "status": "État"
+      }
+    },
+    "done": {
+      "created": "Unité ajoutée",
+      "updated": "Unité modifiée",
+      "state": "État de l'unité modifié",
+      "levels": "Niveaux enregistrés",
+      "template": "Modèle appliqué",
+      "import": "Structure importée"
+    },
+    "view": {
+      "label": "Affichage",
+      "table": "Tableau",
+      "tree": "Arbre",
+      "chart": "Organigramme",
+      "expandAll": "Tout déplier",
+      "collapseAll": "Tout replier",
+      "expand": "Déplier « {{name}} »",
+      "collapse": "Replier « {{name}} »",
+      "subUnits": "Sous-unités : {{count}}",
+      "chartHint": "Glissez pour vous déplacer. Zoom : Ctrl + molette, pincement, double clic, boutons + et − ou curseur. Le bouton sous une unité replie ou déplie ses sous-unités.",
+      "zoom": {
+        "in": "Zoom avant",
+        "out": "Zoom arrière",
+        "level": "Niveau de zoom",
+        "fit": "Ajuster à l'écran",
+        "full": "Plein écran",
+        "exitFull": "Quitter le plein écran",
+        "ctrlHint": "Ctrl + molette pour zoomer",
+        "keys": "Clavier : + et − pour zoomer, flèches pour se déplacer (Maj pour aller plus vite), 0 pour ajuster à l'écran."
+      },
+      "layout": {
+        "label": "Disposition",
+        "auto": "Auto",
+        "spread": "Étalée",
+        "compact": "Compacte",
+        "autoHint": "Choisit la disposition qui tient le mieux dans la zone d'affichage",
+        "spreadHint": "Une ligne par niveau, comme un organigramme classique",
+        "compactHint": "Sous-unités en listes et unités sur plusieurs rangées, pour gagner de la place"
+      },
+      "move": {
+        "label": "Déplacer la barre d'outils",
+        "hint": "Glisser pour déplacer la barre (flèches du clavier aussi). Double clic : position d'origine."
+      }
+    },
+    "levelsButton": "Niveaux ({{count}})",
+    "links": {
+      "open": "Rattachements",
+      "title": "Rattachement des prestations aux unités",
+      "hint": "Choisissez l'unité qui reçoit les recettes de chaque famille de prestations. Ces choix ne concernent que HEALTH : les autres applications de l'entreprise rattachent à leur façon sur la même structure.",
+      "families": "Familles de prestations",
+      "none": "Non réparti (aucune unité)",
+      "missing": "{{count}} famille(s) sans unité : leurs recettes iront dans « Non réparti ».",
+      "exceptions": "Exceptions par prestation",
+      "exceptionsHint": "Une prestation précise peut aller dans une autre unité que sa famille (ex. une analyse rattachée à un service particulier).",
+      "noException": "Aucune exception.",
+      "pickItem": "Chercher une prestation",
+      "pickUnit": "Choisir une unité",
+      "noItem": "Aucune prestation trouvée.",
+      "addException": "Ajouter l'exception",
+      "remove": "Retirer l'exception",
+      "save": "Enregistrer",
+      "saved": "Rattachements enregistrés",
+      "unknownUnit": "Unité introuvable",
+      "family": {
+        "consultation": "Consultations",
+        "laboratory": "Laboratoire",
+        "pharmacy": "Pharmacie",
+        "hospitalization": "Hospitalisation",
+        "room": "Chambres",
+        "procedure": "Actes et interventions",
+        "nursing": "Soins infirmiers",
+        "consumable": "Consommables"
+      },
+      "groups": "Groupes de prestations",
+      "groupsHint": "Regroupez des prestations de n'importe quelle famille (ex. « Kinésithérapie ») et rattachez le groupe à une unité. Priorité : exception, puis groupe, puis famille. Une prestation n'est que dans un seul groupe.",
+      "noGroup": "Aucun groupe.",
+      "groupName": "Nom du groupe",
+      "addGroup": "Ajouter un groupe",
+      "removeGroup": "Supprimer le groupe",
+      "addToGroup": "Ajouter une prestation au groupe",
+      "removeFromGroup": "Retirer du groupe",
+      "problem": {
+        "groupName": "Chaque groupe doit avoir un nom (60 caractères au plus).",
+        "groupNameTaken": "Deux groupes portent le même nom.",
+        "groupItemTwice": "Une prestation ne peut être que dans un seul groupe."
+      }
+    },
+    "revenue": {
+      "toggle": "Recettes",
+      "hint": "Afficher les recettes de chaque unité (sous-unités comprises)",
+      "period": "Période",
+      "currency": "Devise",
+      "range": "Du {{from}} au {{to}}",
+      "loading": "Calcul des recettes…",
+      "empty": "Aucune facture ni encaissement sur cette période.",
+      "invoiced": "Facturé",
+      "collected": "Encaissé",
+      "unassigned": "Non réparti",
+      "unassignedLine": "Non réparti : facturé {{invoiced}}, encaissé {{collected}}.",
+      "fixLinks": "Corriger les rattachements",
+      "liveNote": "{{count}} ligne(s) de factures antérieures sont placées selon les rattachements actuels (leur montant n'est pas modifié).",
+      "cumulHint": "Montants cumulés : l'unité et toutes ses sous-unités. Facturé = factures non annulées ; encaissé = paiements nets des remboursements.",
+      "presets": {
+        "today": "Aujourd'hui",
+        "thisMonth": "Ce mois",
+        "lastMonth": "Mois dernier",
+        "thisYear": "Cette année"
+      }
+    },
+    "menu": {
+      "label": "Configurer",
+      "data": "Données : modèles, import, export"
+    }
   }
 }

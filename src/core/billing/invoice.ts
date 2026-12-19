@@ -44,6 +44,11 @@ export interface InvoiceLine {
   rules: AppliedRulesSnapshot;
   /** Origine de la prestation (module et référence) : empêche de facturer deux fois la même source. */
   source?: { module: string; ref: string };
+  /**
+   * Unité de la structure de l'entreprise à laquelle la ligne est rattachée, ENREGISTRÉE à la facturation : une réorganisation ultérieure
+   * ne change pas les chiffres passés. Absent = ligne antérieure au rattachement ou prestation non rattachée.
+   */
+  unitId?: string;
 }
 
 export interface Invoice {

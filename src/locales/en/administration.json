@@ -13,7 +13,8 @@
     "lab": "Laboratory",
     "fx": "Exchange rates",
     "cashFunds": "Cash funds",
-    "review": "To review"
+    "review": "To review",
+    "structure": "Structure"
   },
   "facility": {
     "title": "Facility settings",
@@ -130,7 +131,9 @@
       "reports": "Reports",
       "administration": "Administration",
       "audit": "Audit",
-      "expenses": "Expenses"
+      "expenses": "Expenses",
+      "socialCases": "Social cases",
+      "stores": "Warehouses"
     },
     "permissions": {
       "dashboard": {
@@ -244,6 +247,18 @@
         "create": "Record an expense",
         "validate": "Approve an expense",
         "cancel": "Cancel an expense"
+      },
+      "socialCases": {
+        "view": "View social cases",
+        "request": "Submit a social case request",
+        "investigate": "Run the social investigation",
+        "decide": "Approve, refuse or close a social case"
+      },
+      "stores": {
+        "view": "View warehouses and their stock",
+        "move": "Receipts, issues, transfer requests, counts",
+        "validate": "Validate transfers and stocktakes",
+        "manage": "Create and manage warehouses"
       }
     },
     "reset": "Reset",
@@ -477,5 +492,263 @@
     "catalogResults": "Items found",
     "noLink": "No link",
     "unlink": "Remove link"
+  },
+  "structure": {
+    "title": "Organisation structure",
+    "hint": "Management, departments, services, sub-units: each organisation builds its own chart. It will then drive revenue and activity reports.",
+    "levelsLabel": "Levels:",
+    "levelsEdit": "Edit levels",
+    "levelsTitle": "Structure levels",
+    "levelsHint": "One name per line, from highest to lowest ({{max}} levels at most). A unit's level is its depth in the tree.",
+    "levelsField": "Levels",
+    "levelsFieldHint": "Example: Management, Department, Service, Sub-unit",
+    "levelsSave": "Save levels",
+    "level": "Level {{n}}",
+    "search": "Search a unit, code or head",
+    "count": "Units: {{count}}",
+    "add": "Add a unit",
+    "addChild": "Sub-unit",
+    "edit": "Edit",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate",
+    "active": "Active",
+    "inactive": "Deactivated",
+    "empty": "No structure yet",
+    "emptyHint": "Start from a chart template, import an Excel file or add your first unit (the management, for example).",
+    "noMatch": "No unit matches this search.",
+    "columns": {
+      "name": "Unit",
+      "code": "Code",
+      "level": "Level",
+      "head": "Head",
+      "parent": "Parent",
+      "status": "Status"
+    },
+    "form": {
+      "createTitle": "Add a unit",
+      "editTitle": "Edit unit",
+      "level": "Level: {{level}}",
+      "name": "Unit name",
+      "parent": "Attached to",
+      "root": "None (top level)",
+      "code": "Code",
+      "codeHint": "Short and unique (letters, digits, dash). Suggested from the name.",
+      "head": "Head (optional)",
+      "create": "Add unit",
+      "save": "Save",
+      "headPlaceholder": "Search a staff member",
+      "headHint": "Pick from existing staff. Leave empty if there is no head. To add someone, use the Staff tab.",
+      "headNone": "No active staff member matches. Add them in the Staff tab first.",
+      "headLegacy": "Former head typed by hand: \"{{name}}\". Pick a staff member, or leave empty to clear it."
+    },
+    "problem": {
+      "nameRequired": "The unit name is required.",
+      "nameLength": "The name is too long (120 characters at most).",
+      "headLength": "The head's name is too long.",
+      "codeInvalid": "Invalid code: letters, digits, dot, dash or underscore, 30 characters at most.",
+      "codeTaken": "This code is already used by another unit.",
+      "parentNotFound": "The chosen parent was not found.",
+      "parentInactive": "A unit cannot be attached to a deactivated unit.",
+      "cycle": "A unit cannot be attached to itself or to one of its sub-units.",
+      "tooDeep": "The structure would be too deep ({{max}} levels at most).",
+      "tooMany": "Maximum number of units reached (2,000)."
+    },
+    "template": {
+      "open": "Templates",
+      "title": "Start from a template",
+      "hint": "A template is only a starting point: you can change, add or deactivate anything afterwards.",
+      "choose": "Template",
+      "count": "{{count}} units will be created.",
+      "levels": "Levels: {{levels}}",
+      "apply": "Apply template",
+      "notEmpty": "A template can only be applied to an empty structure. Use the Excel import to add units."
+    },
+    "templates": {
+      "rehab": {
+        "name": "Rehabilitation centre",
+        "desc": "Management, medico-social, administration and finance, technical and logistics, education departments."
+      },
+      "hospital": {
+        "name": "General hospital",
+        "desc": "Management, medical department (consultation, inpatient care, maternity, emergency, laboratory, imaging, pharmacy), administration and finance."
+      }
+    },
+    "import": {
+      "open": "Import",
+      "title": "Import the structure",
+      "help": "Each row is a unit. The parent is given by its code. Existing units (same code) are updated.",
+      "columns": "Columns: Code, Name, Parent (code), Head (exact name of an active staff member, or empty). A row without a parent is at the top level.",
+      "template": "Download the template",
+      "templateFile": "structure-template",
+      "drop": {
+        "title": "Drop an Excel workbook (.xlsx)",
+        "hint": "or browse your files",
+        "browse": "Browse",
+        "change": "Change file"
+      },
+      "read": {
+        "notXlsx": "This file is not a readable Excel workbook (.xlsx).",
+        "unsupported": "This browser cannot read this compressed workbook. Save it again as a standard .xlsx file.",
+        "empty": "The workbook is empty.",
+        "tooLarge": "The file is too large."
+      },
+      "fatal": {
+        "missingColumns": "Columns not found: at least \"Code\" and \"Name\" are required. Use the template.",
+        "empty": "The file has no row to import.",
+        "tooMany": "Too many rows: {{max}} units at most."
+      },
+      "summary": "{{file}}: {{created}} to create, {{updated}} to update, {{errors}} error(s).",
+      "errorsTitle": "To fix in the file",
+      "fixFirst": "Fix the file and reload it: nothing is saved while an error remains.",
+      "preview": "Import preview",
+      "more": "… and {{count}} more rows.",
+      "submit": "Import ({{count}})",
+      "action": {
+        "create": "Create",
+        "update": "Update",
+        "unchanged": "Unchanged"
+      },
+      "problem": {
+        "codeMissing": "Row {{row}}: the code is empty.",
+        "codeInvalid": "Row {{row}}: the code \"{{value}}\" is invalid.",
+        "nameRequired": "Row {{row}}: the name is required for the new unit \"{{value}}\".",
+        "nameLength": "Row {{row}}: the name of \"{{value}}\" is too long.",
+        "headLength": "Row {{row}}: the head of \"{{value}}\" is too long.",
+        "duplicateInFile": "Row {{row}}: the code \"{{value}}\" already appears above in the file.",
+        "parentUnknown": "Row {{row}}: parent \"{{value}}\" not found (neither in the file nor in the structure).",
+        "parentSelf": "Row {{row}}: a unit cannot be its own parent (\"{{value}}\").",
+        "parentInactive": "Row {{row}}: parent \"{{value}}\" is deactivated.",
+        "cycle": "Row {{row}}: \"{{value}}\" would create a loop in the hierarchy.",
+        "tooDeep": "Row {{row}}: \"{{value}}\" exceeds {{max}} levels.",
+        "tooMany": "Too many units in total (2,000 at most).",
+        "headUnknown": "Row {{row}}: the head \"{{value}}\" is not in the active staff (nothing is added automatically).",
+        "headAmbiguous": "Row {{row}}: several staff members are named \"{{value}}\"."
+      }
+    },
+    "export": {
+      "button": "Export",
+      "file": "structure",
+      "sheet": "Structure",
+      "header": {
+        "code": "Code",
+        "name": "Name",
+        "parent": "Parent (code)",
+        "head": "Head",
+        "level": "Level",
+        "status": "Status"
+      }
+    },
+    "done": {
+      "created": "Unit added",
+      "updated": "Unit updated",
+      "state": "Unit status changed",
+      "levels": "Levels saved",
+      "template": "Template applied",
+      "import": "Structure imported"
+    },
+    "view": {
+      "label": "View",
+      "table": "Table",
+      "tree": "Tree",
+      "chart": "Org chart",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "expand": "Expand \"{{name}}\"",
+      "collapse": "Collapse \"{{name}}\"",
+      "subUnits": "Sub-units: {{count}}",
+      "chartHint": "Drag to move around. Zoom: Ctrl + wheel, pinch, double-click, the + and − buttons or the slider. The button under a unit collapses or expands its sub-units.",
+      "zoom": {
+        "in": "Zoom in",
+        "out": "Zoom out",
+        "level": "Zoom level",
+        "fit": "Fit to screen",
+        "full": "Full screen",
+        "exitFull": "Exit full screen",
+        "ctrlHint": "Ctrl + scroll to zoom",
+        "keys": "Keyboard: + and − to zoom, arrow keys to move (Shift for faster), 0 to fit to screen."
+      },
+      "layout": {
+        "label": "Layout",
+        "auto": "Auto",
+        "spread": "Spread",
+        "compact": "Compact",
+        "autoHint": "Picks the layout that fits the display area best",
+        "spreadHint": "One row per level, like a classic org chart",
+        "compactHint": "Sub-units as lists and units on several rows, to save space"
+      },
+      "move": {
+        "label": "Move the toolbar",
+        "hint": "Drag to move the toolbar (arrow keys too). Double-click: original position."
+      }
+    },
+    "levelsButton": "Levels ({{count}})",
+    "links": {
+      "open": "Assignments",
+      "title": "Assign services to units",
+      "hint": "Choose which unit receives the revenue of each service family. These choices apply to HEALTH only: the company's other apps assign in their own way on the same structure.",
+      "families": "Service families",
+      "none": "Unassigned (no unit)",
+      "missing": "{{count}} family(ies) without a unit: their revenue will go to \"Unassigned\".",
+      "exceptions": "Exceptions by service",
+      "exceptionsHint": "A specific service can go to a different unit than its family (e.g. a test assigned to a particular department).",
+      "noException": "No exceptions.",
+      "pickItem": "Search a service",
+      "pickUnit": "Choose a unit",
+      "noItem": "No service found.",
+      "addException": "Add exception",
+      "remove": "Remove exception",
+      "save": "Save",
+      "saved": "Assignments saved",
+      "unknownUnit": "Unit not found",
+      "family": {
+        "consultation": "Consultations",
+        "laboratory": "Laboratory",
+        "pharmacy": "Pharmacy",
+        "hospitalization": "Hospitalisation",
+        "room": "Rooms",
+        "procedure": "Procedures",
+        "nursing": "Nursing care",
+        "consumable": "Consumables"
+      },
+      "groups": "Service groups",
+      "groupsHint": "Group services from any family (e.g. \"Physiotherapy\") and assign the group to a unit. Priority: exception, then group, then family. A service belongs to one group only.",
+      "noGroup": "No groups.",
+      "groupName": "Group name",
+      "addGroup": "Add a group",
+      "removeGroup": "Delete group",
+      "addToGroup": "Add a service to the group",
+      "removeFromGroup": "Remove from group",
+      "problem": {
+        "groupName": "Each group needs a name (60 characters at most).",
+        "groupNameTaken": "Two groups have the same name.",
+        "groupItemTwice": "A service can belong to one group only."
+      }
+    },
+    "revenue": {
+      "toggle": "Revenue",
+      "hint": "Show the revenue of each unit (sub-units included)",
+      "period": "Period",
+      "currency": "Currency",
+      "range": "From {{from}} to {{to}}",
+      "loading": "Calculating revenue…",
+      "empty": "No invoices or payments in this period.",
+      "invoiced": "Invoiced",
+      "collected": "Collected",
+      "unassigned": "Unassigned",
+      "unassignedLine": "Unassigned: invoiced {{invoiced}}, collected {{collected}}.",
+      "fixLinks": "Fix assignments",
+      "liveNote": "{{count}} line(s) of earlier invoices are placed using the current assignments (their amounts are unchanged).",
+      "cumulHint": "Cumulative amounts: the unit and all its sub-units. Invoiced = non-cancelled invoices; collected = payments net of refunds.",
+      "presets": {
+        "today": "Today",
+        "thisMonth": "This month",
+        "lastMonth": "Last month",
+        "thisYear": "This year"
+      }
+    },
+    "menu": {
+      "label": "Configure",
+      "data": "Data: templates, import, export"
+    }
   }
 }

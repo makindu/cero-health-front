@@ -110,6 +110,20 @@ export const PERMISSIONS = {
     /** Gérer le catalogue des prestations (actes) et leurs tarifs. */
     catalog: 'health.insurance.catalog',
   },
+  /** Cas sociaux : demande, enquête sociale, décision (accord ou refus) et clôture. */
+  socialCases: {
+    view: 'health.social-cases.view',
+    request: 'health.social-cases.request',
+    investigate: 'health.social-cases.investigate',
+    decide: 'health.social-cases.decide',
+  },
+  /** Magasins (dépôts) : consulter, mouvements et comptages, valider transferts et inventaires, gérer les magasins. */
+  stores: {
+    view: 'health.stores.view',
+    move: 'health.stores.move',
+    validate: 'health.stores.validate',
+    manage: 'health.stores.manage',
+  },
   cash: { view: 'health.cash.view', record: 'health.cash.record', close: 'health.cash.close' },
   inventory: {
     view: 'health.stock.view',

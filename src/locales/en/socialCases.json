@@ -1,0 +1,156 @@
+{
+  "title": "Social cases",
+  "subtitle": "Social support requests: investigation, decision, follow-up. An approval gives the patient a category and a \"social fund\" coverage for a period.",
+  "new": "New request",
+  "search": "Search cases (number, patient, reason)",
+  "allStatuses": "All statuses",
+  "open": "Open",
+  "empty": "No social cases.",
+  "emptyHint": "Create a request with this button: it goes through the social investigation, then a decision.",
+  "toClose": "{{count}} approval(s) whose period has ended: close them to restore the patient's category.",
+  "showThem": "Show them",
+  "columns": {
+    "number": "Number",
+    "patient": "Patient",
+    "status": "Status",
+    "requested": "Requested on",
+    "period": "Granted period"
+  },
+  "status": {
+    "requested": "Requested",
+    "investigating": "Investigation in progress",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "closed": "Closed",
+    "expired": "Period ended"
+  },
+  "request": {
+    "title": "New social case request",
+    "hint": "Describe the patient's situation. The social worker will then run the investigation.",
+    "patient": "Patient",
+    "patientPlaceholder": "Search by name or file number",
+    "noPatient": "No patient found.",
+    "reason": "Situation and reason for the request",
+    "reasonHint": "At least {{min}} characters.",
+    "submit": "Send request"
+  },
+  "inv": {
+    "household": "Household composition",
+    "dependents": "Dependants",
+    "income": "Income",
+    "housing": "Housing",
+    "observations": "Investigation notes",
+    "recommendation": "Recommendation",
+    "rec": {
+      "grant": "Grant support",
+      "refuse": "Refuse"
+    }
+  },
+  "detail": {
+    "requestedOn": "Requested on {{date}} by {{by}}",
+    "investigator": "Investigator: {{name}}",
+    "request": "Request",
+    "investigation": "Social investigation",
+    "notStarted": "The investigation has not started yet.",
+    "inProgress": "The investigation is in progress.",
+    "start": "Start investigation",
+    "saveInvestigation": "Save investigation",
+    "saveFirst": "Save the investigation first.",
+    "decide": "Decide",
+    "endCoverage": "End the support",
+    "withdraw": "Withdraw request",
+    "close": "Close",
+    "decision": "Decision",
+    "decidedBy": "Decided by",
+    "note": "Note",
+    "closedBy": "Closed by {{by}} on {{date}}: {{reason}}",
+    "expiredHint": "The period has ended: close this case to stop the coverage and restore the patient's original category.",
+    "log": "Log"
+  },
+  "event": {
+    "requested": "Request",
+    "investigationStarted": "Investigation started",
+    "investigationSaved": "Investigation saved",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "closed": "Closed"
+  },
+  "decision": {
+    "title": "Decision — {{number}}",
+    "hint": "Patient: {{patient}}. An approval records the coverage and changes the patient category.",
+    "outcome": "Decision",
+    "outcomeApprove": "Grant support",
+    "outcomeReject": "Refuse",
+    "approve": "Approve",
+    "reject": "Refuse",
+    "category": "Patient category",
+    "categoryHint": "Sets the payments required before consumption during the period.",
+    "contract": "Social fund contract",
+    "contractHint": "The contract sets the coverage rate and ceilings (Insurance and tariffs menu).",
+    "noContract": "No active contract: first create a \"social fund\" organization and its contract in Insurance and tariffs.",
+    "choose": "Choose…",
+    "validFrom": "Start",
+    "validTo": "End",
+    "period": "Granted period",
+    "noteApprove": "Note (optional)",
+    "noteReject": "Reason for refusal"
+  },
+  "close": {
+    "title": "Close {{number}}",
+    "hintApproved": "The coverage is stopped as of today and the patient's original category is restored.",
+    "hintOpen": "The request is withdrawn with no support granted.",
+    "reason": "Reason for closing",
+    "submit": "Close"
+  },
+  "done": {
+    "requested": "Request sent",
+    "started": "Investigation started",
+    "investigationSaved": "Investigation saved",
+    "approved": "Support granted",
+    "rejected": "Request refused",
+    "closed": "Case closed"
+  },
+  "report": {
+    "title": "Overview",
+    "period": "Period",
+    "all": "All time",
+    "presets": {
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "thisYear": "This year"
+    },
+    "pending": "Awaiting processing",
+    "running": "Support in progress",
+    "rejected": "Rejected",
+    "closed": "Closed",
+    "covered": "Covered by the social fund (selected period)",
+    "noneCovered": "No amount in this period.",
+    "coveredDetail": "({{patients}} patient(s), {{lines}} invoice line(s))"
+  },
+  "export": {
+    "button": "Export",
+    "file": "social-cases",
+    "sheet": "Social cases",
+    "header": {
+      "number": "Number",
+      "patient": "Patient",
+      "status": "Status",
+      "requested": "Requested on",
+      "requestedBy": "Requested by",
+      "investigator": "Investigator",
+      "recommendation": "Recommendation",
+      "decidedAt": "Decided on",
+      "decidedBy": "Decided by",
+      "from": "Start",
+      "to": "End",
+      "category": "Category granted",
+      "note": "Note",
+      "closure": "Closure"
+    }
+  },
+  "patientBox": {
+    "ask": "Request a social case",
+    "running": "Social support until {{date}}",
+    "open": "Social case in progress ({{number}})"
+  }
+}

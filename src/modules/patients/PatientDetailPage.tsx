@@ -33,6 +33,7 @@ import { PatientSheetExport } from './PatientSheetExport';
 import { patientService } from './data';
 import { usePatientDuplicates } from './use-duplicates';
 import { Avatar } from '@/components/ui/avatar';
+import { PatientSocialCase } from '../socialCases/PatientSocialCase';
 
 /** Onglet d'historique réservé à une permission : sans elle, un message explique pourquoi rien n'est affiché. */
 function GatedHistory({ permission, children }: { permission: string; children: ReactNode }) {
@@ -90,6 +91,7 @@ export default function PatientDetailPage() {
             <StatusBadge tone={patient.status === 'active' ? 'success' : 'neutral'}>
               {t(`status.${patient.status}`)}
             </StatusBadge>
+            <PatientSocialCase patient={patient} />
             <PatientSheetExport patient={patient} isDemo={isDemo} />
             <Can permission={PERMISSIONS.patients.update}>
               <Button variant="outline" leftIcon={<Pencil className="size-4" />} onClick={() => setEditing(true)}>

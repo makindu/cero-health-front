@@ -1,0 +1,221 @@
+{
+  "title": "Warehouses",
+  "subtitle": "Stock per warehouse, movements, transfers between warehouses and stocktakes — separate from the pharmacy, which remains a warehouse of its own.",
+  "tabs": {
+    "stock": "Stock",
+    "transfers": "Transfers",
+    "inventories": "Stocktakes",
+    "stores": "Warehouses"
+  },
+  "common": {
+    "close": "Close",
+    "open": "Open",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "field": {
+    "store": "Warehouse",
+    "item": "Item",
+    "lot": "Lot no.",
+    "quantity": "Quantity",
+    "quantityIn": "Quantity ({{unit}})",
+    "expiry": "Expiry",
+    "reference": "Reference",
+    "referenceHint": "Delivery note, invoice…",
+    "note": "Note",
+    "reason": "Reason",
+    "detail": "Details",
+    "choose": "Choose…"
+  },
+  "item": {
+    "search": "Search an item",
+    "noMatch": "No stock item matches."
+  },
+  "kind": {
+    "receive": "Receipt",
+    "issue": "Issue",
+    "adjust": "Correction",
+    "transferOut": "Transfer out",
+    "transferIn": "Transfer in",
+    "inventory": "Stocktake"
+  },
+  "stock": {
+    "search": "Search an item or lot",
+    "total": "In stock",
+    "usable": "Usable",
+    "lots": "Lots",
+    "expired": "Expired",
+    "issue": "Issue",
+    "card": "Card",
+    "receive": "Stock receipt",
+    "export": "Export (Excel)",
+    "empty": "No stock in this warehouse.",
+    "movements": "Latest movements ({{count}})",
+    "pharmacyNote": "Pharmacy stock is the Pharmacy module's stock. Its receipts and corrections are done there; here you can see it and it takes part in transfers and stocktakes."
+  },
+  "receive": {
+    "title": "Stock receipt",
+    "body": "Quantities are counted in the item's base unit (the tablet, for example). A lot received again is added to the existing lot.",
+    "submit": "Save receipt"
+  },
+  "issue": {
+    "title": "Stock issue: {{item}}",
+    "body": "Lot {{lot}} — {{qty}} {{unit}} available.",
+    "submit": "Save issue",
+    "reason": {
+      "consumption": "Internal consumption",
+      "expired": "Expired",
+      "damaged": "Breakage or damage",
+      "lost": "Loss or theft",
+      "return": "Return to supplier",
+      "other": "Other (specify)"
+    }
+  },
+  "card": {
+    "title": "Stock card: {{item}}",
+    "body": "Every movement of the item in this warehouse, with the balance after each one (unit: {{unit}}).",
+    "empty": "No movement for this item.",
+    "date": "Date",
+    "kind": "Movement",
+    "in": "In",
+    "out": "Out",
+    "balance": "Balance",
+    "by": "By",
+    "ref": "Reference / reason",
+    "entries": "Total in",
+    "exits": "Total out",
+    "initial": "Opening stock",
+    "after": "Stock after",
+    "qty": "Quantity"
+  },
+  "transfer": {
+    "number": "No.",
+    "route": "From → to",
+    "lines": "Items",
+    "statusLabel": "Status",
+    "allStatuses": "All statuses",
+    "date": "Date",
+    "empty": "No transfers.",
+    "new": "New transfer",
+    "newTitle": "Transfer request",
+    "newBody": "The source warehouse validates the request and picks the lots closest to expiry (expired lots never leave). The destination warehouse then confirms receipt.",
+    "from": "Source warehouse",
+    "to": "Destination warehouse",
+    "addLine": "Add an item",
+    "removeLine": "Remove line",
+    "send": "Send request",
+    "requested": "Requested",
+    "sent": "Sent",
+    "gotten": "Received",
+    "gap": "Difference",
+    "gapReason": "Reason for shortfall",
+    "approve": "Validate and send",
+    "reject": "Reject",
+    "rejectTitle": "Reject the request",
+    "cancel": "Cancel transfer",
+    "cancelTitle": "Cancel the transfer",
+    "cancelBack": "Stock already picked goes back to the source warehouse.",
+    "receive": "Confirm receipt",
+    "receiveTitle": "Transfer receipt",
+    "receiveBody": "Enter what actually arrived. Any shortfall must be explained; it stays recorded on the transfer.",
+    "status": {
+      "pending": "To validate",
+      "inTransit": "In transit",
+      "received": "Received",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "hint": {
+      "pending": "Waiting for validation by the source warehouse.",
+      "inTransit": "The stock has left the source warehouse; the destination must confirm receipt.",
+      "received": "Transfer completed.",
+      "rejected": "Request rejected: no stock moved.",
+      "cancelled": "Transfer cancelled."
+    },
+    "ev": {
+      "created": "Request",
+      "validated": "Validation",
+      "received": "Receipt",
+      "rejected": "Rejection",
+      "cancelled": "Cancellation"
+    }
+  },
+  "inventory": {
+    "new": "New stocktake",
+    "newBody": "The system freezes the warehouse stock at opening; each lot is then physically counted.",
+    "open": "Open stocktake",
+    "empty": "No stocktakes.",
+    "linesCount": "Lines",
+    "gaps": "Differences",
+    "expected": "Expected",
+    "counted": "Counted",
+    "gap": "Difference",
+    "found": "Lots found during the count",
+    "foundHint": "A lot that is in the warehouse but missing from the system: enter it here, it will be created at validation.",
+    "addFound": "Add a found lot",
+    "noLines": "This warehouse had no stock at opening.",
+    "save": "Save count",
+    "submit": "Submit for validation",
+    "submitHint": "To submit: every line counted and every difference explained.",
+    "approve": "Validate stocktake",
+    "return": "Send back for recount",
+    "returnTitle": "Send back for recount",
+    "cancel": "Cancel stocktake",
+    "cancelTitle": "Cancel the stocktake",
+    "cancelledBy": "Cancelled by {{who}}: {{reason}}",
+    "status": {
+      "counting": "Counting",
+      "submitted": "To validate",
+      "validated": "Validated",
+      "cancelled": "Cancelled"
+    },
+    "hint": {
+      "counting": "Count each lot; stock only changes at validation.",
+      "submitted": "A validator checks the differences; validating them corrects the stock.",
+      "validated": "Stocktake validated: differences are recorded in the stock card.",
+      "cancelled": "Stocktake cancelled: stock did not change."
+    }
+  },
+  "admin": {
+    "intro": "The facility's warehouses. The pharmacy always exists; add the other warehouses here (central, equipment, laboratory…).",
+    "new": "New warehouse",
+    "editTitle": "Edit warehouse",
+    "name": "Name",
+    "code": "Code",
+    "kind": "Type",
+    "chief": "Manager",
+    "description": "Description",
+    "references": "Items in stock",
+    "active": "Active",
+    "inactive": "Deactivated",
+    "system": "System warehouse",
+    "activate": "Reactivate",
+    "deactivate": "Deactivate",
+    "empty": "No warehouses.",
+    "kinds": {
+      "pharmacy": "Pharmacy",
+      "store": "Warehouse"
+    }
+  },
+  "export": {
+    "stock": "Stock"
+  },
+  "done": {
+    "receive": "Receipt saved",
+    "issue": "Issue saved",
+    "transferRequest": "Transfer request sent",
+    "transferApprove": "Transfer validated and sent",
+    "transferReject": "Request rejected",
+    "transferCancel": "Transfer cancelled",
+    "transferReceive": "Receipt confirmed",
+    "inventoryOpen": "Stocktake opened",
+    "inventorySave": "Count saved",
+    "inventorySubmit": "Stocktake submitted for validation",
+    "inventoryApprove": "Stocktake validated, stock corrected",
+    "inventoryReturn": "Stocktake sent back for recount",
+    "inventoryCancel": "Stocktake cancelled",
+    "storeSave": "Warehouse saved",
+    "storeActive": "Warehouse status updated"
+  }
+}
