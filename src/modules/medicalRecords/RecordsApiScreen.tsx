@@ -35,13 +35,13 @@ const STATUS_LABEL: Record<RecordStatus, string> = { active: 'Actif', archived: 
 const ACTION_LABEL: Record<RecordAction, string> = { archive: 'Archiver', lock: 'Verrouiller', reopen: 'Rouvrir' };
 
 function useFeedback(): { fail: (e: unknown) => void; refresh: () => void } {
-  const { t } = useTranslation('finance');
+  const { t } = useTranslation();
   const toast = useToast();
   const queryClient = useQueryClient();
   const { activeFacilityId } = usePreferences();
   return {
     refresh: () => { void queryClient.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'medical-records') }); },
-    fail: (error) => toast({ tone: 'danger', title: error instanceof ApiError ? error.message : t('module.saveFailed'), description: error instanceof ApiError ? undefined : t('module.saveFailedHint') }),
+    fail: (error) => toast({ tone: 'danger', title: error instanceof ApiError ? error.message : t('common:module.saveFailed'), description: error instanceof ApiError ? undefined : t('common:module.saveFailedHint') }),
   };
 }
 

@@ -46,7 +46,7 @@ export function NurseQueue() {
 
 function NurseRow({ entry: e }: { entry: TriageEntry }) {
   const { t } = useTranslation('dashboard');
-  const { t: tn } = useTranslation('nursing');
+  const { t: tn } = useTranslation();
   const f = useFormatters();
   const now = useNow();
   const style = PRIORITY_STYLE[e.priority];
@@ -56,20 +56,20 @@ function NurseRow({ entry: e }: { entry: TriageEntry }) {
       service={triageService}
       id={e.id}
       action={action}
-      label={tn(action === 'start-triage' ? 'actions.start-short' : `actions.${action}`)}
+      label={tn(action === 'start-triage' ? 'nursing:actions.start-short' : `nursing:actions.${action}`)}
       permission={PERMISSIONS.nursing.record}
-      confirmTitle={tn(`confirmTitles.${action}`)}
+      confirmTitle={tn(`nursing:confirmTitles.${action}`)}
       variant={variant}
     />
   );
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-3">
       <div className="flex min-w-0 items-center gap-3">
-        <StatusBadge tone={style.tone} icon={style.icon}>{tn(`priority.${e.priority}`)}</StatusBadge>
+        <StatusBadge tone={style.tone} icon={style.icon}>{tn(`nursing:priority.${e.priority}`)}</StatusBadge>
         <div className="min-w-0">
           <PersonName name={e.patientName} size="sm" />
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {tn(`category.${e.category}`)} · {tn(`status.${e.status}`)} · {t('doctor.arrived', { time: f.time(e.arrivedAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(e.arrivedAt).getTime()) / 60000)) })}
+            {tn(`nursing:category.${e.category}`)} · {tn(`nursing:status.${e.status}`)} · {t('doctor.arrived', { time: f.time(e.arrivedAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(e.arrivedAt).getTime()) / 60000)) })}
           </p>
         </div>
       </div>

@@ -146,7 +146,8 @@
     "dischargeRequest": "Ombi la kuruhusiwa",
     "cancelled": "Kughairi",
     "validateBody": "Mgonjwa anaondoka kitandani, ambacho kinaenda kusafishwa. Ufungaji wa kifedha unafuata.",
-    "validateTitle": "Thibitisha kuruhusiwa kwa mgonjwa"
+    "validateTitle": "Thibitisha kuruhusiwa kwa mgonjwa",
+    "validateDischarge": "Thibitisha kuruhusiwa"
   },
   "common": {
     "cancel": "Ghairi"
@@ -169,7 +170,9 @@
     "bedState": "Hali ya kitanda imesasishwa",
     "roomDays": "Siku za chumba zimetozwa",
     "discharged": "Kuruhusiwa kumerekodiwa",
-    "discharge": "Kuruhusiwa kumethibitishwa."
+    "discharge": "Kuruhusiwa kumethibitishwa.",
+    "consumptionsBilled": "Matumizi yametozwa.",
+    "closed": "Kulazwa kumefungwa."
   },
   "account": {
     "title": "Akaunti ya hospitali",
@@ -194,7 +197,19 @@
     "exceptionReason": "Sababu ya ruhusa maalum",
     "noException": "Huna ruhusa ya kuruhusu kuondoka mgonjwa mwenye deni.",
     "dischargeRecord": "Kuruhusiwa",
-    "convention": "Kanuni: siku ya kulazwa inahesabiwa, siku ya kuruhusiwa haihesabiwi, angalau siku moja. Sehemu ya mashirika haizuii kuruhusiwa."
+    "convention": "Kanuni: siku ya kulazwa inahesabiwa, siku ya kuruhusiwa haihesabiwi, angalau siku moja. Sehemu ya mashirika haizuii kuruhusiwa.",
+    "consumptionsPending": "Mistari ya matumizi ya kutoza",
+    "remaining": "Imebaki {{amount}}",
+    "settled": "Imelipwa",
+    "cancelledInvoice": "Imeghairiwa",
+    "billConsumptions": "Toza matumizi",
+    "close": "Funga kulazwa",
+    "closedBy": "Kulazwa kumefungwa {{date}} na {{by}}.",
+    "closedException": "Msamaha wa kifedha: {{reason}}",
+    "closeNeedsRight": "Kufunga kunaruhusiwa kwa ofisi ya uandikishaji tu.",
+    "closeTitle": "Funga kulazwa",
+    "closeBody": "Kufunga ni la mwisho. Siku zote za chumba na matumizi lazima vitozwe; deni lisilolipwa linahitaji msamaha wenye sababu.",
+    "closeBlocked": "Bado kuna siku za chumba au matumizi ya kutoza: yatoze kwanza."
   },
   "outcome": {
     "normal": "Kuruhusiwa kawaida",
@@ -294,7 +309,23 @@
       "evolutionDetail": "Maelezo ya maendeleo",
       "afterSaveHint": "Baada ya kuhifadhi ziara, tumia vitufe vya “Omba vipimo” na “Andika dawa” kama kwenye mashauriano.",
       "noOrders": "Hakuna vipimo wala maagizo ya dawa kwa ziara hii.",
-      "orderActs": "Taratibu na vifaa"
+      "orderActs": "Taratibu na vifaa",
+      "orders": "Vipimo na maagizo ya dawa",
+      "saveThenHint": "Maombi haya yameambatanishwa na ziara hii (ufuatiliaji): ziara huhifadhiwa kwanza, kisha dirisha hufunguka.",
+      "noOrderRight": "Huruhusiwi kuomba vipimo wala kuandika dawa.",
+      "noRxRight": "Huruhusiwi kuandika dawa."
+    },
+    "searchItem": "Tafuta bidhaa au huduma (jina)…",
+    "noItem": "Hakuna bidhaa wala huduma iliyopatikana.",
+    "procedure": "huduma",
+    "api": {
+      "complaintsRequired": "Andika malalamiko au chagua \"Hakuna malalamiko leo\".",
+      "examIncomplete": "Uchunguzi unahitaji maendeleo NA uchunguzi wa kina.",
+      "diagNeedsExam": "Hakuna utambuzi bila uchunguzi: jaza uchunguzi kwanza.",
+      "planNeedsDiag": "Hakuna mpango bila utambuzi: jaza utambuzi kwanza.",
+      "planEmpty": "Mpango lazima uwe na uamuzi: matibabu, vipimo au kuruhusiwa.",
+      "note": "Matumizi yanayosubiri hutozwa kutoka akaunti ya kulazwa (\"Toza matumizi\"). Marekebisho hayarudishi bidhaa kwenye hifadhi.",
+      "recordBody": "Hakuna bei inayowekwa hapa: inatoka kwenye orodha. Ziara bila matumizi ni halali."
     }
   },
   "config": {

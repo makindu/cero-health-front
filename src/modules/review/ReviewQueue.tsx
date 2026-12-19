@@ -31,13 +31,13 @@ export function ReviewQueue() {
 }
 
 function useFeedback(): { done: (title: string) => void; fail: (e: unknown) => void } {
-  const { t } = useTranslation('finance');
+  const { t } = useTranslation();
   const toast = useToast();
   const queryClient = useQueryClient();
   const { activeFacilityId } = usePreferences();
   return {
     done: (title) => { toast({ tone: 'success', title }); void queryClient.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'review') }); },
-    fail: (error) => toast({ tone: 'danger', title: error instanceof ApiError ? error.message : t('module.saveFailed'), description: error instanceof ApiError ? undefined : t('module.saveFailedHint') }),
+    fail: (error) => toast({ tone: 'danger', title: error instanceof ApiError ? error.message : t('common:module.saveFailed'), description: error instanceof ApiError ? undefined : t('common:module.saveFailedHint') }),
   };
 }
 

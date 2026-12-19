@@ -146,7 +146,8 @@
     "dischargeRequest": "Discharge request",
     "cancelled": "Cancellation",
     "validateBody": "The patient leaves the bed, which goes to cleaning. Financial closure follows.",
-    "validateTitle": "Validate the patient's discharge"
+    "validateTitle": "Validate the patient's discharge",
+    "validateDischarge": "Validate discharge"
   },
   "common": {
     "cancel": "Cancel"
@@ -169,7 +170,9 @@
     "bedState": "Bed status updated",
     "roomDays": "Room days billed",
     "discharged": "Discharge recorded",
-    "discharge": "Discharge validated."
+    "discharge": "Discharge validated.",
+    "consumptionsBilled": "Consumptions billed.",
+    "closed": "Stay closed."
   },
   "account": {
     "title": "Hospital account",
@@ -194,7 +197,19 @@
     "exceptionReason": "Exception reason",
     "noException": "You are not allowed to authorize a discharge with a balance due.",
     "dischargeRecord": "Discharge",
-    "convention": "Convention: the admission day counts, the discharge day does not, minimum one day. Organizations’ share does not block discharge."
+    "convention": "Convention: the admission day counts, the discharge day does not, minimum one day. Organizations’ share does not block discharge.",
+    "consumptionsPending": "Consumption lines to bill",
+    "remaining": "{{amount}} remaining",
+    "settled": "Settled",
+    "cancelledInvoice": "Cancelled",
+    "billConsumptions": "Bill the consumptions",
+    "close": "Close the stay",
+    "closedBy": "Stay closed on {{date}} by {{by}}.",
+    "closedException": "Financial exemption: {{reason}}",
+    "closeNeedsRight": "Closing is reserved for the admissions office.",
+    "closeTitle": "Close the stay",
+    "closeBody": "Closing is final. All room days and consumptions must be billed; an unpaid balance requires a justified exemption.",
+    "closeBlocked": "Room days or consumptions are still to be billed: bill them first."
   },
   "outcome": {
     "normal": "Normal discharge",
@@ -294,7 +309,23 @@
       "evolutionDetail": "Details on the progress",
       "afterSaveHint": "After saving the visit, use the “Order tests” and “Prescribe” buttons on the visit, as in consultation.",
       "noOrders": "No tests or prescriptions for this visit.",
-      "orderActs": "Procedures and supplies"
+      "orderActs": "Procedures and supplies",
+      "orders": "Tests and prescriptions",
+      "saveThenHint": "These requests are linked to this visit (traceability): the visit is saved first, then the window opens.",
+      "noOrderRight": "You are not allowed to request tests or prescribe.",
+      "noRxRight": "You are not allowed to prescribe."
+    },
+    "searchItem": "Search a product or service (name)…",
+    "noItem": "No product or service found.",
+    "procedure": "service",
+    "api": {
+      "complaintsRequired": "Note the complaints or choose \"No complaints today\".",
+      "examIncomplete": "The examination requires both the progress and the observations.",
+      "diagNeedsExam": "No diagnosis without an examination: fill in the examination first.",
+      "planNeedsDiag": "No plan without a diagnosis: fill in the diagnosis first.",
+      "planEmpty": "The plan must contain a decision: treatment, tests or discharge.",
+      "note": "Pending consumptions are billed from the stay account (\"Bill the consumptions\"). A reversal does not put the product back in stock.",
+      "recordBody": "No price is entered here: it comes from the catalogue. A visit without consumption is valid."
     }
   },
   "config": {

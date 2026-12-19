@@ -94,5 +94,55 @@
       "title": "Title",
       "detail": "Details"
     }
+  },
+  "apiContent": {
+    "hidden": "Section not accessible with your rights.",
+    "capped": "Only the {{cap}} most recent are shown.",
+    "failed": "Could not open the content",
+    "title": "Record content — {{name}}",
+    "none": "No items",
+    "admissions": "Hospitalisations",
+    "visitsHidden": "Visits not accessible with your rights."
+  },
+  "synthesis": {
+    "title": "Medical record summary",
+    "footerLabel": "Summary",
+    "confidential": "Confidential medical document: reserved for the patient and the health professionals caring for them.",
+    "page": "Page",
+    "downloaded": "Summary downloaded",
+    "nothing": "Nothing to summarise in this period",
+    "nothingHint": "No file was created. Widen the period.",
+    "failed": "Could not generate the summary",
+    "dialogTitle": "Record summary",
+    "dialogBody": "Summary of all consultations, prescriptions and tests: reasons, diagnoses and recurring treatments, without copying each consultation. Each generation is recorded in the audit log under your name.",
+    "makePdf": "Generate the PDF",
+    "makeDocx": "Generate the Word file",
+    "format": "Format",
+    "docxHint": "Editable: correct or complete the text before handing it over.",
+    "pdfHint": "Ready to hand over or print.",
+    "pdf": "PDF",
+    "docx": "Word (editable)",
+    "from": "From (optional)",
+    "to": "To (optional)",
+    "badPeriod": "The end date must be after the start date.",
+    "months": "{{n}} months",
+    "years": "{{n}} years",
+    "newborn": "under one month",
+    "open": "Summary (PDF / Word)"
+  },
+  "apiRecords": {
+    "details": "Details",
+    "all": "All",
+    "empty": "No records",
+    "opened": "Record opened",
+    "loading": "Loading…",
+    "failed": "Could not load this record",
+    "retry": "Try again",
+    "lastAccess": "Last access",
+    "lastExport": "Last export",
+    "counts": "Record content",
+    "countsHint": "\"—\": section your rights do not allow you to see.",
+    "history": "History",
+    "reason": "Reason (optional)"
   }
 }

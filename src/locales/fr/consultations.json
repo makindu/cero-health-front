@@ -140,7 +140,9 @@
     "summary": {
       "title": "Synthèse avant validation (compte rendu)",
       "hint": "Aperçu du compte rendu tel qu’il sera imprimé. Seules les informations saisies y figurent.",
-      "print": "Imprimer / PDF"
+      "print": "Imprimer / PDF",
+      "pdfFailed": "Impossible de générer la fiche PDF.",
+      "printPdf": "Imprimer la fiche (PDF)"
     },
     "report": {
       "title": "Compte rendu de consultation médicale",
@@ -392,7 +394,10 @@
           "credit": "À crédit",
           "unpaid": "En attente de paiement",
           "invoiceCancelled": "Facture annulée"
-        }
+        },
+        "validatedByLabel": "Validé par",
+        "frequency": "Fréquence",
+        "instructions": "Instructions"
       },
       "actOrder": "Prescrire des actes et soins"
     },
@@ -508,7 +513,9 @@
       "submit": "Programmer",
       "dateTimeRequired": "Indiquez la date et l'heure du rendez-vous.",
       "pastSlot": "Le rendez-vous doit être dans le futur."
-    }
+    },
+    "notPractitionerNote": "Consultation de {{name}} : vous pouvez la lire, mais seul son praticien peut la modifier ou la signer.",
+    "otherPractitioner": "un autre médecin"
   },
   "editor": {
     "toolbar": "Outils de mise en forme",

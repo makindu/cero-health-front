@@ -130,9 +130,27 @@
     "card": "Kadi",
     "mobile_money": "Pesa ya simu",
     "transfer": "Uhamisho",
-    "pending": "Inasubiri uthibitisho"
+    "pending": "Inasubiri uthibitisho",
+    "noUnit": "Bila idara"
   },
   "exportPdf": "Hamisha kwa PDF",
   "pdfConfidential": "Hati ya siri: kwa matumizi ya kituo pekee.",
-  "pdfPage": "Ukurasa"
+  "pdfPage": "Ukurasa",
+  "daily": {
+    "cols": {
+      "receipts": "Jumla ya mapato",
+      "expenses": "Matumizi / gharama",
+      "balance": "Salio la siku",
+      "date": "Tarehe",
+      "unit": "Idara"
+    },
+    "title": "Ripoti ya kila siku",
+    "currency": "Kiasi kwa {{currency}}, kimebadilishwa kwa kiwango cha siku husika.",
+    "total": "Jumla",
+    "byUnit": "Kwa idara na tarehe",
+    "description": "Mapato kwa aina ya huduma, matumizi na salio la kila siku, kwa sarafu chaguo-msingi. Hamisha kwa Excel na PDF."
+  },
+  "unitFilter": "Idara (ripoti ya fedha)",
+  "unitRestricted": "Ripoti zako zimewekewa mipaka kwa idara zako.",
+  "unitAll": "Hakuna idara iliyochaguliwa: idara zote."
 }

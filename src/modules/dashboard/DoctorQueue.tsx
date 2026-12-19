@@ -23,9 +23,9 @@ const URGENT_TONE: Record<string, StatusTone> = { immediate: 'danger', veryUrgen
 
 /** Pastille de priorité (uniquement pour les cas urgents venus du triage). */
 function UrgencyBadge({ urgency }: { urgency?: string }) {
-  const { t } = useTranslation('nursing');
+  const { t } = useTranslation();
   const tone = urgency ? URGENT_TONE[urgency] : undefined;
-  return tone ? <StatusBadge tone={tone}>{t(`priority.${urgency}`)}</StatusBadge> : null;
+  return tone ? <StatusBadge tone={tone}>{t(`nursing:priority.${urgency}`)}</StatusBadge> : null;
 }
 
 export function DoctorQueue() {
@@ -41,7 +41,7 @@ export function DoctorQueue() {
 
 function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
   const { t } = useTranslation('dashboard');
-  const { t: ta } = useTranslation('appointments');
+  const { t: ta } = useTranslation();
   const f = useFormatters();
   const now = useNow();
   const appointments = useResourceList('appointments', appointmentService, {
@@ -72,7 +72,7 @@ function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2"><PersonName name={a.patientName} size="sm" /><UrgencyBadge urgency={a.urgency} /></div>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {ta(`reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
+                  {ta(`appointments:reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
                 </p>
               </div>
               <StartConsultationButton appointment={a} hasConsultation={opened.has(a.id)} />
@@ -89,7 +89,7 @@ function MyQueue({ staffId, unitId }: { staffId: string; unitId?: string }) {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2"><PersonName name={a.patientName} size="sm" /><UrgencyBadge urgency={a.urgency} /></div>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      {ta(`reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
+                      {ta(`appointments:reason.${a.reason}`)} · {t('doctor.arrived', { time: f.time(a.arrivedAt ?? a.startsAt) })} · {t('lists.minutes', { count: Math.max(0, Math.round((now - new Date(a.arrivedAt ?? a.startsAt).getTime()) / 60000)) })}
                     </p>
                   </div>
                   <StartConsultationButton appointment={a} hasConsultation={opened.has(a.id)} />

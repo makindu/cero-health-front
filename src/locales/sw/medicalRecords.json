@@ -94,5 +94,55 @@
       "title": "Kichwa",
       "detail": "Maelezo"
     }
+  },
+  "apiContent": {
+    "hidden": "Sehemu hii haipatikani kwa haki zako.",
+    "capped": "Ni {{cap}} za karibuni tu zinaonyeshwa.",
+    "failed": "Imeshindwa kufungua maudhui",
+    "title": "Maudhui ya faili — {{name}}",
+    "none": "Hakuna vipengele",
+    "admissions": "Kulazwa",
+    "visitsHidden": "Ziara hazipatikani kwa haki zako."
+  },
+  "synthesis": {
+    "title": "Muhtasari wa faili la matibabu",
+    "footerLabel": "Muhtasari",
+    "confidential": "Hati ya siri ya matibabu: kwa mgonjwa na wataalamu wa afya wanaomhudumia tu.",
+    "page": "Ukurasa",
+    "downloaded": "Muhtasari umepakuliwa",
+    "nothing": "Hakuna cha kufupisha kwa kipindi hiki",
+    "nothingHint": "Hakuna faili lililoundwa. Panua kipindi.",
+    "failed": "Imeshindwa kuunda muhtasari",
+    "dialogTitle": "Muhtasari wa faili",
+    "dialogBody": "Muhtasari wa mashauriano yote, maagizo na vipimo: sababu, utambuzi na matibabu yanayojirudia, bila kunakili kila mashauriano. Kila uundaji hurekodiwa kwenye kumbukumbu ya ukaguzi kwa jina lako.",
+    "makePdf": "Unda PDF",
+    "makeDocx": "Unda faili la Word",
+    "format": "Muundo",
+    "docxHint": "Inaharirika: sahihisha au kamilisha maandishi kabla ya kukabidhi.",
+    "pdfHint": "Tayari kukabidhi au kuchapisha.",
+    "pdf": "PDF",
+    "docx": "Word (inaharirika)",
+    "from": "Kuanzia (si lazima)",
+    "to": "Hadi (si lazima)",
+    "badPeriod": "Tarehe ya mwisho lazima iwe baada ya tarehe ya kuanza.",
+    "months": "miezi {{n}}",
+    "years": "miaka {{n}}",
+    "newborn": "chini ya mwezi mmoja",
+    "open": "Muhtasari (PDF / Word)"
+  },
+  "apiRecords": {
+    "details": "Maelezo",
+    "all": "Yote",
+    "empty": "Hakuna mafaili",
+    "opened": "Faili limefunguliwa",
+    "loading": "Inapakia…",
+    "failed": "Imeshindwa kupakia faili hili",
+    "retry": "Jaribu tena",
+    "lastAccess": "Ufikiaji wa mwisho",
+    "lastExport": "Usafirishaji wa mwisho",
+    "counts": "Maudhui ya faili",
+    "countsHint": "\"—\": sehemu ambayo haki zako haziruhusu kuona.",
+    "history": "Historia",
+    "reason": "Sababu (si lazima)"
   }
 }

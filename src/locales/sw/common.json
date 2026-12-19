@@ -98,6 +98,12 @@
       "reduced": "Kiasi ni kidogo kuliko kilichoagizwa",
       "substituted": "Bidhaa tofauti na agizo",
       "metaShort": "na {{by}} · {{at}}"
+    },
+    "api": {
+      "failed": "Imeshindwa kupakia arifa",
+      "retry": "Jaribu tena",
+      "lines": "Mistari {{count}} tofauti",
+      "open": "Fungua"
     }
   },
   "user": {

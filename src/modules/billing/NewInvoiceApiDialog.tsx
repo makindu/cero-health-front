@@ -63,7 +63,7 @@ interface Line { key: number; itemId: string; quantity: string }
  */
 export function NewInvoiceApiDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (linkId: string) => void }) {
   const { t } = useTranslation('finance');
-  const { t: tc } = useTranslation('common');
+  const { t: tc } = useTranslation();
   const money = useMoney();
   const toast = useToast();
   const qc = useQueryClient();

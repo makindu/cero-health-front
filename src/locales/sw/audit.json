@@ -35,5 +35,17 @@
   "detail": {
     "summary": "Maelezo ya tukio",
     "immutable": "Kumbukumbu ya ukaguzi haiwezi kubadilishwa wala kufutwa kutoka kwenye kiolesura."
+  },
+  "apiAudit": {
+    "user": "Mtumiaji nambari {{id}}",
+    "reason": "Sababu",
+    "all": "Zote",
+    "actionHint": "mf. login",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "reset": "Futa vichujio",
+    "badPeriod": "Tarehe ya mwisho lazima iwe baada ya tarehe ya kuanza.",
+    "empty": "Hakuna matukio",
+    "emptyFiltered": "Hakuna matukio yanayolingana na vichujio hivi."
   }
 }

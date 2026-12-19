@@ -140,7 +140,9 @@
     "summary": {
       "title": "Muhtasari kabla ya uthibitisho (ripoti)",
       "hint": "Onyesho la ripoti kama itakavyochapishwa. Ni taarifa zilizoingizwa pekee zinaonekana.",
-      "print": "Chapisha / PDF"
+      "print": "Chapisha / PDF",
+      "pdfFailed": "Imeshindwa kuunda karatasi ya PDF.",
+      "printPdf": "Chapisha karatasi (PDF)"
     },
     "report": {
       "title": "Ripoti ya mashauriano ya kitabibu",
@@ -392,7 +394,10 @@
           "credit": "Mkopo",
           "unpaid": "Inasubiri malipo",
           "invoiceCancelled": "Ankara imeghairiwa"
-        }
+        },
+        "validatedByLabel": "Imethibitishwa na",
+        "frequency": "Mara kwa mara",
+        "instructions": "Maagizo"
       },
       "actOrder": "Agiza huduma na taratibu"
     },
@@ -508,7 +513,9 @@
       "submit": "Panga",
       "dateTimeRequired": "Weka tarehe na saa ya miadi.",
       "pastSlot": "Miadi lazima iwe siku za usoni."
-    }
+    },
+    "notPractitionerNote": "Mashauriano ya {{name}}: unaweza kuyasoma, lakini ni mhudumu wake tu anayeweza kuyahariri au kuyasaini.",
+    "otherPractitioner": "daktari mwingine"
   },
   "editor": {
     "toolbar": "Zana za uumbizaji",

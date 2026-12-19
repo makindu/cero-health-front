@@ -98,6 +98,12 @@
       "reduced": "Quantité inférieure à la prescription",
       "substituted": "Produit différent de la prescription",
       "metaShort": "par {{by}} · {{at}}"
+    },
+    "api": {
+      "failed": "Impossible de charger les notifications",
+      "retry": "Réessayer",
+      "lines": "{{count}} ligne(s) différente(s)",
+      "open": "Ouvrir"
     }
   },
   "user": {

@@ -94,5 +94,55 @@
       "title": "Intitulé",
       "detail": "Détail"
     }
+  },
+  "apiContent": {
+    "hidden": "Section non accessible avec vos droits.",
+    "capped": "Seuls les {{cap}} plus récents sont affichés.",
+    "failed": "Impossible d'ouvrir le contenu",
+    "title": "Contenu du dossier — {{name}}",
+    "none": "Aucun élément",
+    "admissions": "Hospitalisations",
+    "visitsHidden": "Visites non accessibles avec vos droits."
+  },
+  "synthesis": {
+    "title": "Synthèse du dossier médical",
+    "footerLabel": "Synthèse",
+    "confidential": "Document médical confidentiel : réservé au patient et aux professionnels de santé qui le prennent en charge.",
+    "page": "Page",
+    "downloaded": "Synthèse téléchargée",
+    "nothing": "Rien à résumer dans cette période",
+    "nothingHint": "Aucun fichier n’a été créé. Élargissez la période.",
+    "failed": "Impossible de générer la synthèse",
+    "dialogTitle": "Synthèse du dossier",
+    "dialogBody": "Résumé de toutes les consultations, ordonnances et analyses : motifs, diagnostics et traitements récurrents, sans recopier chaque consultation. Chaque génération est enregistrée dans le journal d’audit à votre nom.",
+    "makePdf": "Générer le PDF",
+    "makeDocx": "Générer le fichier Word",
+    "format": "Format",
+    "docxHint": "Modifiable : corrigez ou complétez le texte avant de le remettre.",
+    "pdfHint": "Prêt à remettre ou à imprimer.",
+    "pdf": "PDF",
+    "docx": "Word (modifiable)",
+    "from": "Du (facultatif)",
+    "to": "Au (facultatif)",
+    "badPeriod": "La date de fin doit suivre la date de début.",
+    "months": "{{n}} mois",
+    "years": "{{n}} ans",
+    "newborn": "moins d’un mois",
+    "open": "Synthèse (PDF / Word)"
+  },
+  "apiRecords": {
+    "details": "Détails",
+    "all": "Tous",
+    "empty": "Aucun dossier",
+    "opened": "Dossier ouvert",
+    "loading": "Chargement…",
+    "failed": "Impossible de charger ce dossier",
+    "retry": "Réessayer",
+    "lastAccess": "Dernier accès",
+    "lastExport": "Dernier export",
+    "counts": "Contenu du dossier",
+    "countsHint": "« — » : section que vos droits ne permettent pas de voir.",
+    "history": "Historique",
+    "reason": "Motif (facultatif)"
   }
 }

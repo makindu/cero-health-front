@@ -35,5 +35,17 @@
   "detail": {
     "summary": "Event details",
     "immutable": "An audit entry cannot be edited or deleted from the interface."
+  },
+  "apiAudit": {
+    "user": "User no. {{id}}",
+    "reason": "Reason",
+    "all": "All",
+    "actionHint": "e.g. login",
+    "from": "From",
+    "to": "To",
+    "reset": "Clear filters",
+    "badPeriod": "The end date must be after the start date.",
+    "empty": "No events",
+    "emptyFiltered": "No events match these filters."
   }
 }

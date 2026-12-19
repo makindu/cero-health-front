@@ -98,6 +98,12 @@
       "reduced": "Quantity lower than prescribed",
       "substituted": "Product differs from the prescription",
       "metaShort": "by {{by}} · {{at}}"
+    },
+    "api": {
+      "failed": "Could not load notifications",
+      "retry": "Try again",
+      "lines": "{{count}} line(s) differ",
+      "open": "Open"
     }
   },
   "user": {

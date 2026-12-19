@@ -130,9 +130,27 @@
     "card": "Card",
     "mobile_money": "Mobile money",
     "transfer": "Transfer",
-    "pending": "Awaiting approval"
+    "pending": "Awaiting approval",
+    "noUnit": "No department"
   },
   "exportPdf": "Export to PDF",
   "pdfConfidential": "Confidential document: for the facility's internal use only.",
-  "pdfPage": "Page"
+  "pdfPage": "Page",
+  "daily": {
+    "cols": {
+      "receipts": "Total receipts",
+      "expenses": "Outflows / expenses",
+      "balance": "Balance of the day",
+      "date": "Date",
+      "unit": "Department"
+    },
+    "title": "Daily report",
+    "currency": "Amounts in {{currency}}, converted at each day’s exchange rate.",
+    "total": "Total",
+    "byUnit": "By department and date",
+    "description": "Receipts by type of act, outflows and balance for each day, in the default currency. Excel and PDF export."
+  },
+  "unitFilter": "Departments (financial report)",
+  "unitRestricted": "Your reports are limited to your departments.",
+  "unitAll": "No department ticked: all departments."
 }

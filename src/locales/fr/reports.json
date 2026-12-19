@@ -130,9 +130,27 @@
     "card": "Carte",
     "mobile_money": "Mobile money",
     "transfer": "Virement",
-    "pending": "À valider"
+    "pending": "À valider",
+    "noUnit": "Sans service"
   },
   "exportPdf": "Exporter en PDF",
   "pdfConfidential": "Document confidentiel : réservé à l’usage de l’établissement.",
-  "pdfPage": "Page"
+  "pdfPage": "Page",
+  "daily": {
+    "cols": {
+      "receipts": "Total recettes",
+      "expenses": "Sorties / dépenses",
+      "balance": "Solde du jour",
+      "date": "Date",
+      "unit": "Service"
+    },
+    "title": "Rapport journalier",
+    "currency": "Montants en {{currency}}, convertis au taux de change de chaque jour.",
+    "total": "Total",
+    "byUnit": "Par service et par date",
+    "description": "Recettes par nature d'acte, sorties et solde de chaque jour, dans la devise par défaut. Export Excel et PDF."
+  },
+  "unitFilter": "Services (rapport financier)",
+  "unitRestricted": "Vos rapports sont limités à vos services.",
+  "unitAll": "Aucun service coché : tous les services."
 }

@@ -35,5 +35,17 @@
   "detail": {
     "summary": "Détail de l'événement",
     "immutable": "Une entrée d'audit ne peut être ni modifiée ni supprimée depuis l'interface."
+  },
+  "apiAudit": {
+    "user": "Utilisateur n° {{id}}",
+    "reason": "Motif",
+    "all": "Tous",
+    "actionHint": "ex. login",
+    "from": "Du",
+    "to": "Au",
+    "reset": "Effacer les filtres",
+    "badPeriod": "La date de fin doit suivre la date de début.",
+    "empty": "Aucun événement",
+    "emptyFiltered": "Aucun événement ne correspond à ces filtres."
   }
 }

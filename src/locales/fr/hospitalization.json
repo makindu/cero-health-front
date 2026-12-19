@@ -146,7 +146,8 @@
     "dischargeRequest": "Demande de sortie",
     "cancelled": "Annulation",
     "validateBody": "Le patient quitte le lit, qui passe en nettoyage. La clôture financière se fait ensuite.",
-    "validateTitle": "Valider la sortie du patient"
+    "validateTitle": "Valider la sortie du patient",
+    "validateDischarge": "Valider la sortie"
   },
   "common": {
     "cancel": "Annuler"
@@ -169,7 +170,9 @@
     "bedState": "État du lit mis à jour",
     "roomDays": "Jours de chambre facturés",
     "discharged": "Sortie enregistrée",
-    "discharge": "Sortie validée."
+    "discharge": "Sortie validée.",
+    "consumptionsBilled": "Consommations facturées.",
+    "closed": "Séjour clôturé."
   },
   "account": {
     "title": "Compte hospitalier",
@@ -194,7 +197,19 @@
     "exceptionReason": "Motif de l’exception",
     "noException": "Vous n’avez pas la permission d’autoriser une sortie avec solde dû.",
     "dischargeRecord": "Sortie",
-    "convention": "Convention : le jour d’admission compte, le jour de sortie ne compte pas, minimum un jour. La part des organismes n’empêche pas la sortie."
+    "convention": "Convention : le jour d’admission compte, le jour de sortie ne compte pas, minimum un jour. La part des organismes n’empêche pas la sortie.",
+    "consumptionsPending": "Lignes de consommation à facturer",
+    "remaining": "Reste {{amount}}",
+    "settled": "Soldée",
+    "cancelledInvoice": "Annulée",
+    "billConsumptions": "Facturer les consommations",
+    "close": "Clôturer le séjour",
+    "closedBy": "Séjour clôturé le {{date}} par {{by}}.",
+    "closedException": "Dérogation financière : {{reason}}",
+    "closeNeedsRight": "La clôture est réservée au service des admissions.",
+    "closeTitle": "Clôturer le séjour",
+    "closeBody": "La clôture est définitive. Tous les jours de chambre et consommations doivent être facturés ; un solde impayé demande une dérogation motivée.",
+    "closeBlocked": "Il reste des jours de chambre ou des consommations à facturer : facturez-les d'abord."
   },
   "outcome": {
     "normal": "Sortie normale",
@@ -294,7 +309,23 @@
       "evolutionDetail": "Précisions sur l’évolution",
       "afterSaveHint": "Après l’enregistrement de la visite, utilisez les boutons « Demander des examens » et « Prescrire » de la visite, comme en consultation.",
       "noOrders": "Aucun examen ni prescription pour cette visite.",
-      "orderActs": "Actes et matériel"
+      "orderActs": "Actes et matériel",
+      "orders": "Examens et prescriptions",
+      "saveThenHint": "Ces demandes sont rattachées à cette visite (traçabilité) : la visite est enregistrée d'abord, puis la fenêtre s'ouvre.",
+      "noOrderRight": "Vous n'avez pas le droit de demander des examens ni de prescrire.",
+      "noRxRight": "Vous n'avez pas le droit de prescrire."
+    },
+    "searchItem": "Rechercher un produit ou une prestation (nom)…",
+    "noItem": "Aucun produit ni prestation trouvé.",
+    "procedure": "prestation",
+    "api": {
+      "complaintsRequired": "Notez les plaintes ou choisissez « Aucune plainte aujourd’hui ».",
+      "examIncomplete": "L’examen demande l’évolution ET les observations.",
+      "diagNeedsExam": "Pas de diagnostic sans examen : renseignez d’abord l’examen.",
+      "planNeedsDiag": "Pas de plan sans diagnostic : renseignez d’abord le diagnostic.",
+      "planEmpty": "Le plan doit contenir une décision : traitement, examens ou sortie.",
+      "note": "Les consommations en attente se facturent depuis le compte du séjour (« Facturer les consommations »). Une contre-écriture ne remet pas le produit en stock.",
+      "recordBody": "Aucun prix n’est saisi ici : il vient du catalogue. Une visite sans consommation est valide."
     }
   },
   "config": {

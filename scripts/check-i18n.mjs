@@ -80,7 +80,12 @@ if (!catalog[REFERENCE]) {
         if (!(key in ref)) fail(`[${language}] clé en trop : ${ns}:${key}`);
       }
       for (const [key, value] of Object.entries(current)) {
-        if (typeof value !== 'string' || value.trim() === '') {
+        if (Array.isArray(value)) {
+          // Liste de textes (t(..., { returnObjects: true })) : mêmes longueur que le français, aucun élément vide.
+          const refList = ref[key];
+          if (!value.every((x) => typeof x === 'string' && x.trim() !== '')) fail(`[${language}] élément vide : ${ns}:${key}`);
+          else if (Array.isArray(refList) && refList.length !== value.length) fail(`[${language}] liste de longueur différente : ${ns}:${key}`);
+        } else if (typeof value !== 'string' || value.trim() === '') {
           fail(`[${language}] valeur vide : ${ns}:${key}`);
         } else if (key in ref && variables(value).join() !== variables(ref[key]).join()) {
           fail(`[${language}] variables d'interpolation différentes : ${ns}:${key}`);

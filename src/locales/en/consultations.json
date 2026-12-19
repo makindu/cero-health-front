@@ -140,7 +140,9 @@
     "summary": {
       "title": "Summary before validation (report)",
       "hint": "Preview of the report as it will be printed. Only entered information appears.",
-      "print": "Print / PDF"
+      "print": "Print / PDF",
+      "pdfFailed": "Could not generate the PDF sheet.",
+      "printPdf": "Print the sheet (PDF)"
     },
     "report": {
       "title": "Medical consultation report",
@@ -392,7 +394,10 @@
           "credit": "On credit",
           "unpaid": "Awaiting payment",
           "invoiceCancelled": "Invoice cancelled"
-        }
+        },
+        "validatedByLabel": "Validated by",
+        "frequency": "Frequency",
+        "instructions": "Instructions"
       },
       "actOrder": "Prescribe care and procedures"
     },
@@ -508,7 +513,9 @@
       "submit": "Schedule",
       "dateTimeRequired": "Enter the date and time of the appointment.",
       "pastSlot": "The appointment must be in the future."
-    }
+    },
+    "notPractitionerNote": "{{name}}'s consultation: you can read it, but only their practitioner can edit or sign it.",
+    "otherPractitioner": "another doctor"
   },
   "editor": {
     "toolbar": "Formatting tools",
