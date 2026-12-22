@@ -1,0 +1,136 @@
+{
+  "title": "Service activity",
+  "subtitle": "Patient movements by service: admissions, discharges, transfers and outpatient visits.",
+  "apiSoon": "This report will be read from the CERO HEALTH server. It is not yet available in connected mode.",
+  "from": "From",
+  "to": "To",
+  "pdf": "PDF",
+  "excel": "Excel",
+  "badPeriod": "The start date must be before the end date.",
+  "loading": "Loading…",
+  "weekOf": "Week of {{date}}",
+  "granularity": {
+    "label": "Grouping",
+    "day": "By day",
+    "week": "By week",
+    "month": "By month"
+  },
+  "movements": {
+    "title": "Patient movements",
+    "intro": "Inpatients: admissions, discharges (including deaths, referrals and discharges against advice) and transfers between services. Outpatients: consultations of patients who are not admitted that day.",
+    "empty": "No movement in this period.",
+    "file": "patient-movements"
+  },
+  "cols": {
+    "period": "Period",
+    "service": "Service",
+    "admissions": "Admissions",
+    "discharges": "Discharges",
+    "deceased": "of which deaths",
+    "referrals": "of which referred",
+    "againstAdvice": "of which against advice",
+    "transfersIn": "Transfers in",
+    "transfersOut": "Transfers out",
+    "ambulatory": "Outpatients"
+  },
+  "doc": {
+    "page": "Page",
+    "period": "Period: {{from}} to {{to}}",
+    "generated": "Generated on",
+    "prepared": "Prepared by",
+    "approved": "Checked by",
+    "subtotal": "Subtotal",
+    "grandTotal": "GRAND TOTAL"
+  },
+  "tabs": {
+    "movements": "Patient movements",
+    "result": "Result by service",
+    "closures": "Monthly closings"
+  },
+  "result": {
+    "title": "Result by service",
+    "intro": "Revenue of each service (invoiced and collected) minus its validated expenses. Each service includes its sub-services.",
+    "empty": "No revenue or validated expense in this period.",
+    "none": "Unallocated",
+    "cols": {
+      "service": "Service",
+      "invoiced": "Invoiced",
+      "collected": "Collected",
+      "expenses": "Validated expenses",
+      "net": "Net result"
+    },
+    "currency": "Currency: {{code}}",
+    "pending": "{{count}} expense(s) to validate in this period are not counted yet.",
+    "basis": "Net result = collected − validated expenses. Expenses \"to validate\" or cancelled are not counted. \"Unallocated\": revenue and expenses without a service.",
+    "file": "result-by-service"
+  },
+  "closures": {
+    "title": "Monthly closings",
+    "intro": "Closing a month freezes its movements and results by service: they no longer change, even if data is entered later. Expenses of that month can no longer be created, validated or cancelled. A month can only be closed once it is over and has no expense to validate.",
+    "month": "Month",
+    "status": "Status",
+    "actions": "Actions",
+    "closed": "Closed",
+    "running": "Running",
+    "open": "To close",
+    "closedLine": "Closed on {{date}} by {{by}}",
+    "note": "Observations (optional)",
+    "view": "View",
+    "close": "Close",
+    "confirmTitle": "Close {{month}}?",
+    "confirmBody": "This closing is final: the movements and results of this month will be frozen and its expenses can no longer be changed.",
+    "done": "Month closed",
+    "closeView": "Close",
+    "docTitle": "Closing of {{month}}",
+    "frozen": "Figures frozen at the closing date: they no longer change.",
+    "file": "monthly-closing",
+    "previewPending": "{{count}} expense(s) are still to validate this month: validate or cancel them before closing.",
+    "sections": {
+      "keyFigures": "Key figures",
+      "patientTotals": "Patient movements — totals",
+      "expensesByCategory": "Validated expenses by category",
+      "supply": "Supplies",
+      "consumption": "Internal consumption",
+      "movementsDetail": "Patient movements by service",
+      "resultByService": "Result by service",
+      "observations": "Observations",
+      "maintenance": "Maintenance"
+    },
+    "unreadable": "This part was saved by a newer version of the application or is unreadable: its figures are kept.",
+    "template": {
+      "title": "Monthly closing layout",
+      "description": "Choose which parts appear in the closing and its PDF, their order and their title. This never changes figures already frozen. New parts added by updates arrive at the end, hidden.",
+      "show": "Show",
+      "titleField": "Displayed title (empty = default title)",
+      "up": "Move up",
+      "down": "Move down",
+      "save": "Save",
+      "saved": "Layout saved",
+      "reset": "Restore default layout",
+      "resetDone": "Default layout restored",
+      "newSection": "New: hidden until you show it"
+    },
+    "noteHint": "Shown in the closing's \"Observations\" part if your layout displays it (Administration → Closing layout)."
+  },
+  "synthesis": {
+    "indicator": "Indicator",
+    "value": "Value",
+    "none": "No record this month.",
+    "category": "Category",
+    "amount": "Amount",
+    "supplyCreated": "Requests made",
+    "supplyReceived": "Requests received",
+    "supplyAmount": "Amount received",
+    "supplyRejected": "Requests rejected",
+    "supplyCancelled": "Requests cancelled",
+    "motif": "Reason (number of issues)",
+    "worth": "Value",
+    "withoutPrice": "{{count}} issue(s) without price",
+    "note": "Figures of the month at the closing date. Expenses = validated expenses; supplies and consumption = operations dated in the month; values in US dollars (stock currency)."
+  },
+  "maintenanceKinds": {
+    "preventive": "Preventive interventions",
+    "corrective": "Corrective interventions",
+    "inspection": "Inspections"
+  }
+}

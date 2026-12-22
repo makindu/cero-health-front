@@ -41,7 +41,10 @@
     "messages": "Messagerie",
     "expenses": "Dépenses",
     "socialCases": "Cas sociaux",
-    "stores": "Magasins"
+    "stores": "Magasins",
+    "supply": "Approvisionnement",
+    "activity": "Activité des services",
+    "maintenance": "Maintenance"
   },
   "actions": {
     "save": "Enregistrer",
@@ -434,7 +437,12 @@
       "validityInvalid": "La durée de validité est invalide (1 à 120 mois).",
       "catalogImportSize": "Un fichier d'importation doit contenir entre 1 et 500 lignes.",
       "priceRuleInvalid": "Le prix particulier est invalide.",
-      "tariffImportSize": "Un tarif importé doit contenir entre 1 et 2000 prestations et 4000 prix particuliers."
+      "tariffImportSize": "Un tarif importé doit contenir entre 1 et 2000 prestations et 4000 prix particuliers.",
+      "noFund": "Vous n’avez aucune caisse en {{currency}} : opération non autorisée.",
+      "fundRequired": "Choisissez la caisse en {{currency}} qui encaisse ou paie.",
+      "fundForbidden": "Cette caisse ne vous est pas affectée.",
+      "noRate": "Aucun taux de change configuré entre {{from}} et {{to}}.",
+      "fundInsufficient": "Solde espèces insuffisant dans la caisse « {{fund}} »."
     },
     "lab": {
       "testsRequired": "Choisissez au moins un examen.",
@@ -521,7 +529,10 @@
       "releaseNothing": "Cochez au moins un médicament réglé.",
       "noInvoice": "Aucune facture liée à cette dispensation.",
       "alreadyCleared": "Cette dispensation n’est pas bloquée par le paiement.",
-      "releaseExceedsPaid": "Les médicaments cochés coûtent {{cost}} mais seuls {{available}} sont disponibles sur les paiements encaissés."
+      "releaseExceedsPaid": "Les médicaments cochés coûtent {{cost}} mais seuls {{available}} sont disponibles sur les paiements encaissés.",
+      "fefoConfirm": "Un lot qui périme plus tôt est en stock pour cet article : confirmez que vous voulez bien retirer celui-ci d'abord.",
+      "costInvalid": "Le prix doit être un montant positif ou nul (0 pour un don).",
+      "supplierUnknown": "Fournisseur introuvable ou désactivé."
     },
     "hospital": {
       "alreadyAdmitted": "Ce patient est déjà hospitalisé ({{number}}).",
@@ -677,7 +688,13 @@
       "linkUnitInactive": "Cette unité est désactivée : choisissez une unité active.",
       "groupName": "Chaque groupe doit avoir un nom.",
       "groupNameTaken": "Deux groupes portent le même nom.",
-      "groupItemTwice": "Une prestation ne peut être que dans un seul groupe."
+      "groupItemTwice": "Une prestation ne peut être que dans un seul groupe.",
+      "careLink": {
+        "unitUnknown": "Cette unité n’existe pas dans la structure.",
+        "unitInactive": "Cette unité est désactivée.",
+        "unitTaken": "Une unité de la structure ne peut être rattachée qu’à un seul service.",
+        "careUnitUnknown": "Ce service de soins n’existe pas."
+      }
     },
     "socialCases": {
       "reasonShort": "Décrivez la situation (au moins 10 caractères).",
@@ -729,7 +746,84 @@
       "notAllowed": "Vous n'avez pas le droit d'annuler ce transfert.",
       "itemNotForPharmacy": "La pharmacie ne reçoit que des produits pharmaceutiques.",
       "notFound": "Élément introuvable.",
-      "insufficientItem": "Stock insuffisant pour {{item}}."
+      "insufficientItem": "Stock insuffisant pour {{item}}.",
+      "noStoreRight": "Vous n'avez pas ce droit dans ce magasin. Demandez au responsable de vous l'accorder.",
+      "rightsRequired": "Cochez au moins un droit.",
+      "staffUnknown": "Cette personne n'est pas un membre actif du personnel.",
+      "chiefLocked": "Le responsable a tous les droits : changez le responsable depuis la fiche du magasin.",
+      "memberNotFound": "Membre introuvable.",
+      "unknownRight": "Droit inconnu.",
+      "unitUnknown": "Unité de mesure inconnue pour cet article.",
+      "fefoConfirm": "Un lot qui périme plus tôt est en stock pour cet article : confirmez que vous voulez bien retirer celui-ci d'abord.",
+      "costInvalid": "Le prix doit être un montant positif ou nul (0 pour un don).",
+      "supplierUnknown": "Fournisseur introuvable ou désactivé.",
+      "supplierNameRequired": "Le nom du fournisseur est obligatoire.",
+      "supplierNameTaken": "Un fournisseur porte déjà ce nom.",
+      "orgUnitUnknown": "Ce service n'existe pas ou n'est plus actif dans la structure.",
+      "alarmInvalid": "Le stock d'alarme doit être un nombre positif ou nul.",
+      "maxInvalid": "Le stock maximum doit être un nombre positif ou nul.",
+      "maxBelowAlarm": "Le stock maximum doit être au moins égal au stock d'alarme.",
+      "motifNameRequired": "Le nom du motif est obligatoire.",
+      "motifNameTaken": "Un motif porte déjà ce nom.",
+      "ceilingInvalid": "Le plafond doit être un montant positif.",
+      "motifUnknown": "Ce motif n'existe pas.",
+      "motifInactive": "Ce motif n'est plus utilisé.",
+      "beneficiaryRequired": "Choisissez le patient ou l'agent concerné par ce motif.",
+      "ceilingExceeded": "Le plafond de l'agent est dépassé : il reste {{remaining}} USD pour la période.",
+      "ceilingNeedsCost": "Cet article n'a pas de prix de revient : le plafond ne peut pas être vérifié.",
+      "motifRequired": "Une consommation interne se déclare avec un motif : choisissez « Consommation interne » dans la sortie de stock."
+    },
+    "supply": {
+      "serviceRequired": "Choisissez le service demandeur.",
+      "subjectRequired": "Indiquez l'objet de la demande.",
+      "storeRequired": "Choisissez où livrer.",
+      "noLines": "Ajoutez au moins un article.",
+      "duplicateLine": "Un article ne peut figurer qu'une fois.",
+      "quantityInvalid": "Quantité invalide.",
+      "neededByInvalid": "La date souhaitée est déjà passée.",
+      "itemUnknown": "Article inconnu ou non tenu en stock.",
+      "storeUnknown": "Magasin inconnu.",
+      "pharmacyOwn": "La pharmacie ne reçoit pas par une demande d'approvisionnement.",
+      "unitUnknown": "Unité inconnue.",
+      "grantInvalid": "Quantité accordée invalide (de 0 à la quantité demandée).",
+      "nothingGranted": "Accordez au moins un article.",
+      "estimateInvalid": "Prix estimé invalide.",
+      "amountRequired": "Indiquez le montant autorisé.",
+      "amountInvalid": "Montant autorisé invalide.",
+      "badStatus": "Cette demande n'est plus à cette étape.",
+      "selfValidation": "Vous ne pouvez pas valider votre propre demande.",
+      "sameValidator": "L'approbation doit être faite par une autre personne que celle qui a vérifié.",
+      "reasonRequired": "Indiquez le motif.",
+      "nothingReceived": "Indiquez au moins une quantité reçue.",
+      "overGranted": "La quantité reçue dépasse la quantité accordée.",
+      "overAuthorized": "Le total dépasse le montant autorisé.",
+      "lotRequired": "Indiquez le numéro de lot.",
+      "costRequired": "Indiquez le prix payé de chaque article (0 pour un don).",
+      "notFound": "Demande introuvable.",
+      "forbidden": "Vous n'avez pas le droit de faire cela à cette étape.",
+      "priceRequired": "Fixez le prix unitaire de chaque article accordé avant de valider."
+    },
+    "activity": {
+      "badMonth": "Mois invalide.",
+      "monthNotOver": "Ce mois n'est pas terminé : on ne clôture qu'un mois révolu.",
+      "alreadyClosed": "Ce mois est déjà clôturé.",
+      "pendingExpenses": "{{count}} dépense(s) restent à valider ou à annuler dans ce mois : traitez-les avant de clôturer."
+    },
+    "maintenance": {
+      "dayRequired": "Indiquez la date de l'intervention.",
+      "dayFuture": "La date de l'intervention ne peut pas être dans le futur.",
+      "unitRequired": "Choisissez le service concerné.",
+      "unitUnknown": "Ce service est introuvable ou inactif.",
+      "equipmentRequired": "Indiquez l'équipement ou l'installation.",
+      "interventionRequired": "Décrivez l'intervention effectuée.",
+      "technicianRequired": "Indiquez le technicien.",
+      "kindInvalid": "Choisissez le type d'intervention.",
+      "reasonRequired": "Indiquez le motif de l'annulation.",
+      "unknown": "Intervention introuvable.",
+      "alreadyCancelled": "Cette intervention est déjà annulée.",
+      "typeNameRequired": "Indiquez le nom du type.",
+      "typeNameTooLong": "Ce nom est trop long (60 caractères au plus).",
+      "typeNameTaken": "Ce type existe déjà."
     }
   },
   "unsaved": {

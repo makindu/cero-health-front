@@ -17,7 +17,7 @@ export const EXPENSE_STATES: readonly ExpenseState[] = ['pending', 'validated', 
 
 export interface Expense {
   id: string; accountId: string; accountName: string; careUnitId: string | null; currency: string; amountMinor: number;
-  motif: string; doneOn: string; state: ExpenseState; validatedAt: string | null; cancelReason: string; createdBy: string; createdAt: string;
+  motif: string; doneOn: string; fundId: string; state: ExpenseState; validatedAt: string | null; cancelReason: string; createdBy: string; createdAt: string;
 }
 export interface ExpenseAccount { id: string; name: string }
 export interface ExpenseCurrency { code: string; isDefault: boolean }
@@ -29,7 +29,7 @@ const stateOf = (v: unknown): ExpenseState => (v === 'validated' || v === 'cance
 export function expenseFrom(r: Row): Expense {
   return {
     id: text(r.id), accountId: text(r.account_id), accountName: text(r.account_name), careUnitId: r.care_unit_id === null || r.care_unit_id === undefined ? null : text(r.care_unit_id),
-    currency: text(r.currency) || 'USD', amountMinor: num(r.amount_minor), motif: text(r.motif), doneOn: text(r.done_on), state: stateOf(r.state),
+    currency: text(r.currency) || 'USD', amountMinor: num(r.amount_minor), motif: text(r.motif), doneOn: text(r.done_on), fundId: text(r.fund_id), state: stateOf(r.state),
     validatedAt: r.validated_at ? text(r.validated_at) : null, cancelReason: text(r.cancel_reason), createdBy: text(r.created_by), createdAt: text(r.created_at),
   };
 }
@@ -112,11 +112,14 @@ export const apiExpenses = {
 
   create: async (n: NewExpense, key: string): Promise<Expense> => {
     const body: Record<string, unknown> = { account_id: Number(n.accountId), currency: n.currency, amount_minor: n.amountMinor, motif: n.motif.trim(), done_on: n.doneOn };
-    if (n.careUnitId) body.care_unit_id = Number(n.careUnitId);
-    if (n.fundId) body.fund_id = Number(n.fundId);   // caisse qui paie, si le caissier en a plusieurs dans la devise
+    if (n.careUnitId) body.care_unit_id = /^\d+$/.test(n.careUnitId) ? Number(n.careUnitId) : n.careUnitId;   // démo hors ligne : service de la structure (identifiant texte)
+    if (n.fundId) body.fund_id = /^\d+$/.test(n.fundId) ? Number(n.fundId) : n.fundId;   // caisse qui paie, si le caissier en a plusieurs dans la devise
     return expenseFrom(rec((await healthClient.post<Row>('/expenses', body, { headers: { 'Idempotency-Key': key } })).data));
   },
 
-  validate: async (id: string): Promise<Expense> => expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/validate`)).data)),
+  /** `fundId` : caisse de la personne qui valide, demandée seulement quand la dépense n'a pas encore de caisse (ex. approvisionnement). */
+  validate: async (id: string, fundId?: string): Promise<Expense> =>
+    expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/validate`, fundId ? { fund_id: /^\d+$/.test(fundId) ? Number(fundId) : fundId } : undefined)).data)),
+  classify: async (id: string, accountId: string): Promise<Expense> => expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/classify`, { account_id: Number(accountId) })).data)),
   cancel: async (id: string, reason: string): Promise<Expense> => expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/cancel`, { reason: reason.trim() })).data)),
 };

@@ -28,6 +28,11 @@
     "usable": "Inayotumika",
     "lots": "Makundi (na. · kiasi · kuisha muda)",
     "expired": "Imeisha muda",
+    "expiresToday": "Inaisha leo",
+    "fefoTitle": "Kundi linalokaribia kuisha lipo boharini",
+    "fefoBody": "Kabla ya kundi hili, unapaswa kutoa: {{lots}}. Kutoa hili kwanza kunaweza kusababisha lingine kuisha muda.",
+    "fefoConfirm": "Nathibitisha kutoa kundi hili hata hivyo (uamuzi unarekodiwa kwenye mwendo)",
+    "expiresSoon": "Inaisha baada ya siku {{days}}",
     "adjust": "Rekebisha",
     "receive": "Pokea kundi",
     "empty": "Hakuna bidhaa ya famasia kwenye orodha",
@@ -98,14 +103,22 @@
       "label": "Kichujio",
       "all": "Bidhaa zote",
       "out": "Zilizoisha",
-      "expired": "Zenye bechi iliyoisha muda"
+      "expired": "Zenye bechi iliyoisha muda",
+      "expiring": "Kundi la kufuatilia (zinaisha karibuni)"
     },
     "quantityIn": "Idadi katika {{unit}}",
     "inUzishaTitle": "Hifadhi inasimamiwa ndani ya UZISHA",
     "inUzishaBody": "Mapokezi, makundi (lots), tarehe za kuisha na marekebisho ya hesabu hufanywa ndani ya UZISHA. Hapa duka la dawa huandaa na kukabidhi dawa zilizoandikwa: seva huchagua makundi na hukataa hifadhi isiyotosha. Dawa, bei zake na vipimo vya kuuza husimamiwa kwenye kichupo cha « Orodha na bei ».",
     "catalogCount_one": "Bidhaa {{count}} kwenye orodha.",
     "catalogCount_other": "Bidhaa {{count}} kwenye orodha.",
-    "catalogCount": "Bidhaa {{count}} kwenye katalogi."
+    "catalogCount": "Bidhaa {{count}} kwenye katalogi.",
+    "unitCost": "Bei ya ununuzi kwa {{unit}}",
+    "unitDefault": "kipimo",
+    "costHint": "Hiari: acha wazi ikiwa bei haijulikani; 0 kwa zawadi.",
+    "supplier": "Msambazaji",
+    "supplierHint": "Hiari.",
+    "noSupplier": "Hakuna msambazaji",
+    "supplierPlaceholder": "Tafuta msambazaji"
   },
   "columns": {
     "prescription": "Agizo",

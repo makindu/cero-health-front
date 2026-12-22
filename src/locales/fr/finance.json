@@ -30,7 +30,12 @@
     "orgReceiptsHint": "Suivis à part : jamais mélangés à la caisse patient",
     "empty": "Aucune écriture ce jour",
     "emptyHint": "Choisissez un autre jour ou un autre caissier.",
-    "closureNotice": "La clôture de caisse (comptage, écart, signature) n'est pas encore disponible : seules les écritures et les totaux du jour sont fournis."
+    "closureNotice": "La clôture de caisse (comptage, écart, signature) n'est pas encore disponible : seules les écritures et les totaux du jour sont fournis.",
+    "fund": "Caisse",
+    "received": "Reçu en",
+    "tabPayments": "Encaissements",
+    "tabBook": "Livre de caisse",
+    "tabMyBook": "Mon livre de caisse"
   },
   "columns": {
     "number": "N° de facture",
@@ -120,7 +125,14 @@
     "rejectTransfer": "Sort de la somme rejetée",
     "rejectDispute": "Litige à suivre avec l'organisme",
     "rejectToPatient": "Reportée sur le patient",
-    "cancelHint": "Une facture avec paiement ne s'annule pas : contrepassez d'abord les paiements. L'annulation est tracée et définitive."
+    "cancelHint": "Une facture avec paiement ne s'annule pas : contrepassez d'abord les paiements. L'annulation est tracée et définitive.",
+    "tender": "Devise remise",
+    "tenderHint": "Le montant est converti au taux de change configuré.",
+    "toHandOver": "À recevoir : {{amount}} (au taux configuré)",
+    "fund": "Caisse qui encaisse",
+    "noFund": "Vous n’avez aucune caisse en {{currency}} : cette opération n’est pas autorisée. Demandez à un administrateur de vous affecter une caisse.",
+    "noRate": "Aucun taux de change configuré entre {{from}} et {{to}}.",
+    "notCashHint": "Ce paiement est écrit dans le livre de la caisse mais n’augmente pas son solde en espèces."
   },
   "detail": {
     "title": "Facture",

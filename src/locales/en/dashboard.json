@@ -33,5 +33,111 @@
     "queue": "Triage queue",
     "queueHint": "Patients waiting, in triage or in care, most urgent first. Act right here.",
     "queueEmpty": "No patient in the triage queue."
+  },
+  "widgetFailed": "This module could not be displayed. Reload the page.",
+  "customize": {
+    "open": "Customize",
+    "title": "Customize my dashboard",
+    "body": "Choose which modules to show. A hidden module is neither loaded nor queried; this choice is personal and kept on this device.",
+    "reset": "Show all",
+    "done": "Done"
+  },
+  "widgets": {
+    "doctorQueue": "My queue (doctor)",
+    "nurseQueue": "Triage queue",
+    "cashClosure": "Cash closing",
+    "treasury": "Treasury",
+    "stats": "Today's counters",
+    "appointments": "Upcoming appointments",
+    "waiting": "Waiting queue",
+    "stockAlerts": "Stock to watch",
+    "expiry": "Expiry dates",
+    "storesTodo": "To do in my stores",
+    "labPipeline": "Test workflow",
+    "unpaid": "Invoices to collect",
+    "insurers": "Insurers owing",
+    "cashToday": "Collected today",
+    "labQueue": "Tests to process",
+    "awaitingAdmission": "Patients to admit",
+    "bedsMaintenance": "Beds under maintenance",
+    "bedOccupancy": "Bed occupancy"
+  },
+  "empty": {
+    "noAccess": "No dashboard module is available for your account.",
+    "allHidden": "All modules are hidden. Use “Customize” to show some again."
+  },
+  "expiry": {
+    "title": "Lots to watch",
+    "none": "No expired lot or lot close to expiry.",
+    "expired": "{{count}} expired",
+    "today": "{{count}} expiring today",
+    "soon": "{{count}} soon (90 d)",
+    "badgeExpired": "Expired",
+    "badgeToday": "Today",
+    "badgeDays": "In {{days}} d"
+  },
+  "storesTodo": {
+    "title": "To do in my stores",
+    "none": "Nothing pending.",
+    "toApprove": "Transfers to approve",
+    "toReceive": "Transfers to receive",
+    "toValidateCount": "Stocktakes to approve"
+  },
+  "cash": {
+    "unpaidTitle": "Invoices to collect",
+    "unpaidCount": "{{count}} invoice(s) not settled by patients",
+    "unpaidNone": "No invoice awaiting payment.",
+    "today": "today",
+    "daysAgo": "{{count}} d ago",
+    "credit": "{{count}} authorised credit(s) to follow up",
+    "insurersTitle": "Insurers owing",
+    "insurersNone": "No organisation owes the facility any amount.",
+    "invoices": "{{count}} invoice(s)",
+    "disputed": "{{amount}} disputed",
+    "coveragesPending": "Coverages to validate",
+    "todayTitle": "Collected today",
+    "payments": "{{count}} payment(s) recorded",
+    "todayNone": "Nothing collected today.",
+    "refunds": "Refunded today: {{amount}}",
+    "method": {
+      "cash": "Cash",
+      "mobileMoney": "Mobile money",
+      "card": "Card",
+      "transfer": "Transfer"
+    }
+  },
+  "lab": {
+    "pipelineTitle": "Test workflow",
+    "stage": {
+      "requested": "To collect",
+      "collected": "Collected, to analyse",
+      "inProgress": "Being analysed",
+      "resultEntered": "To validate"
+    },
+    "validatedToday": "Validated today",
+    "urgent": "{{count}} urgent",
+    "awaitingPayment": "{{count}} awaiting payment",
+    "average": "Average turnaround today: {{duration}}",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "queueTitle": "Tests to process first",
+    "queueNone": "No test in progress.",
+    "urgentOne": "Urgent",
+    "unpaid": "Unpaid"
+  },
+  "hospital": {
+    "awaitingTitle": "Patients to admit",
+    "awaitingHint": "The doctor decided on hospitalization: choose a bed to admit them.",
+    "awaitingNone": "No patient waiting for hospitalization.",
+    "awaitingDecision": "{{count}} request(s) awaiting a medical decision",
+    "byDoctor": "Dr {{name}}",
+    "approvedBy": "approved by {{name}}",
+    "maintenanceTitle": "Beds under maintenance",
+    "maintenanceReminder": "Work to finish to put these beds back in service.",
+    "maintenanceNone": "No bed under maintenance.",
+    "bedInRoom": "Bed {{bed}} · room {{room}}",
+    "cleaning": "{{count}} bed(s) being cleaned",
+    "occupancyTitle": "Bed occupancy",
+    "occupancyHint": "Occupied beds out of total",
+    "discharges": "Discharges to finalise: {{count}}"
   }
 }

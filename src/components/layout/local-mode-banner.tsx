@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { Database } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -11,6 +12,9 @@ import { setLocalUser, useLocalUser } from '@/core/local/session';
 export function LocalModeBanner() {
   const { t } = useTranslation();
   const user = useLocalUser();
+  const queryClient = useQueryClient();
+  // Changer de rôle change les droits ET les données visibles : la page affichée et toutes les listes en cache se relisent aussitôt.
+  const switchUser = (id: string): void => { setLocalUser(id); void queryClient.invalidateQueries(); };
   return (
     <div
       role="status"
@@ -27,7 +31,7 @@ export function LocalModeBanner() {
         <select
           id="local-role"
           value={user.id}
-          onChange={(event) => setLocalUser(event.target.value)}
+          onChange={(event) => switchUser(event.target.value)}
           className="rounded-md border border-border bg-surface px-2 py-0.5 text-xs"
         >
           {LOCAL_USERS.map((u) => (

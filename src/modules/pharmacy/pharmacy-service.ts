@@ -1,6 +1,7 @@
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { paymentPolicy } from '../patients/payment-policy';
 import { BusinessRuleError } from '../_shared/business-error';
+import { earlierLots } from '../_shared/expiry';
 import { decimalsOf } from '@/core/money/money';
 import type { CatalogItem } from '@/core/pricing/types';
 import { labelKey } from '../catalog/catalog-rules';
@@ -8,6 +9,7 @@ import { catalogRef } from '../finance/collections';
 import type { FinanceDeps, FinanceService, InvoiceView } from '../finance/finance-service';
 import { rxRef } from '../prescriptions/rx-service';
 import { markRxDispensed, type Rx } from '../prescriptions/rx-rules';
+import { suppliersRef } from '../stores/suppliers-ref';
 import { dispensationsRef, lotsRef, movementsRef } from './collections';
 import * as R from './pharmacy-rules';
 import { PharmacyError, type Dispensation, type StockLot, type StockMovement } from './pharmacy-rules';
@@ -232,7 +234,7 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
         for (const a of alloc) {
           const lot = working.find((l) => l.id === a.lotId)!;
           lot.quantity = round2(lot.quantity - a.quantity);
-          moves.push({ id: deps.newId('mov'), at: now, by: u.ctx.actor.name, itemId: stockId, lotId: a.lotId, delta: -a.quantity, kind: 'dispense', ref: `${d.number}` });
+          moves.push({ id: deps.newId('mov'), at: now, by: u.ctx.actor.name, itemId: stockId, lotId: a.lotId, delta: -a.quantity, kind: 'dispense', ref: `${d.number}`, ...(lot.unitCost !== undefined ? { value: -Math.round(a.quantity * lot.unitCost) } : {}) });
         }
         return { ...line, lots: alloc };
       });
@@ -266,7 +268,7 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
       return toView(u, next);
     }),
 
-    receiveLot: (input: { itemId: string; lotNumber: string; quantity: number; expiresAt: string | null }): Promise<StockLot> => deps.run(async (u) => {
+    receiveLot: (input: { itemId: string; lotNumber: string; quantity: number; expiresAt: string | null; /** Prix par unité principale (boîte), unités mineures ; 0 = don. */ unitCost?: number; supplierId?: string }): Promise<StockLot> => deps.run(async (u) => {
       deps.require(P.inventory.receive);
       const item = (await u.list(catalogRef)).find((c) => c.id === input.itemId && c.category === 'pharmacy');
       if (!item) return refuse('itemNotInCatalog');
@@ -276,9 +278,14 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
       const perUnit = item.stock?.perUnit ?? 1;
       const lots = await u.list(lotsRef);
       if (lots.some((l) => l.itemId === input.itemId && l.lotNumber.trim().toLowerCase() === input.lotNumber.trim().toLowerCase())) return refuse('lotExists');
-      const lot: StockLot = { id: deps.newId('lot'), itemId: input.itemId, lotNumber: input.lotNumber.trim(), expiresAt: input.expiresAt, quantity: input.quantity * perUnit };
+      if (input.unitCost !== undefined && !(Number.isInteger(input.unitCost) && input.unitCost >= 0)) return refuse('costInvalid');
+      const supplier = input.supplierId ? await u.get(suppliersRef, input.supplierId) : undefined;
+      if (input.supplierId && (!supplier || !supplier.active)) return refuse('supplierUnknown');
+      const quantity = input.quantity * perUnit;
+      const value = input.unitCost !== undefined ? Math.round(input.unitCost * input.quantity) : undefined;
+      const lot: StockLot = { id: deps.newId('lot'), itemId: input.itemId, lotNumber: input.lotNumber.trim(), expiresAt: input.expiresAt, quantity, ...(value !== undefined ? { unitCost: value / quantity } : {}) };
       await u.insert(lotsRef, lot, { action: 'stock:receive' });
-      await u.insert(movementsRef, { id: deps.newId('mov'), at: u.now.toISOString(), by: u.ctx.actor.name, itemId: lot.itemId, lotId: lot.id, delta: lot.quantity, kind: 'receive' }, { action: 'stock:movement' });
+      await u.insert(movementsRef, { id: deps.newId('mov'), at: u.now.toISOString(), by: u.ctx.actor.name, itemId: lot.itemId, lotId: lot.id, delta: lot.quantity, kind: 'receive', ...(value !== undefined ? { value } : {}), ...(supplier ? { supplierId: supplier.id, supplierName: supplier.name } : {}) }, { action: 'stock:movement' });
       return lot;
     }),
 
@@ -378,14 +385,18 @@ export function createPharmacyService(deps: FinanceDeps, finance: FinanceService
     }),
 
     /** Correction d'inventaire : motif obligatoire, mouvement tracé, jamais de stock négatif. */
-    adjust: (input: { lotId: string; delta: number; reason: string }): Promise<StockLot> => deps.run(async (u) => {
+    adjust: (input: { lotId: string; delta: number; reason: string; confirmEarlier?: boolean }): Promise<StockLot> => deps.run(async (u) => {
       deps.require(P.inventory.adjust);
       const lot = await u.get(lotsRef, input.lotId);
       if (!lot) return refuse('lotNotFound');
       wrap(() => R.checkAdjust(lot, input.delta, input.reason));
+      // FEFO : retirer du stock un lot alors qu'un autre, plus proche de la péremption, est disponible exige une confirmation explicite.
+      const earlier = input.delta < 0 ? earlierLots(await u.list(lotsRef), lot, deps.day(u.now)) : [];
+      if (earlier.length > 0 && !input.confirmEarlier) return refuse('fefoConfirm');
+      const reasonText = earlier.length > 0 ? `${input.reason.trim()} — FEFO ignoré (lots plus proches : ${earlier.map((l) => l.lotNumber).join(', ')})` : input.reason.trim();
       const next = { ...lot, quantity: lot.quantity + input.delta };
-      await u.update(lotsRef, lot.id, () => next, { action: 'stock:adjust', reason: input.reason });
-      await u.insert(movementsRef, { id: deps.newId('mov'), at: u.now.toISOString(), by: u.ctx.actor.name, itemId: lot.itemId, lotId: lot.id, delta: input.delta, kind: 'adjust', reason: input.reason.trim() }, { action: 'stock:movement' });
+      await u.update(lotsRef, lot.id, () => next, { action: 'stock:adjust', reason: reasonText });
+      await u.insert(movementsRef, { id: deps.newId('mov'), at: u.now.toISOString(), by: u.ctx.actor.name, itemId: lot.itemId, lotId: lot.id, delta: input.delta, kind: 'adjust', reason: reasonText, ...(lot.unitCost !== undefined ? { value: Math.sign(input.delta) * Math.round(Math.abs(input.delta) * lot.unitCost) } : {}) }, { action: 'stock:movement' });
       return next;
     }),
   };

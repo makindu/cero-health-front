@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { showDialogError } from './dialog-error';
 import { useToast } from '@/components/feedback/toast';
 import { queryKeys } from '@/core/api/query-client';
 import { env } from '@/core/config/env';
@@ -30,6 +31,17 @@ export function useFeeStatus(patientId: string | undefined) {
   });
 }
 
+/** Ce que la caisse doit surveiller (impayés, assureurs redevables, encaissé du jour) : une lecture légère pour le tableau de bord. */
+export function useFinanceWatch() {
+  const { activeFacilityId } = usePreferences();
+  return useQuery({
+    queryKey: queryKeys.scoped(activeFacilityId, 'finance', 'watch'),
+    queryFn: () => finance.watch(),
+    enabled: FINANCE_AVAILABLE,
+    staleTime: 30_000,
+  });
+}
+
 /** Montant en unités mineures → texte monétaire localisé. */
 export function useMoney() {
   const f = useFormatters();
@@ -49,11 +61,14 @@ export function useFinanceMutation<I, R>(run: (input: I) => Promise<R>, options:
     mutationFn: run,
     onSuccess: (result) => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'finance') });
+      // Toute opération d'argent écrit dans une caisse : soldes, livre et clôtures se relisent.
+      void queryClient.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'treasury') });
       toast({ tone: 'success', title: options.successTitle });
       options.onDone?.(result);
     },
     onError: (error) => {
       const business = describeBusinessError(t, error);
+      if (business && showDialogError(business)) return;
       toast({ tone: 'danger', title: business ?? t('module.saveFailed'), description: business ? undefined : t('module.saveFailedHint') });
     },
   });

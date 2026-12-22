@@ -33,5 +33,111 @@
     "queue": "File de triage",
     "queueHint": "Patients en attente, en triage ou en soins, les plus urgents d'abord. Agissez directement ici.",
     "queueEmpty": "Aucun patient dans la file de triage."
+  },
+  "widgetFailed": "Ce module n'a pas pu s'afficher. Rechargez la page.",
+  "customize": {
+    "open": "Personnaliser",
+    "title": "Personnaliser mon tableau de bord",
+    "body": "Choisissez les modules à afficher. Un module masqué n'est ni chargé ni interrogé ; ce choix est personnel et gardé sur cet appareil.",
+    "reset": "Tout réafficher",
+    "done": "Terminé"
+  },
+  "widgets": {
+    "doctorQueue": "Ma file d'attente (médecin)",
+    "nurseQueue": "File de triage",
+    "cashClosure": "Clôture de caisse",
+    "treasury": "Trésorerie",
+    "stats": "Compteurs du jour",
+    "appointments": "Prochains rendez-vous",
+    "waiting": "File d'attente",
+    "stockAlerts": "Stocks à surveiller",
+    "expiry": "Péremptions",
+    "storesTodo": "À faire dans mes magasins",
+    "labPipeline": "Parcours des examens",
+    "unpaid": "Factures à encaisser",
+    "insurers": "Assureurs redevables",
+    "cashToday": "Encaissé aujourd'hui",
+    "labQueue": "Examens à traiter",
+    "awaitingAdmission": "Patients à hospitaliser",
+    "bedsMaintenance": "Lits en maintenance",
+    "bedOccupancy": "Occupation des lits"
+  },
+  "empty": {
+    "noAccess": "Aucun module du tableau de bord n'est disponible pour votre compte.",
+    "allHidden": "Tous les modules sont masqués. Utilisez « Personnaliser » pour en réafficher."
+  },
+  "expiry": {
+    "title": "Lots à surveiller",
+    "none": "Aucun lot périmé ou proche de la péremption.",
+    "expired": "{{count}} périmé(s)",
+    "today": "{{count}} expire(nt) aujourd'hui",
+    "soon": "{{count}} bientôt (90 j)",
+    "badgeExpired": "Périmé",
+    "badgeToday": "Aujourd'hui",
+    "badgeDays": "Dans {{days}} j"
+  },
+  "storesTodo": {
+    "title": "À faire dans mes magasins",
+    "none": "Rien en attente.",
+    "toApprove": "Transferts à valider",
+    "toReceive": "Transferts à réceptionner",
+    "toValidateCount": "Inventaires à valider"
+  },
+  "cash": {
+    "unpaidTitle": "Factures à encaisser",
+    "unpaidCount": "{{count}} facture(s) non soldée(s) par les patients",
+    "unpaidNone": "Aucune facture en attente de paiement.",
+    "today": "aujourd'hui",
+    "daysAgo": "il y a {{count}} j",
+    "credit": "{{count}} crédit(s) autorisé(s) à suivre",
+    "insurersTitle": "Assureurs redevables",
+    "insurersNone": "Aucun organisme ne doit de somme à l'établissement.",
+    "invoices": "{{count}} facture(s)",
+    "disputed": "{{amount}} contesté(s)",
+    "coveragesPending": "Couvertures à valider",
+    "todayTitle": "Encaissé aujourd'hui",
+    "payments": "{{count}} paiement(s) enregistré(s)",
+    "todayNone": "Aucun encaissement aujourd'hui.",
+    "refunds": "Remboursé aujourd'hui : {{amount}}",
+    "method": {
+      "cash": "Espèces",
+      "mobileMoney": "Mobile money",
+      "card": "Carte",
+      "transfer": "Virement"
+    }
+  },
+  "lab": {
+    "pipelineTitle": "Parcours des examens",
+    "stage": {
+      "requested": "À prélever",
+      "collected": "Prélevés, à analyser",
+      "inProgress": "En analyse",
+      "resultEntered": "À valider"
+    },
+    "validatedToday": "Validés aujourd'hui",
+    "urgent": "{{count}} urgent(s)",
+    "awaitingPayment": "{{count}} en attente de paiement",
+    "average": "Délai moyen de la journée : {{duration}}",
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "queueTitle": "Examens à traiter en premier",
+    "queueNone": "Aucun examen en cours.",
+    "urgentOne": "Urgent",
+    "unpaid": "Non payé"
+  },
+  "hospital": {
+    "awaitingTitle": "Patients à hospitaliser",
+    "awaitingHint": "Le médecin a décidé l'hospitalisation : choisissez un lit pour les admettre.",
+    "awaitingNone": "Aucun patient en attente d'hospitalisation.",
+    "awaitingDecision": "{{count}} demande(s) en attente de décision médicale",
+    "byDoctor": "Dr {{name}}",
+    "approvedBy": "validée par {{name}}",
+    "maintenanceTitle": "Lits en maintenance",
+    "maintenanceReminder": "Travaux à terminer pour remettre ces lits en service.",
+    "maintenanceNone": "Aucun lit en maintenance.",
+    "bedInRoom": "Lit {{bed}} · chambre {{room}}",
+    "cleaning": "{{count}} lit(s) en nettoyage",
+    "occupancyTitle": "Occupation des lits",
+    "occupancyHint": "Lits occupés sur le total",
+    "discharges": "Sorties à finaliser : {{count}}"
   }
 }

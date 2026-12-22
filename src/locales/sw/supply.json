@@ -1,0 +1,151 @@
+{
+  "title": "Ugavi",
+  "subtitle": "Maombi ya ugavi ya idara: ombi, ukaguzi wa vifaa, idhini, upokeaji.",
+  "loading": "Inapakia…",
+  "empty": "Hakuna maombi ya ugavi.",
+  "lines": "Bidhaa zilizoombwa",
+  "print": "Hati ya agizo",
+  "receivedLine": "Imepokelewa kwa {{amount}} (kundi {{lot}}) — gharama ya idara imeundwa, ikisubiri uthibitisho.",
+  "filter": {
+    "label": "Kichujio",
+    "active": "Yanayoendelea",
+    "all": "Yote"
+  },
+  "status": {
+    "submitted": "Ya kukagua",
+    "checked": "Ya kuidhinisha",
+    "approved": "Ya kupokea",
+    "received": "Imepokelewa",
+    "rejected": "Imekataliwa",
+    "cancelled": "Imefutwa"
+  },
+  "steps": {
+    "requested": "Imeombwa na",
+    "checked": "Imekaguliwa na",
+    "approved": "Imeidhinishwa na",
+    "received": "Imepokelewa na"
+  },
+  "field": {
+    "service": "Idara inayoomba",
+    "destination": "Peleka kwa",
+    "destinationHint": "Ghala kuu au hifadhi ya idara.",
+    "subject": "Kichwa cha ombi",
+    "neededBy": "Linahitajika kufikia",
+    "item": "Bidhaa",
+    "searchItem": "Tafuta bidhaa",
+    "noItem": "Hakuna bidhaa",
+    "quantityIn": "Kiasi ({{unit}})",
+    "unitDefault": "kipimo",
+    "choose": "Chagua…",
+    "note": "Maelezo",
+    "reason": "Sababu",
+    "expiry": "Kuisha muda",
+    "noStore": "Huna ufikiaji wa hifadhi yoyote: mwombe msimamizi akupange kwenye hifadhi.",
+    "unitPrice": "Bei ya kipimo ({{unit}})",
+    "priceOptional": "Si lazima wakati wa kuomba",
+    "lineTotal": "Jumla ya mstari"
+  },
+  "create": {
+    "open": "Ombi jipya",
+    "title": "Ombi la ugavi",
+    "body": "Taja idara, mahali pa kupelekewa na bidhaa unazohitaji. Vifaa hukagua, kisha utawala huidhinisha.",
+    "lines": "Bidhaa zilizoombwa",
+    "addLine": "Ongeza bidhaa",
+    "removeLine": "Ondoa mstari",
+    "submit": "Tuma ombi",
+    "total": "Jumla kuu: {{total}}",
+    "totalPartial": "Jumla kuu (sehemu, bei hazipo): {{total}}"
+  },
+  "check": {
+    "open": "Kagua",
+    "title": "Ukaguzi wa {{number}}",
+    "body": "Idhinisha kiasi cha kila bidhaa (0 kukataa mstari) na, ukikijua, bei ya makadirio.",
+    "asked": "Imeombwa: {{qty}} {{unit}}",
+    "granted": "Kiasi kilichoidhinishwa",
+    "estimate": "Bei ya kipimo ({{unit}})",
+    "estimateHint": "Lazima kwa mstari ulioidhinishwa.",
+    "total": "Jumla kuu: {{total}}",
+    "totalPartial": "Jumla kuu (sehemu, bei hazipo): {{total}}",
+    "submit": "Thibitisha ukaguzi"
+  },
+  "approve": {
+    "open": "Idhinisha",
+    "title": "Idhini ya {{number}}",
+    "body": "Idhinisha kiasi cha juu kinachoweza kutumika kwa ombi hili.",
+    "amount": "Kiasi kilichoidhinishwa",
+    "amountHint": "Upokeaji hukataliwa juu ya kiasi hiki.",
+    "submit": "Idhinisha",
+    "pricesMissing": "Bei za vipimo hazipo: rudisha ombi kwenye ukaguzi ili ziwekwe."
+  },
+  "reject": {
+    "open": "Kataa",
+    "title": "Kataa {{number}}",
+    "body": "Ombi linafungwa; mwombaji ataona sababu.",
+    "submit": "Kataa ombi"
+  },
+  "cancel": {
+    "open": "Futa",
+    "title": "Futa {{number}}",
+    "body": "Ombi linafungwa bila kupokea.",
+    "submit": "Futa ombi"
+  },
+  "receive": {
+    "open": "Pokea",
+    "title": "Upokeaji wa {{number}}",
+    "body": "Bidhaa zinaingia kwenye hifadhi ya: {{store}}.",
+    "lot": "Nambari ya kundi",
+    "lotHint": "Hati ya uwasilishaji au nambari ya kundi.",
+    "reference": "Rejea",
+    "referenceHint": "Ankara, hati ya uwasilishaji…",
+    "supplier": "Msambazaji",
+    "noSupplier": "Haijatajwa",
+    "grantedOf": "(imeidhinishwa: {{qty}} {{unit}})",
+    "qty": "Kiasi kilichopokelewa ({{unit}})",
+    "price": "Bei iliyolipwa / {{unit}}",
+    "priceHint": "Lazima; 0 kwa zawadi.",
+    "total": "Jumla iliyopokelewa: {{total}}",
+    "authorized": "Kiasi kilichoidhinishwa: {{amount}}",
+    "over": "Kinazidi kiasi kilichoidhinishwa ({{amount}}).",
+    "expenseNote": "Gharama itarekodiwa kwa idara \"{{service}}\", ikisubiri uthibitisho.",
+    "submit": "Pokea"
+  },
+  "done": {
+    "create": "Ombi limetumwa",
+    "check": "Ombi limekaguliwa",
+    "approve": "Ombi limeidhinishwa",
+    "reject": "Ombi limekataliwa",
+    "cancel": "Ombi limefutwa",
+    "receive": "Bidhaa zimepokelewa na gharama imerekodiwa"
+  },
+  "doc": {
+    "file": "hati-ya-agizo",
+    "title": "Hati ya agizo {{number}}",
+    "page": "Ukurasa",
+    "none": "—",
+    "requester": "Mwombaji",
+    "service": "Idara",
+    "date": "Tarehe",
+    "status": "Hali",
+    "authorized": "Kiasi kilichoidhinishwa",
+    "designation": "Maelezo",
+    "requested": "Iliyoombwa",
+    "granted": "Iliyoidhinishwa",
+    "received": "Iliyopokelewa",
+    "unitPrice": "Bei ya kipimo",
+    "lineTotal": "Jumla",
+    "total": "Jumla",
+    "partial": "Jumla ya sehemu",
+    "sigRequester": "Mwombaji",
+    "sigLogistics": "Vifaa",
+    "sigApprover": "Mwidhinishaji",
+    "sigReceiver": "Mpokeaji",
+    "generated": "Imetolewa tarehe",
+    "generalTotal": "Jumla kuu",
+    "partialTotal": "Jumla kuu (sehemu)"
+  },
+  "search": {
+    "label": "Tafuta ombi",
+    "placeholder": "Nambari, mada, idara, bohari, bidhaa…",
+    "none": "Hakuna ombi linalolingana na utafutaji."
+  }
+}

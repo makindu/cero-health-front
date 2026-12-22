@@ -1,0 +1,151 @@
+{
+  "title": "Approvisionnement",
+  "subtitle": "Demandes d'approvisionnement des services : demande, vérification logistique, approbation, réception.",
+  "loading": "Chargement…",
+  "empty": "Aucune demande d'approvisionnement.",
+  "lines": "Articles de la demande",
+  "print": "Bon de commande",
+  "receivedLine": "Reçu pour {{amount}} (lot {{lot}}) — dépense du service créée, en attente de validation.",
+  "filter": {
+    "label": "Filtre",
+    "active": "En cours",
+    "all": "Toutes"
+  },
+  "status": {
+    "submitted": "À vérifier",
+    "checked": "À approuver",
+    "approved": "À réceptionner",
+    "received": "Reçue",
+    "rejected": "Refusée",
+    "cancelled": "Annulée"
+  },
+  "steps": {
+    "requested": "Demandée par",
+    "checked": "Vérifiée par",
+    "approved": "Approuvée par",
+    "received": "Réceptionnée par"
+  },
+  "field": {
+    "service": "Service demandeur",
+    "destination": "Livrer à",
+    "destinationHint": "Magasin central ou dépôt du service.",
+    "subject": "Objet de la demande",
+    "neededBy": "Attendu le",
+    "item": "Article",
+    "searchItem": "Rechercher un article",
+    "noItem": "Aucun article",
+    "quantityIn": "Quantité ({{unit}})",
+    "unitDefault": "unité",
+    "choose": "Choisir…",
+    "note": "Note",
+    "reason": "Motif",
+    "expiry": "Péremption",
+    "noStore": "Vous n'avez accès à aucun dépôt : demandez à l'administrateur de vous y affecter.",
+    "unitPrice": "Prix unitaire ({{unit}})",
+    "priceOptional": "Facultatif à la demande",
+    "lineTotal": "Total ligne"
+  },
+  "create": {
+    "open": "Nouvelle demande",
+    "title": "Demande d'approvisionnement",
+    "body": "Indiquez le service, l'endroit de livraison et les articles dont vous avez besoin. La logistique vérifie, puis l'administration approuve.",
+    "lines": "Articles demandés",
+    "addLine": "Ajouter un article",
+    "removeLine": "Retirer la ligne",
+    "submit": "Envoyer la demande",
+    "total": "Total général : {{total}}",
+    "totalPartial": "Total général (partiel, des prix manquent) : {{total}}"
+  },
+  "check": {
+    "open": "Vérifier",
+    "title": "Vérification de {{number}}",
+    "body": "Accordez la quantité de chaque article (0 pour refuser une ligne) et, si vous le connaissez, le prix estimé.",
+    "asked": "Demandé : {{qty}} {{unit}}",
+    "granted": "Quantité accordée",
+    "estimate": "Prix unitaire ({{unit}})",
+    "estimateHint": "Obligatoire pour une ligne accordée.",
+    "total": "Total général : {{total}}",
+    "totalPartial": "Total général (partiel, des prix manquent) : {{total}}",
+    "submit": "Valider la vérification"
+  },
+  "approve": {
+    "open": "Approuver",
+    "title": "Approbation de {{number}}",
+    "body": "Autorisez le montant maximal à dépenser pour cette demande.",
+    "amount": "Montant autorisé",
+    "amountHint": "La réception sera refusée au-delà de ce montant.",
+    "submit": "Approuver et autoriser",
+    "pricesMissing": "Des prix unitaires manquent : renvoyez la demande à la vérification pour les fixer."
+  },
+  "reject": {
+    "open": "Refuser",
+    "title": "Refuser {{number}}",
+    "body": "La demande est close ; le demandeur verra le motif.",
+    "submit": "Refuser la demande"
+  },
+  "cancel": {
+    "open": "Annuler",
+    "title": "Annuler {{number}}",
+    "body": "La demande est close sans livraison.",
+    "submit": "Annuler la demande"
+  },
+  "receive": {
+    "open": "Réceptionner",
+    "title": "Réception de {{number}}",
+    "body": "La marchandise entre en stock dans : {{store}}.",
+    "lot": "N° de lot",
+    "lotHint": "Numéro du bon de livraison ou du lot.",
+    "reference": "Référence",
+    "referenceHint": "Facture, bon de livraison…",
+    "supplier": "Fournisseur",
+    "noSupplier": "Non précisé",
+    "grantedOf": "(accordé : {{qty}} {{unit}})",
+    "qty": "Quantité reçue ({{unit}})",
+    "price": "Prix payé / {{unit}}",
+    "priceHint": "Obligatoire ; 0 pour un don.",
+    "total": "Total reçu : {{total}}",
+    "authorized": "Montant autorisé : {{amount}}",
+    "over": "Dépasse le montant autorisé ({{amount}}).",
+    "expenseNote": "La dépense sera enregistrée pour le service « {{service}} », en attente de validation.",
+    "submit": "Réceptionner"
+  },
+  "done": {
+    "create": "Demande envoyée",
+    "check": "Demande vérifiée",
+    "approve": "Demande approuvée",
+    "reject": "Demande refusée",
+    "cancel": "Demande annulée",
+    "receive": "Marchandise reçue et dépense enregistrée"
+  },
+  "doc": {
+    "file": "bon-de-commande",
+    "title": "Bon de commande {{number}}",
+    "page": "Page",
+    "none": "—",
+    "requester": "Demandeur",
+    "service": "Service",
+    "date": "Date",
+    "status": "État",
+    "authorized": "Montant autorisé",
+    "designation": "Désignation",
+    "requested": "Demandé",
+    "granted": "Accordé",
+    "received": "Reçu",
+    "unitPrice": "P.U.",
+    "lineTotal": "P.T.",
+    "total": "Total",
+    "partial": "Total partiel",
+    "sigRequester": "Le demandeur",
+    "sigLogistics": "La logistique",
+    "sigApprover": "L'approbateur",
+    "sigReceiver": "Le réceptionnaire",
+    "generated": "Établi le",
+    "generalTotal": "Total général",
+    "partialTotal": "Total général (partiel)"
+  },
+  "search": {
+    "label": "Rechercher une demande",
+    "placeholder": "N°, objet, service, dépôt, article…",
+    "none": "Aucune demande ne correspond à la recherche."
+  }
+}

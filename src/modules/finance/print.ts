@@ -1,5 +1,5 @@
 import type { Invoice, LedgerEntry } from '@/core/billing/invoice';
-import { localLetterheadHtml } from '../administration/facility-letterhead';
+import { localFooterHtml, localLetterheadHtml, posWidthMm } from '../administration/facility-letterhead';
 
 /** Impression via un iframe masqué (aucune donnée n'est envoyée nulle part ; tout reste sur l'appareil). */
 const esc = (v: unknown): string => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
@@ -59,7 +59,7 @@ export function invoiceHtml(invoice: Invoice, paid: number, balance: number, org
   <tfoot><tr><th>${esc(L.total)}</th><th></th><th class="r">${esc(money(invoice.totals.billable))}</th><th class="r">${esc(money(invoice.totals.insurer))}</th><th class="r">${esc(money(invoice.totals.subscription))}</th><th class="r">${esc(money(invoice.totals.patient))}</th></tr></tfoot></table>
   ${orgs ? `<p>${esc(L.organizationsDue)}</p><ul>${orgs}</ul>` : ''}
   <p>${esc(L.paid)} : <b>${esc(money(paid))}</b> — ${esc(L.balance)} : <b>${esc(money(balance))}</b></p>
-  <div class="note">${esc(L.localNotice)}</div></body></html>`;
+  <div class="note">${esc(L.localNotice)}</div>${localFooterHtml(false)}</body></html>`;
 }
 
 /** Reçu étroit (imprimante thermique 80 mm). */
@@ -71,8 +71,8 @@ export function receiptHtml(entry: LedgerEntry, invoice: Invoice, balance: numbe
   }).join('');
   const share = (label: string, amount: number): string => (amount > 0 ? `<div class="row"><span>${esc(label)}</span><span>${esc(money(amount))}</span></div>` : '');
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(entry.id)}</title><style>
-  body{font:11px/1.35 ui-monospace,Menlo,monospace;width:72mm;margin:0 auto;color:#000} h1{font-size:13px;text-align:center;margin:4px 0} hr{border:0;border-top:1px dashed #000}
-  .row{display:flex;justify-content:space-between;gap:6px} .c{text-align:center} .ln{margin:3px 0} .ln .row{padding-left:8px} @page{size:80mm auto;margin:4mm}</style></head><body>
+  body{font:11px/1.35 ui-monospace,Menlo,monospace;width:${posWidthMm() - 8}mm;margin:0 auto;color:#000} h1{font-size:13px;text-align:center;margin:4px 0} hr{border:0;border-top:1px dashed #000}
+  .row{display:flex;justify-content:space-between;gap:6px} .c{text-align:center} .ln{margin:3px 0} .ln .row{padding-left:8px} @page{size:${posWidthMm()}mm auto;margin:4mm}</style></head><body>
   ${lh ?? ''}<h1>${esc(L.receipt)}</h1>${lh ? '' : `<div class="c">${esc(L.facility)}</div>`}<hr>
   <div class="row"><span>${esc(L.number)}</span><span>${esc(entry.id)}</span></div>
   <div class="row"><span>${esc(L.invoice)}</span><span>${esc(invoice.number)}</span></div>
@@ -87,7 +87,7 @@ export function receiptHtml(entry: LedgerEntry, invoice: Invoice, balance: numbe
   ${entry.reference ? `<div class="row"><span>${esc(L.reference)}</span><span>${esc(entry.reference)}</span></div>` : ''}
   <div class="row"><span>${esc(L.balance)}</span><span>${esc(money(balance))}</span></div>
   <div class="row"><span>${esc(L.cashier)}</span><span>${esc(entry.cashier)}</span></div><hr>
-  <div class="c">${esc(L.thanks)}</div><div class="c" style="font-size:9px;margin-top:6px">${esc(L.localNotice)}</div></body></html>`;
+  <div class="c">${esc(L.thanks)}</div><div class="c" style="font-size:9px;margin-top:6px">${esc(L.localNotice)}</div>${localFooterHtml(true)}</body></html>`;
 }
 
 export const printDocument = printHtml;

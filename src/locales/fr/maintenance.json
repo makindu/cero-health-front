@@ -1,0 +1,95 @@
+{
+  "title": "Maintenance",
+  "subtitle": "Interventions sur les locaux et les équipements : date, service, lieu, intervention et technicien.",
+  "loading": "Chargement…",
+  "empty": "Aucune intervention sur cette période.",
+  "external": "extérieur",
+  "cancelledReason": "Annulée : {{reason}}",
+  "kind": {
+    "preventive": "Préventive",
+    "corrective": "Corrective",
+    "inspection": "Contrôle"
+  },
+  "cols": {
+    "number": "N°",
+    "date": "Date",
+    "service": "Service",
+    "place": "Lieu",
+    "equipment": "Équipement",
+    "kind": "Type",
+    "intervention": "Intervention",
+    "technician": "Technicien",
+    "actions": "Actions"
+  },
+  "filter": {
+    "from": "Du",
+    "to": "Au",
+    "service": "Service",
+    "allServices": "Tous les services",
+    "showCancelled": "Voir les annulées",
+    "badPeriod": "La date de début doit précéder la date de fin."
+  },
+  "search": {
+    "label": "Rechercher une intervention",
+    "placeholder": "N°, service, lieu, équipement, technicien…",
+    "none": "Aucune intervention ne correspond à la recherche."
+  },
+  "actions": {
+    "edit": "Modifier",
+    "cancel": "Annuler"
+  },
+  "form": {
+    "createOpen": "Nouvelle intervention",
+    "createTitle": "Nouvelle intervention",
+    "editTitle": "Modifier l'intervention {{number}}",
+    "body": "Notez ce qui a été fait, où, par qui et à quelle date.",
+    "create": "Enregistrer",
+    "update": "Enregistrer les changements"
+  },
+  "field": {
+    "day": "Date de l'intervention",
+    "service": "Service concerné",
+    "choose": "Choisir…",
+    "place": "Lieu",
+    "placeHint": "Salle, bâtiment, étage…",
+    "equipment": "Équipement ou installation",
+    "equipmentHint": "Ex. : climatiseur, groupe électrogène, lit, toiture",
+    "kind": "Type",
+    "technician": "Technicien",
+    "external": "Technicien extérieur à l’établissement",
+    "intervention": "Intervention effectuée",
+    "addTypeOpen": "Ajouter un type d'intervention",
+    "newType": "Nom du nouveau type",
+    "addType": "Ajouter",
+    "cancelType": "Annuler"
+  },
+  "cancel": {
+    "title": "Annuler l'intervention {{number}} ?",
+    "body": "Elle reste dans l'historique avec son motif, mais n'est plus comptée dans les rapports.",
+    "reason": "Motif de l'annulation",
+    "submit": "Annuler l'intervention"
+  },
+  "done": {
+    "create": "Intervention enregistrée",
+    "update": "Intervention modifiée",
+    "cancel": "Intervention annulée",
+    "type": "Type d'intervention ajouté"
+  },
+  "report": {
+    "title": "Rapport de maintenance",
+    "empty": "Aucune intervention sur cette période.",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "file": "rapport-maintenance"
+  },
+  "doc": {
+    "page": "Page",
+    "period": "Période du {{from}} au {{to}}",
+    "generated": "Édité le",
+    "subtotal": "Sous-total : {{unit}} ({{count}})",
+    "grandTotal": "TOTAL GÉNÉRAL ({{count}})",
+    "byKind": "Par type :",
+    "prepared": "Établi par",
+    "approved": "Approuvé par"
+  }
+}

@@ -28,6 +28,11 @@
     "usable": "Utilisable",
     "lots": "Lots (n° · quantité · péremption)",
     "expired": "Périmé",
+    "expiresToday": "Expire aujourd'hui",
+    "fefoTitle": "Un lot plus proche de la péremption est en stock",
+    "fefoBody": "Avant ce lot, il faudrait sortir : {{lots}}. Retirer celui-ci d'abord risque de laisser périmer l'autre.",
+    "fefoConfirm": "Je confirme retirer ce lot malgré tout (décision tracée dans le mouvement)",
+    "expiresSoon": "Expire dans {{days}} j",
     "adjust": "Ajuster",
     "receive": "Réceptionner un lot",
     "empty": "Aucun produit pharmacie au catalogue",
@@ -98,14 +103,22 @@
       "label": "Filtre",
       "all": "Tous les produits",
       "out": "En rupture",
-      "expired": "Avec lot périmé"
+      "expired": "Avec lot périmé",
+      "expiring": "Lots à surveiller (périment bientôt)"
     },
     "quantityIn": "Quantité en {{unit}}",
     "inUzishaTitle": "Le stock se gère dans UZISHA",
     "inUzishaBody": "Les réceptions, lots, péremptions et corrections d'inventaire se font dans UZISHA. Ici, la pharmacie prépare et remet les ordonnances : le serveur choisit les lots et refuse un stock insuffisant. Les médicaments, leurs prix et leurs unités de vente se gèrent dans l'onglet « Catalogue et prix ».",
     "catalogCount_one": "{{count}} produit au catalogue.",
     "catalogCount_other": "{{count}} produits au catalogue.",
-    "catalogCount": "{{count}} produits au catalogue."
+    "catalogCount": "{{count}} produits au catalogue.",
+    "unitCost": "Prix d'achat par {{unit}}",
+    "unitDefault": "unité",
+    "costHint": "Facultatif : laissez vide si le prix est inconnu ; 0 pour un don.",
+    "supplier": "Fournisseur",
+    "supplierHint": "Facultatif.",
+    "noSupplier": "Aucun fournisseur trouvé",
+    "supplierPlaceholder": "Rechercher un fournisseur"
   },
   "columns": {
     "prescription": "Prescription",

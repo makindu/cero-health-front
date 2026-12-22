@@ -5,10 +5,11 @@ import type { DocBlock, DocMeta } from './document-model';
  * en-tête d'établissement, fiche d'identité, chiffres clés, tableaux, pagination automatique et pied de page numéroté. Encodage Windows-1252 : tous les accents français et la ponctuation courante s'affichent.
  */
 
-const PAGE_W = 595;
-const PAGE_H = 842;
+// Dimensions de la page : A4 portrait par défaut ; `buildDocumentPdf` les passe en paysage le temps d'un document.
+let PAGE_W = 595;
+let PAGE_H = 842;
 const MARGIN = 48;
-const WIDTH = PAGE_W - 2 * MARGIN;
+let WIDTH = PAGE_W - 2 * MARGIN;
 
 /** Largeurs Helvetica (1/1000 em) des caractères ASCII 32 à 126. */
 const W = [
@@ -140,12 +141,30 @@ function textItem(text: string, font: Font, size: number, color: Rgb, before: nu
 }
 
 /** Place du logo à droite de l'en-tête : 150 x 54 points au plus, proportions respectées. */
-function logoBox(logo: NonNullable<NonNullable<DocMeta['letterhead']>['logo']>): { w: number; h: number } {
-  const k = Math.min(150 / logo.width, 54 / logo.height, 4);
+function logoBox(logo: NonNullable<NonNullable<DocMeta['letterhead']>['logo']>, size: 's' | 'm' | 'l' = 'm'): { w: number; h: number } {
+  const [bw, bh] = size === 's' ? [100, 36] : size === 'l' ? [200, 72] : [150, 54];
+  const k = Math.min(bw / logo.width, bh / logo.height, 4);
   return { w: logo.width * k, h: logo.height * k };
 }
 
+const xFor = (align: 'left' | 'center' | 'right', x0: number, width: number, w: number): number => (align === 'center' ? x0 + (width - w) / 2 : align === 'right' ? x0 + width - w : x0);
+
+/** Dessine une zone libre (en-tête ou pied de page) : `top` = bord haut de la zone ; `page` = texte du numéro de page. */
+function drawZone(o: Out, zone: NonNullable<NonNullable<DocMeta['letterhead']>['layout']>, logo: NonNullable<DocMeta['letterhead']>['logo'], top: number, page: string): void {
+  for (const e of zone.els) {
+    if (e.kind === 'rule') { o.rect(ACCENT, MARGIN + e.x, top - e.y - 0.7, e.w, 1.4); continue; }
+    if (e.kind === 'logo') {
+      if (logo) { const h = (e.w * logo.height) / logo.width; o.image(MARGIN + e.x, top - e.y - h, e.w, h); }
+      continue;
+    }
+    const text = e.kind === 'page' ? page : e.text;
+    const lines = wrapText(text, e.size, e.w, e.bold);
+    lines.forEach((l, i) => o.text(e.bold ? 'F2' : 'F1', e.size, e.bold ? ACCENT : MUTED, xFor(e.align, MARGIN + e.x, e.w, textWidth(l, e.size, e.bold)), top - e.y - e.size * 1.2 * (i + 1) + e.size * 0.2, l));
+  }
+}
+
 function letterheadItem(lh: NonNullable<DocMeta['letterhead']>): Item {
+  if (lh.layout) { const zone = lh.layout; return { h: zone.height, before: 0, draw: (o, top) => drawZone(o, zone, lh.logo, top, '') }; }
   const box = lh.logo ? logoBox(lh.logo) : null;
   const textW = box ? WIDTH - box.w - 16 : WIDTH;
   const name = wrapText(lh.name, 15, textW, true);
@@ -298,11 +317,17 @@ function layout(blocks: readonly DocBlock[], meta: DocMeta): Item[] {
   return out;
 }
 
-const TOP_FIRST = PAGE_H - 30;
-const TOP_NEXT = PAGE_H - 50;
+let TOP_FIRST = PAGE_H - 30;
+let TOP_NEXT = PAGE_H - 50;
 const BOTTOM = 64;
 
 export function buildDocumentPdf(blocks: readonly DocBlock[], meta: DocMeta): Uint8Array {
+  const landscape = meta.landscape === true;
+  PAGE_W = landscape ? 842 : 595; PAGE_H = landscape ? 595 : 842; WIDTH = PAGE_W - 2 * MARGIN; TOP_FIRST = PAGE_H - 30; TOP_NEXT = PAGE_H - 50;
+  try { return buildPdf(blocks, meta); } finally { PAGE_W = 595; PAGE_H = 842; WIDTH = PAGE_W - 2 * MARGIN; TOP_FIRST = PAGE_H - 30; TOP_NEXT = PAGE_H - 50; }
+}
+
+function buildPdf(blocks: readonly DocBlock[], meta: DocMeta): Uint8Array {
   const items = layout(blocks, meta);
   const pages: Out[] = [new Out()];
   let y = TOP_FIRST;
@@ -348,11 +373,17 @@ export function buildDocumentPdf(blocks: readonly DocBlock[], meta: DocMeta): Ui
       o.rect(RULE, MARGIN, PAGE_H - 34, WIDTH, 0.5);
     }
     // Pied de page : filet, établissement et référence à gauche, numéro de page à droite, confidentialité dessous.
-    o.rect(RULE, MARGIN, 46, WIDTH, 0.5);
-    o.text('F1', 7.5, MUTED, MARGIN, 35, [name, meta.footer].filter((x) => x !== '').join('  ·  '));
-    const pn = `${meta.pageLabel ?? 'Page'} ${pageIndex + 1} / ${pages.length}`;
-    o.text('F2', 7.5, INK, PAGE_W - MARGIN - textWidth(pn, 7.5, true), 35, pn);
-    if (meta.confidential) o.text('F3', 7, MUTED, MARGIN, 24, meta.confidential);
+    const tf = meta.letterhead?.footer;
+    if (tf) {
+      // Pied de page choisi par l'établissement : zone libre au bas de la page (16 mm au plus).
+      drawZone(o, tf, logo, 8 + Math.min(tf.height, 46), `${meta.pageLabel ?? 'Page'} ${pageIndex + 1} / ${pages.length}`);
+    } else {
+      o.rect(RULE, MARGIN, 46, WIDTH, 0.5);
+      o.text('F1', 7.5, MUTED, MARGIN, 35, [name, meta.footer].filter((x) => x !== '').join('  ·  '));
+      const pn = `${meta.pageLabel ?? 'Page'} ${pageIndex + 1} / ${pages.length}`;
+      o.text('F2', 7.5, INK, PAGE_W - MARGIN - textWidth(pn, 7.5, true), 35, pn);
+      if (meta.confidential) o.text('F3', 7, MUTED, MARGIN, 24, meta.confidential);
+    }
     push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >>${logo ? ` /XObject << /Im1 ${imageId} 0 R >>` : ''} >> /Contents ${7 + pageIndex * 2} 0 R >>`);
     push(`<< /Length ${o.c.length} >>`, o.c);
   });

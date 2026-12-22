@@ -20,7 +20,8 @@
     "new": "New expense",
     "validate": "Approve",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "classify": "Classify"
   },
   "totals": {
     "validated": "Approved",
@@ -64,11 +65,14 @@
     "noUnit": "No unit",
     "currency": "Currency",
     "addAccount": "Add the category \"{{name}}\"",
-    "fund": "Paying fund"
+    "fund": "Paying fund",
+    "fundBalance": "Cash desk balance: {{balance}}.",
+    "fundLow": "Insufficient balance ({{balance}}): the expense will be saved, but its validation will be refused until the cash desk is topped up."
   },
   "validate": {
     "title": "Approve this expense?",
-    "description": "{{amount}} — {{account}}. An approved expense counts in the cash balance and can no longer be cancelled."
+    "description": "{{amount}} — {{account}}. An approved expense counts in the cash balance and can no longer be cancelled.",
+    "noFund": "You have no cash desk in {{currency}}: you cannot validate this expense."
   },
   "cancel": {
     "title": "Cancel this expense?",
@@ -85,5 +89,14 @@
     "pending": "Expenses awaiting approval",
     "pendingHint": "Not in the balance until approved",
     "balance": "Balance of the day"
+  },
+  "unclassified": "To classify",
+  "classified": "Category saved",
+  "classify": {
+    "title": "Classify the expense",
+    "description": "Choose the category of \"{{motif}}\". It is required before validation.",
+    "field": "Category",
+    "choose": "Choose…",
+    "submit": "Classify"
   }
 }

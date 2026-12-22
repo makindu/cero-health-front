@@ -13,7 +13,7 @@ async function dayOf(u: Unit, userId: number, date: string) {
   const byCurrency = new Map<string, FundRow[]>();
   for (const f of funds) byCurrency.set(f.currency, [...(byCurrency.get(f.currency) ?? []), f]);
   return [...byCurrency].map(([currency, list]) => {
-    const dayMoves = moves.filter((m) => list.some((f) => f.id === m.fund_id) && m.date === date);
+    const dayMoves = moves.filter((m) => list.some((f) => f.id === m.fund_id) && m.date === date && m.counted !== false);
     const entries = dayMoves.filter((m) => m.type === 'entry').reduce((s, m) => s + m.amount_minor, 0);
     const expenses = dayMoves.filter((m) => m.type === 'exit').reduce((s, m) => s + m.amount_minor, 0);
     const expected = list.reduce((s, f) => s + balanceOf(moves, f.id), 0);
@@ -60,13 +60,13 @@ export const fundRoutes: FakeRoute[] = [
     if (!fund) throw notFound('Caisse');
     const all = (await u.list(MOVES)).filter((m) => m.fund_id === fund.id).sort((a, b) => a.at.localeCompare(b.at));
     let running = 0;
-    const withBalance = all.map((m) => { running += m.type === 'entry' ? m.amount_minor : -m.amount_minor; return { ...m, balance_minor: running }; });
+    const withBalance = all.map((m) => { if (m.counted !== false) running += m.type === 'entry' ? m.amount_minor : -m.amount_minor; return { ...m, balance_minor: running }; });
     const inRange = withBalance.filter(rangeOf(query));
     const before = withBalance.filter((m) => query.from && m.date < String(query.from));
     const openingMinor = before.length ? before[before.length - 1]!.balance_minor : 0;
-    const entries = inRange.filter((m) => m.type === 'entry').reduce((s, m) => s + m.amount_minor, 0);
-    const exits = inRange.filter((m) => m.type === 'exit').reduce((s, m) => s + m.amount_minor, 0);
-    const page = paginate([...inRange].reverse().map((m) => ({ id: m.id, date: m.date, type: m.type, amount_minor: m.amount_minor, motif: m.motif, balance_minor: m.balance_minor })), query);
+    const entries = inRange.filter((m) => m.type === 'entry' && m.counted !== false).reduce((s, m) => s + m.amount_minor, 0);
+    const exits = inRange.filter((m) => m.type === 'exit' && m.counted !== false).reduce((s, m) => s + m.amount_minor, 0);
+    const page = paginate([...inRange].reverse().map((m) => ({ id: m.id, date: m.date, type: m.type, amount_minor: m.amount_minor, motif: m.counted === false ? `${m.motif} — hors solde espèces` : m.motif, balance_minor: m.balance_minor })), query);
     return ok({
       currency: fund.currency, opening_minor: openingMinor, closing_minor: openingMinor + entries - exits, entries_minor: entries, exits_minor: exits, total: page.meta?.total ?? 0, rows: page.data,
       fund: { id: fund.id, description: fund.description, user_id: fund.user_id, user_name: fund.user_name },

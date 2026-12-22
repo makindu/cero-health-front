@@ -1,0 +1,95 @@
+{
+  "title": "Matengenezo",
+  "subtitle": "Kazi zilizofanywa kwenye majengo na vifaa: tarehe, idara, mahali, kazi na fundi.",
+  "loading": "Inapakia…",
+  "empty": "Hakuna kazi katika kipindi hiki.",
+  "external": "wa nje",
+  "cancelledReason": "Imefutwa: {{reason}}",
+  "kind": {
+    "preventive": "Ya kinga",
+    "corrective": "Ya kurekebisha",
+    "inspection": "Ukaguzi"
+  },
+  "cols": {
+    "number": "Na.",
+    "date": "Tarehe",
+    "service": "Idara",
+    "place": "Mahali",
+    "equipment": "Kifaa",
+    "kind": "Aina",
+    "intervention": "Kazi",
+    "technician": "Fundi",
+    "actions": "Vitendo"
+  },
+  "filter": {
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "service": "Idara",
+    "allServices": "Idara zote",
+    "showCancelled": "Onyesha zilizofutwa",
+    "badPeriod": "Tarehe ya kuanza lazima iwe kabla ya ya mwisho."
+  },
+  "search": {
+    "label": "Tafuta kazi",
+    "placeholder": "Na., idara, mahali, kifaa, fundi…",
+    "none": "Hakuna kazi inayolingana na utafutaji."
+  },
+  "actions": {
+    "edit": "Hariri",
+    "cancel": "Futa"
+  },
+  "form": {
+    "createOpen": "Kazi mpya",
+    "createTitle": "Kazi mpya",
+    "editTitle": "Hariri kazi {{number}}",
+    "body": "Andika kilichofanywa, wapi, na nani na lini.",
+    "create": "Hifadhi",
+    "update": "Hifadhi mabadiliko"
+  },
+  "field": {
+    "day": "Tarehe ya kazi",
+    "service": "Idara husika",
+    "choose": "Chagua…",
+    "place": "Mahali",
+    "placeHint": "Chumba, jengo, ghorofa…",
+    "equipment": "Kifaa au mfumo",
+    "equipmentHint": "Mf. kiyoyozi, jenereta, kitanda, paa",
+    "kind": "Aina",
+    "technician": "Fundi",
+    "external": "Fundi wa nje ya kituo",
+    "intervention": "Kazi iliyofanywa",
+    "addTypeOpen": "Ongeza aina ya kazi",
+    "newType": "Jina la aina mpya",
+    "addType": "Ongeza",
+    "cancelType": "Ghairi"
+  },
+  "cancel": {
+    "title": "Kufuta kazi {{number}}?",
+    "body": "Inabaki kwenye historia pamoja na sababu, lakini haihesabiwi tena kwenye ripoti.",
+    "reason": "Sababu ya kufuta",
+    "submit": "Futa kazi"
+  },
+  "done": {
+    "create": "Kazi imehifadhiwa",
+    "update": "Kazi imebadilishwa",
+    "cancel": "Kazi imefutwa",
+    "type": "Aina ya kazi imeongezwa"
+  },
+  "report": {
+    "title": "Ripoti ya matengenezo",
+    "empty": "Hakuna kazi katika kipindi hiki.",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "file": "ripoti-matengenezo"
+  },
+  "doc": {
+    "page": "Ukurasa",
+    "period": "Kipindi cha {{from}} hadi {{to}}",
+    "generated": "Imechapishwa",
+    "subtotal": "Jumla ndogo: {{unit}} ({{count}})",
+    "grandTotal": "JUMLA KUU ({{count}})",
+    "byKind": "Kwa aina:",
+    "prepared": "Imeandaliwa na",
+    "approved": "Imeidhinishwa na"
+  }
+}

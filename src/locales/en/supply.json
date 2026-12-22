@@ -1,0 +1,151 @@
+{
+  "title": "Supply",
+  "subtitle": "Supply requests from services: request, logistics check, approval, receipt.",
+  "loading": "Loading…",
+  "empty": "No supply requests.",
+  "lines": "Requested items",
+  "print": "Purchase order",
+  "receivedLine": "Received for {{amount}} (lot {{lot}}) — service expense created, pending validation.",
+  "filter": {
+    "label": "Filter",
+    "active": "In progress",
+    "all": "All"
+  },
+  "status": {
+    "submitted": "To check",
+    "checked": "To approve",
+    "approved": "To receive",
+    "received": "Received",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "steps": {
+    "requested": "Requested by",
+    "checked": "Checked by",
+    "approved": "Approved by",
+    "received": "Received by"
+  },
+  "field": {
+    "service": "Requesting service",
+    "destination": "Deliver to",
+    "destinationHint": "Central store or the service's depot.",
+    "subject": "Subject of the request",
+    "neededBy": "Needed by",
+    "item": "Item",
+    "searchItem": "Search for an item",
+    "noItem": "No item",
+    "quantityIn": "Quantity ({{unit}})",
+    "unitDefault": "unit",
+    "choose": "Choose…",
+    "note": "Note",
+    "reason": "Reason",
+    "expiry": "Expiry",
+    "noStore": "You have no access to any depot: ask the administrator to assign you to one.",
+    "unitPrice": "Unit price ({{unit}})",
+    "priceOptional": "Optional when requesting",
+    "lineTotal": "Line total"
+  },
+  "create": {
+    "open": "New request",
+    "title": "Supply request",
+    "body": "Give the service, the delivery place and the items you need. Logistics checks, then administration approves.",
+    "lines": "Requested items",
+    "addLine": "Add an item",
+    "removeLine": "Remove line",
+    "submit": "Send request",
+    "total": "Grand total: {{total}}",
+    "totalPartial": "Grand total (partial, prices missing): {{total}}"
+  },
+  "check": {
+    "open": "Check",
+    "title": "Checking {{number}}",
+    "body": "Grant a quantity for each item (0 to refuse a line) and, if you know it, the estimated price.",
+    "asked": "Requested: {{qty}} {{unit}}",
+    "granted": "Granted quantity",
+    "estimate": "Unit price ({{unit}})",
+    "estimateHint": "Required for a granted line.",
+    "total": "Grand total: {{total}}",
+    "totalPartial": "Grand total (partial, prices missing): {{total}}",
+    "submit": "Confirm check"
+  },
+  "approve": {
+    "open": "Approve",
+    "title": "Approval of {{number}}",
+    "body": "Authorize the maximum amount that can be spent on this request.",
+    "amount": "Authorized amount",
+    "amountHint": "Receipt is refused above this amount.",
+    "submit": "Approve and authorize",
+    "pricesMissing": "Unit prices are missing: send the request back to checking to set them."
+  },
+  "reject": {
+    "open": "Reject",
+    "title": "Reject {{number}}",
+    "body": "The request is closed; the requester will see the reason.",
+    "submit": "Reject request"
+  },
+  "cancel": {
+    "open": "Cancel",
+    "title": "Cancel {{number}}",
+    "body": "The request is closed without delivery.",
+    "submit": "Cancel request"
+  },
+  "receive": {
+    "open": "Receive",
+    "title": "Receipt of {{number}}",
+    "body": "The goods enter stock in: {{store}}.",
+    "lot": "Lot number",
+    "lotHint": "Delivery note or lot number.",
+    "reference": "Reference",
+    "referenceHint": "Invoice, delivery note…",
+    "supplier": "Supplier",
+    "noSupplier": "Not specified",
+    "grantedOf": "(granted: {{qty}} {{unit}})",
+    "qty": "Quantity received ({{unit}})",
+    "price": "Price paid / {{unit}}",
+    "priceHint": "Required; 0 for a donation.",
+    "total": "Total received: {{total}}",
+    "authorized": "Authorized amount: {{amount}}",
+    "over": "Exceeds the authorized amount ({{amount}}).",
+    "expenseNote": "The expense will be recorded for the service \"{{service}}\", pending validation.",
+    "submit": "Receive"
+  },
+  "done": {
+    "create": "Request sent",
+    "check": "Request checked",
+    "approve": "Request approved",
+    "reject": "Request rejected",
+    "cancel": "Request cancelled",
+    "receive": "Goods received and expense recorded"
+  },
+  "doc": {
+    "file": "purchase-order",
+    "title": "Purchase order {{number}}",
+    "page": "Page",
+    "none": "—",
+    "requester": "Requester",
+    "service": "Service",
+    "date": "Date",
+    "status": "Status",
+    "authorized": "Authorized amount",
+    "designation": "Description",
+    "requested": "Requested",
+    "granted": "Granted",
+    "received": "Received",
+    "unitPrice": "Unit price",
+    "lineTotal": "Total",
+    "total": "Total",
+    "partial": "Partial total",
+    "sigRequester": "Requester",
+    "sigLogistics": "Logistics",
+    "sigApprover": "Approver",
+    "sigReceiver": "Receiver",
+    "generated": "Issued on",
+    "generalTotal": "Grand total",
+    "partialTotal": "Grand total (partial)"
+  },
+  "search": {
+    "label": "Search requests",
+    "placeholder": "No., subject, service, store, item…",
+    "none": "No request matches the search."
+  }
+}

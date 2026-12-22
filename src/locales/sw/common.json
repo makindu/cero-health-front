@@ -41,7 +41,10 @@
     "messages": "Ujumbe",
     "expenses": "Matumizi",
     "socialCases": "Kesi za kijamii",
-    "stores": "Maghala"
+    "stores": "Maghala",
+    "supply": "Ugavi",
+    "activity": "Shughuli za idara",
+    "maintenance": "Matengenezo"
   },
   "actions": {
     "save": "Hifadhi",
@@ -434,7 +437,12 @@
       "validityInvalid": "Muda wa uhalali si sahihi (miezi 1 hadi 120).",
       "catalogImportSize": "Faili la kuingiza lazima liwe na mistari 1 hadi 500.",
       "priceRuleInvalid": "Bei maalum si sahihi.",
-      "tariffImportSize": "Orodha ya bei iliyoingizwa lazima iwe na huduma 1 hadi 2000 na bei maalum hadi 4000."
+      "tariffImportSize": "Orodha ya bei iliyoingizwa lazima iwe na huduma 1 hadi 2000 na bei maalum hadi 4000.",
+      "noFund": "Huna sanduku la fedha kwa {{currency}}: operesheni hairuhusiwi.",
+      "fundRequired": "Chagua sanduku la {{currency}} linalopokea au kulipa.",
+      "fundForbidden": "Sanduku hili halijakabidhiwa kwako.",
+      "noRate": "Hakuna kiwango cha ubadilishaji kati ya {{from}} na {{to}}.",
+      "fundInsufficient": "Fedha taslimu hazitoshi kwenye sanduku « {{fund}} »."
     },
     "lab": {
       "testsRequired": "Chagua angalau kipimo kimoja.",
@@ -521,7 +529,10 @@
       "releaseNothing": "Chagua angalau dawa moja iliyolipiwa.",
       "noInvoice": "Hakuna ankara iliyoambatanishwa na utoaji huu.",
       "alreadyCleared": "Utoaji huu haujafungwa na malipo.",
-      "releaseExceedsPaid": "Dawa zilizochaguliwa zinagharimu {{cost}} lakini {{available}} tu vinapatikana kutoka malipo yaliyopokelewa."
+      "releaseExceedsPaid": "Dawa zilizochaguliwa zinagharimu {{cost}} lakini {{available}} tu vinapatikana kutoka malipo yaliyopokelewa.",
+      "fefoConfirm": "Kundi linaloisha mapema lipo boharini kwa bidhaa hii: thibitisha kwamba unataka kutoa hili kwanza.",
+      "costInvalid": "Bei lazima iwe sifuri au kiasi chanya (0 kwa zawadi).",
+      "supplierUnknown": "Msambazaji hajapatikana au amezimwa."
     },
     "hospital": {
       "alreadyAdmitted": "Mgonjwa huyu tayari amelazwa ({{number}}).",
@@ -677,7 +688,13 @@
       "linkUnitInactive": "Kitengo hiki kimezimwa: chagua kitengo kilicho hai.",
       "groupName": "Kila kikundi kinahitaji jina.",
       "groupNameTaken": "Vikundi viwili vina jina moja.",
-      "groupItemTwice": "Huduma inaweza kuwa kwenye kikundi kimoja tu."
+      "groupItemTwice": "Huduma inaweza kuwa kwenye kikundi kimoja tu.",
+      "careLink": {
+        "unitUnknown": "Kitengo hiki hakipo kwenye muundo.",
+        "unitInactive": "Kitengo hiki kimezimwa.",
+        "unitTaken": "Kitengo cha muundo kinaweza kuunganishwa na huduma moja tu.",
+        "careUnitUnknown": "Huduma hii ya matibabu haipo."
+      }
     },
     "socialCases": {
       "reasonShort": "Eleza hali (angalau herufi 10).",
@@ -729,7 +746,84 @@
       "notAllowed": "Huna ruhusa ya kughairi uhamisho huu.",
       "itemNotForPharmacy": "Famasia hupokea bidhaa za dawa tu.",
       "notFound": "Kipengele hakijapatikana.",
-      "insufficientItem": "Akiba haitoshi kwa {{item}}."
+      "insufficientItem": "Akiba haitoshi kwa {{item}}.",
+      "noStoreRight": "Huna haki hii katika bohari hii. Mwombe msimamizi wa bohari akupe.",
+      "rightsRequired": "Weka tiki angalau haki moja.",
+      "staffUnknown": "Mtu huyu si mfanyakazi hai.",
+      "chiefLocked": "Msimamizi ana haki zote: badilisha msimamizi kutoka fomu ya bohari.",
+      "memberNotFound": "Mwanachama hajapatikana.",
+      "unknownRight": "Haki isiyojulikana.",
+      "unitUnknown": "Kipimo hakijulikani kwa bidhaa hii.",
+      "fefoConfirm": "Kundi linaloisha mapema lipo boharini kwa bidhaa hii: thibitisha kwamba unataka kutoa hili kwanza.",
+      "costInvalid": "Bei lazima iwe sifuri au kiasi chanya (0 kwa zawadi).",
+      "supplierUnknown": "Msambazaji hajapatikana au amezimwa.",
+      "supplierNameRequired": "Jina la msambazaji ni lazima.",
+      "supplierNameTaken": "Msambazaji mwingine ana jina hili.",
+      "orgUnitUnknown": "Idara hii haipo au haifanyi kazi tena kwenye muundo.",
+      "alarmInvalid": "Kiwango cha tahadhari lazima kiwe sifuri au nambari chanya.",
+      "maxInvalid": "Hisa ya juu zaidi lazima iwe sifuri au nambari chanya.",
+      "maxBelowAlarm": "Hisa ya juu zaidi lazima iwe angalau sawa na kiwango cha tahadhari.",
+      "motifNameRequired": "Jina la sababu linahitajika.",
+      "motifNameTaken": "Sababu nyingine ina jina hili.",
+      "ceilingInvalid": "Kikomo lazima kiwe kiasi chanya.",
+      "motifUnknown": "Sababu hii haipo.",
+      "motifInactive": "Sababu hii haitumiki tena.",
+      "beneficiaryRequired": "Chagua mgonjwa au mfanyakazi wa sababu hii.",
+      "ceilingExceeded": "Kikomo cha mfanyakazi kimepitwa: zimebaki USD {{remaining}} kwa kipindi.",
+      "ceilingNeedsCost": "Bidhaa hii haina bei ya gharama: kikomo hakiwezi kukaguliwa.",
+      "motifRequired": "Matumizi ya ndani hutangazwa kwa sababu: chagua \"Matumizi ya ndani\" katika utoaji wa bidhaa."
+    },
+    "supply": {
+      "serviceRequired": "Chagua idara inayoomba.",
+      "subjectRequired": "Andika kichwa cha ombi.",
+      "storeRequired": "Chagua mahali pa kupeleka.",
+      "noLines": "Ongeza angalau bidhaa moja.",
+      "duplicateLine": "Bidhaa inaweza kuonekana mara moja tu.",
+      "quantityInvalid": "Kiasi si sahihi.",
+      "neededByInvalid": "Tarehe iliyoombwa imepita.",
+      "itemUnknown": "Bidhaa haijulikani au haihifadhiwi.",
+      "storeUnknown": "Ghala halijulikani.",
+      "pharmacyOwn": "Duka la dawa halipokei kwa ombi la ugavi.",
+      "unitUnknown": "Kipimo hakijulikani.",
+      "grantInvalid": "Kiasi kilichoidhinishwa si sahihi (kuanzia 0 hadi kiasi kilichoombwa).",
+      "nothingGranted": "Idhinisha angalau bidhaa moja.",
+      "estimateInvalid": "Bei ya makadirio si sahihi.",
+      "amountRequired": "Andika kiasi kilichoidhinishwa.",
+      "amountInvalid": "Kiasi kilichoidhinishwa si sahihi.",
+      "badStatus": "Ombi hili haliko tena kwenye hatua hii.",
+      "selfValidation": "Huwezi kuidhinisha ombi lako mwenyewe.",
+      "sameValidator": "Idhini lazima ifanywe na mtu mwingine, si aliyekagua.",
+      "reasonRequired": "Andika sababu.",
+      "nothingReceived": "Andika angalau kiasi kimoja kilichopokelewa.",
+      "overGranted": "Kiasi kilichopokelewa kinazidi kilichoidhinishwa.",
+      "overAuthorized": "Jumla inazidi kiasi kilichoidhinishwa.",
+      "lotRequired": "Andika nambari ya kundi.",
+      "costRequired": "Andika bei iliyolipwa ya kila bidhaa (0 kwa zawadi).",
+      "notFound": "Ombi halipatikani.",
+      "forbidden": "Huruhusiwi kufanya hivi kwenye hatua hii.",
+      "priceRequired": "Weka bei ya kipimo ya kila bidhaa iliyoidhinishwa kabla ya kuthibitisha."
+    },
+    "activity": {
+      "badMonth": "Mwezi si sahihi.",
+      "monthNotOver": "Mwezi huu bado haujaisha: ni mwezi uliopita tu unaweza kufungwa.",
+      "alreadyClosed": "Mwezi huu umeshafungwa.",
+      "pendingExpenses": "Gharama {{count}} za mwezi huu bado hazijaidhinishwa au kufutwa: zishughulikie kabla ya kufunga."
+    },
+    "maintenance": {
+      "dayRequired": "Weka tarehe ya kazi.",
+      "dayFuture": "Tarehe ya kazi haiwezi kuwa ya baadaye.",
+      "unitRequired": "Chagua idara husika.",
+      "unitUnknown": "Idara hii haipatikani au haifanyi kazi.",
+      "equipmentRequired": "Weka kifaa au mfumo.",
+      "interventionRequired": "Eleza kazi iliyofanywa.",
+      "technicianRequired": "Weka fundi.",
+      "kindInvalid": "Chagua aina ya kazi.",
+      "reasonRequired": "Weka sababu ya kufuta.",
+      "unknown": "Kazi haipatikani.",
+      "alreadyCancelled": "Kazi hii tayari imefutwa.",
+      "typeNameRequired": "Weka jina la aina.",
+      "typeNameTooLong": "Jina hili ni refu mno (herufi 60 kwa upeo).",
+      "typeNameTaken": "Aina hii tayari ipo."
     }
   },
   "unsaved": {

@@ -11,7 +11,7 @@ import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge, type StatusTone } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ConfirmDialog, Dialog } from '@/components/ui/dialog';
+import { Dialog } from '@/components/ui/dialog';
 import { StatCard, StatGrid } from '@/components/ui/stat-card';
 import { ApiError } from '@/core/api';
 import { queryKeys } from '@/core/api/query-client';
@@ -20,9 +20,11 @@ import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { dayOf } from '../billing/billing-rules';
+import { ActionDialog } from '../finance/ActionDialog';
 import { LocalOnly } from '../finance/LocalOnly';
 import { useMoney } from '../finance/use-finance';
 import { FundSelect, useFundChoice } from '../treasury/fund-choice';
+import { apiTreasury } from '../treasury/treasury-api';
 import { serverFeatures, useCareUnits } from '../_shared/reference-data';
 import {
   EXPENSE_PAGE, EXPENSE_STATES, apiExpenses, checkExpense, defaultCurrency,
@@ -66,6 +68,7 @@ function ExpensesScreen() {
   const [creating, setCreating] = useState(false);
   const [toValidate, setToValidate] = useState<Expense | null>(null);
   const [toCancel, setToCancel] = useState<Expense | null>(null);
+  const [toClassify, setToClassify] = useState<Expense | null>(null);
   const periodOk = from !== '' && to !== '' && from <= to;
   const reset = (): void => setPage(1);
 
@@ -88,7 +91,7 @@ function ExpensesScreen() {
   const canCancel = can(PERMISSIONS.expenses.cancel);
   const columns: Column<Expense>[] = [
     { id: 'date', header: t('columns.date'), cell: (e) => f.date(e.doneOn), primary: true },
-    { id: 'account', header: t('columns.account'), cell: (e) => e.accountName },
+    { id: 'account', header: t('columns.account'), cell: (e) => e.accountName || <StatusBadge tone="warning">{t('unclassified')}</StatusBadge> },
     { id: 'unit', header: t('columns.unit'), cell: (e) => (e.careUnitId ? unitName.get(e.careUnitId) ?? `#${e.careUnitId}` : '—') },
     { id: 'motif', header: t('columns.motif'), cell: (e) => <span title={e.state === 'cancelled' ? t('cancelReason', { reason: e.cancelReason }) : undefined}>{e.motif}</span> },
     { id: 'amount', header: t('columns.amount'), cell: (e) => money(e.amountMinor, e.currency), className: 'text-end tabular-nums' },
@@ -98,7 +101,9 @@ function ExpensesScreen() {
       id: 'actions', header: '',
       cell: (e) => e.state === 'pending' && (canValidate || canCancel) ? (
         <div className="flex gap-2">
-          {canValidate && <Button size="sm" variant="outline" onClick={() => setToValidate(e)}>{t('actions.validate')}</Button>}
+          {canValidate && (e.accountId === ''
+            ? <Button size="sm" variant="outline" onClick={() => setToClassify(e)}>{t('actions.classify')}</Button>
+            : <Button size="sm" variant="outline" onClick={() => setToValidate(e)}>{t('actions.validate')}</Button>)}
           {canCancel && <Button size="sm" variant="ghost" onClick={() => setToCancel(e)}>{t('actions.cancel')}</Button>}
         </div>
       ) : null,
@@ -164,6 +169,7 @@ function ExpensesScreen() {
       {creating && <NewExpenseDialog accounts={accounts.data ?? []} accountsLoading={accounts.isPending} onClose={() => setCreating(false)} />}
       {toValidate && <ValidateDialog expense={toValidate} onClose={() => setToValidate(null)} />}
       {toCancel && <CancelDialog expense={toCancel} onClose={() => setToCancel(null)} />}
+      {toClassify && <ClassifyDialog expense={toClassify} accounts={accounts.data ?? []} onClose={() => setToClassify(null)} />}
     </>
   );
 }
@@ -236,6 +242,10 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
     onSuccess: () => { toast({ tone: 'success', title: t('created') }); refresh(); onClose(); },
     onError: fail,
   });
+  const money = useMoney();
+  // Information, pas un blocage : le solde peut arriver avant la validation ; c'est la validation qui refuse si la caisse est insuffisante.
+  const chosenFund = fund.funds.find((f) => f.id === fund.value) ?? fund.funds[0];
+  const tooLow = chosenFund !== undefined && check.ok && check.minor > chosenFund.balanceMinor;
   const submit = (): void => { setTouched(true); if (check.ok && !create.isPending) create.mutate(check.minor); };
   const err = (reason: string): string | undefined => (touched && !check.ok && check.reason === reason ? t(`errors.${reason}`) : undefined);
 
@@ -270,6 +280,7 @@ function NewExpenseDialog({ accounts, accountsLoading, onClose }: { accounts: { 
           </FormField>
         </div>
         <FundSelect choice={fund} label={t('new.fund', { defaultValue: 'Caisse qui paie' })} />
+        {chosenFund && <p className={`text-xs ${tooLow ? 'font-medium text-warning-ink' : 'text-muted-foreground'}`} role={tooLow ? 'alert' : undefined}>{tooLow ? t('new.fundLow', { balance: money(chosenFund.balanceMinor, chosenFund.currency) }) : t('new.fundBalance', { balance: money(chosenFund.balanceMinor, chosenFund.currency) })}</p>}
         <FormField label={t('columns.date')} required>
           {(c) => <DateField {...c} value={doneOn} max={dayOf(new Date())} onChange={(e) => setDoneOn(e.target.value || dayOf(new Date()))} />}
         </FormField>
@@ -287,14 +298,45 @@ function ValidateDialog({ expense, onClose }: { expense: Expense; onClose: () =>
   const toast = useToast();
   const refresh = useRefresh();
   const fail = useFail();
+  // Dépense sans caisse (ex. approvisionnement) : la personne qui valide indique de quelle caisse l'argent sort ; sans caisse dans la devise, elle ne peut pas valider.
+  const { activeFacilityId } = usePreferences();
+  const needsFund = expense.fundId === '';
+  const fund = useFundChoice(expense.currency, needsFund);
+  const mine = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'treasury', 'my-funds'), queryFn: apiTreasury.myFunds, enabled: needsFund, staleTime: 60_000, retry: false });
+  const noFund = needsFund && mine.isSuccess && fund.funds.length === 0;
   const validate = useMutation({
-    mutationFn: () => apiExpenses.validate(expense.id),
+    mutationFn: () => apiExpenses.validate(expense.id, fund.fundId),
     onSuccess: () => { toast({ tone: 'success', title: t('validated') }); refresh(); onClose(); },
     onError: (e) => { fail(e); refresh(); onClose(); },
   });
   return (
-    <ConfirmDialog open title={t('validate.title')} description={t('validate.description', { amount: money(expense.amountMinor, expense.currency), account: expense.accountName })}
-      confirmLabel={t('actions.validate')} cancelLabel={t('actions.close')} loading={validate.isPending} onConfirm={() => validate.mutate()} onCancel={onClose} />
+    <ActionDialog open onClose={onClose} title={t('validate.title')} description={t('validate.description', { amount: money(expense.amountMinor, expense.currency), account: expense.accountName })}
+      submitLabel={t('actions.validate')} pending={validate.isPending} canSubmit={!noFund && !(needsFund && mine.isPending)} onSubmit={() => validate.mutate()}>
+      {needsFund && <FundSelect choice={fund} label={t('new.fund')} />}
+      {noFund && <p role="alert" className="mt-3 text-sm font-medium text-danger-ink">{t('validate.noFund', { currency: expense.currency })}</p>}
+    </ActionDialog>
+  );
+}
+
+/** Dépense sans catégorie (ex. créée par un approvisionnement) : un responsable choisit la catégorie avant la validation. */
+function ClassifyDialog({ expense, accounts, onClose }: { expense: Expense; accounts: { id: string; name: string }[]; onClose: () => void }) {
+  const { t } = useTranslation('expenses');
+  const toast = useToast();
+  const refresh = useRefresh();
+  const fail = useFail();
+  const [accountId, setAccountId] = useState('');
+  const classify = useMutation({
+    mutationFn: () => apiExpenses.classify(expense.id, accountId),
+    onSuccess: () => { toast({ tone: 'success', title: t('classified') }); refresh(); onClose(); },
+    onError: (e) => { fail(e); refresh(); },
+  });
+  return (
+    <ActionDialog open onClose={onClose} title={t('classify.title')} description={t('classify.description', { motif: expense.motif })} submitLabel={t('classify.submit')}
+      pending={classify.isPending} canSubmit={accountId !== ''} onSubmit={() => classify.mutate()}>
+      <FormField label={t('classify.field')} required>
+        {(c) => <Select {...c} value={accountId} onChange={(e) => setAccountId(e.target.value)}><option value="">{t('classify.choose')}</option>{accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</Select>}
+      </FormField>
+    </ActionDialog>
   );
 }
 

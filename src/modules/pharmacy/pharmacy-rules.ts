@@ -11,6 +11,8 @@ export interface StockLot {
   /** AAAA-MM-JJ ; null = sans péremption. */
   expiresAt: string | null;
   quantity: number;
+  /** Prix de revient par unité de base, en unités mineures de la devise de l'établissement (peut être fractionnaire) ; moyenne pondérée des entrées. */
+  unitCost?: number;
 }
 
 export type MovementKind = 'receive' | 'dispense' | 'adjust' | 'dispenseCancel';
@@ -25,6 +27,10 @@ export interface StockMovement {
   kind: MovementKind;
   ref?: string;
   reason?: string;
+  /** Valeur du mouvement au prix de revient (entier, unités mineures) ; même signe que `delta`. Absent = prix de revient inconnu. */
+  value?: number;
+  supplierId?: string;
+  supplierName?: string;
 }
 
 export interface DispensationLine {

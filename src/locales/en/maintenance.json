@@ -1,0 +1,95 @@
+{
+  "title": "Maintenance",
+  "subtitle": "Work done on premises and equipment: date, service, place, intervention and technician.",
+  "loading": "Loading…",
+  "empty": "No intervention in this period.",
+  "external": "external",
+  "cancelledReason": "Cancelled: {{reason}}",
+  "kind": {
+    "preventive": "Preventive",
+    "corrective": "Corrective",
+    "inspection": "Inspection"
+  },
+  "cols": {
+    "number": "No.",
+    "date": "Date",
+    "service": "Service",
+    "place": "Place",
+    "equipment": "Equipment",
+    "kind": "Type",
+    "intervention": "Intervention",
+    "technician": "Technician",
+    "actions": "Actions"
+  },
+  "filter": {
+    "from": "From",
+    "to": "To",
+    "service": "Service",
+    "allServices": "All services",
+    "showCancelled": "Show cancelled",
+    "badPeriod": "The start date must be before the end date."
+  },
+  "search": {
+    "label": "Search an intervention",
+    "placeholder": "No., service, place, equipment, technician…",
+    "none": "No intervention matches the search."
+  },
+  "actions": {
+    "edit": "Edit",
+    "cancel": "Cancel"
+  },
+  "form": {
+    "createOpen": "New intervention",
+    "createTitle": "New intervention",
+    "editTitle": "Edit intervention {{number}}",
+    "body": "Record what was done, where, by whom and when.",
+    "create": "Save",
+    "update": "Save changes"
+  },
+  "field": {
+    "day": "Date of intervention",
+    "service": "Service concerned",
+    "choose": "Choose…",
+    "place": "Place",
+    "placeHint": "Room, building, floor…",
+    "equipment": "Equipment or installation",
+    "equipmentHint": "E.g. air conditioner, generator, bed, roof",
+    "kind": "Type",
+    "technician": "Technician",
+    "external": "Technician from outside the facility",
+    "intervention": "Work carried out",
+    "addTypeOpen": "Add an intervention type",
+    "newType": "Name of the new type",
+    "addType": "Add",
+    "cancelType": "Cancel"
+  },
+  "cancel": {
+    "title": "Cancel intervention {{number}}?",
+    "body": "It stays in the history with its reason but is no longer counted in reports.",
+    "reason": "Reason for cancelling",
+    "submit": "Cancel the intervention"
+  },
+  "done": {
+    "create": "Intervention saved",
+    "update": "Intervention updated",
+    "cancel": "Intervention cancelled",
+    "type": "Intervention type added"
+  },
+  "report": {
+    "title": "Maintenance report",
+    "empty": "No intervention in this period.",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "file": "maintenance-report"
+  },
+  "doc": {
+    "page": "Page",
+    "period": "Period from {{from}} to {{to}}",
+    "generated": "Printed on",
+    "subtotal": "Subtotal: {{unit}} ({{count}})",
+    "grandTotal": "GRAND TOTAL ({{count}})",
+    "byKind": "By type:",
+    "prepared": "Prepared by",
+    "approved": "Approved by"
+  }
+}

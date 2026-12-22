@@ -20,7 +20,8 @@
     "new": "Matumizi mapya",
     "validate": "Thibitisha",
     "cancel": "Futa",
-    "close": "Funga"
+    "close": "Funga",
+    "classify": "Ainisha"
   },
   "totals": {
     "validated": "Yaliyothibitishwa",
@@ -64,11 +65,14 @@
     "noUnit": "Hakuna idara",
     "currency": "Sarafu",
     "addAccount": "Ongeza kategoria \"{{name}}\"",
-    "fund": "Sanduku linalolipa"
+    "fund": "Sanduku linalolipa",
+    "fundBalance": "Salio la sanduku: {{balance}}.",
+    "fundLow": "Salio halitoshi ({{balance}}): gharama itahifadhiwa, lakini kuthibitishwa kutakataliwa hadi sanduku liongezwe fedha."
   },
   "validate": {
     "title": "Kuthibitisha matumizi haya?",
-    "description": "{{amount}} — {{account}}. Matumizi yaliyothibitishwa yanahesabiwa kwenye kasha na hayawezi kufutwa tena."
+    "description": "{{amount}} — {{account}}. Matumizi yaliyothibitishwa yanahesabiwa kwenye kasha na hayawezi kufutwa tena.",
+    "noFund": "Huna sanduku la fedha kwa {{currency}}: huwezi kuthibitisha gharama hii."
   },
   "cancel": {
     "title": "Kufuta matumizi haya?",
@@ -85,5 +89,14 @@
     "pending": "Matumizi yanayosubiri",
     "pendingHint": "Nje ya salio hadi yathibitishwe",
     "balance": "Salio la siku"
+  },
+  "unclassified": "Ya kuainishwa",
+  "classified": "Aina imehifadhiwa",
+  "classify": {
+    "title": "Ainisha gharama",
+    "description": "Chagua aina ya \"{{motif}}\". Inahitajika kabla ya kuidhinisha.",
+    "field": "Aina",
+    "choose": "Chagua…",
+    "submit": "Ainisha"
   }
 }

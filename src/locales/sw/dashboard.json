@@ -33,5 +33,111 @@
     "queue": "Foleni ya triage",
     "queueHint": "Wagonjwa wanaosubiri, walio kwenye triage au huduma, wa dharura kwanza. Chukua hatua hapa hapa.",
     "queueEmpty": "Hakuna mgonjwa kwenye foleni ya triage."
+  },
+  "widgetFailed": "Kipengele hiki hakikuweza kuonyeshwa. Pakia ukurasa upya.",
+  "customize": {
+    "open": "Binafsisha",
+    "title": "Binafsisha dashibodi yangu",
+    "body": "Chagua vipengele vya kuonyesha. Kipengele kilichofichwa hakipakiwi wala hakiulizwi; chaguo hili ni la kibinafsi na linahifadhiwa kwenye kifaa hiki.",
+    "reset": "Onyesha vyote",
+    "done": "Imekamilika"
+  },
+  "widgets": {
+    "doctorQueue": "Foleni yangu (daktari)",
+    "nurseQueue": "Foleni ya uchunguzi wa awali",
+    "cashClosure": "Kufunga kaunta",
+    "treasury": "Hazina",
+    "stats": "Hesabu za leo",
+    "appointments": "Miadi ijayo",
+    "waiting": "Foleni ya kusubiri",
+    "stockAlerts": "Bidhaa za kufuatilia",
+    "expiry": "Tarehe za kuisha",
+    "storesTodo": "Ya kufanya katika bohari zangu",
+    "labPipeline": "Mtiririko wa vipimo",
+    "unpaid": "Ankara za kukusanya",
+    "insurers": "Bima zinazodaiwa",
+    "cashToday": "Kilichokusanywa leo",
+    "labQueue": "Vipimo vya kushughulikia",
+    "awaitingAdmission": "Wagonjwa wa kulazwa",
+    "bedsMaintenance": "Vitanda vinavyofanyiwa matengenezo",
+    "bedOccupancy": "Matumizi ya vitanda"
+  },
+  "empty": {
+    "noAccess": "Hakuna kipengele cha dashibodi kinachopatikana kwa akaunti yako.",
+    "allHidden": "Vipengele vyote vimefichwa. Tumia « Binafsisha » kuonyesha tena."
+  },
+  "expiry": {
+    "title": "Makundi ya kufuatilia",
+    "none": "Hakuna kundi lililoisha au linalokaribia kuisha.",
+    "expired": "{{count}} zimeisha",
+    "today": "{{count}} zinaisha leo",
+    "soon": "{{count}} karibuni (siku 90)",
+    "badgeExpired": "Imeisha",
+    "badgeToday": "Leo",
+    "badgeDays": "Baada ya siku {{days}}"
+  },
+  "storesTodo": {
+    "title": "Ya kufanya katika bohari zangu",
+    "none": "Hakuna linalosubiri.",
+    "toApprove": "Uhamisho wa kuidhinisha",
+    "toReceive": "Uhamisho wa kupokea",
+    "toValidateCount": "Hesabu za kuidhinisha"
+  },
+  "cash": {
+    "unpaidTitle": "Ankara za kukusanya",
+    "unpaidCount": "Ankara {{count}} ambazo wagonjwa hawajamaliza kulipa",
+    "unpaidNone": "Hakuna ankara inayosubiri malipo.",
+    "today": "leo",
+    "daysAgo": "siku {{count}} zilizopita",
+    "credit": "Mikopo {{count}} iliyoidhinishwa ya kufuatilia",
+    "insurersTitle": "Bima zinazodaiwa",
+    "insurersNone": "Hakuna shirika linalodaiwa na kituo.",
+    "invoices": "Ankara {{count}}",
+    "disputed": "{{amount}} zimepingwa",
+    "coveragesPending": "Bima za kuthibitisha",
+    "todayTitle": "Kilichokusanywa leo",
+    "payments": "Malipo {{count}} yamerekodiwa",
+    "todayNone": "Hakuna kilichokusanywa leo.",
+    "refunds": "Kilichorejeshwa leo: {{amount}}",
+    "method": {
+      "cash": "Fedha taslimu",
+      "mobileMoney": "Pesa ya simu",
+      "card": "Kadi",
+      "transfer": "Uhamisho"
+    }
+  },
+  "lab": {
+    "pipelineTitle": "Mtiririko wa vipimo",
+    "stage": {
+      "requested": "Za kuchukua sampuli",
+      "collected": "Zimechukuliwa, za kuchambua",
+      "inProgress": "Zinachambuliwa",
+      "resultEntered": "Za kuthibitisha"
+    },
+    "validatedToday": "Zilizothibitishwa leo",
+    "urgent": "{{count}} za dharura",
+    "awaitingPayment": "{{count}} zinasubiri malipo",
+    "average": "Wastani wa muda wa leo: {{duration}}",
+    "hoursMinutes": "saa {{hours}} dakika {{minutes}}",
+    "queueTitle": "Vipimo vya kushughulikia kwanza",
+    "queueNone": "Hakuna kipimo kinachoendelea.",
+    "urgentOne": "Dharura",
+    "unpaid": "Haijalipwa"
+  },
+  "hospital": {
+    "awaitingTitle": "Wagonjwa wa kulazwa",
+    "awaitingHint": "Daktari ameamua walazwe: chagua kitanda ili uwalaze.",
+    "awaitingNone": "Hakuna mgonjwa anayesubiri kulazwa.",
+    "awaitingDecision": "Maombi {{count}} yanasubiri uamuzi wa daktari",
+    "byDoctor": "Dkt {{name}}",
+    "approvedBy": "imeidhinishwa na {{name}}",
+    "maintenanceTitle": "Vitanda vinavyofanyiwa matengenezo",
+    "maintenanceReminder": "Kazi za kumaliza ili vitanda hivi vitumike tena.",
+    "maintenanceNone": "Hakuna kitanda kinachofanyiwa matengenezo.",
+    "bedInRoom": "Kitanda {{bed}} · chumba {{room}}",
+    "cleaning": "Vitanda {{count}} vinasafishwa",
+    "occupancyTitle": "Matumizi ya vitanda",
+    "occupancyHint": "Vitanda vilivyo na wagonjwa kati ya vyote",
+    "discharges": "Kutoka kwa kukamilisha: {{count}}"
   }
 }

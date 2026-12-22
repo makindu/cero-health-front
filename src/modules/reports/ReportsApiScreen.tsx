@@ -15,8 +15,7 @@ import { PERMISSIONS } from '@/core/permissions/permissions';
 import { useAuth } from '@/core/auth/cero-id';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { env } from '@/core/config/env';
-import { useFacilityProfile } from '../administration/facility-api';
-import { legalLines } from '../administration/facility-letterhead';
+import { documentLetterhead, useLetterheadReady } from '../_shared/export/local-letterhead';
 import { describeBusinessError } from '../_shared/business-error';
 import { buildDocumentPdf } from '../_shared/export/document-pdf';
 import { PDF_MIME, XLSX_MIME, downloadBytes, safeFilename } from '../_shared/export/download';
@@ -46,7 +45,7 @@ export function ReportsApiScreen() {
   const [selected, setSelected] = useState<ApiReportId | 'daily' | null>(null);
   const { canAny } = usePermissions();
   const canDaily = !env.localMode && canAny([PERMISSIONS.billing.viewAll, PERMISSIONS.treasury.manage]);
-  const localProfile = useFacilityProfile(undefined);
+  useLetterheadReady();
   const invalid = periodError(period.from, period.to);
   const [units, setUnits] = useState<string[]>([]);
   const careUnits = useCareUnits();
@@ -91,13 +90,10 @@ export function ReportsApiScreen() {
 
   const exportPdf = (result: ReportResult) => {
     const title = t(`items.${result.report}.title`);
-    const lp = env.localMode ? localProfile.data : undefined;
-    const name = lp?.name || (activeFacility?.name ?? '');
-    const lines = lp ? [[lp.address, lp.phone, lp.mail].filter(Boolean).join(' · '), legalLines(lp).join(' · ')].filter((x) => x !== '') : [];
     const bytes = buildDocumentPdf(reportBlocks(result, labels(result)), {
       title,
       footer: `${title} ${result.from} – ${result.to}`,
-      letterhead: name !== '' ? { name, lines } : undefined,
+      letterhead: documentLetterhead(activeFacility?.name),
       confidential: t('pdfConfidential'),
       pageLabel: t('pdfPage'),
     });

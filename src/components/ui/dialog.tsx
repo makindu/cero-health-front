@@ -31,8 +31,8 @@ interface DialogProps {
   guard?: boolean;
   /** Force l'état « modifié » (saisie faite autrement que par un champ : boutons de remplissage, sélections…). */
   dirty?: boolean;
-  /** Fenêtre centrée large (tableaux de saisie). */
-  wide?: boolean;
+  /** Fenêtre centrée large (tableaux de saisie) ; « full » : presque toute la largeur de l'écran (tableaux à nombreuses colonnes). */
+  wide?: boolean | 'full' | 'form';
 }
 
 const variantClasses: Record<DialogVariant, string> = {
@@ -144,7 +144,9 @@ export function Dialog({
         'max-h-[100dvh] overflow-hidden border border-border bg-surface p-0 text-foreground shadow-popover',
         'backdrop:bg-black/50',
         variantClasses[variant],
-        wide && variant === 'center' && 'sm:max-w-4xl',
+        wide === true && variant === 'center' && 'sm:max-w-4xl',
+        wide === 'form' && variant === 'center' && 'sm:max-w-5xl',
+        wide === 'full' && variant === 'center' && 'sm:max-w-[min(96vw,88rem)]',
       )}
     >
       <div className={cn('flex max-h-[inherit] flex-col', variant !== 'center' && 'h-full')}>

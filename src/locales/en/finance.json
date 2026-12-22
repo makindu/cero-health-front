@@ -30,7 +30,12 @@
     "orgReceiptsHint": "Tracked separately: never mixed with patient cash",
     "empty": "No entries on this day",
     "emptyHint": "Choose another day or cashier.",
-    "closureNotice": "Cash closing (count, variance, signature) is not available yet: only the entries and the day's totals are provided."
+    "closureNotice": "Cash closing (count, variance, signature) is not available yet: only the entries and the day's totals are provided.",
+    "fund": "Cash desk",
+    "received": "Received in",
+    "tabPayments": "Payments",
+    "tabBook": "Cash book",
+    "tabMyBook": "My cash book"
   },
   "columns": {
     "number": "Invoice no.",
@@ -120,7 +125,14 @@
     "rejectTransfer": "What happens to the rejected amount",
     "rejectDispute": "Dispute to follow up with the payer",
     "rejectToPatient": "Carried over to the patient",
-    "cancelHint": "An invoice with payments cannot be cancelled: reverse the payments first. Cancellation is traced and final."
+    "cancelHint": "An invoice with payments cannot be cancelled: reverse the payments first. Cancellation is traced and final.",
+    "tender": "Currency received",
+    "tenderHint": "The amount is converted at the configured exchange rate.",
+    "toHandOver": "To receive: {{amount}} (at the configured rate)",
+    "fund": "Receiving cash desk",
+    "noFund": "You have no cash desk in {{currency}}: this operation is not allowed. Ask an administrator to assign you one.",
+    "noRate": "No exchange rate configured between {{from}} and {{to}}.",
+    "notCashHint": "This payment is written in the cash desk book but does not increase its cash balance."
   },
   "detail": {
     "title": "Invoice",

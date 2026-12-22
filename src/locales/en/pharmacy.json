@@ -28,6 +28,11 @@
     "usable": "Usable",
     "lots": "Lots (no. · quantity · expiry)",
     "expired": "Expired",
+    "expiresToday": "Expires today",
+    "fefoTitle": "A lot closer to expiry is in stock",
+    "fefoBody": "Before this lot, you should take out: {{lots}}. Removing this one first risks letting the other expire.",
+    "fefoConfirm": "I confirm removing this lot anyway (decision recorded in the movement)",
+    "expiresSoon": "Expires in {{days}} d",
     "adjust": "Adjust",
     "receive": "Receive a lot",
     "empty": "No pharmacy product in the catalogue",
@@ -98,14 +103,22 @@
       "label": "Filter",
       "all": "All products",
       "out": "Out of stock",
-      "expired": "With an expired lot"
+      "expired": "With an expired lot",
+      "expiring": "Lots to watch (expiring soon)"
     },
     "quantityIn": "Quantity in {{unit}}",
     "inUzishaTitle": "Stock is managed in UZISHA",
     "inUzishaBody": "Receipts, lots, expiry dates and inventory corrections are done in UZISHA. Here the pharmacy prepares and hands over prescriptions: the server picks the lots and refuses insufficient stock. Medicines, their prices and sale units are managed in the “Catalogue and prices” tab.",
     "catalogCount_one": "{{count}} product in the catalogue.",
     "catalogCount_other": "{{count}} products in the catalogue.",
-    "catalogCount": "{{count}} products in the catalogue."
+    "catalogCount": "{{count}} products in the catalogue.",
+    "unitCost": "Purchase price per {{unit}}",
+    "unitDefault": "unit",
+    "costHint": "Optional: leave empty if the price is unknown; 0 for a donation.",
+    "supplier": "Supplier",
+    "supplierHint": "Optional.",
+    "noSupplier": "No supplier found",
+    "supplierPlaceholder": "Search a supplier"
   },
   "columns": {
     "prescription": "Prescription",

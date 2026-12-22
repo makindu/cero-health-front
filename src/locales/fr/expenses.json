@@ -20,7 +20,8 @@
     "new": "Nouvelle dépense",
     "validate": "Valider",
     "cancel": "Annuler",
-    "close": "Fermer"
+    "close": "Fermer",
+    "classify": "Classer"
   },
   "totals": {
     "validated": "Validées",
@@ -64,11 +65,14 @@
     "noUnit": "Aucun service",
     "currency": "Devise",
     "addAccount": "Ajouter la catégorie « {{name}} »",
-    "fund": "Caisse qui paie"
+    "fund": "Caisse qui paie",
+    "fundBalance": "Solde de la caisse : {{balance}}.",
+    "fundLow": "Solde insuffisant ({{balance}}) : la dépense sera enregistrée, mais sa validation sera refusée tant que la caisse n’est pas alimentée."
   },
   "validate": {
     "title": "Valider cette dépense ?",
-    "description": "{{amount}} — {{account}}. Une dépense validée est comptée dans la caisse et ne peut plus être annulée."
+    "description": "{{amount}} — {{account}}. Une dépense validée est comptée dans la caisse et ne peut plus être annulée.",
+    "noFund": "Vous n’avez aucune caisse en {{currency}} : vous ne pouvez pas valider cette dépense."
   },
   "cancel": {
     "title": "Annuler cette dépense ?",
@@ -85,5 +89,14 @@
     "pending": "Dépenses à valider",
     "pendingHint": "Hors solde tant qu'elles ne sont pas validées",
     "balance": "Solde du jour"
+  },
+  "unclassified": "À classer",
+  "classified": "Catégorie enregistrée",
+  "classify": {
+    "title": "Classer la dépense",
+    "description": "Choisissez la catégorie de « {{motif}} ». Elle est obligatoire avant la validation.",
+    "field": "Catégorie",
+    "choose": "Choisir…",
+    "submit": "Classer"
   }
 }

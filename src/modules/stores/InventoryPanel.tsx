@@ -13,8 +13,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { StatusBadge } from '@/components/ui/badge';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { useFormatters } from '@/core/i18n/useFormatters';
-import { Can } from '@/core/permissions/PermissionsProvider';
-import { PERMISSIONS as P } from '@/core/permissions/permissions';
+import { StoreCan, hasStoreRight } from './StoreCan';
 import { parseNumberText } from '@/utils/numbers';
 import { ActionDialog } from '../finance/ActionDialog';
 import { difference, type Inventory, type InventoryStatus } from './store-rules';
@@ -46,13 +45,13 @@ export function InventoryPanel({ overview }: { overview: StoreOverview[] }) {
   const open = rows.find((x) => x.id === openId) ?? null;
   return (
     <div className="space-y-3">
-      <div className="flex justify-end"><Can permission={P.stores.move}><Button leftIcon={<Plus className="size-4" />} onClick={() => setCreating(true)}>{t('inventory.new')}</Button></Can></div>
+      <div className="flex justify-end"><StoreCan overview={overview} right="count"><Button leftIcon={<Plus className="size-4" />} onClick={() => setCreating(true)}>{t('inventory.new')}</Button></StoreCan></div>
       <Card>
         <DataTable caption={t('tabs.inventories')} columns={columns} rows={rows.slice((page - 1) * PER_PAGE, page * PER_PAGE)} getRowId={(x) => x.id} loading={list.isPending} error={list.error} onRetry={() => void list.refetch()} emptyTitle={t('inventory.empty')}
           pagination={{ page, perPage: PER_PAGE, total: rows.length, onPageChange: setPage }} />
       </Card>
       {creating && <OpenDialog overview={overview} onClose={() => setCreating(false)} onOpened={(id) => { setCreating(false); setOpenId(id); }} />}
-      {open && <InventoryDialog inventory={open} storeName={name(open.storeId)} onClose={() => setOpenId(null)} />}
+      {open && <InventoryDialog inventory={open} overview={overview} storeName={name(open.storeId)} onClose={() => setOpenId(null)} />}
     </div>
   );
 }
@@ -64,7 +63,7 @@ function OpenDialog({ overview, onClose, onOpened }: { overview: StoreOverview[]
   const save = useStoreMutation(stores.openInventory, { successTitle: t('done.inventoryOpen'), onDone: (r) => onOpened(r.id) });
   return (
     <ActionDialog open onClose={onClose} title={t('inventory.new')} description={t('inventory.newBody')} submitLabel={t('inventory.open')} pending={save.isPending} canSubmit={storeId !== ''} onSubmit={() => save.mutate({ storeId, note })}>
-      <FormField label={t('field.store')} required>{(c) => <Select {...c} value={storeId} onChange={(e) => setStoreId(e.target.value)}><option value="">{t('field.choose')}</option>{overview.filter((o) => o.store.active).map((o) => <option key={o.store.id} value={o.store.id}>{o.store.name}</option>)}</Select>}</FormField>
+      <FormField label={t('field.store')} required>{(c) => <Select {...c} value={storeId} onChange={(e) => setStoreId(e.target.value)}><option value="">{t('field.choose')}</option>{overview.filter((o) => o.store.active && hasStoreRight(overview, o.store.id, 'count')).map((o) => <option key={o.store.id} value={o.store.id}>{o.store.name}</option>)}</Select>}</FormField>
       <FormField label={t('field.note')}>{(c) => <Input {...c} value={note} onChange={(e) => setNote(e.target.value)} />}</FormField>
     </ActionDialog>
   );
@@ -72,7 +71,7 @@ function OpenDialog({ overview, onClose, onOpened }: { overview: StoreOverview[]
 
 interface Added { key: number; itemId: string; lot: string; expiry: string; counted: string; reason: string }
 
-function InventoryDialog({ inventory: inv, storeName, onClose }: { inventory: Inventory; storeName: string; onClose: () => void }) {
+function InventoryDialog({ inventory: inv, overview, storeName, onClose }: { inventory: Inventory; overview: StoreOverview[]; storeName: string; onClose: () => void }) {
   const { t } = useTranslation('stores');
   const f = useFormatters();
   const items = useItemChoices();
@@ -105,20 +104,21 @@ function InventoryDialog({ inventory: inv, storeName, onClose }: { inventory: In
   const gap = (l: { lotId: string; expected: number }): number | null => { const c = counts[l.lotId]; if (!c || c.counted.trim() === '') return null; const n = parseNumberText(c.counted); return Number.isFinite(n) ? Math.round((n - l.expected) * 100) / 100 : null; };
   return (
     <>
-      <Dialog open onClose={onClose} wide title={`${inv.number} — ${storeName}`} description={t(`inventory.hint.${inv.status}`)}
+      <Dialog open onClose={onClose} wide="full" title={`${inv.number} — ${storeName}`} description={t(`inventory.hint.${inv.status}`)}
         footer={<>
           <Button variant="outline" onClick={exportXlsx}>{t('stock.export')}</Button>
           <Button variant="outline" onClick={onClose}>{t('common.close')}</Button>
-          {(inv.status === 'counting' || inv.status === 'submitted') && <Can permission={P.stores.move}><Button variant="outline" onClick={() => setSub('cancel')}>{t('inventory.cancel')}</Button></Can>}
-          {editable && <Can permission={P.stores.move}><Button variant="outline" loading={save.isPending} onClick={() => save.mutate(undefined)}>{t('inventory.save')}</Button></Can>}
-          {editable && <Can permission={P.stores.move}><Button loading={submit.isPending} disabled={!complete || !gapsOk} onClick={() => submit.mutate(undefined)}>{t('inventory.submit')}</Button></Can>}
-          {inv.status === 'submitted' && <Can permission={P.stores.validate}><Button variant="outline" onClick={() => setSub('return')}>{t('inventory.return')}</Button></Can>}
-          {inv.status === 'submitted' && <Can permission={P.stores.validate}><Button loading={approve.isPending} onClick={() => approve.mutate(undefined)}>{t('inventory.approve')}</Button></Can>}
+          {(inv.status === 'counting' || inv.status === 'submitted') && <StoreCan overview={overview} storeId={inv.storeId} right="count"><Button variant="outline" onClick={() => setSub('cancel')}>{t('inventory.cancel')}</Button></StoreCan>}
+          {editable && <StoreCan overview={overview} storeId={inv.storeId} right="count"><Button variant="outline" loading={save.isPending} onClick={() => save.mutate(undefined)}>{t('inventory.save')}</Button></StoreCan>}
+          {editable && <StoreCan overview={overview} storeId={inv.storeId} right="count"><Button loading={submit.isPending} disabled={!complete || !gapsOk} onClick={() => submit.mutate(undefined)}>{t('inventory.submit')}</Button></StoreCan>}
+          {inv.status === 'submitted' && <StoreCan overview={overview} storeId={inv.storeId} right="validateCount"><Button variant="outline" onClick={() => setSub('return')}>{t('inventory.return')}</Button></StoreCan>}
+          {inv.status === 'submitted' && <StoreCan overview={overview} storeId={inv.storeId} right="validateCount"><Button loading={approve.isPending} onClick={() => approve.mutate(undefined)}>{t('inventory.approve')}</Button></StoreCan>}
         </>}>
         <div className="space-y-3 text-sm">
           <p className="flex items-center gap-2"><InvBadge status={inv.status} /><span className="text-muted-foreground">{inv.openedBy} · {f.dateTime(inv.openedAt)}</span></p>
           {inv.note && <p className="whitespace-pre-line text-muted-foreground">{inv.note}</p>}
-          <div className="max-h-[50vh] overflow-auto">
+          {inv.lines.every((l) => l.lotId.startsWith('new:')) && <p role="note" className="rounded-lg border border-dashed p-4 text-muted-foreground">{t('inventory.emptyCount')}</p>}
+          <div className="max-h-[50vh] overflow-auto" hidden={inv.lines.every((l) => l.lotId.startsWith('new:'))}>
             <table className="w-full">
               <caption className="sr-only">{t('tabs.inventories')}</caption>
               <thead className="sticky top-0 bg-surface text-xs text-muted-foreground"><tr><th className="p-2 text-start">{t('field.item')}</th><th className="p-2 text-start">{t('field.lot')}</th><th className="p-2 text-end">{t('inventory.expected')}</th><th className="w-28 p-2 text-end">{t('inventory.counted')}</th><th className="p-2 text-end">{t('inventory.gap')}</th><th className="p-2 text-start">{t('field.reason')}</th></tr></thead>
@@ -137,7 +137,6 @@ function InventoryDialog({ inventory: inv, storeName, onClose }: { inventory: In
                     </tr>
                   );
                 })}
-                {inv.lines.every((l) => l.lotId.startsWith('new:')) && !editable && added.length === 0 && <tr><td colSpan={6} className="p-3 text-muted-foreground">{t('inventory.noLines')}</td></tr>}
               </tbody>
             </table>
           </div>

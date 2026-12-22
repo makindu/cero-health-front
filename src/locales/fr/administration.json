@@ -14,7 +14,11 @@
     "fx": "Taux de change",
     "cashFunds": "Caisses",
     "review": "À valider",
-    "structure": "Structure"
+    "structure": "Structure",
+    "localReset": "Remise à zéro",
+    "templates": "Modèles de documents",
+    "autoExpenses": "Dépenses automatiques",
+    "closureTemplate": "Présentation des clôtures"
   },
   "facility": {
     "title": "Paramètres de l'établissement",
@@ -750,5 +754,114 @@
       "label": "Configurer",
       "data": "Données : modèles, import, export"
     }
+  },
+  "localReset": {
+    "title": "Recommencer à zéro (mode local)",
+    "description": "Efface toutes les données enregistrées sur cet appareil et repart comme au premier lancement.",
+    "effectData": "Patients, consultations, factures, stocks, résultats, paramètres : tout ce qui a été saisi sur cet appareil est supprimé.",
+    "effectSeed": "L’application redémarre avec les données initiales de départ.",
+    "effectLocalOnly": "Cette action n’existe qu’en mode local : elle n’affecte aucun serveur ni aucun autre appareil.",
+    "backup": "Télécharger une sauvegarde d’abord",
+    "backupDone": "Sauvegarde téléchargée",
+    "backupFailed": "Impossible de créer la sauvegarde",
+    "action": "Tout effacer et recommencer",
+    "confirmTitle": "Tout effacer ?",
+    "confirmBody": "Toutes les données locales seront supprimées définitivement. Téléchargez une sauvegarde avant si vous voulez pouvoir les retrouver.",
+    "typeWord": "Pour confirmer, tapez {{word}}",
+    "confirmSubmit": "Effacer et recommencer",
+    "failed": "La remise à zéro a échoué",
+    "import": "Restaurer une sauvegarde…",
+    "importTitle": "Restaurer cette sauvegarde ?",
+    "importBody": "Sauvegarde du {{date}} ({{count}} enregistrements).",
+    "importWarning": "Toutes les données actuelles de cet appareil seront remplacées par celles de la sauvegarde. Téléchargez d’abord une sauvegarde de l’état actuel si nécessaire.",
+    "importSubmit": "Remplacer par la sauvegarde",
+    "importFailed": "La restauration a échoué",
+    "importError": {
+      "invalid_json": "Ce fichier n’est pas un JSON valide.",
+      "invalid_format": "Ce fichier n’est pas une sauvegarde CERO HEALTH.",
+      "too_new": "Cette sauvegarde provient d’une version plus récente de l’application.",
+      "invalid_content": "Le contenu de la sauvegarde est incomplet ou invalide.",
+      "unreadable": "Impossible de lire ce fichier."
+    }
+  },
+  "templates": {
+    "title": "Modèles d'en-tête et de pied de page",
+    "description": "L'aperçu est l'éditeur : déposez les éléments, déplacez-les à la souris, élargissez-les. Les valeurs viennent de la fiche de l'établissement.",
+    "target": "Modèle",
+    "targets": {
+      "a4": "Document A4 (PDF, factures)",
+      "pos": "Ticket POS (reçus)"
+    },
+    "header": "En-tête",
+    "footer": "Pied de page",
+    "height": "Hauteur : {{mm}} mm",
+    "heightLabel": "Hauteur de la zone « {{zone}} »",
+    "reset": "Rétablir le modèle par défaut",
+    "save": "Enregistrer",
+    "saved": "Modèle enregistré",
+    "saveFailed": "Impossible d'enregistrer le modèle (stockage plein).",
+    "width": "Largeur du ticket",
+    "howTo": "Glissez un élément de la palette vers l'en-tête ou le pied de page, puis déplacez-le à la souris. Cliquez sur un élément pour régler son texte, sa taille et son alignement ; tirez la poignée de droite pour l'élargir. Flèches du clavier : déplacer ; Suppr : retirer.",
+    "palette": "Ajouter à : {{zone}} (glisser ou cliquer)",
+    "kinds": {
+      "logo": "Logo",
+      "name": "Nom de l'établissement",
+      "address": "Adresse",
+      "contacts": "Téléphone, e-mail, site web",
+      "legal": "Numéros légaux",
+      "text": "Zone de texte",
+      "rule": "Filet",
+      "page": "N° de page"
+    },
+    "textEmpty": "Zone de texte",
+    "textPlaceholder": "Ex. : Ouvert 24h/24 — Urgences : +243 …",
+    "previewBody": "Contenu du document",
+    "pageSample": "Page 1 / 1",
+    "resize": "Tirer pour élargir",
+    "properties": "Propriétés",
+    "selectHint": "Cliquez sur un élément de l'aperçu pour le modifier.",
+    "align": "Alignement",
+    "aligns": {
+      "left": "À gauche",
+      "center": "Centré",
+      "right": "À droite"
+    },
+    "bold": "Gras",
+    "size": "Taille",
+    "sizes": {
+      "s": "Petite",
+      "m": "Moyenne",
+      "l": "Grande",
+      "xl": "Très grande"
+    },
+    "remove": "Retirer l'élément",
+    "keysHint": "Un élément trop long passe à la ligne : élargissez-le ou augmentez la hauteur de la zone."
+  },
+  "autoExpenses": {
+    "title": "Dépenses créées par les approvisionnements",
+    "description": "À la réception d'un approvisionnement, une dépense « à valider » est créée pour le service demandeur. Choisissez ici la catégorie qui lui est affectée.",
+    "field": "Catégorie affectée",
+    "none": "Aucune : un responsable classe la dépense avant de la valider",
+    "hint": "Sans catégorie, la dépense apparaît « À classer » dans la liste des dépenses.",
+    "save": "Enregistrer",
+    "saved": "Réglage enregistré",
+    "loading": "Chargement des catégories…"
+  },
+  "careLinks": {
+    "column": "Unité de structure",
+    "none": "Non rattaché",
+    "bannerMissing": "{{count}} service(s) de soins pas encore rattaché(s) à la structure",
+    "bannerOk": "Tous les services de soins sont rattachés à la structure.",
+    "bannerHint": "Le rattachement relie chaque service à une unité de la structure de l’entreprise : les mouvements et les résultats se calculent alors par unité. Rien n’est créé, renommé ni supprimé.",
+    "reconcile": "Rapprocher",
+    "manage": "Gérer les rattachements",
+    "dialogTitle": "Rattacher les services de soins à la structure",
+    "dialogHint": "Choisissez l’unité de la structure qui correspond à chaque service. Les propositions automatiques ne sont appliquées qu’après votre confirmation.",
+    "noUnit": "Aucune unité",
+    "byCode": "Proposé : même code.",
+    "byName": "Proposé : même nom.",
+    "duplicate": "Une unité de la structure ne peut être rattachée qu’à un seul service.",
+    "save": "Enregistrer les rattachements",
+    "done": "Rattachements enregistrés."
   }
 }

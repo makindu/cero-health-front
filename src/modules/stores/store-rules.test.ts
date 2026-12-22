@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allocateFefo, difference, inventoryEffects, nextNumber, stockCard, validateApproval, validateInventoryApproval, validateIssue, validateReceipt, validateReception, validateStore, validateSubmit, validateTransferDraft, type Inventory, type StoreLot, type StoreMovement, type Transfer } from './store-rules';
+import { blendCost, isCost, validateSupplier, valueOf } from './store-rules';
+import { allocateFefo, difference, inventoryEffects, nextNumber, stockCard, validateApproval, validateInventoryApproval, validateIssue, validateReceipt, validateReception, validateStore, validateSubmit, validateTransferDraft, effectiveRights, formatUnits, toBase, memberMatches, normalizeRights, STORE_RIGHTS, type Inventory, type StoreGrant, type StoreLot, type StoreMember, type StoreMovement, type Transfer } from './store-rules';
 
 const lot = (id: string, quantity: number, expiresAt: string | null, lotNumber = id): StoreLot => ({ id, storeId: 'S1', itemId: 'I1', lotNumber, expiresAt, quantity });
 const TODAY = '2026-12-19';
@@ -81,3 +82,70 @@ describe('magasins : règles', () => {
     expect(nextNumber('TR', [{ number: 'TR-2026-0007' }, { number: 'TR-2025-0099' }], 2026)).toBe('TR-2026-0008');
   });
 });
+
+describe('membres d’un magasin et droits', () => {
+  const m = (staffId: string, role: string, rights: StoreGrant[], storeId = 's1'): StoreMember => ({ id: `${storeId}:${staffId}`, storeId, staffId, name: staffId, role, rights });
+  const user = { id: 'local-user-pharmacist', role: 'pharmacist' };
+  it('normalise les droits : « tout » seul, sans doublon, droit inconnu refusé', () => {
+    expect(normalizeRights(['issue', 'receive', 'receive'])).toEqual(['receive', 'issue']);
+    expect(normalizeRights(['issue', 'all'])).toEqual(['all']);
+    expect(normalizeRights(['issue', 'fly'])).toBeNull();
+  });
+  it('un membre est reconnu par son identifiant ou par son rôle', () => {
+    expect(memberMatches({ staffId: 'local-user-pharmacist', role: 'x' }, user)).toBe(true);
+    expect(memberMatches({ staffId: 'DEMO-U-07', role: 'pharmacist' }, user)).toBe(true);
+    expect(memberMatches({ staffId: 'DEMO-U-08', role: 'nurse' }, user)).toBe(false);
+  });
+  it('droits effectifs : propres au magasin, « tout » les donne tous, le gestionnaire a tout partout', () => {
+    const members = [m('a', 'pharmacist', ['receive', 'issue']), m('b', 'pharmacist', ['transfer']), m('c', 'pharmacist', ['all'], 's2')];
+    expect(effectiveRights(members, 's1', user, false)).toEqual({ member: true, all: false, rights: ['receive', 'issue', 'transfer'] });
+    expect(effectiveRights(members, 's2', user, false).all).toBe(true);
+    expect(effectiveRights(members, 's3', user, false)).toEqual({ member: false, all: false, rights: [] });
+    expect(effectiveRights([], 's3', user, true).rights).toEqual([...STORE_RIGHTS]);
+  });
+});
+
+describe('unités de mesure', () => {
+  const units = [{ label: 'comprimé', factor: 1 }, { label: 'plaquette', factor: 10 }, { label: 'boîte', factor: 100 }];
+  it('convertit une quantité saisie en unité de base', () => {
+    expect(toBase(2, 100)).toBe(200);
+    expect(toBase(1.5, 10)).toBe(15);
+    expect(toBase(3, 1)).toBe(3);
+  });
+  it('décompose le stock dans les unités de l’article', () => {
+    expect(formatUnits(1237, units)).toBe('12 boîte + 3 plaquette + 7 comprimé');
+    expect(formatUnits(100, units)).toBe('1 boîte');
+    expect(formatUnits(5, units)).toBe('5 comprimé');
+    expect(formatUnits(0, units)).toBe('0 comprimé');
+    expect(formatUnits(8, [{ label: 'pièce', factor: 1 }])).toBe('8 pièce');
+  });
+});
+
+describe('prix de revient et fournisseurs', () => {
+  it('valeur d\'une quantité : arrondie à l\'unité mineure, jamais zéro quand le prix est inconnu', () => {
+    expect(valueOf(3, 250)).toBe(750);
+    expect(valueOf(3, 0.125)).toBe(0);
+    expect(valueOf(100, 0.125)).toBe(13);
+    expect(valueOf(5, undefined)).toBeUndefined();
+  });
+  it('prix moyen pondéré après une entrée', () => {
+    expect(blendCost(0, undefined, 10, 5000)).toBe(500);
+    expect(blendCost(10, 500, 30, 21000)).toBe(650);
+    expect(blendCost(10, undefined, 10, 4000)).toBe(400);
+  });
+  it('prix saisi : entier positif ou nul (0 = don)', () => {
+    expect(isCost(0)).toBe(true);
+    expect(isCost(350)).toBe(true);
+    expect(isCost(-1)).toBe(false);
+    expect(isCost(1.5)).toBe(false);
+    expect(isCost(Number.NaN)).toBe(false);
+  });
+  it('fournisseur : nom obligatoire et unique', () => {
+    const list = [{ id: 'a', name: 'Pharmakina', active: true }];
+    expect(validateSupplier(list, { name: ' ' })).toBe('supplierNameRequired');
+    expect(validateSupplier(list, { name: 'pharmakina' })).toBe('supplierNameTaken');
+    expect(validateSupplier(list, { id: 'a', name: 'PHARMAKINA' })).toBeNull();
+    expect(validateSupplier(list, { name: 'Autre' })).toBeNull();
+  });
+});
+

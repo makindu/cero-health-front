@@ -1,0 +1,136 @@
+{
+  "title": "Shughuli za idara",
+  "subtitle": "Mienendo ya wagonjwa kwa idara: kulazwa, kuruhusiwa, uhamisho na wagonjwa wa nje.",
+  "apiSoon": "Ripoti hii itasomwa kwenye seva ya CERO HEALTH. Bado haipatikani katika hali ya mtandao.",
+  "from": "Kuanzia",
+  "to": "Hadi",
+  "pdf": "PDF",
+  "excel": "Excel",
+  "badPeriod": "Tarehe ya kuanza lazima iwe kabla ya tarehe ya mwisho.",
+  "loading": "Inapakia…",
+  "weekOf": "Wiki ya {{date}}",
+  "granularity": {
+    "label": "Mgawanyo",
+    "day": "Kwa siku",
+    "week": "Kwa wiki",
+    "month": "Kwa mwezi"
+  },
+  "movements": {
+    "title": "Mienendo ya wagonjwa",
+    "intro": "Wagonjwa waliolazwa: kulazwa, kuruhusiwa (pamoja na vifo, rufaa na kuondoka kinyume cha ushauri) na uhamisho kati ya idara. Wagonjwa wa nje: mashauriano ya wagonjwa ambao hawajalazwa siku hiyo.",
+    "empty": "Hakuna mwenendo katika kipindi hiki.",
+    "file": "mienendo-ya-wagonjwa"
+  },
+  "cols": {
+    "period": "Kipindi",
+    "service": "Idara",
+    "admissions": "Waliolazwa",
+    "discharges": "Walioruhusiwa",
+    "deceased": "vifo",
+    "referrals": "rufaa",
+    "againstAdvice": "kinyume cha ushauri",
+    "transfersIn": "Uhamisho uliopokelewa",
+    "transfersOut": "Uhamisho uliotumwa",
+    "ambulatory": "Wagonjwa wa nje"
+  },
+  "doc": {
+    "page": "Ukurasa",
+    "period": "Kipindi: {{from}} hadi {{to}}",
+    "generated": "Imetayarishwa tarehe",
+    "prepared": "Imeandaliwa na",
+    "approved": "Imekaguliwa na",
+    "subtotal": "Jumla ndogo",
+    "grandTotal": "JUMLA KUU"
+  },
+  "tabs": {
+    "movements": "Mienendo ya wagonjwa",
+    "result": "Matokeo kwa idara",
+    "closures": "Kufunga kila mwezi"
+  },
+  "result": {
+    "title": "Matokeo kwa idara",
+    "intro": "Mapato ya kila idara (yaliyotozwa na yaliyokusanywa) toa gharama zilizoidhinishwa. Kila idara inajumuisha idara zake ndogo.",
+    "empty": "Hakuna mapato wala gharama zilizoidhinishwa katika kipindi hiki.",
+    "none": "Haijagawiwa",
+    "cols": {
+      "service": "Idara",
+      "invoiced": "Yaliyotozwa",
+      "collected": "Yaliyokusanywa",
+      "expenses": "Gharama zilizoidhinishwa",
+      "net": "Matokeo halisi"
+    },
+    "currency": "Sarafu: {{code}}",
+    "pending": "Gharama {{count}} za kuidhinishwa katika kipindi hiki bado hazijahesabiwa.",
+    "basis": "Matokeo halisi = yaliyokusanywa − gharama zilizoidhinishwa. Gharama \"za kuidhinishwa\" au zilizofutwa hazihesabiwi. \"Haijagawiwa\": mapato na gharama zisizo na idara.",
+    "file": "matokeo-kwa-idara"
+  },
+  "closures": {
+    "title": "Kufunga kila mwezi",
+    "intro": "Kufunga mwezi huganda mienendo na matokeo yake kwa idara: hayabadiliki tena, hata data ikiingizwa baadaye. Gharama za mwezi huo haziwezi tena kuundwa, kuidhinishwa wala kufutwa. Mwezi hufungwa tu ukiisha na bila gharama ya kuidhinishwa.",
+    "month": "Mwezi",
+    "status": "Hali",
+    "actions": "Vitendo",
+    "closed": "Umefungwa",
+    "running": "Unaendelea",
+    "open": "Wa kufunga",
+    "closedLine": "Umefungwa tarehe {{date}} na {{by}}",
+    "note": "Maoni (si lazima)",
+    "view": "Tazama",
+    "close": "Funga",
+    "confirmTitle": "Kufunga {{month}}?",
+    "confirmBody": "Kufunga huku ni kwa mwisho: mienendo na matokeo ya mwezi huu yatagandishwa na gharama zake haziwezi kubadilishwa tena.",
+    "done": "Mwezi umefungwa",
+    "closeView": "Funga dirisha",
+    "docTitle": "Kufunga mwezi wa {{month}}",
+    "frozen": "Takwimu zimegandishwa wakati wa kufunga: hazibadiliki tena.",
+    "file": "kufunga-kila-mwezi",
+    "previewPending": "Gharama {{count}} bado zinasubiri kuidhinishwa mwezi huu: ziidhinishe au zifute kabla ya kufunga.",
+    "sections": {
+      "keyFigures": "Takwimu kuu",
+      "patientTotals": "Mienendo ya wagonjwa — jumla",
+      "expensesByCategory": "Gharama zilizoidhinishwa kwa kundi",
+      "supply": "Ugavi",
+      "consumption": "Matumizi ya ndani",
+      "movementsDetail": "Mienendo ya wagonjwa kwa idara",
+      "resultByService": "Matokeo kwa idara",
+      "observations": "Maoni",
+      "maintenance": "Matengenezo"
+    },
+    "unreadable": "Sehemu hii iliandikwa na toleo jipya la programu au haisomeki: takwimu zake zimehifadhiwa.",
+    "template": {
+      "title": "Mpangilio wa kufunga kila mwezi",
+      "description": "Chagua sehemu zinazoonekana katika kufunga na PDF yake, mpangilio na kichwa chake. Hii haibadilishi kamwe takwimu zilizogandishwa. Sehemu mpya za masasisho huja mwishoni, zimefichwa.",
+      "show": "Onyesha",
+      "titleField": "Kichwa kinachoonyeshwa (tupu = kichwa chaguo-msingi)",
+      "up": "Panda juu",
+      "down": "Shuka chini",
+      "save": "Hifadhi",
+      "saved": "Mpangilio umehifadhiwa",
+      "reset": "Rudisha mpangilio chaguo-msingi",
+      "resetDone": "Mpangilio chaguo-msingi umerudishwa",
+      "newSection": "Mpya: imefichwa hadi uionyeshe"
+    },
+    "noteHint": "Yanaonekana katika sehemu ya \"Maoni\" ya kufunga ikiwa mpangilio wako unaiOnyesha (Usimamizi → Mpangilio wa kufunga)."
+  },
+  "synthesis": {
+    "indicator": "Kiashiria",
+    "value": "Thamani",
+    "none": "Hakuna rekodi mwezi huu.",
+    "category": "Kundi",
+    "amount": "Kiasi",
+    "supplyCreated": "Maombi yaliyofanywa",
+    "supplyReceived": "Maombi yaliyopokelewa",
+    "supplyAmount": "Kiasi kilichopokelewa",
+    "supplyRejected": "Maombi yaliyokataliwa",
+    "supplyCancelled": "Maombi yaliyofutwa",
+    "motif": "Sababu (idadi ya utoaji)",
+    "worth": "Thamani",
+    "withoutPrice": "Utoaji {{count}} bila bei",
+    "note": "Takwimu za mwezi hadi tarehe ya kufunga. Gharama = gharama zilizoidhinishwa; ugavi na matumizi = shughuli za mwezi; thamani kwa dola za Marekani (sarafu ya hisa)."
+  },
+  "maintenanceKinds": {
+    "preventive": "Kazi za kinga",
+    "corrective": "Kazi za kurekebisha",
+    "inspection": "Ukaguzi"
+  }
+}

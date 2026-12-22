@@ -154,7 +154,7 @@ describe('pharmacie locale', () => {
     const v = await s.ph.prepare({ prescriptionId: r.id, lines: [{ rxLineIndex: 0, itemId: ant.itemId, quantity: 10 }] });
     await s.finance.recordPayment({ invoiceId: v.dispensation.invoiceId, amount: 5000, method: 'cash', submissionId: 'p' });
     await s.ph.dispense({ id: v.dispensation.id });
-    await s.ph.adjust({ lotId: 'lot-02', delta: -3, reason: 'casse constatée' });
+    await s.ph.adjust({ lotId: 'lot-02', delta: -3, reason: 'casse constatée', confirmEarlier: true });
     const st = await s.ph.stock();
     for (const l of st.items.flatMap((i) => i.lots)) expect(st.movements.filter((m) => m.lotId === l.id).reduce((a, m) => a + m.delta, 0)).toBe(l.quantity);
   });
@@ -242,7 +242,7 @@ describe('pharmacie locale', () => {
     expect(l.quantity).toBe(10);
     await expect(s.ph.receiveLot({ itemId: item, lotNumber: ' new-1 ', quantity: 5, expiresAt: null })).rejects.toThrow('pharmacy.lotExists');
     await expect(s.ph.adjust({ lotId: l.id, delta: -11, reason: 'inventaire' })).rejects.toThrow('pharmacy.negativeStock');
-    expect((await s.ph.adjust({ lotId: l.id, delta: -4, reason: 'inventaire' })).quantity).toBe(6);
+    expect((await s.ph.adjust({ lotId: l.id, delta: -4, reason: 'inventaire', confirmEarlier: true })).quantity).toBe(6);
     const d = setup(['health.stock.adjust']);
     await expect(d.ph.adjust({ lotId: 'lot-01', delta: -1, reason: 'x' })).rejects.toThrow('forbidden');
   });

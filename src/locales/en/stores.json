@@ -5,7 +5,10 @@
     "stock": "Stock",
     "transfers": "Transfers",
     "inventories": "Stocktakes",
-    "stores": "Warehouses"
+    "stores": "Warehouses",
+    "suppliers": "Suppliers",
+    "purchases": "Purchases",
+    "consumption": "Consumption"
   },
   "common": {
     "close": "Close",
@@ -26,7 +29,10 @@
     "note": "Note",
     "reason": "Reason",
     "detail": "Details",
-    "choose": "Choose…"
+    "choose": "Choose…",
+    "unit": "Unit",
+    "unitDefault": "unit",
+    "equals": "= {{qty}} {{unit}} in stock"
   },
   "item": {
     "search": "Search an item",
@@ -46,21 +52,43 @@
     "usable": "Usable",
     "lots": "Lots",
     "expired": "Expired",
+    "expiresToday": "Expires today",
+    "expiresSoon": "Expires in {{days}} d",
     "issue": "Issue",
     "card": "Card",
     "receive": "Stock receipt",
     "export": "Export (Excel)",
     "empty": "No stock in this warehouse.",
     "movements": "Latest movements ({{count}})",
-    "pharmacyNote": "Pharmacy stock is the Pharmacy module's stock. Its receipts and corrections are done there; here you can see it and it takes part in transfers and stocktakes."
+    "pharmacyNote": "Pharmacy stock is the Pharmacy module's stock. Its receipts and corrections are done there; here you can see it and it takes part in transfers and stocktakes.",
+    "value": "Value",
+    "low": "Low stock",
+    "over": "Above maximum",
+    "thresholds": "Thresholds"
   },
   "receive": {
     "title": "Stock receipt",
-    "body": "Quantities are counted in the item's base unit (the tablet, for example). A lot received again is added to the existing lot.",
-    "submit": "Save receipt"
+    "body": "Quantities are counted in each item's base unit (the tablet, for example). Every item entered goes in under the same lot number; a lot received again is added to the existing lot.",
+    "lotHint": "One lot number for every item in this receipt.",
+    "lines": "Items received",
+    "addLine": "Add an item",
+    "removeLine": "Remove",
+    "lineNote": "Comment on this item (optional)",
+    "submit": "Save receipt",
+    "supplier": "Supplier",
+    "supplierHint": "Optional: who delivered or donated the goods.",
+    "noSupplier": "No supplier found",
+    "supplierPlaceholder": "Search a supplier",
+    "unitCost": "Price per {{unit}}",
+    "costHint": "Optional: leave empty if the price is unknown; 0 for a donation.",
+    "lineTotal": "Line total: {{total}}",
+    "total": "Value of this receipt: {{total}}"
   },
   "issue": {
     "title": "Stock issue: {{item}}",
+    "fefoTitle": "A lot closer to expiry is in stock",
+    "fefoBody": "Before this lot, you should take out: {{lots}}. Removing this one first risks letting the other expire.",
+    "fefoConfirm": "I confirm removing this lot anyway (decision recorded in the movement)",
     "body": "Lot {{lot}} — {{qty}} {{unit}} available.",
     "submit": "Save issue",
     "reason": {
@@ -87,7 +115,12 @@
     "exits": "Total out",
     "initial": "Opening stock",
     "after": "Stock after",
-    "qty": "Quantity"
+    "qty": "Quantity",
+    "unitPrice": "Unit price",
+    "expiry": "Expiry",
+    "origin": "Origin / destination",
+    "left": "Balance",
+    "print": "Print stock card (PDF)"
   },
   "transfer": {
     "number": "No.",
@@ -155,6 +188,7 @@
     "foundHint": "A lot that is in the warehouse but missing from the system: enter it here, it will be created at validation.",
     "addFound": "Add a found lot",
     "noLines": "This warehouse had no stock at opening.",
+    "emptyCount": "This store has no stock, so there is nothing to count. If you find products on the shelves, add them below with “Add a found lot”. Otherwise, record a stock receipt first.",
     "save": "Save count",
     "submit": "Submit for validation",
     "submitHint": "To submit: every line counted and every difference explained.",
@@ -196,7 +230,14 @@
     "kinds": {
       "pharmacy": "Pharmacy",
       "store": "Warehouse"
-    }
+    },
+    "chiefHint": "Pick a staff member: they become a member of the store with all rights.",
+    "chiefPlaceholder": "Search staff",
+    "noAccess": "You are not assigned to any store. Ask a store manager to add you with your rights.",
+    "loading": "Loading…",
+    "unit": "Department",
+    "unitHint": "Department of the structure that owns this store: used for per-department reports.",
+    "noUnit": "No department"
   },
   "export": {
     "stock": "Stock"
@@ -216,6 +257,165 @@
     "inventoryReturn": "Stocktake sent back for recount",
     "inventoryCancel": "Stocktake cancelled",
     "storeSave": "Warehouse saved",
-    "storeActive": "Warehouse status updated"
+    "storeActive": "Warehouse status updated",
+    "memberSave": "Member saved.",
+    "memberRemove": "Member removed.",
+    "supplierSave": "Supplier saved",
+    "supplierActive": "Supplier updated",
+    "setting": "Thresholds saved",
+    "consume": "Consumption recorded",
+    "motifSave": "Reason saved",
+    "motifActive": "Reason updated"
+  },
+  "members": {
+    "column": "Members",
+    "open": "Members and rights",
+    "title": "Members of “{{store}}”",
+    "intro": "Only people assigned to the store can view it. Each has only the rights ticked here; the app refuses any other operation.",
+    "empty": "No members yet.",
+    "chief": "Manager",
+    "remove": "Remove",
+    "editing": "Rights of {{name}}",
+    "add": "Assign a person",
+    "person": "Staff member",
+    "personPlaceholder": "Search by name or role (e.g. “Demo”, “Pharmacist”)",
+    "role": "Role",
+    "allRoles": "All roles",
+    "noPerson": "No one found (or already a member).",
+    "addAction": "Assign",
+    "roles": {
+      "doctor": "Doctor",
+      "nurse": "Nurse",
+      "pharmacist": "Pharmacist",
+      "labTech": "Lab technician",
+      "cashier": "Cashier",
+      "admin": "Administrator"
+    },
+    "right": {
+      "all": "All",
+      "receive": "Receipts",
+      "issue": "Withdrawals",
+      "transfer": "Request a transfer",
+      "validateTransfer": "Approve transfers",
+      "receiveTransfer": "Receive transfers",
+      "count": "Stocktakes (count)",
+      "validateCount": "Approve stocktakes"
+    },
+    "rightHint": {
+      "all": "every right below and member management",
+      "receive": "record stock receipts",
+      "issue": "take stock out (loss, breakage, use)",
+      "transfer": "request a transfer from this store",
+      "validateTransfer": "accept or reject transfers leaving this store",
+      "receiveTransfer": "confirm receipt of transfers arriving here",
+      "count": "open, count and submit a stocktake",
+      "validateCount": "approve or return a submitted stocktake"
+    }
+  },
+  "suppliers": {
+    "name": "Name",
+    "phone": "Phone",
+    "note": "Note",
+    "intro": "Demo suppliers. When connected, these are Uzisha's suppliers: they are never copied into HEALTH.",
+    "new": "New supplier",
+    "editTitle": "Edit supplier",
+    "empty": "No supplier recorded."
+  },
+  "setting": {
+    "title": "Thresholds and location: {{item}}",
+    "body": "Values in the base unit ({{unit}}). They appear on the printed stock card.",
+    "alarm": "Alarm level",
+    "alarmHint": "A \"low stock\" warning shows when stock reaches this level.",
+    "max": "Maximum stock",
+    "maxBelow": "The maximum must be at least the alarm level.",
+    "location": "Location",
+    "locationHint": "Shelf, rack, cupboard…",
+    "submit": "Save"
+  },
+  "doc": {
+    "page": "Page",
+    "generated": "Issued on",
+    "none": "—",
+    "cardTitle": "Stock card",
+    "cardFile": "stock-card",
+    "item": "Item",
+    "store": "Store",
+    "location": "Location",
+    "pack": "Packaging",
+    "alarm": "Alarm level",
+    "max": "Maximum stock",
+    "keeper": "Storekeeper",
+    "checker": "Manager",
+    "logistics": "Logistics department",
+    "purchasesTitle": "Purchase register",
+    "purchasesFile": "purchase-register",
+    "period": "From {{from}} to {{to}}",
+    "monthTotal": "Total {{month}}",
+    "grandTotal": "Grand total",
+    "withoutPrice": "{{n}} without price",
+    "emptyPurchases": "No purchases in this period.",
+    "consumptionTitle": "Internal consumption",
+    "consumptionFile": "internal-consumption",
+    "emptyConsumption": "No internal consumption in this period."
+  },
+  "purchases": {
+    "intro": "All stock receipts in the period, with supplier, unit price and total; totals are calculated per month. Donations (price 0) are included.",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "supplier": "Supplier",
+    "designation": "Item",
+    "quantity": "Quantity",
+    "total": "Total",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "empty": "No purchases in this period.",
+    "badPeriod": "The start date must be before the end date."
+  },
+  "consume": {
+    "intro": "Stock issued for internal use: care without prescription, department use, staff. Each issue is valued at cost and stays linked to the patient, department or staff member.",
+    "motif": "Reason",
+    "beneficiary": "Beneficiary",
+    "byMotif": "Total by reason",
+    "byBeneficiary": "Total by beneficiary",
+    "count": "Issues",
+    "patient": "Patient",
+    "patientHint": "The consumption is recorded under the patient, even without a prescription.",
+    "staff": "Staff member",
+    "ceilingHint": "Ceiling: {{amount}} per {{period}} per staff member.",
+    "service": "Department",
+    "serviceHint": "Optional: defaults to the store's department.",
+    "storeService": "Store's department",
+    "allMotifs": "All reasons",
+    "configure": "Configure reasons",
+    "empty": "No internal consumption in this period.",
+    "period": {
+      "day": "day",
+      "week": "week",
+      "month": "month"
+    }
+  },
+  "motifs": {
+    "title": "Internal consumption reasons",
+    "body": "The reasons offered when issuing stock as \"Internal consumption\". The ceiling, for staff reasons, limits the value each staff member can receive per period.",
+    "new": "New reason",
+    "editTitle": "Edit reason",
+    "kind": "Type",
+    "ceiling": "Ceiling per staff member",
+    "kinds": {
+      "patient": "Patient (care)",
+      "service": "Department",
+      "staff": "Staff",
+      "other": "Other"
+    },
+    "kindHint": {
+      "patient": "A patient must be chosen: the consumption is traced under their name.",
+      "service": "The consuming department is the store's, or another of your choice.",
+      "staff": "A staff member must be chosen; a ceiling per period can be set.",
+      "other": "No beneficiary to name."
+    },
+    "ceilingAmount": "Maximum value",
+    "ceilingHint": "At cost (USD). Empty: no ceiling.",
+    "ceilingPeriod": "Per"
   }
 }

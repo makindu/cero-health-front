@@ -5,7 +5,10 @@
     "stock": "Akiba",
     "transfers": "Uhamisho",
     "inventories": "Ukaguzi wa akiba",
-    "stores": "Maghala"
+    "stores": "Maghala",
+    "suppliers": "Wasambazaji",
+    "purchases": "Manunuzi",
+    "consumption": "Matumizi"
   },
   "common": {
     "close": "Funga",
@@ -26,7 +29,10 @@
     "note": "Maelezo",
     "reason": "Sababu",
     "detail": "Maelezo zaidi",
-    "choose": "Chagua…"
+    "choose": "Chagua…",
+    "unit": "Kipimo",
+    "unitDefault": "kipimo",
+    "equals": "= {{qty}} {{unit}} boharini"
   },
   "item": {
     "search": "Tafuta bidhaa",
@@ -46,21 +52,43 @@
     "usable": "Inayotumika",
     "lots": "Makundi",
     "expired": "Imeisha muda",
+    "expiresToday": "Inaisha leo",
+    "expiresSoon": "Inaisha baada ya siku {{days}}",
     "issue": "Toa",
     "card": "Kadi",
     "receive": "Kupokea akiba",
     "export": "Hamisha (Excel)",
     "empty": "Hakuna akiba katika ghala hili.",
     "movements": "Mienendo ya hivi karibuni ({{count}})",
-    "pharmacyNote": "Akiba ya famasia ni ile ya moduli ya Famasia. Kupokea na marekebisho hufanywa huko; hapa unaiona na inashiriki katika uhamisho na ukaguzi wa akiba."
+    "pharmacyNote": "Akiba ya famasia ni ile ya moduli ya Famasia. Kupokea na marekebisho hufanywa huko; hapa unaiona na inashiriki katika uhamisho na ukaguzi wa akiba.",
+    "value": "Thamani",
+    "low": "Hisa ndogo",
+    "over": "Juu ya kiwango cha juu",
+    "thresholds": "Viwango"
   },
   "receive": {
     "title": "Kupokea akiba",
-    "body": "Kiasi kinahesabiwa katika kipimo cha msingi cha bidhaa (kidonge, kwa mfano). Kundi lililopokelewa tena huongezwa kwenye kundi lililopo.",
-    "submit": "Hifadhi upokeaji"
+    "body": "Kiasi huhesabiwa kwa kipimo cha msingi cha kila bidhaa (mfano kidonge). Bidhaa zote zinaingia chini ya nambari moja ya kundi; kundi lililopokelewa tena huongezwa kwenye kundi lililopo.",
+    "lotHint": "Nambari moja ya kundi kwa bidhaa zote za mapokezi haya.",
+    "lines": "Bidhaa zilizopokelewa",
+    "addLine": "Ongeza bidhaa",
+    "removeLine": "Ondoa",
+    "lineNote": "Maoni kuhusu bidhaa hii (hiari)",
+    "submit": "Hifadhi upokeaji",
+    "supplier": "Msambazaji",
+    "supplierHint": "Hiari: aliyeleta au kutoa bidhaa.",
+    "noSupplier": "Hakuna msambazaji",
+    "supplierPlaceholder": "Tafuta msambazaji",
+    "unitCost": "Bei kwa {{unit}}",
+    "costHint": "Hiari: acha wazi ikiwa bei haijulikani; 0 kwa zawadi.",
+    "lineTotal": "Jumla ya mstari: {{total}}",
+    "total": "Thamani ya mapokezi: {{total}}"
   },
   "issue": {
     "title": "Kutoa akiba: {{item}}",
+    "fefoTitle": "Kundi linalokaribia kuisha lipo boharini",
+    "fefoBody": "Kabla ya kundi hili, unapaswa kutoa: {{lots}}. Kutoa hili kwanza kunaweza kusababisha lingine kuisha muda.",
+    "fefoConfirm": "Nathibitisha kutoa kundi hili hata hivyo (uamuzi unarekodiwa kwenye mwendo)",
     "body": "Kundi {{lot}} — {{qty}} {{unit}} zinapatikana.",
     "submit": "Hifadhi utoaji",
     "reason": {
@@ -87,7 +115,12 @@
     "exits": "Jumla ya kutoka",
     "initial": "Akiba ya awali",
     "after": "Akiba baada ya",
-    "qty": "Kiasi"
+    "qty": "Kiasi",
+    "unitPrice": "Bei kwa kipimo",
+    "expiry": "Kuisha muda",
+    "origin": "Chanzo / mahali ilipoenda",
+    "left": "Salio",
+    "print": "Chapisha kadi ya hisa (PDF)"
   },
   "transfer": {
     "number": "Na.",
@@ -155,6 +188,7 @@
     "foundHint": "Kundi lililo ghalani lakini halimo kwenye mfumo: liweke hapa, litaundwa wakati wa idhini.",
     "addFound": "Ongeza kundi lililopatikana",
     "noLines": "Ghala hili halikuwa na akiba wakati wa kufungua.",
+    "emptyCount": "Bohari hii haina bidhaa, kwa hiyo hakuna cha kuhesabu. Ukipata bidhaa kwenye rafu, ziongeze hapa chini kwa « Ongeza kundi lililopatikana ». Vinginevyo, rekodi mapokezi kwanza.",
     "save": "Hifadhi hesabu",
     "submit": "Wasilisha kwa idhini",
     "submitHint": "Ili kuwasilisha: kila mstari uhesabiwe na kila tofauti ielezwe.",
@@ -196,7 +230,14 @@
     "kinds": {
       "pharmacy": "Famasia",
       "store": "Ghala"
-    }
+    },
+    "chiefHint": "Chagua mfanyakazi: anakuwa mwanachama wa bohari mwenye haki zote.",
+    "chiefPlaceholder": "Tafuta mfanyakazi",
+    "noAccess": "Hujapangiwa bohari yoyote. Mwombe msimamizi wa bohari akuongeze na haki zako.",
+    "loading": "Inapakia…",
+    "unit": "Idara",
+    "unitHint": "Idara ya muundo inayomiliki ghala hili: hutumika kwa ripoti za kila idara.",
+    "noUnit": "Hakuna idara"
   },
   "export": {
     "stock": "Akiba"
@@ -216,6 +257,165 @@
     "inventoryReturn": "Ukaguzi umerudishwa kuhesabiwa tena",
     "inventoryCancel": "Ukaguzi umeghairiwa",
     "storeSave": "Ghala limehifadhiwa",
-    "storeActive": "Hali ya ghala imesasishwa"
+    "storeActive": "Hali ya ghala imesasishwa",
+    "memberSave": "Mwanachama amehifadhiwa.",
+    "memberRemove": "Mwanachama ameondolewa.",
+    "supplierSave": "Msambazaji amehifadhiwa",
+    "supplierActive": "Msambazaji amesasishwa",
+    "setting": "Viwango vimehifadhiwa",
+    "consume": "Matumizi yamehifadhiwa",
+    "motifSave": "Sababu imehifadhiwa",
+    "motifActive": "Sababu imesasishwa"
+  },
+  "members": {
+    "column": "Wanachama",
+    "open": "Wanachama na haki",
+    "title": "Wanachama wa « {{store}} »",
+    "intro": "Ni watu waliopangiwa bohari tu wanaoweza kuiona. Kila mmoja ana haki zilizotiwa tiki hapa tu; programu inakataa kitendo kingine chochote.",
+    "empty": "Hakuna wanachama bado.",
+    "chief": "Msimamizi",
+    "remove": "Ondoa",
+    "editing": "Haki za {{name}}",
+    "add": "Mpangie mtu",
+    "person": "Mfanyakazi",
+    "personPlaceholder": "Tafuta kwa jina au kazi (mf. « Demo », « Mfamasia »)",
+    "role": "Kazi",
+    "allRoles": "Kazi zote",
+    "noPerson": "Hakuna aliyepatikana (au tayari ni mwanachama).",
+    "addAction": "Mpangie",
+    "roles": {
+      "doctor": "Daktari",
+      "nurse": "Muuguzi",
+      "pharmacist": "Mfamasia",
+      "labTech": "Fundi wa maabara",
+      "cashier": "Mhasibu wa kaunta",
+      "admin": "Msimamizi mkuu"
+    },
+    "right": {
+      "all": "Zote",
+      "receive": "Mapokezi",
+      "issue": "Utoaji",
+      "transfer": "Kuomba uhamisho",
+      "validateTransfer": "Kuidhinisha uhamisho",
+      "receiveTransfer": "Kupokea uhamisho",
+      "count": "Hesabu ya bohari (kuhesabu)",
+      "validateCount": "Kuidhinisha hesabu"
+    },
+    "rightHint": {
+      "all": "haki zote zilizo hapa chini na usimamizi wa wanachama",
+      "receive": "kurekodi bidhaa zinazoingia",
+      "issue": "kutoa bidhaa (upotevu, uvunjikaji, matumizi)",
+      "transfer": "kuomba uhamisho kutoka bohari hii",
+      "validateTransfer": "kukubali au kukataa uhamisho unaotoka bohari hii",
+      "receiveTransfer": "kuthibitisha kupokea uhamisho unaofika hapa",
+      "count": "kufungua, kuhesabu na kuwasilisha hesabu",
+      "validateCount": "kuidhinisha au kurudisha hesabu iliyowasilishwa"
+    }
+  },
+  "suppliers": {
+    "name": "Jina",
+    "phone": "Simu",
+    "note": "Maelezo",
+    "intro": "Wasambazaji wa onyesho. Ukiwa umeunganishwa, ni wale wa Uzisha: hawanakiliwi kamwe kwenye HEALTH.",
+    "new": "Msambazaji mpya",
+    "editTitle": "Hariri msambazaji",
+    "empty": "Hakuna msambazaji aliyerekodiwa."
+  },
+  "setting": {
+    "title": "Viwango na mahali: {{item}}",
+    "body": "Thamani katika kipimo cha msingi ({{unit}}). Zinaonekana kwenye kadi ya hisa iliyochapishwa.",
+    "alarm": "Kiwango cha tahadhari",
+    "alarmHint": "Onyo la \"hisa ndogo\" linaonekana hisa inapofikia kiwango hiki.",
+    "max": "Hisa ya juu zaidi",
+    "maxBelow": "Kiwango cha juu lazima kiwe angalau sawa na kiwango cha tahadhari.",
+    "location": "Mahali",
+    "locationHint": "Rafu, kabati…",
+    "submit": "Hifadhi"
+  },
+  "doc": {
+    "page": "Ukurasa",
+    "generated": "Imeandaliwa tarehe",
+    "none": "—",
+    "cardTitle": "Kadi ya hisa",
+    "cardFile": "kadi-ya-hisa",
+    "item": "Jina la bidhaa",
+    "store": "Stoo",
+    "location": "Mahali",
+    "pack": "Ufungashaji",
+    "alarm": "Kiwango cha tahadhari",
+    "max": "Hisa ya juu zaidi",
+    "keeper": "Mtunza stoo",
+    "checker": "Msimamizi",
+    "logistics": "Idara ya vifaa",
+    "purchasesTitle": "Daftari la manunuzi",
+    "purchasesFile": "daftari-la-manunuzi",
+    "period": "Kuanzia {{from}} hadi {{to}}",
+    "monthTotal": "Jumla {{month}}",
+    "grandTotal": "Jumla kuu",
+    "withoutPrice": "{{n}} bila bei",
+    "emptyPurchases": "Hakuna manunuzi katika kipindi hiki.",
+    "consumptionTitle": "Matumizi ya ndani",
+    "consumptionFile": "matumizi-ya-ndani",
+    "emptyConsumption": "Hakuna matumizi ya ndani katika kipindi hiki."
+  },
+  "purchases": {
+    "intro": "Mapokezi yote ya hisa ya kipindi, pamoja na muuzaji, bei kwa kipimo na jumla; jumla huhesabiwa kwa mwezi. Zawadi (bei 0) pia zimejumuishwa.",
+    "from": "Kuanzia",
+    "to": "Hadi",
+    "date": "Tarehe",
+    "supplier": "Muuzaji",
+    "designation": "Bidhaa",
+    "quantity": "Kiasi",
+    "total": "Jumla",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "empty": "Hakuna manunuzi katika kipindi hiki.",
+    "badPeriod": "Tarehe ya kuanza lazima iwe kabla ya tarehe ya mwisho."
+  },
+  "consume": {
+    "intro": "Bidhaa zinazotolewa kwa matumizi ya ndani: huduma bila agizo, matumizi ya idara, wafanyakazi. Kila utoaji huthaminiwa kwa bei ya gharama na hubaki umeunganishwa na mgonjwa, idara au mfanyakazi.",
+    "motif": "Sababu",
+    "beneficiary": "Mnufaika",
+    "byMotif": "Jumla kwa sababu",
+    "byBeneficiary": "Jumla kwa mnufaika",
+    "count": "Utoaji",
+    "patient": "Mgonjwa",
+    "patientHint": "Matumizi yanarekodiwa kwa jina la mgonjwa, hata bila agizo.",
+    "staff": "Mfanyakazi",
+    "ceilingHint": "Kikomo: {{amount}} kwa {{period}} kwa kila mfanyakazi.",
+    "service": "Idara",
+    "serviceHint": "Hiari: kwa kawaida idara ya stoo.",
+    "storeService": "Idara ya stoo",
+    "allMotifs": "Sababu zote",
+    "configure": "Sanidi sababu",
+    "empty": "Hakuna matumizi ya ndani katika kipindi hiki.",
+    "period": {
+      "day": "siku",
+      "week": "wiki",
+      "month": "mwezi"
+    }
+  },
+  "motifs": {
+    "title": "Sababu za matumizi ya ndani",
+    "body": "Sababu zinazotolewa wakati wa kutoa bidhaa kama \"Matumizi ya ndani\". Kikomo, kwa sababu za wafanyakazi, huzuia thamani ambayo kila mfanyakazi anaweza kupokea kwa kipindi.",
+    "new": "Sababu mpya",
+    "editTitle": "Hariri sababu",
+    "kind": "Aina",
+    "ceiling": "Kikomo kwa mfanyakazi",
+    "kinds": {
+      "patient": "Mgonjwa (huduma)",
+      "service": "Idara",
+      "staff": "Wafanyakazi",
+      "other": "Nyingine"
+    },
+    "kindHint": {
+      "patient": "Mgonjwa lazima achaguliwe: matumizi yanafuatiliwa kwa jina lake.",
+      "service": "Idara inayotumia ni ya stoo, au nyingine unayochagua.",
+      "staff": "Mfanyakazi lazima achaguliwe; kikomo kwa kipindi kinaweza kuwekwa.",
+      "other": "Hakuna mnufaika wa kutaja."
+    },
+    "ceilingAmount": "Thamani ya juu",
+    "ceilingHint": "Kwa bei ya gharama (USD). Tupu: hakuna kikomo.",
+    "ceilingPeriod": "Kwa"
   }
 }

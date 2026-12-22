@@ -5,7 +5,10 @@
     "stock": "Stock",
     "transfers": "Transferts",
     "inventories": "Inventaires",
-    "stores": "Magasins"
+    "stores": "Magasins",
+    "suppliers": "Fournisseurs",
+    "purchases": "Achats",
+    "consumption": "Consommation"
   },
   "common": {
     "close": "Fermer",
@@ -26,7 +29,10 @@
     "note": "Note",
     "reason": "Motif",
     "detail": "Précision",
-    "choose": "Choisir…"
+    "choose": "Choisir…",
+    "unit": "Unité",
+    "unitDefault": "unité",
+    "equals": "= {{qty}} {{unit}} en stock"
   },
   "item": {
     "search": "Chercher un article",
@@ -46,21 +52,43 @@
     "usable": "Utilisable",
     "lots": "Lots",
     "expired": "Périmé",
+    "expiresToday": "Expire aujourd'hui",
+    "expiresSoon": "Expire dans {{days}} j",
     "issue": "Sortie",
     "card": "Fiche",
     "receive": "Entrée de stock",
     "export": "Exporter (Excel)",
     "empty": "Aucun stock dans ce magasin.",
     "movements": "Derniers mouvements ({{count}})",
-    "pharmacyNote": "Le stock de la pharmacie est celui du module Pharmacie. Ses entrées et ses corrections s'y font ; ici, on le voit et il participe aux transferts et aux inventaires."
+    "pharmacyNote": "Le stock de la pharmacie est celui du module Pharmacie. Ses entrées et ses corrections s'y font ; ici, on le voit et il participe aux transferts et aux inventaires.",
+    "value": "Valeur",
+    "low": "Stock bas",
+    "over": "Au-dessus du maximum",
+    "thresholds": "Seuils"
   },
   "receive": {
     "title": "Entrée de stock",
-    "body": "Les quantités sont comptées dans l'unité de base de l'article (le comprimé, par exemple). Un lot reçu à nouveau s'ajoute au lot existant.",
-    "submit": "Enregistrer l'entrée"
+    "body": "Les quantités sont comptées dans l'unité de base de chaque article (le comprimé, par exemple). Tous les articles saisis entrent sous le même numéro de lot ; un lot reçu à nouveau s'ajoute au lot existant.",
+    "lotHint": "Un seul numéro de lot pour tous les articles de cette entrée.",
+    "lines": "Articles reçus",
+    "addLine": "Ajouter un article",
+    "removeLine": "Retirer",
+    "lineNote": "Commentaire sur cet article (facultatif)",
+    "submit": "Enregistrer l'entrée",
+    "supplier": "Fournisseur",
+    "supplierHint": "Facultatif : celui qui a livré ou donné la marchandise.",
+    "noSupplier": "Aucun fournisseur trouvé",
+    "supplierPlaceholder": "Rechercher un fournisseur",
+    "unitCost": "Prix par {{unit}}",
+    "costHint": "Facultatif : laissez vide si le prix est inconnu ; 0 pour un don.",
+    "lineTotal": "Total de la ligne : {{total}}",
+    "total": "Valeur de l'entrée : {{total}}"
   },
   "issue": {
     "title": "Sortie de stock : {{item}}",
+    "fefoTitle": "Un lot plus proche de la péremption est en stock",
+    "fefoBody": "Avant ce lot, il faudrait sortir : {{lots}}. Retirer celui-ci d'abord risque de laisser périmer l'autre.",
+    "fefoConfirm": "Je confirme retirer ce lot malgré tout (décision tracée dans le mouvement)",
     "body": "Lot {{lot}} — {{qty}} {{unit}} disponibles.",
     "submit": "Enregistrer la sortie",
     "reason": {
@@ -87,7 +115,12 @@
     "exits": "Total des sorties",
     "initial": "Stock initial",
     "after": "Stock après",
-    "qty": "Quantité"
+    "qty": "Quantité",
+    "unitPrice": "P.U.",
+    "expiry": "Péremption",
+    "origin": "Origine / destination",
+    "left": "Reste",
+    "print": "Imprimer la fiche (PDF)"
   },
   "transfer": {
     "number": "N°",
@@ -155,6 +188,7 @@
     "foundHint": "Un lot présent dans le magasin mais absent du système : indiquez-le ici, il sera créé à la validation.",
     "addFound": "Ajouter un lot trouvé",
     "noLines": "Ce magasin n'avait aucun stock à l'ouverture.",
+    "emptyCount": "Ce magasin n'a aucun stock : il n'y a rien à compter. Si vous trouvez des produits sur les étagères, ajoutez-les plus bas avec « Ajouter un lot trouvé ». Sinon, faites d'abord une entrée de stock.",
     "save": "Enregistrer le comptage",
     "submit": "Soumettre pour validation",
     "submitHint": "Pour soumettre : toutes les lignes comptées, et chaque écart expliqué.",
@@ -196,7 +230,14 @@
     "kinds": {
       "pharmacy": "Pharmacie",
       "store": "Magasin"
-    }
+    },
+    "chiefHint": "Choisissez une personne du personnel : elle devient membre du magasin avec tous les droits.",
+    "chiefPlaceholder": "Rechercher un membre du personnel",
+    "noAccess": "Vous n'êtes affecté à aucun magasin. Demandez au responsable d'un magasin de vous y ajouter avec vos droits.",
+    "loading": "Chargement…",
+    "unit": "Service",
+    "unitHint": "Service de la structure à qui appartient ce magasin : sert aux rapports par service.",
+    "noUnit": "Aucun service"
   },
   "export": {
     "stock": "Stock"
@@ -216,6 +257,165 @@
     "inventoryReturn": "Inventaire renvoyé au comptage",
     "inventoryCancel": "Inventaire annulé",
     "storeSave": "Magasin enregistré",
-    "storeActive": "État du magasin mis à jour"
+    "storeActive": "État du magasin mis à jour",
+    "memberSave": "Membre enregistré.",
+    "memberRemove": "Membre retiré.",
+    "supplierSave": "Fournisseur enregistré",
+    "supplierActive": "Fournisseur mis à jour",
+    "setting": "Seuils enregistrés",
+    "consume": "Consommation enregistrée",
+    "motifSave": "Motif enregistré",
+    "motifActive": "Motif mis à jour"
+  },
+  "members": {
+    "column": "Membres",
+    "open": "Membres et droits",
+    "title": "Membres de « {{store}} »",
+    "intro": "Seules les personnes affectées au magasin peuvent le consulter. Chacune n'a que les droits cochés ici ; l'application refuse toute autre opération.",
+    "empty": "Aucun membre pour l'instant.",
+    "chief": "Responsable",
+    "remove": "Retirer",
+    "editing": "Droits de {{name}}",
+    "add": "Affecter une personne",
+    "person": "Personne du personnel",
+    "personPlaceholder": "Rechercher par nom ou fonction (ex. « Démo », « Pharmacien »)",
+    "role": "Fonction",
+    "allRoles": "Toutes les fonctions",
+    "noPerson": "Aucune personne trouvée (ou déjà membre).",
+    "addAction": "Affecter",
+    "roles": {
+      "doctor": "Médecin",
+      "nurse": "Infirmier(ère)",
+      "pharmacist": "Pharmacien(ne)",
+      "labTech": "Laborantin(e)",
+      "cashier": "Caissier(ère)",
+      "admin": "Administrateur"
+    },
+    "right": {
+      "all": "Tout",
+      "receive": "Entrées",
+      "issue": "Retraits",
+      "transfer": "Demander un transfert",
+      "validateTransfer": "Valider les transferts",
+      "receiveTransfer": "Réceptionner les transferts",
+      "count": "Inventaires (compter)",
+      "validateCount": "Valider les inventaires"
+    },
+    "rightHint": {
+      "all": "tous les droits ci-dessous et la gestion des membres",
+      "receive": "enregistrer des entrées en stock",
+      "issue": "sortir du stock (perte, casse, usage)",
+      "transfer": "demander un transfert depuis ce magasin",
+      "validateTransfer": "accepter ou refuser les transferts sortant de ce magasin",
+      "receiveTransfer": "confirmer la réception des transferts arrivant ici",
+      "count": "ouvrir, compter et soumettre un inventaire",
+      "validateCount": "valider ou renvoyer un inventaire soumis"
+    }
+  },
+  "suppliers": {
+    "name": "Nom",
+    "phone": "Téléphone",
+    "note": "Note",
+    "intro": "Fournisseurs de la démonstration. En mode connecté, ce sont ceux d'Uzisha : ils ne sont jamais recopiés dans HEALTH.",
+    "new": "Nouveau fournisseur",
+    "editTitle": "Modifier le fournisseur",
+    "empty": "Aucun fournisseur enregistré."
+  },
+  "setting": {
+    "title": "Seuils et emplacement : {{item}}",
+    "body": "Valeurs dans l'unité de base ({{unit}}). Elles figurent sur la fiche de stock imprimée.",
+    "alarm": "Stock d'alarme",
+    "alarmHint": "Un avertissement « stock bas » s'affiche quand le stock atteint ce seuil.",
+    "max": "Stock maximum",
+    "maxBelow": "Le maximum doit être au moins égal au stock d'alarme.",
+    "location": "Emplacement",
+    "locationHint": "Rayon, étagère, armoire…",
+    "submit": "Enregistrer"
+  },
+  "doc": {
+    "page": "Page",
+    "generated": "Établi le",
+    "none": "—",
+    "cardTitle": "Fiche de stock",
+    "cardFile": "fiche-de-stock",
+    "item": "Dénomination",
+    "store": "Magasin",
+    "location": "Emplacement",
+    "pack": "Emballage",
+    "alarm": "Stock d'alarme",
+    "max": "Stock maximum",
+    "keeper": "Le magasinier",
+    "checker": "Le responsable",
+    "logistics": "Le service logistique",
+    "purchasesTitle": "Registre des achats",
+    "purchasesFile": "registre-achats",
+    "period": "Du {{from}} au {{to}}",
+    "monthTotal": "Total {{month}}",
+    "grandTotal": "Total général",
+    "withoutPrice": "{{n}} sans prix",
+    "emptyPurchases": "Aucun achat sur cette période.",
+    "consumptionTitle": "Consommation interne",
+    "consumptionFile": "consommation-interne",
+    "emptyConsumption": "Aucune consommation interne sur cette période."
+  },
+  "purchases": {
+    "intro": "Toutes les entrées de stock de la période, avec le fournisseur, le prix unitaire et le total ; les totaux sont calculés par mois. Les dons (prix 0) figurent aussi.",
+    "from": "Du",
+    "to": "Au",
+    "date": "Date",
+    "supplier": "Fournisseur",
+    "designation": "Désignation",
+    "quantity": "Quantité",
+    "total": "P.T.",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "empty": "Aucun achat sur cette période.",
+    "badPeriod": "La date de début doit précéder la date de fin."
+  },
+  "consume": {
+    "intro": "Sorties de stock pour l'usage interne : soins sans prescription, usage des services, personnel. Chaque sortie est valorisée au prix de revient et reste liée au patient, au service ou à l'agent.",
+    "motif": "Motif",
+    "beneficiary": "Bénéficiaire",
+    "byMotif": "Total par motif",
+    "byBeneficiary": "Total par bénéficiaire",
+    "count": "Sorties",
+    "patient": "Patient",
+    "patientHint": "La consommation est enregistrée au nom du patient, même sans prescription.",
+    "staff": "Agent",
+    "ceilingHint": "Plafond : {{amount}} par {{period}} et par agent.",
+    "service": "Service",
+    "serviceHint": "Facultatif : par défaut, le service du magasin.",
+    "storeService": "Service du magasin",
+    "allMotifs": "Tous les motifs",
+    "configure": "Configurer les motifs",
+    "empty": "Aucune consommation interne sur cette période.",
+    "period": {
+      "day": "jour",
+      "week": "semaine",
+      "month": "mois"
+    }
+  },
+  "motifs": {
+    "title": "Motifs de consommation interne",
+    "body": "Les motifs proposés lors d'une sortie « Consommation interne ». Le plafond, propre aux motifs « personnel », limite la valeur que chaque agent peut recevoir par période.",
+    "new": "Nouveau motif",
+    "editTitle": "Modifier le motif",
+    "kind": "Nature",
+    "ceiling": "Plafond par agent",
+    "kinds": {
+      "patient": "Patient (soin)",
+      "service": "Service",
+      "staff": "Personnel",
+      "other": "Autre"
+    },
+    "kindHint": {
+      "patient": "Un patient doit être choisi : la consommation est tracée à son nom.",
+      "service": "Le service qui consomme est celui du magasin, ou un autre au choix.",
+      "staff": "Un agent doit être choisi ; un plafond par période peut être fixé.",
+      "other": "Aucun bénéficiaire à désigner."
+    },
+    "ceilingAmount": "Valeur maximale",
+    "ceilingHint": "En prix de revient (USD). Vide : pas de plafond.",
+    "ceilingPeriod": "Par"
   }
 }

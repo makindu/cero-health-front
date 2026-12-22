@@ -1,3 +1,4 @@
+import { orgSource } from '@/modules/structure/org-service';
 import { LOCAL_USERS } from '../roles';
 import { paginate, route, type FakeRoute } from './router';
 import { userNumber } from './store';
@@ -19,6 +20,12 @@ const staff = () => LOCAL_USERS.map((u) => ({
 }));
 
 export const referenceRoutes: FakeRoute[] = [
-  route('GET', '/care-units', ({ query }) => paginate(query.is_active === 'false' ? [] : UNITS, query)),
+  // Démo hors ligne : les services créés dans la structure de l'établissement s'ajoutent aux services d'exemple (rattachement des dépenses, etc.).
+  route('GET', '/care-units', async ({ query }) => {
+    const org = await orgSource.snapshot().catch(() => ({ units: [] as { id: string; code: string; name: string; active: boolean }[] }));
+    const known = new Set(UNITS.map((u) => u.name.toLowerCase()));
+    const own = org.units.filter((u) => u.active && !known.has(u.name.toLowerCase())).map((u) => ({ id: u.id, code: u.code, name: u.name, unit_type: 'ward', is_active: true }));
+    return paginate(query.is_active === 'false' ? [] : [...UNITS, ...own], query);
+  }),
   route('GET', '/staff-profiles', ({ query }) => paginate(staff().filter((s) => !query.staff_type || s.staff_type === query.staff_type), query)),
 ];

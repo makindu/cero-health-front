@@ -1,5 +1,6 @@
 import { Ban, HandCoins, Printer, ReceiptText, Undo2, Undo, ShieldCheck, Landmark, CircleX } from 'lucide-react';
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -18,6 +19,14 @@ import { invoiceHtml, printDocument, receiptHtml, type PrintLabels } from './pri
 import { reasonText } from './reasons';
 import { useFinanceMutation, useMoney } from './use-finance';
 import { Avatar } from '@/components/ui/avatar';
+import { queryKeys } from '@/core/api/query-client';
+import { decimalsOf } from '@/core/money/money';
+import { usePreferences } from '@/core/preferences/preferences-store';
+import { apiExpenses } from '../expenses/expenses-api';
+import { apiFx } from '../exchange/fx-api';
+import { convertMajor, rateMap } from '../exchange/fx-math';
+import { FundSelect, useFundChoice } from '../treasury/fund-choice';
+import { apiTreasury } from '../treasury/treasury-api';
 
 const METHODS: readonly PaymentMethod[] = ['cash', 'mobileMoney', 'card', 'transfer'];
 type Action =
@@ -167,6 +176,16 @@ function InvoiceActionDialog({ view, action, orgNames, onClose }: { view: Invoic
   const [transfer, setTransfer] = useState('no');
   const done = () => onClose();
   const ok = { onDone: done };
+  const { activeFacilityId } = usePreferences();
+  // Toute opération d'argent passe par UNE caisse du caissier : choix proposé s'il en a plusieurs, refus s'il n'en a aucune.
+  const needsFund = ['pay', 'refund', 'settle'].includes(action.kind);
+  const [tender, setTender] = useState('');
+  const cashCurrency = action.kind === 'pay' && tender ? tender : invoice.currency;
+  const fund = useFundChoice(cashCurrency, needsFund);
+  const mine = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'treasury', 'my-funds'), queryFn: apiTreasury.myFunds, enabled: needsFund, staleTime: 60_000, retry: false });
+  const currencies = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'expenses', 'currencies'), queryFn: apiExpenses.currencies, staleTime: 60_000, enabled: action.kind === 'pay' });
+  const rates = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'fx', 'overview'), queryFn: () => apiFx.overview(), staleTime: 60_000, enabled: action.kind === 'pay' });
+  const noFund = needsFund && mine.isSuccess && fund.funds.length === 0;
 
   const pay = useFinanceMutation(finance.recordPayment, { successTitle: t('done.payment'), ...ok });
   const refund = useFinanceMutation(finance.refund, { successTitle: t('done.refund'), ...ok });
@@ -181,17 +200,23 @@ function InvoiceActionDialog({ view, action, orgNames, onClose }: { view: Invoic
   const needsMethod = ['pay', 'refund', 'settle'].includes(action.kind);
   const needsRef = ['pay', 'settle'].includes(action.kind) && method !== 'cash';
   const needsReason = ['refund', 'cancel', 'credit', 'reverse', 'reject'].includes(action.kind);
-  const valid = (!needsAmount || (Number.isFinite(minor) && minor > 0)) && (!needsReason || reason.trim().length > 0) && (!needsRef || reference.trim().length > 0);
+  const handOver = ((): string | null => {
+    if (action.kind !== 'pay' || !tender || tender === invoice.currency || !Number.isFinite(minor) || minor <= 0) return null;
+    const v = convertMajor(minor / 10 ** decimalsOf(invoice.currency), invoice.currency, tender, rateMap(rates.data));
+    return v === null ? null : money(Math.round(v * 10 ** decimalsOf(tender)), tender);
+  })();
+  const noRate = action.kind === 'pay' && !!tender && tender !== invoice.currency && rates.isSuccess && handOver === null && Number.isFinite(minor) && minor > 0;
+  const valid = !noFund && !noRate && (!needsFund || !mine.isPending) && (!needsAmount || (Number.isFinite(minor) && minor > 0)) && (!needsReason || reason.trim().length > 0) && (!needsRef || reference.trim().length > 0);
   const pending = [pay, refund, cancel, credit, reverse, settle, reject].some((x) => x.isPending);
 
   const submit = () => {
     const id = invoice.id;
-    if (action.kind === 'pay') pay.mutate({ invoiceId: id, amount: minor, method, reference, submissionId });
-    else if (action.kind === 'refund') refund.mutate({ invoiceId: id, amount: minor, method, reason, submissionId });
+    if (action.kind === 'pay') pay.mutate({ invoiceId: id, amount: minor, method, reference, submissionId, fundId: fund.fundId, tenderCurrency: tender && tender !== invoice.currency ? tender : undefined });
+    else if (action.kind === 'refund') refund.mutate({ invoiceId: id, amount: minor, method, reason, submissionId, fundId: fund.fundId });
     else if (action.kind === 'cancel') cancel.mutate({ invoiceId: id, reason });
     else if (action.kind === 'credit') credit.mutate({ invoiceId: id, reason });
     else if (action.kind === 'reverse') reverse.mutate({ entryId: action.entry.id, reason, submissionId });
-    else if (action.kind === 'settle') settle.mutate({ invoiceId: id, organizationId: action.organizationId, amount: minor, method, reference, submissionId });
+    else if (action.kind === 'settle') settle.mutate({ invoiceId: id, organizationId: action.organizationId, amount: minor, method, reference, submissionId, fundId: fund.fundId });
     else reject.mutate({ invoiceId: id, organizationId: action.organizationId, amount: minor, reason, transferToPatient: transfer === 'yes', submissionId });
   };
 
@@ -209,6 +234,15 @@ function InvoiceActionDialog({ view, action, orgNames, onClose }: { view: Invoic
           {(c) => <Select {...c} value={method} onChange={(e) => setMethod(e.target.value as PaymentMethod)}>{METHODS.map((x) => <option key={x} value={x}>{t(`methods.${x}`)}</option>)}</Select>}
         </FormField>
       )}
+      {action.kind === 'pay' && (currencies.data ?? []).length > 1 && (
+        <FormField label={t('form.tender')} hint={handOver ? t('form.toHandOver', { amount: handOver }) : t('form.tenderHint')}>
+          {(c) => <Select {...c} value={tender || invoice.currency} onChange={(e) => setTender(e.target.value === invoice.currency ? '' : e.target.value)}>{(currencies.data ?? []).map((x) => <option key={x.code} value={x.code}>{x.code}</option>)}</Select>}
+        </FormField>
+      )}
+      {needsFund && <FundSelect choice={fund} label={t('form.fund')} />}
+      {noFund && <p role="alert" className="text-sm font-medium text-danger-ink">{t('form.noFund', { currency: cashCurrency })}</p>}
+      {noRate && <p role="alert" className="text-sm font-medium text-danger-ink">{t('form.noRate', { from: invoice.currency, to: tender })}</p>}
+      {needsFund && method !== 'cash' && <p className="text-xs text-muted-foreground">{t('form.notCashHint')}</p>}
       {needsRef && (
         <FormField label={t('detail.reference')} required hint={t('form.referenceHint')}>
           {(c) => <Input {...c} value={reference} onChange={(e) => setReference(e.target.value)} />}

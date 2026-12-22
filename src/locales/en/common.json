@@ -41,7 +41,10 @@
     "messages": "Messages",
     "expenses": "Expenses",
     "socialCases": "Social cases",
-    "stores": "Warehouses"
+    "stores": "Warehouses",
+    "supply": "Supply",
+    "activity": "Service activity",
+    "maintenance": "Maintenance"
   },
   "actions": {
     "save": "Save",
@@ -434,7 +437,12 @@
       "validityInvalid": "The validity period is invalid (1 to 120 months).",
       "catalogImportSize": "An import file must contain between 1 and 500 rows.",
       "priceRuleInvalid": "The special price is invalid.",
-      "tariffImportSize": "An imported price list must contain 1 to 2000 services and up to 4000 special prices."
+      "tariffImportSize": "An imported price list must contain 1 to 2000 services and up to 4000 special prices.",
+      "noFund": "You have no cash desk in {{currency}}: operation not allowed.",
+      "fundRequired": "Choose the {{currency}} cash desk that receives or pays.",
+      "fundForbidden": "This cash desk is not assigned to you.",
+      "noRate": "No exchange rate configured between {{from}} and {{to}}.",
+      "fundInsufficient": "Not enough cash in the “{{fund}}” cash desk."
     },
     "lab": {
       "testsRequired": "Choose at least one test.",
@@ -521,7 +529,10 @@
       "releaseNothing": "Tick at least one paid medicine.",
       "noInvoice": "No invoice linked to this dispensation.",
       "alreadyCleared": "This dispensation is not blocked by payment.",
-      "releaseExceedsPaid": "The ticked medicines cost {{cost}} but only {{available}} is available from collected payments."
+      "releaseExceedsPaid": "The ticked medicines cost {{cost}} but only {{available}} is available from collected payments.",
+      "fefoConfirm": "A lot expiring earlier is in stock for this item: confirm that you really want to remove this one first.",
+      "costInvalid": "The price must be zero or a positive amount (0 for a donation).",
+      "supplierUnknown": "Supplier not found or deactivated."
     },
     "hospital": {
       "alreadyAdmitted": "This patient is already admitted ({{number}}).",
@@ -677,7 +688,13 @@
       "linkUnitInactive": "This unit is deactivated: choose an active unit.",
       "groupName": "Each group needs a name.",
       "groupNameTaken": "Two groups have the same name.",
-      "groupItemTwice": "A service can belong to one group only."
+      "groupItemTwice": "A service can belong to one group only.",
+      "careLink": {
+        "unitUnknown": "This unit does not exist in the structure.",
+        "unitInactive": "This unit is deactivated.",
+        "unitTaken": "A structure unit can be linked to one service only.",
+        "careUnitUnknown": "This care service does not exist."
+      }
     },
     "socialCases": {
       "reasonShort": "Describe the situation (at least 10 characters).",
@@ -729,7 +746,84 @@
       "notAllowed": "You are not allowed to cancel this transfer.",
       "itemNotForPharmacy": "The pharmacy only receives pharmaceutical products.",
       "notFound": "Item not found.",
-      "insufficientItem": "Not enough stock for {{item}}."
+      "insufficientItem": "Not enough stock for {{item}}.",
+      "noStoreRight": "You do not have this right in this store. Ask the store manager to grant it.",
+      "rightsRequired": "Tick at least one right.",
+      "staffUnknown": "This person is not an active staff member.",
+      "chiefLocked": "The manager has all rights: change the manager from the store form.",
+      "memberNotFound": "Member not found.",
+      "unknownRight": "Unknown right.",
+      "unitUnknown": "Unknown unit of measure for this item.",
+      "fefoConfirm": "A lot expiring earlier is in stock for this item: confirm that you really want to remove this one first.",
+      "costInvalid": "The price must be zero or a positive amount (0 for a donation).",
+      "supplierUnknown": "Supplier not found or deactivated.",
+      "supplierNameRequired": "The supplier name is required.",
+      "supplierNameTaken": "A supplier already has this name.",
+      "orgUnitUnknown": "This department does not exist or is no longer active in the structure.",
+      "alarmInvalid": "The alarm level must be zero or a positive number.",
+      "maxInvalid": "The maximum stock must be zero or a positive number.",
+      "maxBelowAlarm": "The maximum stock must be at least the alarm level.",
+      "motifNameRequired": "The reason name is required.",
+      "motifNameTaken": "A reason already has this name.",
+      "ceilingInvalid": "The ceiling must be a positive amount.",
+      "motifUnknown": "This reason does not exist.",
+      "motifInactive": "This reason is no longer in use.",
+      "beneficiaryRequired": "Choose the patient or staff member for this reason.",
+      "ceilingExceeded": "The staff member's ceiling is exceeded: {{remaining}} USD left for the period.",
+      "ceilingNeedsCost": "This item has no cost price: the ceiling cannot be checked.",
+      "motifRequired": "Internal consumption is declared with a reason: choose \"Internal consumption\" in the stock issue."
+    },
+    "supply": {
+      "serviceRequired": "Choose the requesting service.",
+      "subjectRequired": "Enter the subject of the request.",
+      "storeRequired": "Choose where to deliver.",
+      "noLines": "Add at least one item.",
+      "duplicateLine": "An item can appear only once.",
+      "quantityInvalid": "Invalid quantity.",
+      "neededByInvalid": "The requested date has already passed.",
+      "itemUnknown": "Unknown item or not held in stock.",
+      "storeUnknown": "Unknown store.",
+      "pharmacyOwn": "The pharmacy does not receive through a supply request.",
+      "unitUnknown": "Unknown unit.",
+      "grantInvalid": "Invalid granted quantity (from 0 to the requested quantity).",
+      "nothingGranted": "Grant at least one item.",
+      "estimateInvalid": "Invalid estimated price.",
+      "amountRequired": "Enter the authorized amount.",
+      "amountInvalid": "Invalid authorized amount.",
+      "badStatus": "This request is no longer at this step.",
+      "selfValidation": "You cannot validate your own request.",
+      "sameValidator": "Approval must be done by someone other than the person who checked.",
+      "reasonRequired": "Enter the reason.",
+      "nothingReceived": "Enter at least one received quantity.",
+      "overGranted": "The received quantity exceeds the granted quantity.",
+      "overAuthorized": "The total exceeds the authorized amount.",
+      "lotRequired": "Enter the lot number.",
+      "costRequired": "Enter the price paid for each item (0 for a donation).",
+      "notFound": "Request not found.",
+      "forbidden": "You are not allowed to do this at this step.",
+      "priceRequired": "Set the unit price of every granted item before validating."
+    },
+    "activity": {
+      "badMonth": "Invalid month.",
+      "monthNotOver": "This month is not over yet: only a past month can be closed.",
+      "alreadyClosed": "This month is already closed.",
+      "pendingExpenses": "{{count}} expense(s) in this month are still to be validated or cancelled: handle them before closing."
+    },
+    "maintenance": {
+      "dayRequired": "Enter the date of the intervention.",
+      "dayFuture": "The date of the intervention cannot be in the future.",
+      "unitRequired": "Choose the service concerned.",
+      "unitUnknown": "This service was not found or is inactive.",
+      "equipmentRequired": "Enter the equipment or installation.",
+      "interventionRequired": "Describe the work carried out.",
+      "technicianRequired": "Enter the technician.",
+      "kindInvalid": "Choose the type of intervention.",
+      "reasonRequired": "Enter the reason for cancelling.",
+      "unknown": "Intervention not found.",
+      "alreadyCancelled": "This intervention is already cancelled.",
+      "typeNameRequired": "Enter the name of the type.",
+      "typeNameTooLong": "This name is too long (60 characters at most).",
+      "typeNameTaken": "This type already exists."
     }
   },
   "unsaved": {

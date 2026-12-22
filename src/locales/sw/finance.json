@@ -30,7 +30,12 @@
     "orgReceiptsHint": "Hufuatiliwa tofauti: hayachanganywi na kasha ya wagonjwa",
     "empty": "Hakuna miamala siku hii",
     "emptyHint": "Chagua siku au mhazini mwingine.",
-    "closureNotice": "Kufunga kasha (kuhesabu, tofauti, saini) bado hakupatikani: ni miamala na jumla za siku pekee zinazotolewa."
+    "closureNotice": "Kufunga kasha (kuhesabu, tofauti, saini) bado hakupatikani: ni miamala na jumla za siku pekee zinazotolewa.",
+    "fund": "Sanduku",
+    "received": "Imepokelewa kwa",
+    "tabPayments": "Malipo yaliyopokelewa",
+    "tabBook": "Kitabu cha sanduku",
+    "tabMyBook": "Kitabu changu cha sanduku"
   },
   "columns": {
     "number": "Nambari ya ankara",
@@ -120,7 +125,14 @@
     "rejectTransfer": "Kiasi kilichokataliwa kifanyweje",
     "rejectDispute": "Mgogoro wa kufuatilia na mlipaji",
     "rejectToPatient": "Kihamishiwe kwa mgonjwa",
-    "cancelHint": "Ankara yenye malipo haiwezi kughairiwa: batilisha malipo kwanza. Kughairi kunarekodiwa na ni la mwisho."
+    "cancelHint": "Ankara yenye malipo haiwezi kughairiwa: batilisha malipo kwanza. Kughairi kunarekodiwa na ni la mwisho.",
+    "tender": "Sarafu iliyopokelewa",
+    "tenderHint": "Kiasi kinabadilishwa kwa kiwango cha ubadilishaji kilichowekwa.",
+    "toHandOver": "Kupokea: {{amount}} (kwa kiwango kilichowekwa)",
+    "fund": "Sanduku linalopokea",
+    "noFund": "Huna sanduku la fedha kwa {{currency}}: operesheni hii hairuhusiwi. Muombe msimamizi akupe moja.",
+    "noRate": "Hakuna kiwango cha ubadilishaji kati ya {{from}} na {{to}}.",
+    "notCashHint": "Malipo haya yanaandikwa kwenye kitabu cha sanduku lakini hayaongezi salio la fedha taslimu."
   },
   "detail": {
     "title": "Ankara",

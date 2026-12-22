@@ -1,11 +1,19 @@
 import { Banknote, Building2, CreditCard, Smartphone } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/layout/page-header';
 import { DateField, Select } from '@/components/forms/controls';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { StatusBadge } from '@/components/ui/badge';
+import { Tabs } from '@/components/ui/tabs';
+import { queryKeys } from '@/core/api/query-client';
+import { usePermissions } from '@/core/permissions/PermissionsProvider';
+import { PERMISSIONS } from '@/core/permissions/permissions';
+import { usePreferences } from '@/core/preferences/preferences-store';
+import { CashBookTab } from '../treasury/CashBookTab';
+import { apiTreasury } from '../treasury/treasury-api';
 import { StatCard, StatGrid } from '@/components/ui/stat-card';
 import type { LedgerEntry } from '@/core/billing/invoice';
 import { useFormatters } from '@/core/i18n/useFormatters';
@@ -30,6 +38,11 @@ function CashScreen() {
   const f = useFormatters();
   const money = useMoney();
   const snap = useFinanceSnapshot();
+  const { can } = usePermissions();
+  const { activeFacilityId } = usePreferences();
+  // Chaque encaissement indique la caisse qui l'a reçu : le nom vient de la liste des caisses.
+  const funds = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'treasury', 'funds'), queryFn: apiTreasury.funds, staleTime: 30_000 });
+  const fundName = useMemo(() => new Map((funds.data ?? []).map((x) => [x.id, x.description])), [funds.data]);
   const [dayFilter, setDayFilter] = useState('');
   const [cashier, setCashier] = useState('');
   const [page, setPage] = useState(1);
@@ -47,12 +60,12 @@ function CashScreen() {
     { id: 'method', header: t('columns.method'), cell: (e) => (e.method ? t(`methods.${e.method}`) : '—') },
     { id: 'amount', header: t('columns.amount'), cell: (e) => money(e.amount, e.currency), className: 'text-end tabular-nums' },
     { id: 'reference', header: t('detail.reference'), cell: (e) => e.reference ?? '—' },
+    { id: 'fund', header: t('cash.fund'), cell: (e) => (e.fundId ? fundName.get(e.fundId) ?? e.fundId : '—') },
+    { id: 'tender', header: t('cash.received'), cell: (e) => (e.tenderMinor && e.tenderCurrency && e.tenderCurrency !== e.currency ? money(e.tenderMinor, e.tenderCurrency) : '—'), className: 'text-end tabular-nums' },
     { id: 'cashier', header: t('columns.cashier'), cell: (e) => e.cashier },
   ];
 
-  return (
-    <>
-      <PageHeader title={t('cash.title')} description={t('cash.subtitle')} />
+  const payments = (
       <div className="space-y-4">
         <StatGrid>
           <StatCard icon={Banknote} tone="success" label={t('methods.cash')} value={money(summary.byMethod.cash, currency)} hint={t('cash.drawerHint')} />
@@ -74,6 +87,15 @@ function CashScreen() {
         </Card>
         <p className="text-xs text-muted-foreground">{t('cash.closureNotice')}</p>
       </div>
+  );
+
+  return (
+    <>
+      <PageHeader title={t('cash.title')} description={t('cash.subtitle')} />
+      <Tabs ariaLabel={t('cash.title')} tabs={[
+        { id: 'payments', label: t('cash.tabPayments'), content: payments },
+        ...(can(PERMISSIONS.billing.pay) || can(PERMISSIONS.treasury.manage) ? [{ id: 'book', label: can(PERMISSIONS.treasury.manage) ? t('cash.tabBook') : t('cash.tabMyBook'), content: <CashBookTab mine={!can(PERMISSIONS.treasury.manage)} /> }] : []),
+      ]} />
     </>
   );
 }

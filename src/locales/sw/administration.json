@@ -14,7 +14,11 @@
     "fx": "Viwango vya kubadilisha fedha",
     "cashFunds": "Sanduku za fedha",
     "review": "Za kuthibitisha",
-    "structure": "Muundo"
+    "structure": "Muundo",
+    "localReset": "Kuanza upya",
+    "templates": "Violezo vya hati",
+    "autoExpenses": "Gharama za kiotomatiki",
+    "closureTemplate": "Mpangilio wa kufunga"
   },
   "facility": {
     "title": "Mipangilio ya kituo",
@@ -750,5 +754,114 @@
       "label": "Mipangilio",
       "data": "Data: violezo, kuingiza, kutoa"
     }
+  },
+  "localReset": {
+    "title": "Anza upya (hali ya ndani)",
+    "description": "Hufuta data zote zilizohifadhiwa kwenye kifaa hiki na kuanza kama mara ya kwanza.",
+    "effectData": "Wagonjwa, mashauriano, ankara, hifadhi, matokeo, mipangilio: kila kitu kilichoingizwa kwenye kifaa hiki kinafutwa.",
+    "effectSeed": "Programu inaanza upya na data za awali za kuanzia.",
+    "effectLocalOnly": "Kitendo hiki kipo kwa hali ya ndani tu: hakiathiri seva wala kifaa kingine.",
+    "backup": "Pakua nakala rudufu kwanza",
+    "backupDone": "Nakala rudufu imepakuliwa",
+    "backupFailed": "Imeshindwa kuunda nakala rudufu",
+    "action": "Futa kila kitu na uanze upya",
+    "confirmTitle": "Kufuta kila kitu?",
+    "confirmBody": "Data zote za ndani zitafutwa kabisa. Pakua nakala rudufu kwanza ukitaka kuzirejesha.",
+    "typeWord": "Ili kuthibitisha, andika {{word}}",
+    "confirmSubmit": "Futa na uanze upya",
+    "failed": "Kuanza upya kumeshindwa",
+    "import": "Rejesha nakala rudufu…",
+    "importTitle": "Kurejesha nakala hii rudufu?",
+    "importBody": "Nakala rudufu ya {{date}} (rekodi {{count}}).",
+    "importWarning": "Data zote za sasa kwenye kifaa hiki zitabadilishwa na zile za nakala rudufu. Pakua nakala rudufu ya hali ya sasa kwanza ikibidi.",
+    "importSubmit": "Badilisha kwa nakala rudufu",
+    "importFailed": "Kurejesha kumeshindwa",
+    "importError": {
+      "invalid_json": "Faili hili si JSON halali.",
+      "invalid_format": "Faili hili si nakala rudufu ya CERO HEALTH.",
+      "too_new": "Nakala rudufu hii inatoka toleo jipya zaidi la programu.",
+      "invalid_content": "Maudhui ya nakala rudufu hayajakamilika au si sahihi.",
+      "unreadable": "Faili hili haliwezi kusomwa."
+    }
+  },
+  "templates": {
+    "title": "Violezo vya kichwa na mguu wa ukurasa",
+    "description": "Hakiki ndiyo kihariri: weka vipengele, vihamishe kwa kipanya, virefushe. Thamani zinatoka kwenye wasifu wa taasisi.",
+    "target": "Kiolezo",
+    "targets": {
+      "a4": "Hati ya A4 (PDF, ankara)",
+      "pos": "Risiti ya POS"
+    },
+    "header": "Kichwa",
+    "footer": "Mguu wa ukurasa",
+    "height": "Urefu: {{mm}} mm",
+    "heightLabel": "Urefu wa eneo la \"{{zone}}\"",
+    "reset": "Rudisha kiolezo chaguo-msingi",
+    "save": "Hifadhi",
+    "saved": "Kiolezo kimehifadhiwa",
+    "saveFailed": "Imeshindwa kuhifadhi kiolezo (hifadhi imejaa).",
+    "width": "Upana wa risiti",
+    "howTo": "Buruta kipengele kutoka palette hadi kichwa au mguu wa ukurasa, kisha kihamishe kwa kipanya. Bofya kipengele kurekebisha maandishi, ukubwa na mpangilio; buruta kishikio cha kulia kukipanua. Mishale ya kibodi husogeza; Delete huondoa.",
+    "palette": "Ongeza kwenye: {{zone}} (buruta au bofya)",
+    "kinds": {
+      "logo": "Nembo",
+      "name": "Jina la taasisi",
+      "address": "Anwani",
+      "contacts": "Simu, barua pepe, tovuti",
+      "legal": "Nambari za kisheria",
+      "text": "Kisanduku cha maandishi",
+      "rule": "Mstari",
+      "page": "Nambari ya ukurasa"
+    },
+    "textEmpty": "Kisanduku cha maandishi",
+    "textPlaceholder": "Mfano: Wazi saa 24 — Dharura: +243 …",
+    "previewBody": "Yaliyomo kwenye hati",
+    "pageSample": "Ukurasa 1 / 1",
+    "resize": "Buruta kupanua",
+    "properties": "Sifa",
+    "selectHint": "Bofya kipengele kwenye hakiki ili kukihariri.",
+    "align": "Mpangilio",
+    "aligns": {
+      "left": "Kushoto",
+      "center": "Katikati",
+      "right": "Kulia"
+    },
+    "bold": "Herufi nzito",
+    "size": "Ukubwa",
+    "sizes": {
+      "s": "Ndogo",
+      "m": "Wastani",
+      "l": "Kubwa",
+      "xl": "Kubwa sana"
+    },
+    "remove": "Ondoa kipengele",
+    "keysHint": "Kipengele kirefu hushuka mstari: kipanue au ongeza urefu wa eneo."
+  },
+  "autoExpenses": {
+    "title": "Gharama zinazotokana na maombi ya ugavi",
+    "description": "Ombi la ugavi likipokelewa, gharama \"ya kuidhinishwa\" huundwa kwa idara iliyoomba. Chagua hapa aina inayopewa.",
+    "field": "Aina iliyopewa",
+    "none": "Hakuna: msimamizi huainisha gharama kabla ya kuidhinisha",
+    "hint": "Bila aina, gharama huonekana \"Ya kuainishwa\" kwenye orodha ya gharama.",
+    "save": "Hifadhi",
+    "saved": "Mpangilio umehifadhiwa",
+    "loading": "Inapakia aina…"
+  },
+  "careLinks": {
+    "column": "Kitengo cha muundo",
+    "none": "Haijaunganishwa",
+    "bannerMissing": "Huduma {{count}} za matibabu bado hazijaunganishwa na muundo",
+    "bannerOk": "Huduma zote za matibabu zimeunganishwa na muundo.",
+    "bannerHint": "Kuunganisha kunaunganisha kila huduma na kitengo cha muundo wa kampuni: harakati na matokeo hukokotolewa kwa kila kitengo. Hakuna kinachoundwa, kubadilishwa jina wala kufutwa.",
+    "reconcile": "Linganisha",
+    "manage": "Simamia miunganisho",
+    "dialogTitle": "Unganisha huduma za matibabu na muundo",
+    "dialogHint": "Chagua kitengo cha muundo kinacholingana na kila huduma. Mapendekezo ya kiotomatiki hutumika baada ya kuthibitisha tu.",
+    "noUnit": "Hakuna kitengo",
+    "byCode": "Imependekezwa: msimbo ule ule.",
+    "byName": "Imependekezwa: jina lile lile.",
+    "duplicate": "Kitengo cha muundo kinaweza kuunganishwa na huduma moja tu.",
+    "save": "Hifadhi miunganisho",
+    "done": "Miunganisho imehifadhiwa."
   }
 }

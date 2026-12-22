@@ -14,6 +14,7 @@ import { applyUsage } from '@/core/pricing/engine';
 import { labelKey } from '../catalog/catalog-rules';
 import { ageGroupOf, priceItemFor, type AgeGroup, type PriceRule } from '../tariffs/price-grid';
 import { BusinessRuleError } from '../_shared/business-error';
+import { financeWatch, type FinanceWatch } from './finance-watch';
 import {
   authorizationsRef, catalogRef, contractsRef, coveragesRef, feeConfigRef, feePaymentsRef, invoicesRef, ledgerRef, organizationsRef, priceRulesRef, subscriptionsRef,
   type AuthorizationGrant, type FeeConfigDoc,
@@ -24,6 +25,15 @@ export const CONSULTATION_FEE_CODES: readonly string[] = ['CONS-GEN', 'CONS-SPE'
 
 export interface PatientRef { id: string; fullName: string; mergedInto?: string; status?: string; categoryId?: string; birthDate?: string }
 
+/** Trace d'une opération de caisse, enregistrée sur l'écriture du grand livre. */
+export interface CashTrace { fundId: string; tenderCurrency: string; tenderMinor: number }
+/** Caisses (facultatif : absent = pas de caisse, comme dans les tests purs). Toute opération d'argent y écrit dans la même transaction. */
+export interface TreasuryPort {
+  receive: (u: Unit, i: { currency: string; amount: number; method: PaymentMethod; fundId?: string; tenderCurrency?: string; motif: string; day: string }) => Promise<CashTrace>;
+  payOut: (u: Unit, i: { currency: string; amount: number; method: PaymentMethod; fundId?: string; motif: string; day: string }) => Promise<CashTrace>;
+  undo: (u: Unit, original: LedgerEntry, motif: string, day: string) => Promise<void>;
+}
+
 export interface FinanceDeps {
   run: <R>(fn: (unit: Unit) => Promise<R>) => Promise<R>;
   require: (permission: string) => void;
@@ -33,6 +43,7 @@ export interface FinanceDeps {
   day: (now: Date) => string;
   /** Rattachement des prestations aux unités de la structure (facultatif) : l'unité est enregistrée sur chaque ligne facturée. */
   unitFor?: (u: Unit) => Promise<(target: { itemCode: string; category: string }) => string | undefined>;
+  treasury?: TreasuryPort;
 }
 
 export interface PriceRequest {
@@ -256,12 +267,14 @@ export function createFinanceService(deps: FinanceDeps) {
       return createInvoiceIn(u, req);
     }),
 
-    recordPayment: (input: { invoiceId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string }): Promise<InvoiceView> => deps.run(async (u) => {
+    recordPayment: (input: { invoiceId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string; fundId?: string; tenderCurrency?: string }): Promise<InvoiceView> => deps.run(async (u) => {
       deps.require(P.billing.pay);
       const { invoice, ledger } = await loadInvoice(u, input.invoiceId);
       // Le même identifiant de soumission ne produit qu'UN paiement (double clic, rechargement).
       const all = await u.list(ledgerRef);
-      const entry = wrap(() => buildPayment({ id: `pay-${input.submissionId}`, invoice, ledger: all, amount: input.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const built = wrap(() => buildPayment({ id: `pay-${input.submissionId}`, invoice, ledger: all, amount: input.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const trace = await deps.treasury?.receive(u, { currency: invoice.currency, amount: input.amount, method: input.method, fundId: input.fundId, tenderCurrency: input.tenderCurrency, motif: `Encaissement facture ${invoice.number}`, day: today(u) });
+      const entry = trace ? { ...built, ...trace } : built;
       await u.insert(ledgerRef, entry, { action: 'payment:record' });
       const next = [...ledger, entry];
       await syncFee(u, invoice, next);
@@ -280,7 +293,7 @@ export function createFinanceService(deps: FinanceDeps) {
      * Règlement groupé : un seul montant, réparti entre les factures impayées du patient. Chaque facture reçoit SA propre écriture
      * de paiement (reçu, solde, statut et droits de consultation se calculent facture par facture) ; les écritures partagent `groupId`.
      */
-    recordGroupPayment: (input: { patientId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string }): Promise<{ groupId: string; shares: GroupShare[]; views: InvoiceView[] }> => deps.run(async (u) => {
+    recordGroupPayment: (input: { patientId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string; fundId?: string; tenderCurrency?: string }): Promise<{ groupId: string; shares: GroupShare[]; views: InvoiceView[] }> => deps.run(async (u) => {
       deps.require(P.billing.pay);
       const groupId = `grp-${input.submissionId}`;
       const [invoices, all] = await Promise.all([u.list(invoicesRef), u.list(ledgerRef)]);
@@ -290,10 +303,15 @@ export function createFinanceService(deps: FinanceDeps) {
       let ledger = all;
       const views: InvoiceView[] = [];
       let n = 0;
+      // Une seule opération de caisse pour tout le règlement ; chaque écriture garde la part de caisse correspondant à sa facture.
+      const currency = mine.find((i) => i.id === shares[0]?.invoiceId)?.currency ?? '';
+      const total = shares.reduce((s, x) => s + x.amount, 0);
+      const group = shares.length > 0 ? await deps.treasury?.receive(u, { currency, amount: total, method: input.method, fundId: input.fundId, tenderCurrency: input.tenderCurrency, motif: `Encaissement groupé (${shares.length} facture${shares.length > 1 ? 's' : ''})`, day: today(u) }) : undefined;
       for (const share of shares) {
         const invoice = mine.find((i) => i.id === share.invoiceId)!;
         const current = ledger;
-        const entry = { ...wrap(() => buildPayment({ id: `pay-${input.submissionId}-${n}`, invoice, ledger: current, amount: share.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() })), groupId };
+        const part = group ? { fundId: group.fundId, tenderCurrency: group.tenderCurrency, tenderMinor: Math.round((group.tenderMinor * share.amount) / total) } : {};
+        const entry = { ...part, ...wrap(() => buildPayment({ id: `pay-${input.submissionId}-${n}`, invoice, ledger: current, amount: share.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() })), groupId };
         n += 1;
         await u.insert(ledgerRef, entry, { action: 'payment:record' });
         ledger = [...ledger, entry];
@@ -309,16 +327,19 @@ export function createFinanceService(deps: FinanceDeps) {
       if (!original) refuse('entryNotFound');
       const { invoice, ledger } = await loadInvoice(u, original!.invoiceId);
       const entry = wrap(() => buildReversal({ id: `rev-${input.submissionId}`, original: original!, ledger, reason: input.reason, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      await deps.treasury?.undo(u, original!, `Contrepassation : ${input.reason.trim()}`, today(u));
       await u.insert(ledgerRef, entry, { action: 'payment:reverse', reason: input.reason });
       const next = [...ledger, entry];
       await syncFee(u, invoice, next);
       return view(invoice, next);
     }),
 
-    refund: (input: { invoiceId: string; amount: number; method: PaymentMethod; reason: string; submissionId: string }): Promise<InvoiceView> => deps.run(async (u) => {
+    refund: (input: { invoiceId: string; amount: number; method: PaymentMethod; reason: string; submissionId: string; fundId?: string }): Promise<InvoiceView> => deps.run(async (u) => {
       deps.require(P.billing.refund);
       const { invoice, ledger } = await loadInvoice(u, input.invoiceId);
-      const entry = wrap(() => buildRefund({ id: `ref-${input.submissionId}`, invoice, ledger, amount: input.amount, method: input.method, reason: input.reason, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const built = wrap(() => buildRefund({ id: `ref-${input.submissionId}`, invoice, ledger, amount: input.amount, method: input.method, reason: input.reason, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const trace = await deps.treasury?.payOut(u, { currency: invoice.currency, amount: input.amount, method: input.method, fundId: input.fundId, motif: `Remboursement facture ${invoice.number}`, day: today(u) });
+      const entry = trace ? { ...built, ...trace } : built;
       await u.insert(ledgerRef, entry, { action: 'payment:refund', reason: input.reason });
       const next = [...ledger, entry];
       await syncFee(u, invoice, next);
@@ -338,10 +359,12 @@ export function createFinanceService(deps: FinanceDeps) {
       return view(next, ledger);
     }),
 
-    settleOrganization: (input: { invoiceId: string; organizationId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string }): Promise<InvoiceView> => deps.run(async (u) => {
+    settleOrganization: (input: { invoiceId: string; organizationId: string; amount: number; method: PaymentMethod; reference?: string; submissionId: string; fundId?: string }): Promise<InvoiceView> => deps.run(async (u) => {
       deps.require(P.billing.settle);
       const { invoice, ledger } = await loadInvoice(u, input.invoiceId);
-      const entry = wrap(() => buildSettlement({ id: `set-${input.submissionId}`, invoice, ledger, organizationId: input.organizationId, amount: input.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const built = wrap(() => buildSettlement({ id: `set-${input.submissionId}`, invoice, ledger, organizationId: input.organizationId, amount: input.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() }));
+      const trace = await deps.treasury?.receive(u, { currency: invoice.currency, amount: input.amount, method: input.method, fundId: input.fundId, motif: `Règlement organisme, facture ${invoice.number}`, day: today(u) });
+      const entry = trace ? { ...built, ...trace } : built;
       await u.insert(ledgerRef, entry, { action: 'settlement:record' });
       return view(invoice, [...ledger, entry]);
     }),
@@ -350,7 +373,7 @@ export function createFinanceService(deps: FinanceDeps) {
      * Règlement en lot d'un organisme : une seule opération pour plusieurs membres / factures. Chaque facture reçoit SA propre écriture de
      * règlement (reçu, solde et statut calculés facture par facture), toutes liées par `groupId`. Tout ou rien : un seul refus annule le lot.
      */
-    settleOrganizationBatch: (input: { organizationId: string; allocations: Allocation[]; method: PaymentMethod; reference?: string; submissionId: string }): Promise<{ groupId: string; count: number; total: number; views: InvoiceView[] }> => deps.run(async (u) => {
+    settleOrganizationBatch: (input: { organizationId: string; allocations: Allocation[]; method: PaymentMethod; reference?: string; submissionId: string; fundId?: string }): Promise<{ groupId: string; count: number; total: number; views: InvoiceView[] }> => deps.run(async (u) => {
       deps.require(P.billing.settle);
       const groupId = `ogrp-${input.submissionId}`;
       const [invoices, all] = await Promise.all([u.list(invoicesRef), u.list(ledgerRef)]);
@@ -362,9 +385,12 @@ export function createFinanceService(deps: FinanceDeps) {
       let ledger = all;
       const views: InvoiceView[] = [];
       let n = 0;
+      const batchTotal = chosen.reduce((s, c) => s + c.amount, 0);
+      const batchTrace = chosen.length > 0 ? await deps.treasury?.receive(u, { currency: chosen[0]!.invoice.currency, amount: batchTotal, method: input.method, fundId: input.fundId, motif: `Règlement organisme en lot (${chosen.length} factures)`, day: today(u) }) : undefined;
       for (const c of chosen) {
         const current = ledger.filter((e) => e.invoiceId === c.invoice.id);
-        const entry = { ...wrap(() => buildSettlement({ id: `set-${input.submissionId}-${n}`, invoice: c.invoice, ledger: current, organizationId: input.organizationId, amount: c.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() })), groupId };
+        const part = batchTrace ? { fundId: batchTrace.fundId, tenderCurrency: batchTrace.tenderCurrency, tenderMinor: Math.round((batchTrace.tenderMinor * c.amount) / batchTotal) } : {};
+        const entry = { ...part, ...wrap(() => buildSettlement({ id: `set-${input.submissionId}-${n}`, invoice: c.invoice, ledger: current, organizationId: input.organizationId, amount: c.amount, method: input.method, reference: input.reference, cashier: u.ctx.actor.name, now: u.now.toISOString() })), groupId };
         n += 1;
         await u.insert(ledgerRef, entry, { action: 'settlement:record' });
         ledger = [...ledger, entry];
@@ -537,6 +563,13 @@ export function createFinanceService(deps: FinanceDeps) {
         written += 1;
       }
       return { created, updated, rules: written };
+    }),
+
+    /** Tableau de bord de la caisse : impayés, crédits, assureurs redevables, encaissé du jour. Lecture seule, sans toucher au reste du dossier financier. */
+    watch: (): Promise<FinanceWatch> => deps.run(async (u) => {
+      try { deps.require(P.billing.view); } catch { deps.require(P.insurance.view); }
+      const [invoices, ledger, organizations, coverages] = await Promise.all([u.list(invoicesRef), u.list(ledgerRef), u.list(organizationsRef), u.list(coveragesRef)]);
+      return financeWatch({ invoices: invoices.map((i) => view(i, ledger)), ledger, organizations, coverages, day: today(u), dayOf: (iso) => deps.day(new Date(iso)) });
     }),
 
     /** Tout ce dont les écrans ont besoin, en une seule lecture cohérente. */

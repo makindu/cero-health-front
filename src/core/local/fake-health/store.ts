@@ -23,7 +23,10 @@ export const FX = defineCollection<FxRow>('fake-fx-rates', [
 
 // ── Caisses ─────────────────────────────────────────────────────────────────────────────────────────────────
 export interface FundRow { id: string; user_id: number; user_name: string; currency: string; description: string; is_default: boolean; [k: string]: unknown }
-export interface MoveRow { id: string; fund_id: string; date: string; type: 'entry' | 'exit'; amount_minor: number; motif: string; at: string; [k: string]: unknown }
+export interface MoveRow { id: string; fund_id: string; date: string; type: 'entry' | 'exit'; amount_minor: number; motif: string; at: string;
+  /** Mode de paiement d'un encaissement (absent = espèces). */ method?: string;
+  /** Faux = écrit dans le livre mais n'augmente pas le solde espèces (mobile money, carte, virement). */ counted?: boolean;
+  [k: string]: unknown }
 
 const nameOf = (role: string): { id: number; name: string } => {
   const u = LOCAL_USERS.find((x) => x.role === role)!;
@@ -49,8 +52,9 @@ export const MOVES = defineCollection<MoveRow>('fake-cash-moves', [
   opening('mv-4', 'fund-admin-usd', 'USD', 2000),
 ]);
 
+/** Solde espèces : les écritures « hors solde » (mobile money, carte, virement) sont dans le livre mais ne comptent pas. */
 export const balanceOf = (moves: readonly MoveRow[], fundId: string): number =>
-  moves.filter((m) => m.fund_id === fundId).reduce((s, m) => s + (m.type === 'entry' ? m.amount_minor : -m.amount_minor), 0);
+  moves.filter((m) => m.fund_id === fundId && m.counted !== false).reduce((s, m) => s + (m.type === 'entry' ? m.amount_minor : -m.amount_minor), 0);
 
 /** Caisse qui paie : la choisie, sinon la caisse par défaut de l'utilisateur dans cette devise. */
 export async function fundOf(unit: Unit, userId: number, currency: string, fundId?: string): Promise<FundRow | undefined> {
@@ -58,8 +62,8 @@ export async function fundOf(unit: Unit, userId: number, currency: string, fundI
   return (fundId ? all.find((f) => f.id === fundId) : undefined) ?? all.find((f) => f.is_default) ?? all[0];
 }
 
-export async function addMove(unit: Unit, fund: string, type: 'entry' | 'exit', amountMinor: number, motif: string, date = todayIso()): Promise<void> {
-  await unit.insert(MOVES, { id: `mv-${unit.now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, fund_id: fund, date, type, amount_minor: amountMinor, motif, at: unit.now.toISOString() });
+export async function addMove(unit: Unit, fund: string, type: 'entry' | 'exit', amountMinor: number, motif: string, date = todayIso(), extra: { method?: string; counted?: boolean } = {}): Promise<void> {
+  await unit.insert(MOVES, { id: `mv-${unit.now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, fund_id: fund, date, type, amount_minor: amountMinor, motif, at: unit.now.toISOString(), ...extra });
 }
 
 // ── Versements et clôtures ──────────────────────────────────────────────────────────────────────────────────

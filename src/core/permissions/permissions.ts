@@ -124,6 +124,10 @@ export const PERMISSIONS = {
     validate: 'health.stores.validate',
     manage: 'health.stores.manage',
   },
+  /** Demandes d'approvisionnement : demander, vérifier (logistique), approuver (administration / finance), réceptionner. */
+  supply: { view: 'health.supply.view', request: 'health.supply.request', /** Demander pour tous les services et tous les dépôts (sans ce droit : seulement les siens). */ requestAll: 'health.supply.requestAll', check: 'health.supply.check', approve: 'health.supply.approve', receive: 'health.supply.receive' },
+  /** Maintenance : interventions sur les locaux et les équipements d'un service. */
+  maintenance: { view: 'health.maintenance.view', record: 'health.maintenance.record' },
   cash: { view: 'health.cash.view', record: 'health.cash.record', close: 'health.cash.close' },
   inventory: {
     view: 'health.stock.view',
@@ -132,7 +136,8 @@ export const PERMISSIONS = {
   },
   /** Dépenses de l'établissement (écrites dans la comptabilité UZISHA) : saisir, valider par un responsable, annuler tant que non validée. */
   expenses: { view: 'health.expenses.view', create: 'health.expenses.create', validate: 'health.expenses.validate', cancel: 'health.expenses.cancel' },
-  reports: { view: 'health.reports.view', scope: 'health.reports.scope' },
+  /** `close` : clôture mensuelle figée de l'activité et des résultats par service. */
+  reports: { view: 'health.reports.view', scope: 'health.reports.scope', close: 'health.reports.close' },
   /** Financière : reçoit les versements des caissiers, clôture la caisse de l'établissement, voit toutes les caisses. */
   treasury: { manage: 'health.treasury.manage' },
   cashAssign: { manage: 'health.cash.assign' },

@@ -92,6 +92,10 @@ export interface LedgerEntry {
   groupId?: string;
   /** Rejet : la somme est reportée sur le patient (sinon elle reste un litige à suivre). */
   transferToPatient?: boolean;
+  /** Caisse qui a encaissé / payé, et somme réellement remise (devise de la caisse, éventuellement différente de la facture). */
+  fundId?: string;
+  tenderCurrency?: string;
+  tenderMinor?: number;
 }
 
 export class BillingError extends Error {

@@ -1,0 +1,136 @@
+{
+  "title": "Activité des services",
+  "subtitle": "Mouvements des malades par service : entrées, sorties, transferts et passages ambulatoires.",
+  "apiSoon": "Ce rapport sera lu sur le serveur CERO HEALTH. Il n'est pas encore disponible en mode connecté.",
+  "from": "Du",
+  "to": "Au",
+  "pdf": "PDF",
+  "excel": "Excel",
+  "badPeriod": "La date de début doit précéder la date de fin.",
+  "loading": "Chargement…",
+  "weekOf": "Semaine du {{date}}",
+  "granularity": {
+    "label": "Regroupement",
+    "day": "Par jour",
+    "week": "Par semaine",
+    "month": "Par mois"
+  },
+  "movements": {
+    "title": "Mouvements des malades",
+    "intro": "Internés : entrées, sorties (dont décès, références et sorties contre avis) et transferts entre services. Ambulatoires : consultations des malades qui ne sont pas internés ce jour-là.",
+    "empty": "Aucun mouvement sur cette période.",
+    "file": "mouvements-malades"
+  },
+  "cols": {
+    "period": "Période",
+    "service": "Service",
+    "admissions": "Entrées",
+    "discharges": "Sorties",
+    "deceased": "dont décès",
+    "referrals": "dont référés",
+    "againstAdvice": "dont contre avis",
+    "transfersIn": "Transferts reçus",
+    "transfersOut": "Transferts envoyés",
+    "ambulatory": "Ambulatoires"
+  },
+  "doc": {
+    "page": "Page",
+    "period": "Période : du {{from}} au {{to}}",
+    "generated": "Établi le",
+    "prepared": "Établi par",
+    "approved": "Vérifié par",
+    "subtotal": "Sous-total",
+    "grandTotal": "TOTAL GÉNÉRAL"
+  },
+  "tabs": {
+    "movements": "Mouvements des malades",
+    "result": "Résultat par service",
+    "closures": "Clôtures mensuelles"
+  },
+  "result": {
+    "title": "Résultat par service",
+    "intro": "Recettes de chaque service (facturé et encaissé) moins ses dépenses validées. Chaque service cumule ses sous-services.",
+    "empty": "Aucune recette ni dépense validée sur cette période.",
+    "none": "Non réparti",
+    "cols": {
+      "service": "Service",
+      "invoiced": "Facturé",
+      "collected": "Encaissé",
+      "expenses": "Dépenses validées",
+      "net": "Résultat net"
+    },
+    "currency": "Devise : {{code}}",
+    "pending": "{{count}} dépense(s) à valider dans cette période ne sont pas encore comptées.",
+    "basis": "Résultat net = encaissé − dépenses validées. Les dépenses « à valider » ou annulées ne sont pas comptées. « Non réparti » : recettes et dépenses sans service.",
+    "file": "resultat-par-service"
+  },
+  "closures": {
+    "title": "Clôtures mensuelles",
+    "intro": "Clôturer un mois fige ses mouvements et ses résultats par service : ils ne changent plus, même si des données sont saisies ensuite. Les dépenses de ce mois ne peuvent plus être créées, validées ni annulées. Un mois ne se clôture que s'il est terminé et sans dépense à valider.",
+    "month": "Mois",
+    "status": "État",
+    "actions": "Actions",
+    "closed": "Clôturé",
+    "running": "En cours",
+    "open": "À clôturer",
+    "closedLine": "Clôturé le {{date}} par {{by}}",
+    "note": "Observations (facultatif)",
+    "view": "Voir",
+    "close": "Clôturer",
+    "confirmTitle": "Clôturer {{month}} ?",
+    "confirmBody": "Cette clôture est définitive : les mouvements et les résultats de ce mois seront figés, et ses dépenses ne pourront plus être modifiées.",
+    "done": "Mois clôturé",
+    "closeView": "Fermer",
+    "docTitle": "Clôture du mois de {{month}}",
+    "frozen": "Chiffres figés à la date de clôture : ils ne changent plus.",
+    "file": "cloture-mensuelle",
+    "previewPending": "{{count}} dépense(s) restent à valider ce mois-ci : validez-les ou annulez-les avant de clôturer.",
+    "sections": {
+      "keyFigures": "Chiffres clés",
+      "patientTotals": "Mouvements des malades — totaux",
+      "expensesByCategory": "Dépenses validées par catégorie",
+      "supply": "Approvisionnements",
+      "consumption": "Consommation interne",
+      "movementsDetail": "Mouvements des malades par service",
+      "resultByService": "Résultat par service",
+      "observations": "Observations",
+      "maintenance": "Maintenance"
+    },
+    "unreadable": "Cette partie a été enregistrée par une version plus récente de l'application ou est illisible : ses chiffres sont conservés.",
+    "template": {
+      "title": "Présentation de la clôture mensuelle",
+      "description": "Choisissez les parties affichées dans la clôture et dans son PDF, leur ordre et leur titre. Cela ne modifie jamais les chiffres déjà figés. Les nouvelles parties ajoutées par les mises à jour arrivent à la fin, masquées.",
+      "show": "Afficher",
+      "titleField": "Titre affiché (vide = titre par défaut)",
+      "up": "Monter",
+      "down": "Descendre",
+      "save": "Enregistrer",
+      "saved": "Présentation enregistrée",
+      "reset": "Rétablir la présentation par défaut",
+      "resetDone": "Présentation par défaut rétablie",
+      "newSection": "Nouveau : masqué tant que vous ne l'affichez pas"
+    },
+    "noteHint": "S'affichent dans la partie « Observations » de la clôture si votre présentation l'affiche (Administration → Présentation des clôtures)."
+  },
+  "synthesis": {
+    "indicator": "Indicateur",
+    "value": "Valeur",
+    "none": "Aucun enregistrement ce mois-ci.",
+    "category": "Catégorie",
+    "amount": "Montant",
+    "supplyCreated": "Demandes faites",
+    "supplyReceived": "Demandes réceptionnées",
+    "supplyAmount": "Montant reçu",
+    "supplyRejected": "Demandes refusées",
+    "supplyCancelled": "Demandes annulées",
+    "motif": "Motif (nombre de sorties)",
+    "worth": "Valeur",
+    "withoutPrice": "{{count}} sortie(s) sans prix",
+    "note": "Chiffres du mois à la date de clôture. Dépenses = dépenses validées ; approvisionnements et consommation = opérations datées du mois ; valeurs en dollars US (devise du stock)."
+  },
+  "maintenanceKinds": {
+    "preventive": "Interventions préventives",
+    "corrective": "Interventions correctives",
+    "inspection": "Contrôles"
+  }
+}

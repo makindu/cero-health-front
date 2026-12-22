@@ -11,8 +11,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { StatusBadge } from '@/components/ui/badge';
 import { DataTable, type Column } from '@/components/tables/data-table';
 import { useFormatters } from '@/core/i18n/useFormatters';
-import { Can } from '@/core/permissions/PermissionsProvider';
-import { PERMISSIONS as P } from '@/core/permissions/permissions';
+import { StoreCan, hasStoreRight } from './StoreCan';
 import { parseNumberText } from '@/utils/numbers';
 import { ActionDialog } from '../finance/ActionDialog';
 import { sentTotal, type Transfer, type TransferStatus } from './store-rules';
@@ -49,7 +48,7 @@ export function TransferPanel({ overview }: { overview: StoreOverview[] }) {
           <option value="">{t('transfer.allStatuses')}</option>
           {(['pending', 'inTransit', 'received', 'rejected', 'cancelled'] as const).map((s) => <option key={s} value={s}>{t(`transfer.status.${s}`)}</option>)}
         </Select>
-        <div className="ms-auto"><Can permission={P.stores.move}><Button leftIcon={<Plus className="size-4" />} onClick={() => setCreating(true)}>{t('transfer.new')}</Button></Can></div>
+        <div className="ms-auto"><StoreCan overview={overview} right="transfer"><Button leftIcon={<Plus className="size-4" />} onClick={() => setCreating(true)}>{t('transfer.new')}</Button></StoreCan></div>
       </div>
       <Card>
         <DataTable caption={t('tabs.transfers')} columns={columns} rows={rows.slice((page - 1) * PER_PAGE, page * PER_PAGE)} getRowId={(x) => x.id} loading={list.isPending} error={list.error} onRetry={() => void list.refetch()} emptyTitle={t('transfer.empty')}
@@ -67,6 +66,7 @@ function RequestDialog({ overview, onClose }: { overview: StoreOverview[]; onClo
   const { t } = useTranslation('stores');
   const items = useItemChoices();
   const active = overview.filter((o) => o.store.active);
+  const origins = active.filter((o) => hasStoreRight(overview, o.store.id, 'transfer'));
   const [fromId, setFromId] = useState('');
   const [toId, setToId] = useState('');
   const [note, setNote] = useState('');
@@ -76,10 +76,10 @@ function RequestDialog({ overview, onClose }: { overview: StoreOverview[]; onClo
   const parsed = lines.map((l) => ({ itemId: l.itemId, quantity: parseNumberText(l.qty) }));
   const ok = fromId !== '' && toId !== '' && fromId !== toId && parsed.every((l) => l.itemId !== '' && l.quantity > 0) && new Set(parsed.map((l) => l.itemId)).size === parsed.length;
   return (
-    <ActionDialog open onClose={onClose} title={t('transfer.newTitle')} description={t('transfer.newBody')} submitLabel={t('transfer.send')} pending={save.isPending} canSubmit={ok}
+    <ActionDialog open onClose={onClose} title={t('transfer.newTitle')} description={t('transfer.newBody')} submitLabel={t('transfer.send')} pending={save.isPending} canSubmit={ok} wide="full"
       onSubmit={() => save.mutate({ fromId, toId, note, lines: parsed })}>
       <div className="grid gap-3 sm:grid-cols-2">
-        <FormField label={t('transfer.from')} required>{(c) => <Select {...c} value={fromId} onChange={(e) => setFromId(e.target.value)}><option value="">{t('field.choose')}</option>{active.map((o) => <option key={o.store.id} value={o.store.id}>{o.store.name}</option>)}</Select>}</FormField>
+        <FormField label={t('transfer.from')} required>{(c) => <Select {...c} value={fromId} onChange={(e) => setFromId(e.target.value)}><option value="">{t('field.choose')}</option>{origins.map((o) => <option key={o.store.id} value={o.store.id}>{o.store.name}</option>)}</Select>}</FormField>
         <FormField label={t('transfer.to')} required>{(c) => <Select {...c} value={toId} onChange={(e) => setToId(e.target.value)}><option value="">{t('field.choose')}</option>{active.filter((o) => o.store.id !== fromId).map((o) => <option key={o.store.id} value={o.store.id}>{o.store.name}</option>)}</Select>}</FormField>
       </div>
       <div className="space-y-2">
@@ -127,13 +127,13 @@ function TransferDialog({ transfer: x, overview, onClose }: { transfer: Transfer
   ];
   return (
     <>
-      <Dialog open onClose={onClose} wide title={`${x.number} — ${name(x.fromId)} → ${name(x.toId)}`} description={t(`transfer.hint.${x.status}`)}
+      <Dialog open onClose={onClose} wide="full" title={`${x.number} — ${name(x.fromId)} → ${name(x.toId)}`} description={t(`transfer.hint.${x.status}`)}
         footer={<>
           <Button variant="outline" onClick={onClose}>{t('common.close')}</Button>
-          {(x.status === 'pending' || x.status === 'inTransit') && <Can permission={P.stores.move}><Button variant="outline" onClick={() => setSub('cancel')}>{t('transfer.cancel')}</Button></Can>}
-          {x.status === 'pending' && <Can permission={P.stores.validate}><Button variant="danger" onClick={() => setSub('reject')}>{t('transfer.reject')}</Button></Can>}
-          {x.status === 'pending' && <Can permission={P.stores.validate}><Button loading={approve.isPending} onClick={() => approve.mutate(x.id)}>{t('transfer.approve')}</Button></Can>}
-          {x.status === 'inTransit' && <Can permission={P.stores.move}><Button onClick={() => setSub('receive')}>{t('transfer.receive')}</Button></Can>}
+          {(x.status === 'pending' || x.status === 'inTransit') && <StoreCan overview={overview} storeId={x.fromId} right={['transfer', 'validateTransfer']}><Button variant="outline" onClick={() => setSub('cancel')}>{t('transfer.cancel')}</Button></StoreCan>}
+          {x.status === 'pending' && <StoreCan overview={overview} storeId={x.fromId} right="validateTransfer"><Button variant="danger" onClick={() => setSub('reject')}>{t('transfer.reject')}</Button></StoreCan>}
+          {x.status === 'pending' && <StoreCan overview={overview} storeId={x.fromId} right="validateTransfer"><Button loading={approve.isPending} onClick={() => approve.mutate(x.id)}>{t('transfer.approve')}</Button></StoreCan>}
+          {x.status === 'inTransit' && <StoreCan overview={overview} storeId={x.toId} right="receiveTransfer"><Button onClick={() => setSub('receive')}>{t('transfer.receive')}</Button></StoreCan>}
         </>}>
         <div className="space-y-4 text-sm">
           <p><TransferBadge status={x.status} /></p>

@@ -14,7 +14,11 @@
     "fx": "Exchange rates",
     "cashFunds": "Cash funds",
     "review": "To review",
-    "structure": "Structure"
+    "structure": "Structure",
+    "localReset": "Reset",
+    "templates": "Document templates",
+    "autoExpenses": "Automatic expenses",
+    "closureTemplate": "Closing layout"
   },
   "facility": {
     "title": "Facility settings",
@@ -750,5 +754,114 @@
       "label": "Configure",
       "data": "Data: templates, import, export"
     }
+  },
+  "localReset": {
+    "title": "Start over (local mode)",
+    "description": "Deletes all data stored on this device and starts again as on first launch.",
+    "effectData": "Patients, consultations, invoices, stock, results, settings: everything entered on this device is deleted.",
+    "effectSeed": "The application restarts with the initial starting data.",
+    "effectLocalOnly": "This action only exists in local mode: it affects no server and no other device.",
+    "backup": "Download a backup first",
+    "backupDone": "Backup downloaded",
+    "backupFailed": "Could not create the backup",
+    "action": "Erase everything and start over",
+    "confirmTitle": "Erase everything?",
+    "confirmBody": "All local data will be permanently deleted. Download a backup first if you want to be able to get it back.",
+    "typeWord": "To confirm, type {{word}}",
+    "confirmSubmit": "Erase and start over",
+    "failed": "The reset failed",
+    "import": "Restore a backup…",
+    "importTitle": "Restore this backup?",
+    "importBody": "Backup of {{date}} ({{count}} records).",
+    "importWarning": "All current data on this device will be replaced by the backup. Download a backup of the current state first if needed.",
+    "importSubmit": "Replace with the backup",
+    "importFailed": "The restore failed",
+    "importError": {
+      "invalid_json": "This file is not valid JSON.",
+      "invalid_format": "This file is not a CERO HEALTH backup.",
+      "too_new": "This backup comes from a newer version of the application.",
+      "invalid_content": "The backup content is incomplete or invalid.",
+      "unreadable": "This file cannot be read."
+    }
+  },
+  "templates": {
+    "title": "Header and footer templates",
+    "description": "The preview is the editor: drop elements, drag them with the mouse, widen them. Values come from the facility profile.",
+    "target": "Template",
+    "targets": {
+      "a4": "A4 document (PDF, invoices)",
+      "pos": "POS receipt"
+    },
+    "header": "Header",
+    "footer": "Footer",
+    "height": "Height: {{mm}} mm",
+    "heightLabel": "Height of the \"{{zone}}\" area",
+    "reset": "Restore default template",
+    "save": "Save",
+    "saved": "Template saved",
+    "saveFailed": "Could not save the template (storage full).",
+    "width": "Receipt width",
+    "howTo": "Drag an element from the palette onto the header or footer, then move it with the mouse. Click an element to set its text, size and alignment; drag the right handle to widen it. Arrow keys move it; Delete removes it.",
+    "palette": "Add to: {{zone}} (drag or click)",
+    "kinds": {
+      "logo": "Logo",
+      "name": "Facility name",
+      "address": "Address",
+      "contacts": "Phone, e-mail, website",
+      "legal": "Legal numbers",
+      "text": "Text box",
+      "rule": "Line",
+      "page": "Page no."
+    },
+    "textEmpty": "Text box",
+    "textPlaceholder": "E.g.: Open 24/7 — Emergencies: +243 …",
+    "previewBody": "Document content",
+    "pageSample": "Page 1 / 1",
+    "resize": "Drag to widen",
+    "properties": "Properties",
+    "selectHint": "Click an element in the preview to edit it.",
+    "align": "Alignment",
+    "aligns": {
+      "left": "Left",
+      "center": "Centered",
+      "right": "Right"
+    },
+    "bold": "Bold",
+    "size": "Size",
+    "sizes": {
+      "s": "Small",
+      "m": "Medium",
+      "l": "Large",
+      "xl": "Extra large"
+    },
+    "remove": "Remove element",
+    "keysHint": "A long element wraps: widen it or increase the area height."
+  },
+  "autoExpenses": {
+    "title": "Expenses created by supply requests",
+    "description": "When a supply request is received, a \"to validate\" expense is created for the requesting service. Choose here the category it is assigned to.",
+    "field": "Assigned category",
+    "none": "None: a manager classifies the expense before validating it",
+    "hint": "Without a category, the expense shows as \"To classify\" in the expense list.",
+    "save": "Save",
+    "saved": "Setting saved",
+    "loading": "Loading categories…"
+  },
+  "careLinks": {
+    "column": "Structure unit",
+    "none": "Not linked",
+    "bannerMissing": "{{count}} care service(s) not yet linked to the structure",
+    "bannerOk": "All care services are linked to the structure.",
+    "bannerHint": "Linking ties each service to a unit of the company structure: movements and results are then computed per unit. Nothing is created, renamed or deleted.",
+    "reconcile": "Match",
+    "manage": "Manage links",
+    "dialogTitle": "Link care services to the structure",
+    "dialogHint": "Pick the structure unit that matches each service. Automatic suggestions are applied only after you confirm.",
+    "noUnit": "No unit",
+    "byCode": "Suggested: same code.",
+    "byName": "Suggested: same name.",
+    "duplicate": "A structure unit can be linked to one service only.",
+    "save": "Save links",
+    "done": "Links saved."
   }
 }
