@@ -81,7 +81,10 @@
     "none": "Hakuna linalosubiri.",
     "toApprove": "Uhamisho wa kuidhinisha",
     "toReceive": "Uhamisho wa kupokea",
-    "toValidateCount": "Hesabu za kuidhinisha"
+    "toValidateCount": "Hesabu za kuidhinisha",
+    "toCheckSupply": "Maombi ya kukagua",
+    "toApproveSupply": "Maombi ya kuidhinisha",
+    "toReceiveSupply": "Maombi ya kupokea"
   },
   "cash": {
     "unpaidTitle": "Ankara za kukusanya",
@@ -104,7 +107,8 @@
       "mobileMoney": "Pesa ya simu",
       "card": "Kadi",
       "transfer": "Uhamisho"
-    }
+    },
+    "partial": "Jumla ya sehemu: ni ankara za hivi karibuni zilizo wazi pekee zinahesabiwa."
   },
   "lab": {
     "pipelineTitle": "Mtiririko wa vipimo",

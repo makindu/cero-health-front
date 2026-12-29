@@ -15,6 +15,7 @@ import { Tabs } from '@/components/ui/tabs';
 import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { CashBookTab } from '../treasury/CashBookTab';
+import { MyClosuresTab } from '../treasury/MyClosuresTab';
 import { ExchangeRatesCard } from '../exchange/ExchangeRatesCard';
 import { ClosuresTab, UnclosedTab } from '../treasury/CashTabs';
 import { CloseTab, FundsTab, HandoversTab } from '../treasury/TreasuryDialog';
@@ -41,6 +42,7 @@ export function CashApiScreen() {
           tabs={[
             { id: 'payments', label: t('treasury.tabPayments', { defaultValue: 'Encaissements' }), content: <CashPayments noHeader /> },
             { id: 'myBook', label: t('treasury.tabMyBook', { defaultValue: 'Mon livre de caisse' }), content: <CashBookTab mine /> },
+            { id: 'myClosures', label: t('treasury.tabMyClosures', { defaultValue: 'Mes clôtures' }), content: <MyClosuresTab /> },
           ]}
         />
       </>

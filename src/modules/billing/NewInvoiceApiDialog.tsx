@@ -15,6 +15,7 @@ import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { useCareUnits } from '../_shared/reference-data';
+import { formatAmount } from '../catalog/catalog-rules';
 import { PatientPicker } from '../_shared/pickers';
 import { useMoney } from '../finance/use-finance';
 import { apiDirect } from './billing-api';
@@ -25,7 +26,7 @@ const s = (v: unknown): string => (v === null || v === undefined ? '' : String(v
 const MAX_PAGES = 30;
 
 /** Un article vendable : prestation, ou produit vendu par boîte / par comprimé (chaque unité est un article du catalogue). */
-export interface Sellable { id: string; label: string; unit: string; stocked: boolean; priceMinor: number | null; currency: string }
+export interface Sellable { id: string; label: string; unit: string; stocked: boolean; priceMinor: number | null; /** Prix exact en centièmes d'unité mineure (0,0357 $ = 357). */ priceFine: number | null; currency: string }
 
 const STOCKED = ['medication', 'consumable', 'medical_device'];
 
@@ -35,12 +36,14 @@ export function sellableFrom(r: Row): Sellable {
   const strength = s(r.strength);
   const unit = s(r.unit_label);
   const price = r.price_minor === null || r.price_minor === undefined ? null : Number(r.price_minor);
+  const fine = r.price_fine === null || r.price_fine === undefined ? null : Number(r.price_fine);
   return {
     id: s(r.id),
     label: strength && !name.includes(strength) ? `${name} ${strength}` : name,
     unit,
     stocked: STOCKED.includes(s(r.nature)),
     priceMinor: price !== null && Number.isFinite(price) ? price : null,
+    priceFine: fine !== null && Number.isFinite(fine) ? fine : null,
     currency: s(r.currency),
   };
 }
@@ -142,7 +145,7 @@ export function NewInvoiceApiDialog({ onClose, onCreated }: { onClose: () => voi
                   <Autocomplete<Sellable> {...c} items={items} value={l.itemId} onChange={(id) => setLine(l.key, { itemId: id })}
                     getKey={(i) => i.id} getLabel={optionText} getSearch={(i) => `${i.label} ${i.unit}`}
                     emptyText={t('module.itemNoMatch')} placeholder={t('module.itemSearchPlaceholder')}
-                    renderOption={(i) => <><span className="font-medium">{optionText(i)}</span>{i.priceMinor !== null && <span className="ms-2 text-xs text-muted-foreground">{money(i.priceMinor, i.currency || undefined)}</span>}</>} />
+                    renderOption={(i) => <><span className="font-medium">{optionText(i)}</span>{i.priceMinor !== null && <span className="ms-2 text-xs text-muted-foreground">{i.priceFine !== null && i.priceFine % 100 !== 0 ? `${formatAmount(i.priceFine / 10000)} ${i.currency}` : money(i.priceMinor, i.currency || undefined)}</span>}</>} />
                 )}
               </FormField>
               <FormField label={t('detail.qty')}>

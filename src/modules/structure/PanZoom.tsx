@@ -13,7 +13,7 @@ const BUTTON = 'inline-flex size-9 items-center justify-center rounded-md text-f
  * autour du curseur, double clic, boutons + / −, curseur, « Ajuster », plein écran, clavier (+ − 0 et flèches).
  * Le contenu est dessiné une seule fois : seule une transformation CSS change, donc c'est fluide même pour un grand organigramme.
  */
-export function PanZoom({ label, children, floor = 0.5, className, overlay }: { label: string; children: ReactNode; /** Hauteur de la zone (classes Tailwind). */ className?: string; /** Commandes propres au contenu, posées en haut à gauche, sur la zone elle-même (rien au-dessus). */ overlay?: ReactNode; /** Échelle minimale du cadrage initial (en dessous, on préfère rester lisible et laisser déplacer). */ floor?: number }) {
+export function PanZoom({ label, children, floor = 0.5, className, overlay, canvas = 'bg-surface-muted' }: { label: string; children: ReactNode; /** Hauteur de la zone (classes Tailwind). */ className?: string; /** Commandes propres au contenu, posées en haut à gauche, sur la zone elle-même (rien au-dessus). */ overlay?: ReactNode; /** Fond de la zone (classe Tailwind). */ canvas?: string; /** Échelle minimale du cadrage initial (en dessous, on préfère rester lisible et laisser déplacer). */ floor?: number }) {
   const { t } = useTranslation('administration');
   const helpId = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -48,10 +48,11 @@ export function PanZoom({ label, children, floor = 0.5, className, overlay }: { 
     setZoom(v.k);
   }, [sizes]);
 
+  const hasOverlay = Boolean(overlay);
   const fit = useCallback((readable: boolean, animate: boolean) => {
     const { c, b } = sizes();
-    apply(fitView(c, b, { readable, floor }), animate);
-  }, [apply, sizes, floor]);
+    apply(fitView(c, b, { readable, floor, top: hasOverlay ? 64 : 0 }), animate);
+  }, [apply, sizes, floor, hasOverlay]);
 
   const zoomTo = useCallback((nextK: number, at?: { x: number; y: number }, animate = true) => {
     const b = box.current;
@@ -165,7 +166,7 @@ export function PanZoom({ label, children, floor = 0.5, className, overlay }: { 
   const percent = `${Math.round(zoom * 100)} %`;
 
   return (
-    <div ref={root} className={`relative overflow-hidden bg-surface-muted ${full ? 'h-screen' : `${className ?? 'h-[65vh] min-h-96'} rounded-lg border border-border`}`}>
+    <div ref={root} className={`relative overflow-hidden ${canvas} ${full ? 'h-screen' : `${className ?? 'h-[65vh] min-h-96'} rounded-lg border border-border`}`}>
       <div ref={box} tabIndex={0} role="group" aria-label={label} aria-describedby={helpId}
         className={`absolute inset-0 touch-none select-none outline-none focus-visible:ring-2 focus-visible:ring-primary ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onDoubleClick={onDoubleClick} onKeyDown={onKeyDown}>

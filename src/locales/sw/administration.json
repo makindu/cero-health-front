@@ -423,7 +423,23 @@
     "unitHint": "Kiasi kinahesabiwa kwa {{label}}.",
     "derivedHint": "Kipimo kinachotokana: 1 {{label}} = vipimo {{count}} vya msingi vya bidhaa kuu; uingizaji huongezwa kwenye hisa ya bidhaa kuu.",
     "unitCostPer": "Bei ya ununuzi kwa {{label}}",
-    "willAdd": "Itaongeza {{count}} {{base}} kwenye hisa ya ghala."
+    "willAdd": "Itaongeza {{count}} {{base}} kwenye hisa ya ghala.",
+    "chiefPlaceholder": "Tafuta mfanyakazi",
+    "chiefNone": "Hakuna aliyepatikana",
+    "service": "Idara",
+    "serviceHint": "Idara itachukua bidhaa zake katika ghala hili (inabadilisha ghala lake la sasa). Acha tupu usibadilishe chochote.",
+    "serviceNone": "Hakuna idara",
+    "edit": "Hariri",
+    "editTitle": "Hariri ghala — {{name}}",
+    "editBody": "Jina na maelezo hubadilika kila mahali ghala linapoonekana. Mkuu hubadilishwa katika «Wanachama».",
+    "editSubmit": "Hifadhi",
+    "updated": "Ghala limehaririwa",
+    "deactivate": "Zima",
+    "activate": "Washa tena",
+    "inactive": "Limezimwa",
+    "switched": "Hali ya ghala imesasishwa",
+    "serviceEditHint": "Idara huchukua bidhaa zake katika ghala hili. Kubadilisha idara kunaiondoa ile ya awali.",
+    "serviceMany": "Idara {{count}} zimeunganishwa na ghala hili. Kuchagua moja tu huondoa zingine."
   },
   "scope": {
     "title": "Ripoti za fedha kwa idara",
@@ -453,7 +469,10 @@
     "holder": "Mtunza fedha mwenye dhamana",
     "currency": "Sarafu",
     "description": "Maelezo",
-    "descriptionHint": "Ikiachwa wazi, hujazwa kiotomatiki (mf. \"Sanduku la Marie (USD)\")."
+    "descriptionHint": "Ikiachwa wazi, hujazwa kiotomatiki (mf. \"Sanduku la Marie (USD)\").",
+    "opening": "Salio la kufungua",
+    "openingHint": "Hiari: pesa ambayo mtunza fedha tayari anayo kwenye sanduku hili. Inarekodiwa mara moja, kama ingizo la “Salio la kufungua”, na kuandikwa kwenye kumbukumbu ya ukaguzi.",
+    "openingInvalid": "Kiasi hakisomeki au ni hasi."
   },
   "lab": {
     "saved": "Mpangilio umehifadhiwa",
@@ -519,6 +538,7 @@
     "inactive": "Kimezimwa",
     "empty": "Bado hakuna muundo",
     "emptyHint": "Anza kutoka kwa kiolezo cha muundo, ingiza faili ya Excel au ongeza kitengo chako cha kwanza (uongozi, kwa mfano).",
+    "emptyInCore": "Muundo wa kampuni unawekwa katika CERO ID CORE: ongeza vitengo vyako huko, vitaonekana hapa.",
     "noMatch": "Hakuna kitengo kinacholingana na utafutaji huu.",
     "columns": {
       "name": "Kitengo",
@@ -852,7 +872,7 @@
     "none": "Haijaunganishwa",
     "bannerMissing": "Huduma {{count}} za matibabu bado hazijaunganishwa na muundo",
     "bannerOk": "Huduma zote za matibabu zimeunganishwa na muundo.",
-    "bannerHint": "Kuunganisha kunaunganisha kila huduma na kitengo cha muundo wa kampuni: harakati na matokeo hukokotolewa kwa kila kitengo. Hakuna kinachoundwa, kubadilishwa jina wala kufutwa.",
+    "bannerHint": "Kila huduma ya matibabu imeunganishwa na kitengo cha muundo.",
     "reconcile": "Linganisha",
     "manage": "Simamia miunganisho",
     "dialogTitle": "Unganisha huduma za matibabu na muundo",
@@ -862,6 +882,27 @@
     "byName": "Imependekezwa: jina lile lile.",
     "duplicate": "Kitengo cha muundo kinaweza kuunganishwa na huduma moja tu.",
     "save": "Hifadhi miunganisho",
-    "done": "Miunganisho imehifadhiwa."
+    "done": "Miunganisho imehifadhiwa.",
+    "fromStructure": {
+      "banner": "Vitengo {{count}} vya muundo bado havina huduma ya matibabu.",
+      "button": "Unda kutoka muundo",
+      "title": "Unda huduma za matibabu kutoka muundo",
+      "hint": "Weka alama kwenye vitengo vitakavyokuwa huduma za matibabu. Kila huduma inayoundwa hubeba jina la kitengo na kuunganishwa nacho moja kwa moja. Huduma iliyopo yenye jina au msimbo sawa inaunganishwa tu, haitarudiwa.",
+      "selectAll": "Chagua vyote",
+      "selectNone": "Ondoa vyote",
+      "type": "Aina sawa kwa wote",
+      "willCreate": "Huduma mpya ya matibabu",
+      "willLink": "Huduma iliyopo “{{name}}”: itaunganishwa tu",
+      "submit": "Unda na kuunganisha",
+      "done": "Huduma za matibabu zimeundwa na kuunganishwa.",
+      "empty": "Kila kitengo cha muundo tayari kina huduma ya matibabu.",
+      "selected": "{{count}} kati ya {{total}} vitengo vimechaguliwa",
+      "loading": "Inasoma muundo…",
+      "loadFailed": "Imeshindwa kusoma muundo au huduma. Pakia ukurasa upya; ikiendelea, angalia muunganisho na CERO ID CORE.",
+      "noStructure": "Muundo wa kampuni hii ni tupu: uuweke kwanza katika CERO ID CORE.",
+      "typeChoose": "Chagua aina…",
+      "search": "Tafuta kitengo",
+      "noMatch": "Hakuna kitengo kinacholingana na utafutaji huu."
+    }
   }
 }

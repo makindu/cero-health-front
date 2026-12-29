@@ -423,7 +423,23 @@
     "unitHint": "The quantity is counted in {{label}}.",
     "derivedHint": "Derived unit: 1 {{label}} = {{count}} base units of the main product; the entry is added to the main product's stock.",
     "unitCostPer": "Purchase price per {{label}}",
-    "willAdd": "Will add {{count}} {{base}} to the deposit stock."
+    "willAdd": "Will add {{count}} {{base}} to the deposit stock.",
+    "chiefPlaceholder": "Search for a staff member",
+    "chiefNone": "No one found",
+    "service": "Service",
+    "serviceHint": "The service will draw its products from this store (replaces its current store). Leave empty to change nothing.",
+    "serviceNone": "No service",
+    "edit": "Edit",
+    "editTitle": "Edit store — {{name}}",
+    "editBody": "The name and description change everywhere the store appears. Change the chief under “Members”.",
+    "editSubmit": "Save",
+    "updated": "Store updated",
+    "deactivate": "Deactivate",
+    "activate": "Reactivate",
+    "inactive": "Deactivated",
+    "switched": "Store status updated",
+    "serviceEditHint": "The service draws its products from this store. Changing the service detaches the previous one.",
+    "serviceMany": "{{count}} services are linked to this store. Choosing a single one detaches the others."
   },
   "scope": {
     "title": "Financial reports by department",
@@ -453,7 +469,10 @@
     "holder": "Cashier in charge",
     "currency": "Currency",
     "description": "Description",
-    "descriptionHint": "Left empty, it is filled in automatically (e.g. \"Marie's fund (USD)\")."
+    "descriptionHint": "Left empty, it is filled in automatically (e.g. \"Marie's fund (USD)\").",
+    "opening": "Opening balance",
+    "openingHint": "Optional: the money the cashier already holds in this cash desk. It is recorded once, as an “Opening balance” entry, and logged in the audit trail.",
+    "openingInvalid": "Unreadable or negative amount."
   },
   "lab": {
     "saved": "Setting saved",
@@ -519,6 +538,7 @@
     "inactive": "Deactivated",
     "empty": "No structure yet",
     "emptyHint": "Start from a chart template, import an Excel file or add your first unit (the management, for example).",
+    "emptyInCore": "The company structure is set up in CERO ID CORE: add your units there and they will appear here.",
     "noMatch": "No unit matches this search.",
     "columns": {
       "name": "Unit",
@@ -852,7 +872,7 @@
     "none": "Not linked",
     "bannerMissing": "{{count}} care service(s) not yet linked to the structure",
     "bannerOk": "All care services are linked to the structure.",
-    "bannerHint": "Linking ties each service to a unit of the company structure: movements and results are then computed per unit. Nothing is created, renamed or deleted.",
+    "bannerHint": "Each care service is linked to a unit of the structure.",
     "reconcile": "Match",
     "manage": "Manage links",
     "dialogTitle": "Link care services to the structure",
@@ -862,6 +882,27 @@
     "byName": "Suggested: same name.",
     "duplicate": "A structure unit can be linked to one service only.",
     "save": "Save links",
-    "done": "Links saved."
+    "done": "Links saved.",
+    "fromStructure": {
+      "banner": "{{count}} structure unit(s) do not have a care service yet.",
+      "button": "Create from the structure",
+      "title": "Create care services from the structure",
+      "hint": "Tick the units that should become care services. Each service created takes the unit’s name and is linked to it automatically. An existing service with the same name or code is only linked, never duplicated.",
+      "selectAll": "Select all",
+      "selectNone": "Clear all",
+      "type": "Same type for all",
+      "willCreate": "New care service",
+      "willLink": "Existing service “{{name}}”: it will only be linked",
+      "submit": "Create and link",
+      "done": "Care services created and linked.",
+      "empty": "Every unit of the structure already has a care service.",
+      "selected": "{{count}} of {{total}} unit(s) selected",
+      "loading": "Reading the structure…",
+      "loadFailed": "Could not read the structure or the services. Reload the page; if it persists, check the connection to CERO ID CORE.",
+      "noStructure": "This company’s structure is empty: set it up in CERO ID CORE first.",
+      "typeChoose": "Choose a type…",
+      "search": "Search a unit",
+      "noMatch": "No unit matches this search."
+    }
   }
 }

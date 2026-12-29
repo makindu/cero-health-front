@@ -7,7 +7,9 @@
  * identique pour tous. Ceci n'est qu'un confort d'affichage : l'API revérifie toujours.
  */
 const MAP: Record<string, readonly string[]> = {
-  'health.patients.read': ['health.patients.view', 'health.dashboard.view'],
+  'health.patients.read': ['health.patients.view'],
+  // Une page = une permission : le tableau de bord (et le flux des patients) s'ouvre par « health.dashboard.read », plus par « Voir les patients ».
+  'health.dashboard.read': ['health.dashboard.view'],
   'health.patients.create': ['health.patients.create'],
   'health.patients.update': ['health.patients.update'],
   'health.patients.merge': ['health.patients.merge'],
@@ -39,7 +41,9 @@ const MAP: Record<string, readonly string[]> = {
   'health.admissions.decide': ['health.admissions.decide'],
   'health.beds.manage': ['health.beds.assign'],
   'health.discharge.approve': ['health.discharges.validate'],
-  'health.billing.read': ['health.billing.view', 'health.cash.view'],
+  // Une capacité = une permission : voir la caisse (encaissements, totaux du jour) est « health.cash.read », jamais déduit d'un autre droit.
+  'health.billing.read': ['health.billing.view'],
+  'health.cash.read': ['health.cash.view'],
   'health.billing.invoice': ['health.billing.create', 'health.billing.pay', 'health.cash.record'],
   'health.billing.discount': ['health.billing.exempt'],
   'health.billing.read-all': ['health.billing.viewAll'],
@@ -54,11 +58,15 @@ const MAP: Record<string, readonly string[]> = {
   // Le menu Administration s'ouvre pour qui peut gérer le personnel, les unités de soins ou les paramètres.
   'health.staff.manage': ['health.users.manage', 'health.administration.view'],
   'health.care-units.manage': ['health.services.manage', 'health.administration.view'],
+  // Structure de l'entreprise (CERO ID CORE) : lire ou gérer ouvre l'Administration, où se trouve l'onglet Structure.
+  'health.structure.read': ['health.structure.read', 'health.administration.view'],
+  'health.structure.manage': ['health.structure.manage', 'health.structure.read', 'health.administration.view'],
   // Les dépôts et leurs entrées vivent dans la page Stock : leurs droits ouvrent ce menu, pas l'Administration.
   'health.deposits.read': ['health.stock.view'],
   'health.deposits.manage': ['health.stock.view', 'health.deposits.read'],
-  'health.stock.move': ['health.stock.view', 'health.deposits.read'],
-  'health.audit.read': ['health.audit.view', 'health.reports.view'],
+  // Entrées et ajustements de stock : droit de mouvement de stock, plus lié au catalogue.
+  'health.stock.move': ['health.stock.view', 'health.deposits.read', 'health.stock.receive', 'health.stock.adjust'],
+  'health.audit.read': ['health.audit.view'],
   // Choisir, par utilisateur, les services dont il voit les rapports financiers.
   'health.reports.scope.manage': ['health.reports.scope', 'health.administration.view'],
   'health.treasury.manage': ['health.treasury.manage'],
@@ -70,13 +78,23 @@ const MAP: Record<string, readonly string[]> = {
   'health.social-cases.decide': ['health.social-cases.decide'],
   'health.patients.categories': ['health.settings.manage', 'health.administration.view'],
   'health.visits.read': ['health.visits.view'],
-  'health.lab.catalog': ['health.laboratory.catalog'],
-  'health.catalog.manage': ['health.pharmacy.catalog', 'health.insurance.catalog', 'health.stock.receive', 'health.stock.adjust'],
+  'health.lab.catalog': ['health.laboratory.catalog', 'health.catalogs.view'],
+  // Un catalogue = une permission : médicaments et prix, actes et tarifs (les examens ont « health.lab.catalog »).
+  // Chacune ouvre aussi l'écran « Catalogues », avec un onglet par catalogue géré.
+  'health.catalog.drugs': ['health.pharmacy.catalog', 'health.catalogs.view'],
+  'health.catalog.services': ['health.insurance.catalog', 'health.catalogs.view'],
   'health.medical-records.export': ['health.patients.export'],
   'health.expenses.read': ['health.expenses.view'],
   'health.expenses.create': ['health.expenses.create'],
   'health.expenses.validate': ['health.expenses.validate'],
   'health.expenses.cancel': ['health.expenses.cancel'],
+  // Étape 6 : maintenance, approvisionnement, stock (lots A à D). Les codes serveur restent valables tels quels ; on ajoute ceux que l'interface teste sous un autre nom.
+  'health.maintenance.read': ['health.maintenance.view'],
+  'health.supply.read': ['health.supply.view'],
+  'health.supply.request-all': ['health.supply.request', 'health.supply.requestAll'],
+  // Une page = une permission : Magasins s'ouvre par « health.stores.read », Rapports par « health.reports.read », Activité des services par « health.reports.activity ».
+  'health.stores.read': ['health.stores.view'],
+  'health.reports.read': ['health.reports.view'],
 };
 
 /** Codes de l'interface déduits des permissions du serveur (sans doublon). */

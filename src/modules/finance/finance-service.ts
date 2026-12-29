@@ -453,7 +453,7 @@ export function createFinanceService(deps: FinanceDeps) {
 
     /** Création d'une couverture : toujours « en attente », sans validation (jamais confirmée d'office). */
     createCoverage: (input: Omit<PatientCoverage, 'id' | 'status' | 'history'>): Promise<PatientCoverage> => deps.run(async (u) => {
-      deps.require(P.insurance.manage);
+      deps.require(P.insurance.register);
       if (input.validTo < input.validFrom) refuse('periodInvalid');
       if (!(await deps.patient(u, input.patientId))) refuse('patientNotFound');
       const row: PatientCoverage = { ...input, id: deps.newId('cov'), status: 'pending', history: [] };

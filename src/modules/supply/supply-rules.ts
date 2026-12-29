@@ -5,7 +5,7 @@
  */
 import { isCost, isQty } from '../stores/store-rules';
 
-export type SupplyStatus = 'submitted' | 'checked' | 'approved' | 'received' | 'rejected' | 'cancelled';
+export type SupplyStatus = 'submitted' | 'validated' | 'checked' | 'approved' | 'received' | 'rejected' | 'cancelled';
 export type SupplyProblem =
   | 'subjectRequired' | 'storeRequired' | 'noLines' | 'duplicateLine' | 'quantityInvalid' | 'neededByInvalid' | 'itemUnknown' | 'storeUnknown' | 'pharmacyOwn' | 'unitUnknown'
   | 'priceRequired' | 'grantInvalid' | 'nothingGranted' | 'estimateInvalid' | 'amountRequired' | 'amountInvalid' | 'badStatus' | 'selfValidation' | 'sameValidator' | 'reasonRequired'
@@ -26,16 +26,20 @@ export interface SupplyRequest {
   /** Service demandeur (structure) et magasin de destination : magasin central ou dépôt du service. */
   unitId?: string; unitName?: string; toStoreId: string; toStoreName: string;
   subject: string; neededBy?: string; lines: SupplyLine[];
-  created: SupplyStep; checked?: SupplyStep; approved?: SupplyStep & { authorized: number };
+  created: SupplyStep; validated?: SupplyStep; checked?: SupplyStep; approved?: SupplyStep & { authorized: number };
   received?: SupplyStep & { lotNumber: string; reference?: string; supplierName?: string; amount: number; expenseId?: string };
   closed?: SupplyStep & { stage: 'rejected' | 'cancelled'; reason: string };
+  /** Connecté : cette demande attend MA validation de service (calculé par le serveur). */
+  canValidate?: boolean;
+  /** Depense creee a l'approbation (API) : son montant est celui de l'approbation et ne change plus. */
+  expenseId?: string;
 }
 /** Dépense d'un service (format proche de l'API : care_unit_id, montant en unités mineures). Créée « en attente » par la réception d'une demande : comme toute dépense, elle doit être validée (ou annulée) avant de compter dans les résultats. */
 export interface ServiceExpense {
   id: string; unitId: string; amountMinor: number; currency: string; motif: string; doneOn: string; state: 'pending' | 'validated' | 'cancelled'; requestId: string; requestNumber: string; storeId: string; createdBy: string;
 }
 
-export const SUPPLY_ACTIVE: readonly SupplyStatus[] = ['submitted', 'checked', 'approved'];
+export const SUPPLY_ACTIVE: readonly SupplyStatus[] = ['submitted', 'validated', 'checked', 'approved'];
 
 export function validateRequest(draft: { subject: string; toStoreId: string; neededBy?: string | undefined; lines: readonly { itemId: string; quantity: number; unitPrice?: number | undefined }[] }, today: string): SupplyProblem | null {
   if (draft.subject.trim() === '') return 'subjectRequired';
@@ -103,3 +107,14 @@ export function validateSupplyReception(req: Pick<SupplyRequest, 'lines' | 'appr
   return null;
 }
 export const receivedTotal = (lines: readonly { quantity: number; unitCost: number }[]): number => lines.reduce((s, l) => s + Math.round(l.unitCost * l.quantity), 0);
+
+/**
+ * Annulation : seulement par le demandeur, et tant qu'aucun supérieur n'a agi (avant la validation du service, ou si le demandeur
+ * est lui-même le responsable qui a validé d'office). Ensuite, seul un refus par un supérieur est possible. Le serveur applique la même règle.
+ */
+export function canCancel(req: SupplyRequest, userId: string | undefined, connected: boolean): boolean {
+  const mine = !connected || (userId !== undefined && userId !== '' && req.created.byId === userId);
+  if (!mine) return false;
+  if (req.status === 'submitted') return true;
+  return req.status === 'validated' && !!req.validated && req.validated.byId === req.created.byId;
+}

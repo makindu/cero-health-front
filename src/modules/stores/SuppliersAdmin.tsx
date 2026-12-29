@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ActionDialog } from '../finance/ActionDialog';
 import type { Supplier } from './store-rules';
-import { stores } from './store-service';
+import { storesSource as stores } from './stores-source';
 import { useStoreMutation, useSuppliers } from './use-stores';
 
 /** Fournisseurs de la démo. En mode connecté, ce sont ceux d'UZISHA : ils ne sont jamais recopiés dans HEALTH. */

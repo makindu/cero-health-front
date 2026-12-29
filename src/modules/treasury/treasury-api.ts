@@ -66,7 +66,8 @@ export const apiTreasury = {
   /** Administration : toutes les caisses avec leur titulaire. */
   assignments: async (): Promise<FundAssignment[]> =>
     rows((await healthClient.get<Row[]>('/cash/funds')).data).map((r) => ({ id: text(r.id), userId: text(r.user_id), userName: text(r.user_name), currency: text(r.currency), balanceMinor: num(r.balance_minor), description: text(r.description) })),
-  openFund: async (userId: string, currency: string, description = ''): Promise<void> => { await healthClient.post('/cash/funds', { user_id: Number(userId), currency, ...(description.trim() ? { description: description.trim() } : {}) }); },
+  /** `openingMinor` : solde d'ouverture du caissier (facultatif), écrit par le serveur comme une entrée « Solde d'ouverture ». */
+  openFund: async (userId: string, currency: string, description = '', openingMinor = 0): Promise<void> => { await healthClient.post('/cash/funds', { user_id: Number(userId), currency, ...(description.trim() ? { description: description.trim() } : {}), ...(openingMinor > 0 ? { opening_minor: openingMinor } : {}) }); },
   updateFund: async (fundId: string, p: { userId?: string; description?: string }): Promise<void> => {
     await healthClient.put(`/cash/funds/${fundId}`, { ...(p.userId ? { user_id: Number(p.userId) } : {}), ...(p.description !== undefined ? { description: p.description.trim() } : {}) });
   },

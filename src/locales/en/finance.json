@@ -496,7 +496,7 @@
       "codeTaken": "This code already exists.",
       "labelLength": "The name must be 2 to 120 characters long.",
       "labelTaken": "This name already exists.",
-      "priceInvalid": "Enter a price above 0 (at most 2 decimals)."
+      "priceInvalid": "Enter a price above 0 (at most {{decimals}} decimals)."
     },
     "search": "Search by name or code",
     "packaging": {
@@ -518,7 +518,20 @@
       "derived": "Unit “{{unit}}” = {{perUnit}} of {{product}}",
       "editViaProduct": "Edit via the main product"
     },
-    "noCurrency": "No billing currency is set for this establishment, so prices cannot be shown. Set the currency in billing."
+    "noCurrency": "No billing currency is set for this establishment, so prices cannot be shown. Set the currency in billing.",
+    "nature": {
+      "column": "Family",
+      "medication": "Medicine",
+      "consumable": "Consumable",
+      "medical_device": "Medical device"
+    },
+    "filter": {
+      "nature": "Filter by family",
+      "unit": "Filter by unit",
+      "allNatures": "All families",
+      "allUnits": "All units",
+      "noUnit": "No unit"
+    }
   },
   "group": {
     "title": "Combined invoice payment",
@@ -707,7 +720,7 @@
   "pharmacyImport": {
     "title": "Import medicines, prices and units",
     "help": "Add new medicines and update the prices, names, status and sale units (box, strip, tablet…) of existing ones. Stock lots are not imported. Everything is checked and previewed before saving: a single error blocks the import.",
-    "columns": "Columns: Code (optional — generated if missing), Name, Price of the main unit (required for a new medicine), Active (yes/no), then packaging: Unit (e.g. box), Base unit (e.g. tablet) and Content (number of base units in the main unit). Up to {{max}} other sale units: Sub-unit 1, Content 1 (in base units), Price 1, Sub-unit 2… An empty packaging cell keeps the product's current packaging; a row whose code or name already exists updates that medicine, and its sub-units missing from the file are kept.",
+    "columns": "Columns: Code (optional — generated if missing), Name, Price of the main unit (required for a new medicine), Active (yes/no), then packaging: Unit (e.g. box), Base unit (e.g. tablet) and Content (number of base units in the main unit). Up to {{max}} other sale units: Sub-unit 1, Content 1 (in base units), Price 1, Sub-unit 2… An empty packaging cell keeps the product's current packaging; a row whose code or name already exists updates that medicine, and its sub-units missing from the file are kept. The Family column (medicine, consumable, medical device) is optional: without it the product is a medicine. Different spellings of the same unit (ces, cés, co) are merged under one name (Tablet). Optional columns: Family (medicine, consumable, medical device; medicine if missing) and, to add stock right away, Quantity (in the main unit), Purchase cost (per main unit) and Expiry (DD/MM/YYYY).",
     "templateFile": "medicines-import-template",
     "templateSheet": "Medicines",
     "done": "Medicine catalogue updated",
@@ -725,7 +738,12 @@
       "extraPrice": "Price",
       "exBox": "Box",
       "exTablet": "Tablet",
-      "exStrip": "Strip"
+      "exStrip": "Strip",
+      "family": "Family",
+      "quantity": "Quantity",
+      "cost": "Purchase cost",
+      "expiry": "Expiry",
+      "exFamily": "Medicine"
     },
     "fatal": {
       "missingColumns": "Columns not found: at least “Name” (or “Code”) and “Price” are required. Use the template."
@@ -738,7 +756,7 @@
       "labelLength": "Row {{row}}: the name must be 2 to 120 characters.",
       "labelTaken": "Row {{row}}: “{{value}}” is already used by another medicine.",
       "priceRequired": "Row {{row}}: the price is required for “{{value}}”.",
-      "priceInvalid": "Row {{row}}: price “{{value}}” is invalid (positive number, at most 2 decimals).",
+      "priceInvalid": "Row {{row}}: price “{{value}}” is invalid (positive number, at most {{decimals}} decimals).",
       "activeInvalid": "Row {{row}}: status “{{value}}” not understood (yes / no).",
       "duplicateInFile": "Row {{row}}: “{{value}}” already appears above in the file.",
       "perPackInvalid": "Row {{row}}: content “{{value}}” is invalid (whole number from 1 to 100,000).",
@@ -746,8 +764,26 @@
       "packagingLabelsDifferent": "Row {{row}}: the unit and the base unit must differ (“{{value}}”).",
       "extrasNeedPackaging": "Row {{row}}: sub-units are given but the unit content is 1 (“{{value}}”).",
       "extraInvalid": "Row {{row}}: sub-unit “{{value}}” is invalid (name required, whole content smaller than the main unit's).",
-      "extraPriceInvalid": "Row {{row}}: price of sub-unit “{{value}}” is invalid (positive number, at most 2 decimals).",
-      "extraDuplicate": "Row {{row}}: sub-unit “{{value}}” has the same name or content as another unit of this product."
+      "extraPriceInvalid": "Row {{row}}: price of sub-unit “{{value}}” is invalid (positive number, at most {{decimals}} decimals).",
+      "natureInvalid": "Row {{row}}: family “{{value}}” is unknown (medicine, consumable or medical device).",
+      "extraDuplicate": "Row {{row}}: sub-unit “{{value}}” has the same name or content as another unit of this product.",
+      "quantityInvalid": "Row {{row}}: quantity “{{value}}” is invalid (whole number from 1 to 10,000,000 base units).",
+      "quantityRequired": "Row {{row}}: “{{value}}” has a cost or an expiry but no quantity.",
+      "quantityInactive": "Row {{row}}: “{{value}}” is inactive: it cannot receive stock.",
+      "costInvalid": "Row {{row}}: purchase cost “{{value}}” is invalid (positive number, at most 4 decimals).",
+      "expiryInvalid": "Row {{row}}: expiry “{{value}}” is invalid or already past (DD/MM/YYYY or YYYY-MM-DD).",
+      "stockNeedsServer": "Row {{row}}: opening stock (quantity “{{value}}”) can only be imported with the server, not in local demo mode."
+    },
+    "stock": {
+      "title": "{{count}} row(s) of the file record a stock entry",
+      "deposit": "Deposit that receives the stock",
+      "choose": "Choose a deposit…",
+      "noDeposit": "No active deposit where you may record stock entries. Ask the administrator.",
+      "loadFailed": "Could not read the deposits. Try again.",
+      "reference": "Entry label",
+      "defaultReference": "Opening stock (catalogue import)",
+      "column": "Stock received",
+      "warning": "Each import adds a NEW entry: importing the same file again doubles the stock. Quantity in the main unit; cost per main unit."
     }
   },
   "servicesCatalog": {
@@ -910,7 +946,13 @@
     "short": "Shortfall",
     "title": "Close the cash fund",
     "todayTitle": "Day closure",
-    "countedFund": "Cash counted: {{fund}} (expected {{expected}})"
+    "countedFund": "Cash counted: {{fund}} (expected {{expected}})",
+    "slipTitle": "Cash closing summary",
+    "slipNote": "Note",
+    "slipSign": "Cashier signature: ________________",
+    "slipDay": "Day",
+    "slipHolder": "Cash desk manager",
+    "slipBalance": "Cash desk balance after closing"
   },
   "customerLink": {
     "candidates": "Existing customers that look like this patient",
@@ -1008,7 +1050,9 @@
     "tabPayments": "Payments received",
     "tabMyBook": "My cash book",
     "tabUnclosed": "Not closed",
-    "tabClosures": "Closures"
+    "tabClosures": "Closures",
+    "tabMyClosures": "My closings",
+    "printSlip": "Print"
   },
   "apiInsurance": {
     "actChange": "Change act",

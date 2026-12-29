@@ -9,7 +9,7 @@ import { serviceResult, type ResultReport } from './result-rules';
 /** Résultat par service (mode local) : recettes de la structure moins dépenses validées de la liste des dépenses. Lecture seule. */
 export const results = {
   async report(range: { from: string; to: string }): Promise<ResultReport> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     const [snapshot, revenue, expenses] = await Promise.all([orgSource.snapshot(), revenueService.byUnit(range), runUnit((u) => u.list(EXPENSES))]);
     return serviceResult({
       units: snapshot.units, revenue, ...range,

@@ -1,12 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/core/api/query-client';
-import { env } from '@/core/config/env';
 import { usePreferences } from '@/core/preferences/preferences-store';
-import { referenceFromApi } from '../_shared/reference-data';
-import { maintenance } from './maintenance-service';
+import { serverFeatures } from '../_shared/reference-data';
+import { maintenanceSource as maintenance } from './maintenance-source';
 
-/** La maintenance n'existe qu'en mode local pour l'instant (API : étape suivante). */
-export const MAINTENANCE_AVAILABLE = env.localMode && !referenceFromApi();
+/** Disponible en démo locale et sur l'API réelle (lot D). */
+export const MAINTENANCE_AVAILABLE = serverFeatures();
 
 /** Même portée « stores » que le stock : `useStoreMutation` rafraîchit la liste après chaque action. */
 function useScoped(...key: string[]) {

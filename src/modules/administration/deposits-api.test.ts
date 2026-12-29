@@ -4,7 +4,9 @@ import { canEnterStock, depositFrom, entryBody, memberFrom, membersBody, members
 describe('dépôts de stock', () => {
   it('lit un dépôt et un membre de l\'API', () => {
     expect(depositFrom({ id: 4, name: 'Pharmacie', description: null, members_count: 3, chief_name: 'Dr Z' }))
-      .toEqual({ id: '4', name: 'Pharmacie', description: '', membersCount: 3, chiefName: 'Dr Z', myLevel: '' });
+      .toEqual({ id: '4', name: 'Pharmacie', description: '', membersCount: 3, chiefName: 'Dr Z', active: true, myLevel: '' });
+    expect(depositFrom({ id: 4, name: 'P', active: false }).active).toBe(false);
+    expect(depositFrom({ id: 4, name: 'P' }).active).toBe(true);
     expect(depositFrom({ id: 4, name: 'P', my_level: 'all' }).myLevel).toBe('all');
     expect(depositFrom({ id: 4, name: 'P', my_level: 'root' }).myLevel).toBe('');
     expect(memberFrom({ staff_id: 9, name: 'Ana', level: 'all' })).toEqual({ staffId: '9', name: 'Ana', level: 'all' });

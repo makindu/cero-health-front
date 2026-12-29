@@ -28,8 +28,8 @@ export interface DashboardWidget {
 const named = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) => lazy(() => load().then((m) => ({ default: m[name] })));
 
 const storesLocal = (): boolean => env.localMode && !referenceFromApi();
-/** Les chiffres de la caisse viennent du grand livre local : en mode API, c'est le serveur qui les tient (clôture de caisse ci-dessous). */
-const financeLocal = (): boolean => env.localMode && !referenceFromApi();
+// Démo locale (grand livre local) ou API (lecture du serveur) : les trois blocs financiers existent dans les deux modes.
+const financeAvailable = (): boolean => serverFeatures();
 const TILE_PERMISSIONS = [PERMISSIONS.appointments.view, PERMISSIONS.nursing.view, PERMISSIONS.hospitalization.view, PERMISSIONS.laboratory.view, PERMISSIONS.pharmacy.view, PERMISSIONS.billing.view];
 
 /**
@@ -48,12 +48,12 @@ export const DASHBOARD_WIDGETS: readonly DashboardWidget[] = [
   { id: 'bedsMaintenance', span: 'column', minHeight: 'h-40', available: (c) => serverFeatures() && c.can(PERMISSIONS.hospitalization.assignBed), Component: named(() => import('./HospitalWidgets'), 'BedsInMaintenance') },
   { id: 'bedOccupancy', span: 'column', minHeight: 'h-40', available: (c) => serverFeatures() && c.can(PERMISSIONS.hospitalization.assignBed), Component: named(() => import('./HospitalWidgets'), 'BedOccupancy') },
   // Données financières : jamais pour le responsable hospitalisation, même s'il a un droit de lecture sur la facturation.
-  { id: 'unpaid', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeLocal() && (c.can(PERMISSIONS.billing.pay) || c.can(PERMISSIONS.billing.view)), Component: named(() => import('./CashWidgets'), 'UnpaidInvoices') },
-  { id: 'insurers', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeLocal() && (c.can(PERMISSIONS.insurance.view) || c.can(PERMISSIONS.billing.view)), Component: named(() => import('./CashWidgets'), 'InsurerReceivables') },
-  { id: 'cashToday', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeLocal() && (c.can(PERMISSIONS.billing.pay) || c.can(PERMISSIONS.cash.view)), Component: named(() => import('./CashWidgets'), 'CashToday') },
+  { id: 'unpaid', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeAvailable() && (c.can(PERMISSIONS.billing.pay) || c.can(PERMISSIONS.billing.view)), Component: named(() => import('./CashWidgets'), 'UnpaidInvoices') },
+  { id: 'insurers', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeAvailable() && c.can(PERMISSIONS.insurance.finance), Component: named(() => import('./CashWidgets'), 'InsurerReceivables') },
+  { id: 'cashToday', span: 'column', minHeight: 'h-40', available: (c) => !c.wardDesk && financeAvailable() && c.can(PERMISSIONS.cash.view), Component: named(() => import('./CashWidgets'), 'CashToday') },
   { id: 'labQueue', span: 'column', minHeight: 'h-40', available: (c) => serverFeatures() && c.can(PERMISSIONS.laboratory.view), Component: named(() => import('./LabWidgets'), 'LabQueue') },
   { id: 'appointments', span: 'column', minHeight: 'h-40', available: (c) => !c.doctorDesk && c.can(PERMISSIONS.appointments.view), Component: named(() => import('./MiniLists'), 'UpcomingAppointments') },
   { id: 'waiting', span: 'column', minHeight: 'h-40', available: (c) => !c.doctorDesk && !c.nurseDesk && !c.wardDesk && c.can(PERMISSIONS.nursing.view), Component: named(() => import('./MiniLists'), 'WaitingQueue') },
-  { id: 'expiry', span: 'column', minHeight: 'h-40', available: (c) => storesLocal() && (c.can(PERMISSIONS.stores.view) || c.can(PERMISSIONS.pharmacy.view)), Component: lazy(() => import('./ExpiryWatch')) },
-  { id: 'storesTodo', span: 'column', minHeight: 'h-32', available: (c) => storesLocal() && c.can(PERMISSIONS.stores.view), Component: lazy(() => import('./StoresTodo')) },
+  { id: 'expiry', span: 'column', minHeight: 'h-40', available: (c) => serverFeatures() && (c.can(PERMISSIONS.stores.view) || c.can(PERMISSIONS.pharmacy.view)), Component: lazy(() => import('./ExpiryWatch')) },
+  { id: 'storesTodo', span: 'column', minHeight: 'h-32', available: (c) => (referenceFromApi() ? serverFeatures() && (c.can(PERMISSIONS.supply.check) || c.can(PERMISSIONS.supply.approve) || c.can(PERMISSIONS.supply.receive)) : storesLocal() && c.can(PERMISSIONS.stores.view)), Component: lazy(() => import('./StoresTodo')) },
 ];

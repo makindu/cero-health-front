@@ -6,7 +6,7 @@
 import type { OrgNode } from './org-tree';
 
 export interface LayoutMetrics { nodeW: number; nodeH: number; gapX: number; gapY: number; indent: number; hangGap: number; siblingGap: number; pad: number }
-export const METRICS: LayoutMetrics = { nodeW: 148, nodeH: 54, gapX: 12, gapY: 28, indent: 24, hangGap: 18, siblingGap: 8, pad: 24 };
+export const METRICS: LayoutMetrics = { nodeW: 188, nodeH: 66, gapX: 12, gapY: 28, indent: 24, hangGap: 18, siblingGap: 8, pad: 24 };
 
 export interface PlacedNode { node: OrgNode; x: number; y: number; hasChildren: boolean; open: boolean }
 export interface ChartLayout { width: number; height: number; nodes: PlacedNode[]; path: string; variant: Variant }

@@ -31,7 +31,8 @@ const can = (p: string): boolean => hasPermission(getLocalSession().user.permiss
 
 export interface SupplyItemChoice { id: string; label: string; code: string; unit: string }
 export interface SupplyStoreChoice { id: string; name: string; unitId?: string }
-export interface SupplyUnitChoice { id: string; name: string }
+/** `path` : les unités parentes (« Hôpital › Pédiatrie »), pour distinguer deux unités de même nom dans la structure. */
+export interface SupplyUnitChoice { id: string; name: string; path?: string }
 export interface SupplySetup { items: SupplyItemChoice[]; stores: SupplyStoreChoice[]; units: SupplyUnitChoice[]; suppliers: { id: string; name: string }[] }
 export interface SupplyCan { check: boolean; approve: boolean; receive: boolean }
 
@@ -53,7 +54,7 @@ export const supply = {
   can(): SupplyCan { return { check: can(PS.check), approve: can(PS.approve), receive: can(PS.receive) }; },
 
   /** Listes de choix du formulaire : articles tenus en stock, dépôts de destination auxquels j'ai accès (hors pharmacie), services, fournisseurs actifs. */
-  async setup(): Promise<SupplySetup> {
+  async setup(_opts?: { requestAll?: boolean }): Promise<SupplySetup> {
     assertPermission(PS.view);
     const org = await orgSource.snapshot();
     return runUnit(async (u) => {
@@ -123,7 +124,7 @@ export const supply = {
   },
 
   /** Approbation : autorise un montant (saisi, sinon le total estimé quand chaque ligne a un prix). */
-  async approve(input: { id: string; authorized?: number; note?: string }): Promise<SupplyRequest> {
+  async approve(input: { id: string; authorized?: number; /** API : categorie de la depense creee a l'approbation (ignoree en local). */ accountId?: string; note?: string }): Promise<SupplyRequest> {
     assertPermission(PS.approve);
     return runUnit(async (u) => {
       const r = await u.get(supplyRequestsRef, input.id);
@@ -151,7 +152,7 @@ export const supply = {
   },
 
   /** Réception : entre en stock dans le magasin de destination et crée la dépense du service au montant réellement reçu. */
-  async receive(input: { id: string; lotNumber: string; reference?: string; supplierId?: string; lines: { itemId: string; quantity: number; unitCost?: number; expiresAt: string | null }[] }): Promise<SupplyRequest> {
+  async receive(input: { id: string; lotNumber: string; reference?: string; supplierId?: string; /** API : compte de la dépense née de la réception. */ accountId?: string; lines: { itemId: string; quantity: number; unitCost?: number; expiresAt: string | null }[] }): Promise<SupplyRequest> {
     assertPermission(PS.receive);
     return runUnit(async (u) => {
       const r = await u.get(supplyRequestsRef, input.id);

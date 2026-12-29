@@ -13,7 +13,9 @@
   "state": {
     "pending": "Awaiting approval",
     "validated": "Approved",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "toDisburse": "To disburse",
+    "disbursed": "Disbursed"
   },
   "cancelReason": "Cancelled: {{reason}}",
   "actions": {
@@ -21,7 +23,10 @@
     "validate": "Approve",
     "cancel": "Cancel",
     "close": "Close",
-    "classify": "Classify"
+    "classify": "Classify",
+    "setUnit": "Assign to a service",
+    "disburse": "Disburse",
+    "printVoucher": "Cash-out voucher"
   },
   "totals": {
     "validated": "Approved",
@@ -72,7 +77,8 @@
   "validate": {
     "title": "Approve this expense?",
     "description": "{{amount}} — {{account}}. An approved expense counts in the cash balance and can no longer be cancelled.",
-    "noFund": "You have no cash desk in {{currency}}: you cannot validate this expense."
+    "noFund": "You have no cash desk in {{currency}}: you cannot validate this expense.",
+    "descriptionSupply": "{{amount}} — {{account}}. You confirm this supply expense: no money leaves at this step, the cashier will pay it from a cash desk."
   },
   "cancel": {
     "title": "Cancel this expense?",
@@ -98,5 +104,26 @@
     "field": "Category",
     "choose": "Choose…",
     "submit": "Classify"
+  },
+  "unit": {
+    "title": "Assign to a service",
+    "description": "Choose the care service that bears the expense “{{motif}}”. It can be changed until the month is closed.",
+    "field": "Service",
+    "none": "No service",
+    "submit": "Save",
+    "done": "Service saved"
+  },
+  "disbursed": "Expense disbursed",
+  "disburse": {
+    "title": "Disburse this expense?",
+    "description": "{{amount}} — {{account}}. The money leaves the cash desk you choose; the operation is counted in your closing.",
+    "fund": "Paying cash desk",
+    "low": "This cash desk balance is too low ({{balance}}): choose another one or top it up first.",
+    "noFund": "You have no cash desk in {{currency}}: you cannot disburse this expense."
+  },
+  "voucher": {
+    "title": "Cash-out voucher",
+    "motif": "Reason",
+    "sign": "Cashier: ____________  Recipient: ____________"
   }
 }

@@ -45,7 +45,7 @@ export function CoveragesTab({ data, spent }: { data: FinanceSnapshot; spent: Re
   ];
   return (
     <>
-      <Can permission={P.insurance.manage}><TabToolbar><Button onClick={() => setDlg({ kind: 'create' })}>{t('insurance.cov.add')}</Button></TabToolbar></Can>
+      <Can permission={P.insurance.register}><TabToolbar><Button onClick={() => setDlg({ kind: 'create' })}>{t('insurance.cov.add')}</Button></TabToolbar></Can>
       <DataTable caption={t('insurance.tabs.coverages')} columns={columns} rows={data.coverages} getRowId={(c) => c.id} />
       <p className="mt-2 text-xs text-muted-foreground">{t('insurance.cov.neverConfirmed')}</p>
       {dlg?.kind === 'create' && <CreateCoverage data={data} onClose={() => setDlg(null)} />}

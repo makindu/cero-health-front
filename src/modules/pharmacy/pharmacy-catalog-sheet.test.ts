@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planPharmacyImport, unitsText } from './pharmacy-catalog-sheet';
+import { parseFutureDate, planPharmacyImport, unitsText } from './pharmacy-catalog-sheet';
 
 const item = (id: string, code: string, label: string, minor: number, over: Record<string, unknown> = {}) =>
   ({ id, code, label, category: 'pharmacy', active: true, price: { minor, currency: 'USD' }, ...over }) as never;
@@ -34,6 +34,23 @@ describe('import des médicaments, prix et unités (pharmacie)', () => {
     const added = planPharmacyImport(T(['AMX', '', '50', '', '', '', '', 'Sachet', '5', '3.5']), existing);
     expect(added.rows[0]!.action).toBe('update');
     expect(added.rows[0]!.extras).toEqual([{ label: 'Sachet', perUnit: 5, price: 3.5 }]);
+  });
+
+  it('prix à plus de 2 décimales : refusés en mode local, lus exactement avec 4 décimales (API)', () => {
+    const rows = T(['', 'Abaisse langue', '0.014'], ['', 'Novalgine comprimé', '0.0357'], ['', 'Aiguille 21g', '0.07000000000000001']);
+    const local = planPharmacyImport(rows, existing);
+    expect(local.errors.map((e) => [e.row, e.problem])).toEqual([[2, 'priceInvalid'], [3, 'priceInvalid']]);
+    const api = planPharmacyImport(rows, existing, 4);
+    expect(api.errors).toEqual([]);
+    expect(api.rows.map((r) => r.price)).toEqual([0.014, 0.0357, 0.07]);
+  });
+
+  it('un prix fin déjà enregistré est reconnu inchangé, sans arrondi', () => {
+    const fine = [item('9', 'NOV', 'Novalgine comprimé', 4, { priceFine: 357 })];
+    const same = planPharmacyImport(T(['NOV', 'Novalgine comprimé', '0.0357']), fine, 4);
+    expect(same.rows.map((r) => r.action)).toEqual(['unchanged']);
+    const changed = planPharmacyImport(T(['NOV', 'Novalgine comprimé', '0.0358']), fine, 4);
+    expect(changed.rows.map((r) => [r.action, r.previous?.price, r.price])).toEqual([['update', 0.0357, 0.0358]]);
   });
 
   it('une cellule de conditionnement vide conserve celui du produit', () => {
@@ -81,5 +98,84 @@ describe('import des médicaments, prix et unités (pharmacie)', () => {
     expect(planPharmacyImport([['Code', 'Prix']], existing).fatal).toBe('empty');
     expect(planPharmacyImport([], existing).fatal).toBe('empty');
     expect(planPharmacyImport([['Désignation', 'Prix'], ...Array.from({ length: 501 }, (_, i) => [`P ${i}`, '1'])], existing).fatal).toBe('tooMany');
+  });
+
+  it('fichier de terrain : colonnes Famille et Unité (écritures variées, ligne sans unité)', () => {
+    const file = [
+      ['Code', 'Désignation', 'Famille', 'Prix', 'Catégorie patient', 'Âge', 'Unité', 'Début', 'Fin'],
+      ['', 'Acide folique 5mg', 'Médicament', '0.015', '', '', 'ces', '', ''],
+      ['', 'Aminophiline 100mg', 'Médicament', '0.009', '', '', 'cés', '', ''],
+      ['', 'Aiguille 21g', 'Consommable', '0.07', '', '', 'pièce', '', ''],
+      ['', 'Adrénaline', 'Médicament', '0.15', '', '', 'Amp', '', ''],
+      ['', 'Albendazol', 'Médicament', '0.2', '', '', '', '', ''],
+      ['', 'Gants stériles', 'Dispositif médical', '0.5', '', '', 'amp', '', ''],
+    ];
+    const p = planPharmacyImport(file, existing, 4);
+    expect(p.errors).toEqual([]);
+    expect(p.rows.map((r) => [r.label, r.unit, r.nature])).toEqual([
+      ['Acide folique 5mg', 'Comprimé', 'medication'], ['Aminophiline 100mg', 'Comprimé', 'medication'], ['Aiguille 21g', 'Pièce', 'consumable'],
+      ['Adrénaline', 'Ampoule', 'medication'], ['Albendazol', '', 'medication'], ['Gants stériles', 'Ampoule', 'medical_device'],
+    ]);
+    // « Catégorie patient » n'est PAS la famille du produit.
+    expect(planPharmacyImport([['Désignation', 'Prix', 'Catégorie patient'], ['Zinc', '1', 'Enfant']], existing).rows[0]!.nature).toBe('medication');
+  });
+
+  it('une famille inconnue refuse la ligne ; sans colonne Famille, médicament ; produit existant : famille inchangée', () => {
+    const bad = planPharmacyImport([['Désignation', 'Prix', 'Famille'], ['Savon', '1', 'Cosmétique']], existing);
+    expect(bad.errors).toEqual([{ row: 2, problem: 'natureInvalid', value: 'Cosmétique' }]);
+    expect(planPharmacyImport([['Désignation', 'Prix'], ['Savon', '1']], existing).rows[0]!.nature).toBe('medication');
+    const upd = planPharmacyImport([['Code', 'Prix'], ['PHA-001', '4']], existing).rows[0]!;
+    expect(upd.action).toBe('update');
+    expect(upd.nature).toBeUndefined();
+  });
+
+  it('une unité écrite autrement que celle du catalogue reste reconnue comme la même', () => {
+    const p = planPharmacyImport([['Code', 'Prix', 'Unité', 'Unité de base', 'Contenu'], ['AMX', '50', 'boite', 'cés', '100']], existing);
+    expect(p.errors).toEqual([]);
+    expect(p.rows.map((r) => [r.action, r.unit, r.baseUnit])).toEqual([['unchanged', 'Boîte', 'Comprimé']]);
+  });
+
+  it('stock initial : quantité en unité principale, coût et péremption, seulement avec le serveur', () => {
+    const file = [
+      ['Code', 'Désignation', 'Prix', 'Unité', 'Unité de base', 'Contenu', 'Quantité', 'Coût d\'achat', 'Péremption'],
+      ['', 'Zinc sirop', '4.05', 'flacon', '', '', '20', '2,5', '31/12/2099'],
+      ['AMX', 'Amoxicilline 500 mg', '50', 'boîte', 'comprimé', '100', '3', '', '2099-06-30'],
+      ['', 'Gants', '0.5', 'pièce', '', '', '', '', ''],
+    ];
+    const p = planPharmacyImport(file, existing, 4, true);
+    expect(p.errors).toEqual([]);
+    expect(p.rows.map((r) => r.stock)).toEqual([{ quantity: 20, unitCost: 2.5, expiresAt: '2099-12-31' }, { quantity: 3, expiresAt: '2099-06-30' }, undefined]);
+    // produit existant inchangé mais avec une quantité : la ligne reste « inchangée » et porte quand même son entrée de stock
+    expect(p.rows[1]!.action).toBe('unchanged');
+    // mode démo local : le stock initial est refusé clairement, jamais ignoré en silence
+    const local = planPharmacyImport(file, existing, 2, false);
+    expect(local.errors.map((e) => [e.row, e.problem])).toEqual([[2, 'stockNeedsServer'], [3, 'stockNeedsServer']]);
+  });
+
+  it('stock initial : chaque erreur est signalée avec sa ligne', () => {
+    const H2 = ['Désignation', 'Prix', 'Quantité', 'Coût d\'achat', 'Péremption', 'Actif'];
+    const p = planPharmacyImport([H2,
+      ['A produit', '1', '0', '', '', ''],
+      ['B produit', '1', '2.5', '', '', ''],
+      ['C produit', '1', '1', 'abc', '', ''],
+      ['D produit', '1', '1', '', '2020-01-01', ''],
+      ['E produit', '1', '1', '', '31/02/2099', ''],
+      ['F produit', '1', '', '3', '', ''],
+      ['G produit', '1', '1', '', '', 'non'],
+      ['H produit', '1', '20000000', '', '', ''],
+    ], [], 4, true);
+    expect(p.errors.map((e) => [e.row, e.problem])).toEqual([[2, 'quantityInvalid'], [3, 'quantityInvalid'], [4, 'costInvalid'], [5, 'expiryInvalid'], [6, 'expiryInvalid'], [7, 'quantityRequired'], [8, 'quantityInactive'], [9, 'quantityInvalid']]);
+  });
+
+  it('dates de péremption : ISO, JJ/MM/AAAA, numéro de série Excel ; passées ou impossibles refusées', () => {
+    const today = new Date(2026, 11, 26);
+    expect(parseFutureDate('2027-03-05', today)).toBe('2027-03-05');
+    expect(parseFutureDate('5/3/2027', today)).toBe('2027-03-05');
+    expect(parseFutureDate('05-03-2027', today)).toBe('2027-03-05');
+    expect(parseFutureDate('2026-12-26', today)).toBe('2026-12-26');
+    expect(parseFutureDate('2026-12-25', today)).toBeNull();
+    expect(parseFutureDate('31/04/2027', today)).toBeNull();
+    expect(parseFutureDate('46752', today)).toBe('2027-12-31');
+    expect(parseFutureDate('demain', today)).toBeNull();
   });
 });

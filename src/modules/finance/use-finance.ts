@@ -9,7 +9,9 @@ import { useFormatters } from '@/core/i18n/useFormatters';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { describeBusinessError } from '../_shared/business-error';
 import { patientRepo } from '../patients/data';
+import { referenceFromApi, serverFeatures } from '../_shared/reference-data';
 import { finance } from './finance';
+import { financeWatchApi, type WatchPart } from './finance-watch-api';
 
 export const FINANCE_AVAILABLE = env.localMode;
 
@@ -31,13 +33,20 @@ export function useFeeStatus(patientId: string | undefined) {
   });
 }
 
-/** Ce que la caisse doit surveiller (impayés, assureurs redevables, encaissé du jour) : une lecture légère pour le tableau de bord. */
-export function useFinanceWatch() {
+/** Démo locale ou API : les blocs « factures à encaisser », « assureurs redevables » et « encaissé du jour » existent dans les deux modes. */
+export const FINANCE_WATCH_AVAILABLE = serverFeatures();
+
+/**
+ * Ce que la caisse doit surveiller (impayés, assureurs redevables, encaissé du jour) : une lecture légère pour le tableau de bord.
+ * Sur l'API, chaque bloc lit sa part (`part`) : la clé « billing » est rafraîchie par le temps réel (factures, paiements, créances).
+ */
+export function useFinanceWatch(part: WatchPart = 'unpaid') {
   const { activeFacilityId } = usePreferences();
+  const api = referenceFromApi();
   return useQuery({
-    queryKey: queryKeys.scoped(activeFacilityId, 'finance', 'watch'),
-    queryFn: () => finance.watch(),
-    enabled: FINANCE_AVAILABLE,
+    queryKey: api ? queryKeys.scoped(activeFacilityId, 'billing', 'watch', part) : queryKeys.scoped(activeFacilityId, 'finance', 'watch'),
+    queryFn: () => (api ? financeWatchApi.read(part) : finance.watch()),
+    enabled: FINANCE_WATCH_AVAILABLE,
     staleTime: 30_000,
   });
 }

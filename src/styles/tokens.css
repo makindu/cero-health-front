@@ -79,6 +79,23 @@
   --shadow-md: 0 4px 16px rgb(15 36 56 / 0.1);
   --radius: 0.625rem;
 
+  /* Organigramme (références visuelles validées) : fond, cartes, textes, liens, badges, niveaux */
+  --org-bg: #eaf3fa;
+  --org-card: #ffffff;
+  --org-card-border: #d8e3ec;
+  --org-text: #172b3a;
+  --org-text-muted: #64748b;
+  --org-line: #60738a;
+  --org-badge-bg: #e6edf4;
+  --org-badge-text: #172b3a;
+  --org-shadow: 0 2px 6px rgb(23 43 58 / 0.14), 0 1px 2px rgb(23 43 58 / 0.1);
+  --org-level-0: #0f766e;
+  --org-level-1: #2563eb;
+  --org-level-2: #7c3aed;
+  --org-level-3: #f97316;
+  --org-level-4: #64748b;
+  --org-inactive: #9ca3af;
+
   /* Mise en page */
   --sidebar-w: 13.5rem;
   --sidebar-w-rail: 4.5rem;
@@ -137,6 +154,23 @@
   --neutral-foreground: #191919;
   --neutral-soft: #303030;
   --neutral-ink: #d4d4d4;
+
+  /* Organigramme (références visuelles validées) */
+  --org-bg: #292d32;
+  --org-card: #363c43;
+  --org-card-border: #505963;
+  --org-text: #f1f5f9;
+  --org-text-muted: #cbd5e1;
+  --org-line: #9aa7b5;
+  --org-badge-bg: #4b535c;
+  --org-badge-text: #f1f5f9;
+  --org-shadow: 0 2px 8px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+  --org-level-0: #14b8a6;
+  --org-level-1: #3b82f6;
+  --org-level-2: #8b5cf6;
+  --org-level-3: #fb923c;
+  --org-level-4: #94a3b8;
+  --org-inactive: #6b7280;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);

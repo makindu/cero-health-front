@@ -1,6 +1,7 @@
 import {
   Activity,
   BedDouble,
+  BookOpen,
   Building2,
   Coins,
   HeartHandshake,
@@ -69,8 +70,8 @@ export const NAV_GROUPS: NavGroup[] = [
         path: '/patient-flow',
         labelKey: 'nav.patientFlowBoard',
         icon: Route,
-        // Noms, lieux et heures seulement (aucune donnée clinique) : visible de tous les rôles qui voient le tableau de bord.
-        permission: PERMISSIONS.dashboard.view,
+        // Noms, lieux et heures des patients présents : l'API exige « Voir les patients », l'entrée du menu aussi (le tableau de bord n'y donne plus accès).
+        permission: PERMISSIONS.patients.view,
         phase: 4,
       },
       {
@@ -214,6 +215,14 @@ export const NAV_GROUPS: NavGroup[] = [
         phase: 6,
       },
       {
+        id: 'catalogs',
+        path: '/catalogs',
+        labelKey: 'nav.catalogs',
+        icon: BookOpen,
+        permission: PERMISSIONS.catalogs.view,
+        phase: 6,
+      },
+      {
         id: 'maintenance',
         path: '/maintenance',
         labelKey: 'nav.maintenance',
@@ -232,7 +241,7 @@ export const NAV_GROUPS: NavGroup[] = [
         path: '/activity',
         labelKey: 'nav.activity',
         icon: Activity,
-        permission: PERMISSIONS.reports.view,
+        permission: PERMISSIONS.reports.activity,
         phase: 6,
       },
       {

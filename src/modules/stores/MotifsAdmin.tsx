@@ -12,7 +12,7 @@ import { ActionDialog } from '../finance/ActionDialog';
 import { useMoney } from '../finance/use-finance';
 import { STOCK_CURRENCY, costToMinor } from './cost-input';
 import { CEILING_PERIODS, MOTIF_KINDS, type CeilingPeriod, type ConsumptionMotif, type MotifKind } from './store-rules';
-import { stores } from './store-service';
+import { storesSource as stores } from './stores-source';
 import { useMotifs, useStoreMutation } from './use-stores';
 
 /** Motifs de consommation interne de l'établissement et plafonds par agent : réglage réservé à l'administrateur. */

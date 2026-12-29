@@ -42,9 +42,19 @@
     "expenses": "Dépenses",
     "socialCases": "Cas sociaux",
     "stores": "Magasins",
+    "catalogs": "Catalogues",
     "supply": "Approvisionnement",
     "activity": "Activité des services",
     "maintenance": "Maintenance"
+  },
+  "catalogsPage": {
+    "title": "Catalogues",
+    "subtitle": "Médicaments, actes et examens : un seul endroit pour chaque référentiel et ses prix.",
+    "tabs": {
+      "drugs": "Médicaments et prix",
+      "services": "Actes et tarifs",
+      "exams": "Examens et prix"
+    }
   },
   "actions": {
     "save": "Enregistrer",
@@ -85,7 +95,16 @@
     "none": "Aucun établissement",
     "notConnected": "Non connecté",
     "select": "Choisir un établissement",
-    "local": "Démo locale"
+    "local": "Démo locale",
+    "refusedTitle": "Accès suspendu",
+    "refusedDefault": "Accès refusé par CERO CEPATEC : vérifiez l'abonnement ou l'affectation de l'application.",
+    "reasons": {
+      "no_subscription": "Abonnement terminé ou absent : le propriétaire doit le renouveler.",
+      "not_member": "Vous n'êtes plus membre de cet établissement.",
+      "user_not_assigned": "CERO HEALTH ne vous est pas affecté : demandez au propriétaire.",
+      "application_inactive": "CERO HEALTH est désactivé pour le moment.",
+      "application_unknown": "Application inconnue de CERO CEPATEC."
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -280,7 +299,8 @@
     "notConnected": {
       "title": "Pas encore relié au serveur",
       "description": "Cette partie n’est pas encore disponible avec le serveur CERO HEALTH. Aucune donnée fictive n’est affichée."
-    }
+    },
+    "errSelfValidation": "Vous ne pouvez pas valider votre propre demande : un autre utilisateur doit la vérifier puis l'approuver."
   },
   "sex": {
     "F": "Féminin",

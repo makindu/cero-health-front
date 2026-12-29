@@ -32,14 +32,14 @@ async function build(month: string, observations?: string): Promise<MonthClosure
 
 export const closures = {
   async list(): Promise<MonthClosure[]> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     const rows = await runUnit((u) => u.list(closuresRef));
     return rows.map(normalizeClosure).filter((c): c is MonthClosure => c !== null).sort((a, b) => b.month.localeCompare(a.month));
   },
 
   /** Aperçu d'une clôture : les chiffres tels qu'ils seraient figés maintenant, sans rien enregistrer. */
   async preview(month: string): Promise<MonthClosure> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return refuse('badMonth');
     return { ...(await build(month)), closedAt: new Date().toISOString() };
   },

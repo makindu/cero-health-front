@@ -37,7 +37,12 @@ describe('queriesToRefresh', () => {
     expect(queriesToRefresh([{ entity: 'patient_mails' }])).toEqual(['patient-mail']);
   });
   it('relit les dépenses, la caisse du jour et les rapports quand une dépense change', () => {
-    expect(queriesToRefresh([{ entity: 'expenses' }])).toEqual(['expenses', 'reports']);
+    expect(queriesToRefresh([{ entity: 'expenses' }])).toEqual(['expenses', 'reports', 'activity', 'stores']);
+    // Étape 6 : les nouveaux modules se relisent quand un confrère écrit.
+    expect(queriesToRefresh([{ entity: 'maintenance_records' }])).toEqual(['stores']);
+    expect(queriesToRefresh([{ entity: 'supply_request_steps' }])).toEqual(['stores']);
+    expect(queriesToRefresh([{ entity: 'month_closures' }])).toEqual(['activity']);
+    expect(queriesToRefresh([{ entity: 'admissions' }])).toContain('activity');
   });
   it('relit les services et la liste des types de service quand ils changent', () => {
     expect(queriesToRefresh([{ entity: 'care_units' }])).toEqual(['services', 'reference']);

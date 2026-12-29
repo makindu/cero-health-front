@@ -23,7 +23,6 @@ import { ActionDialog } from '../finance/ActionDialog';
 import { ReceiptPrintDialog, type ReceiptContent } from '../_shared/receipt/ReceiptPrintDialog';
 import { settlementReceipt } from './settlement-receipt';
 import { openStatementPdf } from './statement-pdf';
-import { ServicesCatalogTab } from './ServicesCatalogTab';
 import { useMoney } from '../finance/use-finance';
 import { checkAmount, dayOf } from '../billing/billing-rules';
 import {
@@ -44,16 +43,21 @@ const DUE_TONE: Record<string, 'info' | 'warning' | 'success' | 'danger' | 'neut
 /** Assurance en mode API : organismes payeurs, créances sur les factures, règlements reçus et rejets. */
 export function InsuranceApiScreen() {
   const { t } = useTranslation('finance');
+  const { can } = usePermissions();
+  // Qui peut seulement consulter ne voit que les couvertures : créances et règlements (finance), référentiels demandent leur droit (le catalogue des actes est dans l'écran Catalogues).
+  const finance = can(P.insurance.finance);
+  const manage = can(P.insurance.manage);
   return (
     <>
       <PageHeader title={t('insurance.title')} description={t('apiInsurance.subtitle', { defaultValue: 'Organismes payeurs, créances sur les factures, règlements reçus et rejets' })} />
       <Tabs ariaLabel={t('insurance.title')} tabs={[
-        { id: 'receivables', label: t('apiInsurance.receivables', { defaultValue: 'Créances et règlements' }), content: <Receivables /> },
+        ...(finance ? [{ id: 'receivables', label: t('apiInsurance.receivables', { defaultValue: 'Créances et règlements' }), content: <Receivables /> }] : []),
         { id: 'coverages', label: t('insurance.tabs.coverages'), content: <Coverages /> },
-        { id: 'organizations', label: t('insurance.tabs.organizations'), content: <Organizations /> },
-        { id: 'contracts', label: t('insurance.tabs.contracts'), content: <Contracts /> },
-        { id: 'subscriptions', label: t('insurance.tabs.subscriptions'), content: <SubscriptionsApiTab /> },
-        { id: 'catalog', label: t('insurance.tabs.catalog'), content: <ServicesCatalogTab /> },
+        ...(manage ? [
+          { id: 'organizations', label: t('insurance.tabs.organizations'), content: <Organizations /> },
+          { id: 'contracts', label: t('insurance.tabs.contracts'), content: <Contracts /> },
+          { id: 'subscriptions', label: t('insurance.tabs.subscriptions'), content: <SubscriptionsApiTab /> },
+        ] : []),
       ]} />
     </>
   );

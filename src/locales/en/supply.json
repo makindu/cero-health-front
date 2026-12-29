@@ -17,13 +17,16 @@
     "approved": "To receive",
     "received": "Received",
     "rejected": "Rejected",
-    "cancelled": "Cancelled"
+    "cancelled": "Cancelled",
+    "validated": "To check",
+    "toValidate": "To validate by the service"
   },
   "steps": {
     "requested": "Requested by",
     "checked": "Checked by",
     "approved": "Approved by",
-    "received": "Received by"
+    "received": "Received by",
+    "validated": "Validated by the service"
   },
   "field": {
     "service": "Requesting service",
@@ -32,6 +35,8 @@
     "subject": "Subject of the request",
     "neededBy": "Needed by",
     "item": "Item",
+    "searchUnit": "Search for a service",
+    "noUnitMatch": "No matching service",
     "searchItem": "Search for an item",
     "noItem": "No item",
     "quantityIn": "Quantity ({{unit}})",
@@ -43,7 +48,8 @@
     "noStore": "You have no access to any depot: ask the administrator to assign you to one.",
     "unitPrice": "Unit price ({{unit}})",
     "priceOptional": "Optional when requesting",
-    "lineTotal": "Line total"
+    "lineTotal": "Line total",
+    "noUnit": "No service is defined yet: the request is made without a service."
   },
   "create": {
     "open": "New request",
@@ -73,9 +79,12 @@
     "title": "Approval of {{number}}",
     "body": "Authorize the maximum amount that can be spent on this request.",
     "amount": "Authorized amount",
-    "amountHint": "Receipt is refused above this amount.",
+    "amountHint": "The expense will be created for this amount; it cannot be changed at receipt.",
     "submit": "Approve and authorize",
-    "pricesMissing": "Unit prices are missing: send the request back to checking to set them."
+    "pricesMissing": "Unit prices are missing: send the request back to checking to set them.",
+    "account": "Expense category",
+    "accountHint": "The expense is created at approval, for this amount; the storekeeper can no longer change it. The cash fund that pays is chosen when the expense is validated.",
+    "noAccount": "No category yet: create one from Expenses (New expense), then come back here."
   },
   "reject": {
     "open": "Reject",
@@ -107,7 +116,9 @@
     "authorized": "Authorized amount: {{amount}}",
     "over": "Exceeds the authorized amount ({{amount}}).",
     "expenseNote": "The expense will be recorded for the service \"{{service}}\", pending validation.",
-    "submit": "Receive"
+    "submit": "Receive",
+    "priceLocked": "Price of the approved quote: cannot be changed.",
+    "expenseApproved": "The expense of {{amount}} was created at approval: it does not change at receipt."
   },
   "done": {
     "create": "Request sent",
@@ -115,7 +126,8 @@
     "approve": "Request approved",
     "reject": "Request rejected",
     "cancel": "Request cancelled",
-    "receive": "Goods received and expense recorded"
+    "receive": "Goods received and expense recorded",
+    "validate": "Request validated"
   },
   "doc": {
     "file": "purchase-order",
@@ -147,5 +159,21 @@
     "label": "Search requests",
     "placeholder": "No., subject, service, store, item…",
     "none": "No request matches the search."
-  }
+  },
+  "setupFailedItems": "Could not load the catalogue items: your role must be able to view the catalogue to create a request.",
+  "setupFailedStores": "Could not load the stores: your role must be able to view stores to create a request.",
+  "setupFailedUnits": "Unable to load the services of the structure: your role must be able to view the structure (permission “health.structure.read”) to create a request.",
+  "setupNoUnit": "You don't belong to any service: ask your administrator to add you as a member of a service in CERO ID CORE (Structure › Members) before you can create a request.",
+  "validate": {
+    "open": "Validate",
+    "title": "Validation of {{number}}",
+    "body": "Confirm that the service {{unit}} needs this supply. Logistics can then check it.",
+    "submit": "Validate request"
+  },
+  "settings": {
+    "requireUnit": "Require the service's validation before the logistics check",
+    "saved": "Supply workflow saved"
+  },
+  "receivedLineApproved": "Received for {{amount}} (lot {{lot}}).",
+  "expenseLine": "Expense of {{amount}} created at approval, pending validation."
 }

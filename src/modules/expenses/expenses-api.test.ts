@@ -8,8 +8,17 @@ describe('dépenses API', () => {
       state: 'validated', validated_at: '2026-11-23T10:00:00Z', cancel_reason: null, created_by: 'Mme Caissière', created_at: '2026-11-23T09:00:00Z',
     })).toEqual({
       id: '4', accountId: '501', accountName: 'Fournitures médicales', careUnitId: '2', currency: 'USD', amountMinor: 12050, motif: 'Gants', doneOn: '2026-11-23',
-      state: 'validated', validatedAt: '2026-11-23T10:00:00Z', cancelReason: '', createdBy: 'Mme Caissière', createdAt: '2026-11-23T09:00:00Z',
+      fundId: '', state: 'validated', validatedAt: '2026-11-23T10:00:00Z', cancelReason: '', createdBy: 'Mme Caissière', createdAt: '2026-11-23T09:00:00Z',
     });
+  });
+  it('reconnaît une dépense d\'approvisionnement à décaisser et celle qui l\'est déjà', () => {
+    const due = expenseFrom({ id: 7, state: 'validated', source: 'supply', needs_disbursement: true, disbursed_at: null });
+    expect(due.source).toBe('supply');
+    expect(due.needsDisbursement).toBe(true);
+    expect(due.disbursedAt).toBeUndefined();
+    const paid = expenseFrom({ id: 7, state: 'validated', source: 'supply', needs_disbursement: false, disbursed_at: '2026-12-28T10:00:00Z' });
+    expect(paid.needsDisbursement).toBeUndefined();
+    expect(paid.disbursedAt).toBe('2026-12-28T10:00:00Z');
   });
   it('considère « à valider » tout état inconnu et accepte l\'absence de service', () => {
     const e = expenseFrom({ id: 1, state: 'bizarre', care_unit_id: null });

@@ -8,6 +8,8 @@ import {
   type HeadCandidate, type ImportRow, type OrgUnit, type UnitDraft,
 } from './org-rules';
 import { ORG_TEMPLATES, flattenTemplate } from './org-templates';
+import { referenceFromApi } from '../_shared/reference-data';
+import { apiOrgSource } from './org-api-source';
 
 export const ORG_UNITS_COLLECTION = 'health-org-units-local';
 export const ORG_LEVELS_COLLECTION = 'health-org-levels-local';
@@ -38,7 +40,7 @@ const refuse = (code: string, params: Record<string, string | number> = {}, kind
   throw new BusinessRuleError(`structure.${code}`, params, kind);
 };
 const newId = (): string => `org-${globalThis.crypto.randomUUID().slice(0, 12)}`;
-const guard = (): void => assertPermission(PERMISSIONS.administration.manageServices);
+const guard = (): void => assertPermission(PERMISSIONS.administration.manageStructure);
 const clean = (d: UnitDraft): UnitDraft => ({ ...d, code: d.code.trim(), name: d.name.trim() });
 const withHead = (u: OrgUnit, head: HeadCandidate | undefined): OrgUnit => {
   const { head: _name, headId: _id, ...rest } = u;
@@ -177,5 +179,15 @@ export const localOrgSource: OrgSource = {
   },
 };
 
-/** Source utilisée par l'application (mode local). Le branchement sur CERO ID CORE remplacera cette ligne. */
-export const orgSource: OrgSource = localOrgSource;
+/** Source utilisée par l'application : l'API de CERO ID CORE quand HEALTH est connecté, sinon le stockage local (démo hors ligne). Choisie à chaque appel. */
+const current = (): OrgSource => (referenceFromApi() ? apiOrgSource : localOrgSource);
+export const orgSource: OrgSource = {
+  snapshot: () => current().snapshot(),
+  headCandidates: () => current().headCandidates(),
+  saveLevels: (labels) => current().saveLevels(labels),
+  createUnit: (draft) => current().createUnit(draft),
+  updateUnit: (id, draft) => current().updateUnit(id, draft),
+  setActive: (id, active) => current().setActive(id, active),
+  applyTemplate: (templateId, lang) => current().applyTemplate(templateId, lang),
+  importUnits: (rows) => current().importUnits(rows),
+};

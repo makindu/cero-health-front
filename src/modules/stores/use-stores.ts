@@ -6,11 +6,14 @@ import { queryKeys } from '@/core/api/query-client';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { describeBusinessError } from '../_shared/business-error';
 import { env } from '@/core/config/env';
-import { referenceFromApi } from '../_shared/reference-data';
-import { stores } from './store-service';
+import { referenceFromApi, serverFeatures } from '../_shared/reference-data';
+import { storesSource as stores } from './stores-source';
+import { storesWatchApi } from './stores-watch-api';
 
 /** Les magasins n'existent qu'en mode local pour l'instant (le stock de production reste géré dans UZISHA et la pharmacie). */
 export const STORES_AVAILABLE = env.localMode && !referenceFromApi();
+/** Fournisseurs et motifs : aussi sur l'API réelle (lot B). */
+export const STOCK_LISTS_AVAILABLE = serverFeatures();
 
 function useScoped(...key: string[]) {
   const { activeFacilityId } = usePreferences();
@@ -20,9 +23,20 @@ function useScoped(...key: string[]) {
 export const useStoreList = () => useQuery({ queryKey: useScoped('list'), queryFn: () => stores.list(), enabled: STORES_AVAILABLE });
 export const useStaff = () => useQuery({ queryKey: useScoped('staff'), queryFn: () => stores.staff(), enabled: STORES_AVAILABLE });
 export const useStoreMembers = () => useQuery({ queryKey: useScoped('members'), queryFn: () => stores.members(), enabled: STORES_AVAILABLE, staleTime: 0 });
+/** Lots à surveiller : démo locale (magasins) ou API (dépôts de l'utilisateur, route stock-watch/expiry). */
+export const EXPIRY_WATCH_AVAILABLE = serverFeatures();
+export function useExpiryWatch() {
+  const api = referenceFromApi();
+  return useQuery({
+    queryKey: useScoped('expiry', api ? 'api' : 'local'),
+    queryFn: () => (api ? storesWatchApi.expiry() : stores.watch().then((w) => w.expiry)),
+    enabled: EXPIRY_WATCH_AVAILABLE,
+    staleTime: 60_000,
+  });
+}
 export const useStoresWatch = () => useQuery({ queryKey: useScoped('watch'), queryFn: () => stores.watch(), enabled: STORES_AVAILABLE, staleTime: 60_000 });
-export const useSuppliers = () => useQuery({ queryKey: useScoped('suppliers'), queryFn: () => stores.suppliers(), enabled: STORES_AVAILABLE });
-export const useMotifs = () => useQuery({ queryKey: useScoped('motifs'), queryFn: () => stores.motifs(), enabled: STORES_AVAILABLE, staleTime: 0 });
+export const useSuppliers = () => useQuery({ queryKey: useScoped('suppliers'), queryFn: () => stores.suppliers(), enabled: STOCK_LISTS_AVAILABLE });
+export const useMotifs = () => useQuery({ queryKey: useScoped('motifs'), queryFn: () => stores.motifs(), enabled: STOCK_LISTS_AVAILABLE, staleTime: 0 });
 export const useConsumptions = (from: string, to: string) => useQuery({ queryKey: useScoped('consumptions', from, to), queryFn: () => stores.consumptions({ from, to }), enabled: STORES_AVAILABLE, staleTime: 0 });
 export const useItemChoices = () => useQuery({ queryKey: useScoped('items'), queryFn: () => stores.items(), enabled: STORES_AVAILABLE });
 export const useStock = (storeId: string) => useQuery({ queryKey: useScoped('stock', storeId), queryFn: () => stores.stock(storeId), enabled: STORES_AVAILABLE && storeId !== '', staleTime: 0 });

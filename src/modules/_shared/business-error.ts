@@ -28,7 +28,8 @@ export function describeBusinessError(t: TFunction, error: unknown): string | nu
       case 'timeout': return t('module.errTimeout');
       case 'server': return t('module.errServer');
       case 'rate_limited': return t('module.errRateLimited');
-      case 'forbidden': return t('module.errForbidden');
+      // Séparation des tâches : on ne vérifie ni n'approuve sa propre demande (refus 403 qui n'est pas un manque de permission).
+      case 'forbidden': return error.code === 'health.supply.self_validation' ? t('module.errSelfValidation') : t('module.errForbidden');
       default: {
         // Refus de validation du serveur (ex. « Un service porte déjà ce nom. ») : on montre sa raison, pas un message vague.
         const first = Object.values(error.fieldErrors ?? {}).flat().find((m) => typeof m === 'string' && m.trim() !== '');

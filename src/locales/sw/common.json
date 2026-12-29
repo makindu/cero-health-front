@@ -42,9 +42,19 @@
     "expenses": "Matumizi",
     "socialCases": "Kesi za kijamii",
     "stores": "Maghala",
+    "catalogs": "Katalogi",
     "supply": "Ugavi",
     "activity": "Shughuli za idara",
     "maintenance": "Matengenezo"
+  },
+  "catalogsPage": {
+    "title": "Katalogi",
+    "subtitle": "Dawa, huduma na vipimo: sehemu moja kwa kila orodha na bei zake.",
+    "tabs": {
+      "drugs": "Dawa na bei",
+      "services": "Huduma na ada",
+      "exams": "Vipimo na bei"
+    }
   },
   "actions": {
     "save": "Hifadhi",
@@ -85,7 +95,16 @@
     "none": "Hakuna kituo",
     "notConnected": "Hujaingia",
     "select": "Chagua kituo",
-    "local": "Onyesho la ndani"
+    "local": "Onyesho la ndani",
+    "refusedTitle": "Ufikiaji umesimamishwa",
+    "refusedDefault": "Ufikiaji umekataliwa na CERO CEPATEC: angalia usajili au ugawaji wa programu.",
+    "reasons": {
+      "no_subscription": "Usajili umeisha au haupo: mmiliki lazima aufanye upya.",
+      "not_member": "Wewe si mwanachama tena wa kituo hiki.",
+      "user_not_assigned": "CERO HEALTH haijakabidhiwa kwako: muulize mmiliki.",
+      "application_inactive": "CERO HEALTH imezimwa kwa sasa.",
+      "application_unknown": "Programu haijulikani kwa CERO CEPATEC."
+    }
   },
   "notifications": {
     "title": "Arifa",
@@ -280,7 +299,8 @@
     "notConnected": {
       "title": "Bado haijaunganishwa na seva",
       "description": "Sehemu hii bado haipatikani na seva ya CERO HEALTH. Hakuna data ya mfano inayoonyeshwa."
-    }
+    },
+    "errSelfValidation": "Huwezi kuthibitisha ombi lako mwenyewe: mtumiaji mwingine lazima alikague na kuliidhinisha."
   },
   "sex": {
     "F": "Mwanamke",

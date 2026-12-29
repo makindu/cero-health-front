@@ -8,15 +8,15 @@ import { useFormatters } from '@/core/i18n/useFormatters';
 import { isoDay } from '@/utils/dates';
 import { daysUntil } from '../_shared/expiry';
 import { PHARMACY_STORE_ID } from '../stores/store-service';
-import { useStoresWatch } from '../stores/use-stores';
+import { useExpiryWatch } from '../stores/use-stores';
 
 /** Lots périmés ou qui périment bientôt, dans les magasins (et la pharmacie) de l'utilisateur. */
 export default function ExpiryWatch() {
   const { t } = useTranslation('dashboard');
   const f = useFormatters();
-  const watch = useStoresWatch();
+  const watch = useExpiryWatch();
   const day = isoDay(0);
-  const e = watch.data?.expiry;
+  const e = watch.data;
   return (
     <Card title={t('expiry.title')} actions={<Link to="/stores" className="text-sm font-medium text-primary-ink underline">{t('lists.seeAll')}</Link>}>
       {watch.isPending && <Skeleton className="h-24" />}

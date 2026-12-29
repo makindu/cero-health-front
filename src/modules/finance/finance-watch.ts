@@ -11,7 +11,8 @@ export interface ReceivedRow { method: PaymentMethod; currency: string; amount: 
 
 /** Ce que la caisse doit surveiller : reste à encaisser, assureurs redevables, encaissements du jour. */
 export interface FinanceWatch {
-  unpaid: { count: number; total: Amounts; oldest: UnpaidRow[] };
+  /** `partial` : le total ne couvre que les factures les plus récentes (très grand nombre de factures ouvertes). */
+  unpaid: { count: number; total: Amounts; oldest: UnpaidRow[]; partial?: boolean };
   /** Factures dont le crédit a été autorisé : le patient est parti sans payer, à suivre. */
   credit: { count: number; total: Amounts };
   insurers: { total: Amounts; disputed: Amounts; rows: InsurerRow[] };

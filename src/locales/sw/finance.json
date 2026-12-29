@@ -496,7 +496,7 @@
       "codeTaken": "Msimbo huu tayari upo.",
       "labelLength": "Jina lazima liwe na herufi 2 hadi 120.",
       "labelTaken": "Jina hili tayari lipo.",
-      "priceInvalid": "Weka bei kubwa kuliko 0 (desimali 2 kwa juu)."
+      "priceInvalid": "Weka bei kubwa kuliko 0 (desimali {{decimals}} kwa juu)."
     },
     "search": "Tafuta kwa jina au msimbo",
     "packaging": {
@@ -518,7 +518,20 @@
       "derived": "Kipimo “{{unit}}” = {{perUnit}} ya {{product}}",
       "editViaProduct": "Hariri kupitia bidhaa kuu"
     },
-    "noCurrency": "Hakuna sarafu ya malipo iliyowekwa kwa kituo hiki, kwa hiyo bei haziwezi kuonyeshwa. Weka sarafu kwenye malipo."
+    "noCurrency": "Hakuna sarafu ya malipo iliyowekwa kwa kituo hiki, kwa hiyo bei haziwezi kuonyeshwa. Weka sarafu kwenye malipo.",
+    "nature": {
+      "column": "Kundi",
+      "medication": "Dawa",
+      "consumable": "Matumizi",
+      "medical_device": "Kifaa cha matibabu"
+    },
+    "filter": {
+      "nature": "Chuja kwa kundi",
+      "unit": "Chuja kwa kipimo",
+      "allNatures": "Makundi yote",
+      "allUnits": "Vipimo vyote",
+      "noUnit": "Bila kipimo"
+    }
   },
   "group": {
     "title": "Malipo ya pamoja ya ankara",
@@ -707,7 +720,7 @@
   "pharmacyImport": {
     "title": "Ingiza dawa, bei na vipimo vyake",
     "help": "Ongeza dawa mpya na usasishe bei, majina, hali na vipimo vya kuuza (boksi, kadi, kidonge…) vya zilizopo. Makundi ya hifadhi (lots) hayaingizwi. Kila kitu hukaguliwa na kuonyeshwa kabla ya kuhifadhi: kosa moja huzuia uingizaji.",
-    "columns": "Safu: Code (si lazima — huundwa ikikosekana), Name, Price ya kipimo kikuu (lazima kwa dawa mpya), Active (ndiyo/hapana), kisha ufungashaji: Unit (mf. boksi), Base unit (mf. kidonge) na Content (idadi ya vipimo vya msingi katika kipimo kikuu). Hadi vipimo {{max}} vingine vya kuuza: Sub-unit 1, Content 1, Price 1, Sub-unit 2… Seli tupu ya ufungashaji huhifadhi ufungashaji wa sasa; mstari ambao code au jina lipo tayari husasisha dawa hiyo, na vipimo vidogo visivyo kwenye faili huhifadhiwa.",
+    "columns": "Safu: Code (si lazima — huundwa ikikosekana), Name, Price ya kipimo kikuu (lazima kwa dawa mpya), Active (ndiyo/hapana), kisha ufungashaji: Unit (mf. boksi), Base unit (mf. kidonge) na Content (idadi ya vipimo vya msingi katika kipimo kikuu). Hadi vipimo {{max}} vingine vya kuuza: Sub-unit 1, Content 1, Price 1, Sub-unit 2… Seli tupu ya ufungashaji huhifadhi ufungashaji wa sasa; mstari ambao code au jina lipo tayari husasisha dawa hiyo, na vipimo vidogo visivyo kwenye faili huhifadhiwa. Safu ya Family (dawa, matumizi, kifaa cha matibabu) ni hiari: bila hiyo bidhaa ni dawa. Majina tofauti ya kipimo kimoja (ces, cés, co) huunganishwa chini ya jina moja. Safu za hiari: Family (dawa, matumizi, kifaa cha matibabu; dawa ikikosekana) na, kuingiza hisa mara moja, Quantity (katika kipimo kikuu), Purchase cost (kwa kipimo kikuu) na Expiry (DD/MM/YYYY).",
     "templateFile": "kiolezo-cha-dawa",
     "templateSheet": "Dawa",
     "done": "Orodha ya dawa imesasishwa",
@@ -725,7 +738,12 @@
       "extraPrice": "Price",
       "exBox": "Boksi",
       "exTablet": "Kidonge",
-      "exStrip": "Kadi"
+      "exStrip": "Kadi",
+      "family": "Family",
+      "quantity": "Quantity",
+      "cost": "Purchase cost",
+      "expiry": "Expiry",
+      "exFamily": "Dawa"
     },
     "fatal": {
       "missingColumns": "Safu hazijapatikana: angalau « Name » (au « Code ») na « Price » zinahitajika. Tumia kiolezo."
@@ -738,7 +756,7 @@
       "labelLength": "Mstari {{row}}: jina lazima liwe na herufi 2 hadi 120.",
       "labelTaken": "Mstari {{row}}: « {{value}} » tayari linatumiwa na dawa nyingine.",
       "priceRequired": "Mstari {{row}}: bei ni lazima kwa « {{value}} ».",
-      "priceInvalid": "Mstari {{row}}: bei « {{value}} » si sahihi (nambari chanya, desimali 2 kwa juu).",
+      "priceInvalid": "Mstari {{row}}: bei « {{value}} » si sahihi (nambari chanya, desimali {{decimals}} kwa juu).",
       "activeInvalid": "Mstari {{row}}: hali « {{value}} » haieleweki (ndiyo / hapana).",
       "duplicateInFile": "Mstari {{row}}: « {{value}} » imeonekana tayari juu kwenye faili.",
       "perPackInvalid": "Mstari {{row}}: content « {{value}} » si sahihi (nambari nzima kutoka 1 hadi 100,000).",
@@ -746,8 +764,26 @@
       "packagingLabelsDifferent": "Mstari {{row}}: unit na base unit lazima zitofautiane (« {{value}} »).",
       "extrasNeedPackaging": "Mstari {{row}}: vipimo vidogo vimeandikwa lakini content ya unit ni 1 (« {{value}} »).",
       "extraInvalid": "Mstari {{row}}: kipimo kidogo « {{value}} » si sahihi (jina lazima, content nzima ndogo kuliko ya kipimo kikuu).",
-      "extraPriceInvalid": "Mstari {{row}}: bei ya kipimo kidogo « {{value}} » si sahihi (nambari chanya, desimali 2 kwa juu).",
-      "extraDuplicate": "Mstari {{row}}: kipimo kidogo « {{value}} » kina jina au content sawa na kipimo kingine cha bidhaa hii."
+      "extraPriceInvalid": "Mstari {{row}}: bei ya kipimo kidogo « {{value}} » si sahihi (nambari chanya, desimali {{decimals}} kwa juu).",
+      "natureInvalid": "Mstari {{row}}: kundi « {{value}} » halijulikani (dawa, matumizi au kifaa cha matibabu).",
+      "extraDuplicate": "Mstari {{row}}: kipimo kidogo « {{value}} » kina jina au content sawa na kipimo kingine cha bidhaa hii.",
+      "quantityInvalid": "Mstari {{row}}: idadi « {{value}} » si sahihi (nambari nzima kutoka 1 hadi 10,000,000 vipimo vya msingi).",
+      "quantityRequired": "Mstari {{row}}: « {{value}} » ina gharama au tarehe ya kuisha lakini haina idadi.",
+      "quantityInactive": "Mstari {{row}}: « {{value}} » haifanyi kazi: haiwezi kupokea hisa.",
+      "costInvalid": "Mstari {{row}}: gharama ya ununuzi « {{value}} » si sahihi (nambari chanya, desimali 4 kwa juu).",
+      "expiryInvalid": "Mstari {{row}}: tarehe ya kuisha « {{value}} » si sahihi au imepita (DD/MM/YYYY au YYYY-MM-DD).",
+      "stockNeedsServer": "Mstari {{row}}: hisa ya kuanzia (idadi « {{value}} ») huingizwa kwa seva tu, si katika hali ya majaribio ya ndani."
+    },
+    "stock": {
+      "title": "Mistari {{count}} ya faili inaingiza hisa",
+      "deposit": "Ghala linalopokea hisa",
+      "choose": "Chagua ghala…",
+      "noDeposit": "Hakuna ghala linalofanya kazi ambapo una haki ya kuingiza hisa. Muulize msimamizi.",
+      "loadFailed": "Imeshindwa kusoma maghala. Jaribu tena.",
+      "reference": "Jina la uingizaji",
+      "defaultReference": "Hisa ya kuanzia (uingizaji wa orodha)",
+      "column": "Hisa iliyopokelewa",
+      "warning": "Kila uingizaji huongeza uingizaji MPYA: kuingiza faili ile ile tena huongeza hisa mara mbili. Idadi katika kipimo kikuu; gharama kwa kipimo kikuu."
     }
   },
   "servicesCatalog": {
@@ -910,7 +946,13 @@
     "short": "Upungufu",
     "title": "Funga sanduku la fedha",
     "todayTitle": "Ufungaji wa siku",
-    "countedFund": "Pesa taslimu zilizohesabiwa: {{fund}} (zinazotarajiwa {{expected}})"
+    "countedFund": "Pesa taslimu zilizohesabiwa: {{fund}} (zinazotarajiwa {{expected}})",
+    "slipTitle": "Muhtasari wa ufungaji wa sanduku",
+    "slipNote": "Maelezo",
+    "slipSign": "Sahihi ya mtunza fedha: ________________",
+    "slipDay": "Siku",
+    "slipHolder": "Msimamizi wa sanduku",
+    "slipBalance": "Salio la sanduku baada ya ufungaji"
   },
   "customerLink": {
     "candidates": "Wateja waliopo wanaofanana na mgonjwa huyu",
@@ -1008,7 +1050,9 @@
     "tabPayments": "Malipo yaliyopokelewa",
     "tabMyBook": "Daftari langu la fedha",
     "tabUnclosed": "Hazijafungwa",
-    "tabClosures": "Ufungaji"
+    "tabClosures": "Ufungaji",
+    "tabMyClosures": "Ufungaji wangu",
+    "printSlip": "Chapisha"
   },
   "apiInsurance": {
     "actChange": "Badilisha huduma",

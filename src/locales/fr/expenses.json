@@ -13,7 +13,9 @@
   "state": {
     "pending": "À valider",
     "validated": "Validée",
-    "cancelled": "Annulée"
+    "cancelled": "Annulée",
+    "toDisburse": "À décaisser",
+    "disbursed": "Décaissée"
   },
   "cancelReason": "Annulée : {{reason}}",
   "actions": {
@@ -21,7 +23,10 @@
     "validate": "Valider",
     "cancel": "Annuler",
     "close": "Fermer",
-    "classify": "Classer"
+    "classify": "Classer",
+    "setUnit": "Classer par service",
+    "disburse": "Décaisser",
+    "printVoucher": "Bon de sortie"
   },
   "totals": {
     "validated": "Validées",
@@ -72,7 +77,8 @@
   "validate": {
     "title": "Valider cette dépense ?",
     "description": "{{amount}} — {{account}}. Une dépense validée est comptée dans la caisse et ne peut plus être annulée.",
-    "noFund": "Vous n’avez aucune caisse en {{currency}} : vous ne pouvez pas valider cette dépense."
+    "noFund": "Vous n’avez aucune caisse en {{currency}} : vous ne pouvez pas valider cette dépense.",
+    "descriptionSupply": "{{amount}} — {{account}}. Vous confirmez cette dépense d'approvisionnement : aucun argent ne sort à cette étape, le caissier la décaissera dans sa caisse."
   },
   "cancel": {
     "title": "Annuler cette dépense ?",
@@ -98,5 +104,26 @@
     "field": "Catégorie",
     "choose": "Choisir…",
     "submit": "Classer"
+  },
+  "unit": {
+    "title": "Classer par service",
+    "description": "Choisissez le service de soins qui supporte la dépense « {{motif}} ». Le classement peut être changé tant que le mois n'est pas clôturé.",
+    "field": "Service",
+    "none": "Aucun service",
+    "submit": "Enregistrer",
+    "done": "Service enregistré"
+  },
+  "disbursed": "Dépense décaissée",
+  "disburse": {
+    "title": "Décaisser cette dépense ?",
+    "description": "{{amount}} — {{account}}. L'argent sort de la caisse que vous choisissez ; l'opération est comptée dans votre clôture.",
+    "fund": "Caisse qui paie",
+    "low": "Solde de cette caisse insuffisant ({{balance}}) : choisissez une autre caisse ou alimentez-la d'abord.",
+    "noFund": "Vous n'avez aucune caisse en {{currency}} : vous ne pouvez pas décaisser cette dépense."
+  },
+  "voucher": {
+    "title": "Bon de sortie de caisse",
+    "motif": "Motif",
+    "sign": "Caissier : ____________  Réceptionnaire : ____________"
   }
 }

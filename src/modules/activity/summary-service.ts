@@ -10,7 +10,7 @@ import { maintenanceSummary, monthSummary, type MaintenanceSummary, type MonthSu
 /** Synthèse du mois (mode local) : relit les dépenses, les demandes d'approvisionnement et la consommation interne. Lecture seule. */
 export const summaries = {
   async month(range: { from: string; to: string }): Promise<MonthSummary> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     const [expenses, supplies, consumptions] = await runUnit(async (u) => Promise.all([u.list(EXPENSES), u.list(supplyRequestsRef), u.list(consumptionsRef)]));
     return monthSummary({
       ...range, supplies, consumptions,
@@ -20,7 +20,7 @@ export const summaries = {
 
   /** Maintenance du mois (mode local) : lecture seule des interventions enregistrées. */
   async maintenance(range: { from: string; to: string }): Promise<MaintenanceSummary> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     return maintenanceSummary(await runUnit((u) => u.list(maintenanceRef)), range.from, range.to);
   },
 };

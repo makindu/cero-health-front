@@ -5,6 +5,8 @@ import { Tabs } from '@/components/ui/tabs';
 import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { LocalOnly } from '../finance/LocalOnly';
+import { referenceFromApi } from '../_shared/reference-data';
+import { ApiStoresScreen } from './ApiStoresScreen';
 import { ConsumptionPanel } from './ConsumptionPanel';
 import { InventoryPanel } from './InventoryPanel';
 import { PurchasesPanel } from './PurchasesPanel';
@@ -17,6 +19,7 @@ import { STORES_AVAILABLE, useStoreList } from './use-stores';
 
 export default function StoresPage() {
   const { t } = useTranslation('stores');
+  if (referenceFromApi()) return <ApiStoresScreen />;
   if (!STORES_AVAILABLE) return <LocalOnly title={t('title')} />;
   return <StoresScreen />;
 }

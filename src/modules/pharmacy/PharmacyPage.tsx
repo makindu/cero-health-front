@@ -9,13 +9,13 @@ import { useFormatters } from '@/core/i18n/useFormatters';
 import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { StatusBadge } from '@/components/ui/badge';
+import { referenceFromApi } from '../_shared/reference-data';
 import { LocalOnly } from '../finance/LocalOnly';
 import { DispensationDetail } from './DispensationDetail';
 import type { DispensationView, QueueRow } from './pharmacy-service';
 import { PrepareDialog } from './PrepareDialog';
 import { DispensationStatusBadge } from './StatusBadges';
 import { StockTab } from './StockTab';
-import { CatalogManager } from '../catalog/CatalogManager';
 import { PHARMACY_AVAILABLE, useDispensations, usePharmacyQueue, usePharmacyStock } from './use-pharmacy';
 import { PersonName } from '@/components/ui/avatar';
 
@@ -61,8 +61,8 @@ function PharmacyScreen() {
         { id: 'dispensations', label: t('tabs.dispensations'), content: (
           <Card><DataTable caption={t('tabs.dispensations')} columns={dispColumns} rows={disp.data ?? []} getRowId={(v) => v.dispensation.id} loading={disp.isPending} error={disp.error} onRetry={() => void disp.refetch()} emptyTitle={t('dispensation.empty')} /></Card>
         ) },
-        { id: 'stock', label: t('tabs.stock'), content: <StockTab /> },
-        { id: 'catalog', label: t('tabs.catalog'), content: <CatalogManager category="pharmacy" /> },
+        // En mode connecté, le stock se gère dans UZISHA : pas d'onglet vide.
+        ...(referenceFromApi() ? [] : [{ id: 'stock', label: t('tabs.stock'), content: <StockTab /> }]),
       ]} />
       {row && stock.data && <PrepareDialog row={row} items={stock.data.items} onClose={() => setPreparing(null)} onDone={(v) => { setPreparing(null); setOpenId(v.dispensation.id); }} />}
       {openId && <DispensationDetail view={disp.data?.find((v) => v.dispensation.id === openId)} onClose={() => setOpenId(null)} />}

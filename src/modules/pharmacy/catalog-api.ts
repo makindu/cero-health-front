@@ -5,6 +5,7 @@ import { mergeItems } from '@/core/live/new-arrivals';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import type { CatalogItem } from '@/core/pricing/types';
 import { referenceFromApi } from '../_shared/reference-data';
+import { amountOf, toFine } from '../catalog/catalog-rules';
 import type { PackagingInput } from './packaging';
 
 /**
@@ -38,10 +39,13 @@ export function catalogItemFromApi(r: Row, currency: string): CatalogItem {
     label: text(article.name) || text(r.generic_name),
     category: 'pharmacy',
     price: { minor: Number(r.price_minor) || 0, currency },
+    // Prix exact (centièmes d'unité mineure) : 0,0357 $ n'est pas arrondi à 0,04 $.
+    ...(r.price_fine !== null && r.price_fine !== undefined && Number.isFinite(Number(r.price_fine)) ? { priceFine: Number(r.price_fine) } : {}),
     active: r.is_active === true,
     ...(holder ? { stock: { itemId: holder, perUnit } } : perUnit > 1 ? { stock: { itemId: id, perUnit } } : {}),
     ...(unit ? { unit } : {}),
     ...(base ? { baseUnit: base } : {}),
+    ...(r.nature === 'medication' || r.nature === 'consumable' || r.nature === 'medical_device' ? { nature: r.nature } : {}),
   };
 }
 
@@ -103,37 +107,44 @@ export interface ImportProduct {
   unit: string;
   baseUnit: string;
   extras: { label: string; perUnit: number; price: number }[];
+  /** Famille : absente = le serveur garde celle du produit (médicament pour un nouveau). */
+  nature?: 'medication' | 'consumable' | 'medical_device';
+  /** Stock initial : quantité en unité principale, coût par unité principale, péremption AAAA-MM-JJ. */
+  stock?: { quantity: number; unitCost?: number; expiresAt?: string };
 }
 
-const minor = (amount: number): number => Math.round(amount * 100);
-
-/** Corps d'une ligne d'importation : montants en unités mineures, noms de champs du serveur. */
+/** Corps d'une ligne d'importation : prix EXACTS en centièmes d'unité mineure (0,0357 $ = 357), noms de champs du serveur. */
 export function importRowToWire(p: ImportProduct): Record<string, unknown> {
   return {
     ...(p.code ? { code: p.code } : {}),
     label: p.label,
-    price_minor: minor(p.price),
+    price_fine: toFine(p.price),
+    ...(p.nature ? { nature: p.nature } : {}),
     is_active: p.active,
     per_pack: p.perPack,
     unit_label: p.unit || null,
     base_unit_label: p.perPack > 1 ? p.baseUnit : null,
-    extras: p.perPack > 1 ? p.extras.map((e) => ({ label: e.label, per_unit: e.perUnit, price_minor: minor(e.price) })) : [],
+    extras: p.perPack > 1 ? p.extras.map((e) => ({ label: e.label, per_unit: e.perUnit, price_fine: toFine(e.price) })) : [],
+    ...(p.stock ? { quantity: p.stock.quantity, ...(p.stock.unitCost !== undefined ? { unit_cost: String(p.stock.unitCost) } : {}), ...(p.stock.expiresAt ? { expiration_date: p.stock.expiresAt } : {}) } : {}),
   };
 }
 
 /** Importe (crée ou met à jour) des médicaments avec leurs prix et unités ; tout ou rien côté serveur. */
-export async function importPharmacyCatalog(input: { items: ImportProduct[] }): Promise<{ created: number; updated: number; unchanged: number }> {
-  const res = await healthClient.post<Record<string, unknown>>('/catalog-items/import', { items: input.items.map(importRowToWire) });
+export async function importPharmacyCatalog(input: { items: ImportProduct[]; depositId?: string; reference?: string }): Promise<{ created: number; updated: number; unchanged: number; stockEntries: number }> {
+  const res = await healthClient.post<Record<string, unknown>>('/catalog-items/import', {
+    items: input.items.map(importRowToWire),
+    ...(input.depositId ? { deposit_id: Number(input.depositId), reference: input.reference?.trim() || null } : {}),
+  });
   const d = rec(res.data);
-  return { created: Number(d.created) || 0, updated: Number(d.updated) || 0, unchanged: Number(d.unchanged) || 0 };
+  return { created: Number(d.created) || 0, updated: Number(d.updated) || 0, unchanged: Number(d.unchanged) || 0, stockEntries: Number(d.stock_entries) || 0 };
 }
 
 /** Un seul produit (formulaire « Ajouter / Modifier un médicament ») : même chemin que l'importation, une ligne. */
-export function productToImport(item: Pick<CatalogItem, 'code' | 'label' | 'price' | 'active'>, packaging: PackagingInput): ImportProduct {
+export function productToImport(item: Pick<CatalogItem, 'code' | 'label' | 'price' | 'priceFine' | 'active'>, packaging: PackagingInput): ImportProduct {
   return {
     code: item.code,
     label: item.label,
-    price: item.price.minor / 100,
+    price: amountOf(item),
     active: item.active,
     perPack: packaging.perPack,
     unit: packaging.unit,

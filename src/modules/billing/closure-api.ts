@@ -17,7 +17,7 @@ export interface ClosureDay { date: string; isToday: boolean; currencies: DayCur
 export interface ClosureRecord {
   id: string; userId: string; userName: string; date: string; currency: string; entriesMinor: number; cashMinor: number; expensesMinor: number;
   expectedMinor: number; countedMinor: number; differenceMinor: number; note: string; createdAt: string;
-  funds: { fundId: string; label: string; expectedMinor: number; countedMinor: number; differenceMinor: number }[];
+  funds: { fundId: string; label: string; expectedMinor: number; countedMinor: number; differenceMinor: number; /** Solde de la caisse juste après la clôture, figé ; absent pour les clôtures faites avant ce suivi. */ balanceAfterMinor?: number }[];
 }
 
 export function dayCurrencyFrom(r: Row): DayCurrency {
@@ -35,7 +35,7 @@ export function recordFrom(r: Row): ClosureRecord {
   return {
     id: text(r.id), userId: text(r.user_id), userName: text(r.user_name), date: text(r.date), currency: text(r.currency), entriesMinor: num(r.entries_minor), cashMinor: num(r.cash_minor),
     expensesMinor: num(r.expenses_minor), expectedMinor: num(r.expected_minor), countedMinor: num(r.counted_minor), differenceMinor: num(r.difference_minor), note: text(r.note), createdAt: text(r.created_at),
-    funds: rows(r.funds).map((f) => ({ fundId: text(f.fund_id), label: text(f.label), expectedMinor: num(f.expected_minor), countedMinor: num(f.counted_minor), differenceMinor: num(f.difference_minor) })),
+    funds: rows(r.funds).map((f) => ({ fundId: text(f.fund_id), label: text(f.label), expectedMinor: num(f.expected_minor), countedMinor: num(f.counted_minor), differenceMinor: num(f.difference_minor), ...(f.balance_after_minor === null || f.balance_after_minor === undefined ? {} : { balanceAfterMinor: num(f.balance_after_minor) }) })),
   };
 }
 

@@ -20,6 +20,7 @@ import { unitsToRows } from './org-sheet';
 import { orgSource } from './org-service';
 import { OrgImportDialog } from './OrgImportDialog';
 import { buildForest, defaultCollapsed, parentIds } from './org-tree';
+import { CanEditStructure } from './CanEditStructure';
 import { Highlight } from './Highlight';
 import { LinksDialog } from './LinksDialog';
 import { presetRange, type PeriodPreset } from './periods';
@@ -27,7 +28,7 @@ import { OrgChartView } from './OrgChart';
 import { OrgTreeView, type OrgFigures } from './OrgViews';
 import { TemplateDialog } from './TemplateDialog';
 import { UnitFormDialog } from './UnitFormDialog';
-import { useOrgMutation, useOrgSnapshot, useRevenue } from './use-structure';
+import { STRUCTURE_EDITABLE, STRUCTURE_LINKS_AVAILABLE, useOrgMutation, useOrgSnapshot, useRevenue } from './use-structure';
 
 const PER_PAGE = 50;
 const VIEW_KEY = 'health.structure.view';
@@ -106,9 +107,9 @@ export function StructureTab() {
   };
 
   /** Réglages regroupés en un seul menu ; le sous-menu « Données » rassemble modèles, import et export. */
-  const manage = can(P.administration.manageServices);
+  const manage = can(P.administration.manageStructure) && STRUCTURE_EDITABLE;
   const menuItems: MenuEntry[] = [
-    { id: 'links', label: t('structure.links.open'), icon: <Link2 className="size-4" />, hidden: !manage, onSelect: () => setLinksOpen(true) },
+    { id: 'links', label: t('structure.links.open'), icon: <Link2 className="size-4" />, hidden: !manage || !STRUCTURE_LINKS_AVAILABLE, onSelect: () => setLinksOpen(true) },
     { id: 'levels', label: t('structure.levelsButton', { count: levels.length }), icon: <Layers className="size-4" />, hidden: !manage, onSelect: () => { setLevelsText(levels.join('\n')); setLevelsOpen(true); } },
     {
       id: 'data', label: t('structure.menu.data'), icon: <FileSpreadsheet className="size-4" />, separatorBefore: true,
@@ -141,13 +142,13 @@ export function StructureTab() {
     {
       id: 'actions', header: '',
       cell: (r) => (
-        <Can permission={P.administration.manageServices}>
+        <CanEditStructure>
           <span className="flex flex-wrap justify-end gap-1">
             <Button size="sm" variant="outline" onClick={() => setForm({ parentId: r.unit.id })}>{t('structure.addChild')}</Button>
             <Button size="sm" variant="outline" onClick={() => setForm({ unit: r.unit })}>{t('structure.edit')}</Button>
             <Button size="sm" variant="outline" loading={toggle.isPending} onClick={() => toggle.mutate({ id: r.unit.id, active: !r.unit.active })}>{r.unit.active ? t('structure.deactivate') : t('structure.reactivate')}</Button>
           </span>
-        </Can>
+        </CanEditStructure>
       ),
     },
   ];
@@ -174,12 +175,12 @@ export function StructureTab() {
         <p className="text-sm text-muted-foreground" role="status">{t('structure.count', { count: units.length })}</p>
         <div className="ms-auto flex flex-wrap items-center gap-2">
           <Can permission={P.reports.view}>
-            <Button variant={revenueOn ? 'primary' : 'outline'} aria-pressed={revenueOn} leftIcon={<Coins className="size-4" />} title={t('structure.revenue.hint')} onClick={() => setRevenueOn((v) => !v)}>{t('structure.revenue.toggle')}</Button>
+            {STRUCTURE_LINKS_AVAILABLE && <Button variant={revenueOn ? 'primary' : 'outline'} aria-pressed={revenueOn} leftIcon={<Coins className="size-4" />} title={t('structure.revenue.hint')} onClick={() => setRevenueOn((v) => !v)}>{t('structure.revenue.toggle')}</Button>}
           </Can>
           <ActionMenu label={t('structure.menu.label')} trigger={<><Settings2 className="size-4" aria-hidden />{t('structure.menu.label')}</>} items={menuItems} />
-          <Can permission={P.administration.manageServices}>
+          <CanEditStructure>
             <Tip text={t('structure.add')}><Button aria-label={t('structure.add')} onClick={() => setForm({ parentId: null })}><Plus className="size-4" aria-hidden /></Button></Tip>
-          </Can>
+          </CanEditStructure>
         </div>
       </div>
 
@@ -222,7 +223,7 @@ export function StructureTab() {
           <div className="flex flex-col items-center gap-3 p-8 text-center">
             <FileSpreadsheet className="size-8 text-muted-foreground" aria-hidden />
             <p className="font-medium">{t('structure.empty')}</p>
-            <p className="max-w-xl text-sm text-muted-foreground">{t('structure.emptyHint')}</p>
+            <p className="max-w-xl text-sm text-muted-foreground">{t(STRUCTURE_EDITABLE ? 'structure.emptyHint' : 'structure.emptyInCore')}</p>
           </div>
         </Card>
       ) : (

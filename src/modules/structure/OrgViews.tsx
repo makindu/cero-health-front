@@ -2,8 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/ui/badge';
-import { Can } from '@/core/permissions/PermissionsProvider';
-import { PERMISSIONS as P } from '@/core/permissions/permissions';
+import { CanEditStructure } from './CanEditStructure';
 import type { OrgUnit } from './org-rules';
 import { countDescendants, visibleNodes, type OrgNode } from './org-tree';
 import { Highlight } from './Highlight';
@@ -71,13 +70,13 @@ export function OrgTreeView({ forest, collapsed, forceOpen, query, levelOf, onTo
               );
             })()}
             {!n.unit.active && <StatusBadge tone="neutral">{t('structure.inactive')}</StatusBadge>}
-            <Can permission={P.administration.manageServices}>
+            <CanEditStructure>
               <span className="flex flex-wrap justify-end gap-1">
                 <Button size="sm" variant="outline" onClick={() => onAddChild(n.unit)}>{t('structure.addChild')}</Button>
                 <Button size="sm" variant="outline" onClick={() => onEdit(n.unit)}>{t('structure.edit')}</Button>
                 <Button size="sm" variant="outline" loading={busy} onClick={() => onToggleActive(n.unit)}>{n.unit.active ? t('structure.deactivate') : t('structure.reactivate')}</Button>
               </span>
-            </Can>
+            </CanEditStructure>
           </li>
         );
       })}

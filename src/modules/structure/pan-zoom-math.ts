@@ -33,13 +33,15 @@ export function clampPan(view: View, content: Size, box: Size): View {
  * Cadrage. `readable` (cadrage initial) : on ne descend pas sous `floor` pour garder le texte lisible, quitte à ne pas tout montrer ;
  * sinon (bouton « Ajuster ») on montre tout le contenu. Jamais agrandi au-delà de 1.
  */
-export function fitView(content: Size, box: Size, options: { readable?: boolean; floor?: number; margin?: number } = {}): View {
+export function fitView(content: Size, box: Size, options: { readable?: boolean; floor?: number; margin?: number; /** Bande réservée en haut (barre d'outils posée sur la zone). */ top?: number } = {}): View {
   const margin = options.margin ?? 24;
+  const top = options.top ?? 0;
   if (content.w <= 0 || content.h <= 0 || box.w <= 0 || box.h <= 0) return { x: 0, y: 0, k: 1 };
-  const fit = Math.min((box.w - margin * 2) / content.w, (box.h - margin * 2) / content.h, 1);
+  const fit = Math.min((box.w - margin * 2) / content.w, (box.h - top - margin * 2) / content.h, 1);
   const k = clampK(options.readable ? Math.max(fit, options.floor ?? 0.5) : fit);
-  const x = (box.w - content.w * k) / 2;
-  const y = content.h * k + margin * 2 <= box.h ? (box.h - content.h * k) / 2 : margin;
+  // Contenu plus large que la zone : on part du bord (la racine reste visible) ; sinon on centre.
+  const x = content.w * k + margin * 2 <= box.w ? (box.w - content.w * k) / 2 : margin;
+  const y = top + (content.h * k + margin * 2 <= box.h - top ? (box.h - top - content.h * k) / 2 : margin);
   return { x, y, k };
 }
 

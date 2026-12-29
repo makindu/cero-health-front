@@ -13,7 +13,7 @@ import { eventsFromAdmissions, eventsFromConsultations, type MovementEvent } fro
 /** Mouvements des malades (mode local) : lecture seule des admissions et des consultations ; aucune donnée clinique. */
 export const movements = {
   async events(): Promise<MovementEvent[]> {
-    assertPermission(PERMISSIONS.reports.view);
+    assertPermission(PERMISSIONS.reports.activity);
     const dayOf = (iso: string): string => civilDay(new Date(iso));
     const [consultations, stay, services] = await Promise.all([
       consultationRepo.list(),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkCatalogDraft, matchesQuery, parsePrice, suggestCode } from './catalog-rules';
+import { NO_UNIT, amountOf, checkCatalogDraft, fineOf, formatAmount, isFinePrice, matchesPharmacyFilter, matchesQuery, parsePrice, suggestCode, toFine, unitOptions } from './catalog-rules';
 
 const existing = [
   { id: 'a', code: 'PHA-001', label: 'Paracétamol 500 mg', category: 'pharmacy' as const },
@@ -21,6 +21,33 @@ describe('catalogue — règles de saisie', () => {
     expect(parsePrice('12,5')).toBe(12.5);
     expect(parsePrice(' 3.50 ')).toBe(3.5);
     for (const bad of ['', '0', '-2', 'abc', '1,234', '1.2.3']) expect(parsePrice(bad)).toBeNull();
+  });
+
+  it('prix exact à 4 décimales (comprimé à 0,0357 $) et bruit de tableur effacé', () => {
+    expect(parsePrice('0.0357', 4)).toBe(0.0357);
+    expect(parsePrice('0,014', 4)).toBe(0.014);
+    expect(parsePrice('0.014')).toBeNull();
+    expect(parsePrice('0.03571', 4)).toBeNull();
+    expect(parsePrice('0.07000000000000001')).toBe(0.07);
+    expect(parsePrice('0.008999999999999999', 4)).toBe(0.009);
+    expect(parsePrice('1e3', 4)).toBeNull();
+  });
+
+  it('prix fin : conversions exactes et affichage', () => {
+    expect(toFine(0.0357)).toBe(357);
+    expect(toFine(0.014)).toBe(140);
+    expect(toFine(50)).toBe(500000);
+    const fine = { price: { minor: 4, currency: 'USD' }, priceFine: 357 };
+    const whole = { price: { minor: 5000, currency: 'USD' } };
+    expect([fineOf(fine), amountOf(fine), isFinePrice(fine)]).toEqual([357, 0.0357, true]);
+    expect([fineOf(whole), amountOf(whole), isFinePrice(whole)]).toEqual([500000, 50, false]);
+    expect([formatAmount(0.0357), formatAmount(0.07), formatAmount(50), formatAmount(0.5)]).toEqual(['0,0357', '0,07', '50,00', '0,50']);
+  });
+
+  it('le contrôle de saisie suit le nombre de décimales demandé', () => {
+    const draft = { code: 'PHA-099', label: 'Novalgine comprimé', price: '0,0357', category: 'pharmacy' as const };
+    expect(checkCatalogDraft(draft, existing)).toContain('priceInvalid');
+    expect(checkCatalogDraft(draft, existing, undefined, 4)).toEqual([]);
   });
 
   it('propose le code suivant sans réutiliser un existant', () => {
@@ -52,5 +79,21 @@ describe('catalogue — règles de saisie', () => {
 
   it('la même désignation peut exister dans une autre catégorie', () => {
     expect(checkCatalogDraft({ code: 'LAB-002', label: 'Amoxicilline', price: '1', category: 'laboratory' }, existing)).toEqual([]);
+  });
+
+  it('filtre les médicaments par famille et par unité', () => {
+    const items = [
+      { nature: 'medication' as const, unit: 'Comprimé' }, { nature: 'medication' as const, unit: 'Ampoule' },
+      { nature: 'consumable' as const, unit: 'Pièce' }, { nature: 'consumable' as const }, {},
+    ];
+    const pick = (nature: string, unit: string) => items.filter((i) => matchesPharmacyFilter(i, { nature, unit })).length;
+    expect(pick('', '')).toBe(5);
+    expect(pick('medication', '')).toBe(2);
+    expect(pick('consumable', '')).toBe(2);
+    expect(pick('', 'Comprimé')).toBe(1);
+    expect(pick('consumable', 'Comprimé')).toBe(0);
+    expect(pick('', NO_UNIT)).toBe(2);
+    expect(pick('consumable', NO_UNIT)).toBe(1);
+    expect(unitOptions(items)).toEqual(['Ampoule', 'Comprimé', 'Pièce']);
   });
 });

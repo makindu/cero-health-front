@@ -1,5 +1,5 @@
 import { healthClient } from '@/core/api';
-import { ensureReference, staffById } from '../_shared/reference-data';
+import { staffById } from '../_shared/reference-data';
 import type { Contact } from './messaging-service';
 import type { Conversation, ConversationSummary, Message, ReadMark } from './messaging-rules';
 
@@ -29,8 +29,8 @@ export async function fetchDirectory(force = false): Promise<DirectoryEntry[]> {
   directoryCache = { at: Date.now(), list: directoryFrom(rows(res.data)) };
   return directoryCache.list;
 }
-/** Charge les références nécessaires aux noms ; l'annuaire ne bloque jamais le reste. */
-const ensureNames = async (): Promise<void> => { await Promise.all([ensureReference(), fetchDirectory().catch(() => [])]); };
+/** Les noms viennent de l'annuaire de la messagerie (ouvert à tous les rôles) : on ne charge plus la liste du personnel et des services de soins, dont la lecture est réservée à certains rôles. */
+const ensureNames = async (): Promise<void> => { await fetchDirectory().catch(() => []); };
 
 const nameOf = (staffId: unknown): string => directoryCache?.list.find((d) => d.id === str(staffId))?.name ?? staffById(str(staffId))?.name ?? `#${str(staffId)}`;
 

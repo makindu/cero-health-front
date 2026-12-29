@@ -17,13 +17,16 @@
     "approved": "À réceptionner",
     "received": "Reçue",
     "rejected": "Refusée",
-    "cancelled": "Annulée"
+    "cancelled": "Annulée",
+    "validated": "À vérifier",
+    "toValidate": "À valider par le service"
   },
   "steps": {
     "requested": "Demandée par",
     "checked": "Vérifiée par",
     "approved": "Approuvée par",
-    "received": "Réceptionnée par"
+    "received": "Réceptionnée par",
+    "validated": "Validée par le service"
   },
   "field": {
     "service": "Service demandeur",
@@ -32,6 +35,8 @@
     "subject": "Objet de la demande",
     "neededBy": "Attendu le",
     "item": "Article",
+    "searchUnit": "Rechercher un service",
+    "noUnitMatch": "Aucun service ne correspond",
     "searchItem": "Rechercher un article",
     "noItem": "Aucun article",
     "quantityIn": "Quantité ({{unit}})",
@@ -43,7 +48,8 @@
     "noStore": "Vous n'avez accès à aucun dépôt : demandez à l'administrateur de vous y affecter.",
     "unitPrice": "Prix unitaire ({{unit}})",
     "priceOptional": "Facultatif à la demande",
-    "lineTotal": "Total ligne"
+    "lineTotal": "Total ligne",
+    "noUnit": "Aucun service n'est encore défini : la demande est faite sans service."
   },
   "create": {
     "open": "Nouvelle demande",
@@ -73,9 +79,12 @@
     "title": "Approbation de {{number}}",
     "body": "Autorisez le montant maximal à dépenser pour cette demande.",
     "amount": "Montant autorisé",
-    "amountHint": "La réception sera refusée au-delà de ce montant.",
+    "amountHint": "La dépense sera créée à ce montant ; il ne pourra plus être modifié à la réception.",
     "submit": "Approuver et autoriser",
-    "pricesMissing": "Des prix unitaires manquent : renvoyez la demande à la vérification pour les fixer."
+    "pricesMissing": "Des prix unitaires manquent : renvoyez la demande à la vérification pour les fixer.",
+    "account": "Catégorie de la dépense",
+    "accountHint": "La dépense est créée dès l'approbation, à ce montant ; le magasinier ne pourra plus la modifier. La caisse qui paie est choisie à la validation de la dépense.",
+    "noAccount": "Aucune catégorie : créez-en une depuis Dépenses (Nouvelle dépense), puis revenez ici."
   },
   "reject": {
     "open": "Refuser",
@@ -107,7 +116,9 @@
     "authorized": "Montant autorisé : {{amount}}",
     "over": "Dépasse le montant autorisé ({{amount}}).",
     "expenseNote": "La dépense sera enregistrée pour le service « {{service}} », en attente de validation.",
-    "submit": "Réceptionner"
+    "submit": "Réceptionner",
+    "priceLocked": "Prix du devis approuvé : non modifiable.",
+    "expenseApproved": "La dépense de {{amount}} a été créée à l'approbation : elle ne change pas à la réception."
   },
   "done": {
     "create": "Demande envoyée",
@@ -115,7 +126,8 @@
     "approve": "Demande approuvée",
     "reject": "Demande refusée",
     "cancel": "Demande annulée",
-    "receive": "Marchandise reçue et dépense enregistrée"
+    "receive": "Marchandise reçue et dépense enregistrée",
+    "validate": "Demande validée"
   },
   "doc": {
     "file": "bon-de-commande",
@@ -147,5 +159,21 @@
     "label": "Rechercher une demande",
     "placeholder": "N°, objet, service, dépôt, article…",
     "none": "Aucune demande ne correspond à la recherche."
-  }
+  },
+  "setupFailedItems": "Impossible de charger les articles du catalogue : votre rôle doit pouvoir consulter le catalogue pour créer une demande.",
+  "setupFailedStores": "Impossible de charger les magasins : votre rôle doit pouvoir consulter les magasins pour créer une demande.",
+  "setupFailedUnits": "Impossible de charger les services de la structure : votre rôle doit pouvoir consulter la structure (droit « health.structure.read ») pour créer une demande.",
+  "setupNoUnit": "Vous n'appartenez à aucun service : demandez à votre administrateur de vous ajouter comme membre d'un service dans CERO ID CORE (Structure › Membres) pour pouvoir créer une demande.",
+  "validate": {
+    "open": "Valider",
+    "title": "Validation de {{number}}",
+    "body": "Confirmez que le service {{unit}} a besoin de cet approvisionnement. La logistique pourra ensuite le vérifier.",
+    "submit": "Valider la demande"
+  },
+  "settings": {
+    "requireUnit": "Exiger la validation du service avant la vérification logistique",
+    "saved": "Circuit d'approvisionnement enregistré"
+  },
+  "receivedLineApproved": "Reçu pour {{amount}} (lot {{lot}}).",
+  "expenseLine": "Dépense de {{amount}} créée à l'approbation, en attente de validation."
 }

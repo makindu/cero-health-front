@@ -23,6 +23,7 @@ export const MODULE_PAGES: Record<string, LazyExoticComponent<ComponentType>> = 
   expenses: lazy(() => import('@/modules/expenses/ExpensesPage')),
   stores: lazy(() => import('@/modules/stores/StoresPage')),
   supply: lazy(() => import('@/modules/supply/SupplyPage')),
+  catalogs: lazy(() => import('@/modules/catalogs/CatalogsPage')),
   maintenance: lazy(() => import('@/modules/maintenance/MaintenancePage')),
   activity: lazy(() => import('@/modules/activity/ActivityPage')),
   reports: lazy(() => import('@/modules/reports/ReportsPage')),

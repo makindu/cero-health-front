@@ -140,6 +140,30 @@ async function coreFetch<T>(path: string, init: RequestInit = {}, retry = true):
   return body.data;
 }
 
+/** Réponse brute d'un appel à CERO CEPATEC (même les refus 4xx : leur corps dit pourquoi). */
+export interface CoreReply { status: number; body: unknown }
+
+/**
+ * Appel authentifié (jeton renouvelé au besoin) qui ne lève PAS d'erreur sur un refus 4xx/5xx : l'appelant lit `status` et `body`.
+ * Sert aux routes de CERO ID CORE dont les refus métier portent un code (ex. la structure de l'entreprise).
+ */
+export async function coreCall(method: 'GET' | 'POST' | 'PUT' | 'DELETE', path: string, payload?: unknown, retry = true): Promise<CoreReply> {
+  if (tokens && tokens.expires_at - Date.now() < 30_000) await refresh();
+  const response = await fetch(`${apiUrl()}${path}`, {
+    method,
+    headers: {
+      Accept: 'application/json',
+      ...(payload !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(tokens ? { Authorization: `Bearer ${tokens.access_token}` } : {}),
+    },
+    ...(payload !== undefined ? { body: JSON.stringify(payload) } : {}),
+  });
+  if (response.status === 401 && retry && (await refresh())) return coreCall(method, path, payload, false);
+  let body: unknown = null;
+  try { body = await response.json(); } catch { /* corps vide ou non JSON */ }
+  return { status: response.status, body };
+}
+
 interface MeResponse {
   user: { id: number; user_name: string; full_name: string | null; avatar?: string | null };
   enterprises?: {

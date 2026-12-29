@@ -264,6 +264,7 @@ export function CoveragesApiTab({ organizations }: { organizations: ApiOrganizat
   });
   const contracts = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'insurance', 'contracts'), queryFn: () => apiInsurance.contracts() });
   const canManage = can(P.insurance.manage);
+  const canRegister = can(P.insurance.register);
   const canValidate = can(P.insurance.validate);
   const orgName = (id: string): string => organizations.find((o) => o.id === id)?.name ?? `#${id}`;
   const contractOf = (id: string): ApiContract | undefined => contracts.data?.find((c) => c.id === id);
@@ -297,13 +298,13 @@ export function CoveragesApiTab({ organizations }: { organizations: ApiOrganizat
             </Select>}
           </FormField>
         </div>
-        {canManage && <Button className="ms-auto" disabled={organizations.length === 0} onClick={() => setEditing('new')}>{t('insurance.cov.add')}</Button>}
+        {canRegister && <Button className="ms-auto" disabled={organizations.length === 0} onClick={() => setEditing('new')}>{t('insurance.cov.add')}</Button>}
       </div>
       <DataTable caption={t('insurance.tabs.coverages')} columns={columns} rows={list.data?.rows ?? []} getRowId={(c) => c.id} loading={list.isPending} error={list.error} onRetry={() => void list.refetch()}
         emptyTitle={t('apiInsurance.noCoverageAny', { defaultValue: 'Aucune couverture' })}
         pagination={{ page, perPage: PER_PAGE, total: list.data?.total ?? 0, onPageChange: setPage }} />
       <p className="text-xs text-muted-foreground">{t('insurance.cov.neverConfirmed')}</p>
-      {editing && canManage && <CoverageForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? null : editing} organizations={organizations} contracts={contracts.data ?? []} onClose={() => setEditing(null)} />}
+      {editing && (editing === 'new' ? canRegister : canManage) && <CoverageForm key={editing === 'new' ? 'new' : editing.id} initial={editing === 'new' ? null : editing} organizations={organizations} contracts={contracts.data ?? []} onClose={() => setEditing(null)} />}
       {deciding && <DecisionDialog coverage={deciding} onClose={() => setDeciding(null)} />}
       {authFor && <AuthorizationsDialog coverage={authFor} canGrant={can(P.insurance.authorize)} onClose={() => setAuthFor(null)} />}
     </div>

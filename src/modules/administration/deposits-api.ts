@@ -9,7 +9,7 @@ type Row = Record<string, unknown>;
 export const DEPOSIT_LEVELS = ['entry', 'withdraw', 'all', 'chief'] as const;
 export type DepositLevel = (typeof DEPOSIT_LEVELS)[number];
 
-export interface DepositRow { id: string; name: string; description: string; membersCount: number; chiefName: string; myLevel: DepositLevel | '' }
+export interface DepositRow { id: string; name: string; description: string; membersCount: number; chiefName: string; myLevel: DepositLevel | ''; /** Un magasin désactivé n'accepte plus de nouvelle opération. */ active: boolean }
 export interface StockLine { serviceId: string; name: string; available: number; perPack: number; packLabel: string; baseLabel: string }
 
 /** Produit à stock proposé à la réception, avec son conditionnement (défini dans le pricing). */
@@ -24,12 +24,15 @@ const text = (v: unknown): string => (v === null || v === undefined ? '' : Strin
 const rows = (v: unknown): Row[] => (Array.isArray(v) ? (v as Row[]) : []);
 
 export const depositFrom = (r: Row): DepositRow => ({
-  id: text(r.id), name: text(r.name), description: text(r.description), membersCount: Number(r.members_count) || 0, chiefName: text(r.chief_name),
+  id: text(r.id), name: text(r.name), description: text(r.description), membersCount: Number(r.members_count) || 0, chiefName: text(r.chief_name), active: r.active !== false,
   myLevel: (DEPOSIT_LEVELS as readonly string[]).includes(text(r.my_level)) ? (text(r.my_level) as DepositLevel) : '',
 });
 
 /** Peut enregistrer une entrée de stock dans ce dépôt : niveau entry, all ou chief (le serveur revérifie). */
 export const canEnterStock = (level: DepositLevel | ''): boolean => level === 'entry' || level === 'all' || level === 'chief';
+
+/** Nombre de lignes de stock par page dans la fenêtre du dépôt. */
+export const STOCK_PER_PAGE = 25;
 
 export const stockLineFrom = (r: Row): StockLine => ({
   serviceId: text(r.service_id), name: text(r.name), available: Number(r.available) || 0,
@@ -108,16 +111,50 @@ export const apiDeposits = {
     const res = await healthClient.get<Row[]>('/stock-deposits');
     return rows(res.data).map(depositFrom);
   },
-  create: async (input: { name: string; description: string; chiefStaffId: string }): Promise<void> => {
-    await healthClient.post('/stock-deposits', {
+  /** Choix du magasin de livraison d'une demande d'approvisionnement : le serveur ne renvoie que les magasins actifs que l'on peut viser. */
+  listForSupply: async (): Promise<DepositRow[]> => {
+    const res = await healthClient.get<Row[]>('/stock-deposits', { params: { for: 'supply' } });
+    return rows(res.data).map(depositFrom);
+  },
+  /** Crée le dépôt et renvoie son identifiant. */
+  create: async (input: { name: string; description: string; chiefStaffId: string }): Promise<string> => {
+    const res = await healthClient.post<Row>('/stock-deposits', {
       name: input.name.trim(),
       description: input.description.trim() || null,
       chief_staff_id: Number(input.chiefStaffId),
     });
+    return text((res.data as Row | undefined)?.id);
   },
-  stock: async (depositId: string, q: string): Promise<StockLine[]> => {
-    const res = await healthClient.get<Row[]>(`/stock-deposits/${encodeURIComponent(depositId)}/stock`, { params: q.trim() ? { q: q.trim() } : {} });
-    return rows(res.data).map(stockLineFrom);
+  /** Modifie le nom et la description (le chef se change par les membres). */
+  update: async (input: { id: string; name: string; description: string }): Promise<void> => {
+    await healthClient.put(`/stock-deposits/${encodeURIComponent(input.id)}`, { name: input.name.trim(), description: input.description.trim() || null });
+  },
+  setActive: async (input: { id: string; active: boolean }): Promise<void> => {
+    await healthClient.post(`/stock-deposits/${encodeURIComponent(input.id)}/active`, { active: input.active });
+  },
+  /** Services de soins avec le dépôt auquel ils sont reliés (null = aucun). */
+  careUnits: async (): Promise<{ id: string; name: string; depositId: string }[]> => {
+    const res = await healthClient.get<Row[]>('/care-units', { params: { per_page: 100, is_active: true } });
+    return rows(res.data).map((r) => ({ id: text(r.id), name: text(r.name), depositId: text(r.deposit_id) }));
+  },
+  /** Fait du dépôt le dépôt d'UN seul service : les services qui y étaient reliés sont détachés. */
+  setService: async (input: { depositId: string; currentIds: readonly string[]; serviceId: string }): Promise<void> => {
+    for (const id of input.currentIds) {
+      if (id !== input.serviceId) await healthClient.patch(`/care-units/${encodeURIComponent(id)}`, { deposit_id: null });
+    }
+    if (input.serviceId !== '' && !input.currentIds.includes(input.serviceId)) await apiDeposits.linkService(input.serviceId, input.depositId);
+  },
+  /** Le service prélève désormais ses produits dans ce dépôt (remplace son dépôt précédent). */
+  linkService: async (serviceId: string, depositId: string): Promise<void> => {
+    await healthClient.patch(`/care-units/${encodeURIComponent(serviceId)}`, { deposit_id: Number(depositId) });
+  },
+  /** Une page du stock du dépôt (un dépôt peut compter des milliers de produits : jamais tout d'un coup). */
+  stock: async (depositId: string, q: string, page = 1): Promise<{ rows: StockLine[]; total: number }> => {
+    const params: Record<string, string | number> = { page, per_page: STOCK_PER_PAGE };
+    if (q.trim()) params.q = q.trim();
+    const res = await healthClient.get<Row[]>(`/stock-deposits/${encodeURIComponent(depositId)}/stock`, { params });
+    const list = rows(res.data).map(stockLineFrom);
+    return { rows: list, total: res.meta?.total ?? list.length };
   },
   searchItems: async (q: string): Promise<StockItemHit[]> => {
     const res = await healthClient.get<Row[]>('/catalog-items', { params: { q, per_page: 15, is_active: true } });

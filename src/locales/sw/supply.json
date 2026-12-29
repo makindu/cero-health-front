@@ -17,13 +17,16 @@
     "approved": "Ya kupokea",
     "received": "Imepokelewa",
     "rejected": "Imekataliwa",
-    "cancelled": "Imefutwa"
+    "cancelled": "Imefutwa",
+    "validated": "Ya kukagua",
+    "toValidate": "Ya kuthibitishwa na idara"
   },
   "steps": {
     "requested": "Imeombwa na",
     "checked": "Imekaguliwa na",
     "approved": "Imeidhinishwa na",
-    "received": "Imepokelewa na"
+    "received": "Imepokelewa na",
+    "validated": "Imethibitishwa na idara"
   },
   "field": {
     "service": "Idara inayoomba",
@@ -32,6 +35,8 @@
     "subject": "Kichwa cha ombi",
     "neededBy": "Linahitajika kufikia",
     "item": "Bidhaa",
+    "searchUnit": "Tafuta huduma",
+    "noUnitMatch": "Hakuna huduma inayolingana",
     "searchItem": "Tafuta bidhaa",
     "noItem": "Hakuna bidhaa",
     "quantityIn": "Kiasi ({{unit}})",
@@ -43,7 +48,8 @@
     "noStore": "Huna ufikiaji wa hifadhi yoyote: mwombe msimamizi akupange kwenye hifadhi.",
     "unitPrice": "Bei ya kipimo ({{unit}})",
     "priceOptional": "Si lazima wakati wa kuomba",
-    "lineTotal": "Jumla ya mstari"
+    "lineTotal": "Jumla ya mstari",
+    "noUnit": "Hakuna idara iliyofafanuliwa bado: ombi linafanywa bila idara."
   },
   "create": {
     "open": "Ombi jipya",
@@ -73,9 +79,12 @@
     "title": "Idhini ya {{number}}",
     "body": "Idhinisha kiasi cha juu kinachoweza kutumika kwa ombi hili.",
     "amount": "Kiasi kilichoidhinishwa",
-    "amountHint": "Upokeaji hukataliwa juu ya kiasi hiki.",
+    "amountHint": "Gharama itaundwa kwa kiasi hiki; haiwezi kubadilishwa wakati wa kupokea.",
     "submit": "Idhinisha",
-    "pricesMissing": "Bei za vipimo hazipo: rudisha ombi kwenye ukaguzi ili ziwekwe."
+    "pricesMissing": "Bei za vipimo hazipo: rudisha ombi kwenye ukaguzi ili ziwekwe.",
+    "account": "Aina ya gharama",
+    "accountHint": "Gharama huundwa wakati wa idhini, kwa kiasi hiki; mtunza bohari hawezi kuibadilisha tena. Kasha linalolipa huchaguliwa gharama inapothibitishwa.",
+    "noAccount": "Hakuna aina bado: unda moja kutoka Gharama (Gharama mpya), kisha rudi hapa."
   },
   "reject": {
     "open": "Kataa",
@@ -107,7 +116,9 @@
     "authorized": "Kiasi kilichoidhinishwa: {{amount}}",
     "over": "Kinazidi kiasi kilichoidhinishwa ({{amount}}).",
     "expenseNote": "Gharama itarekodiwa kwa idara \"{{service}}\", ikisubiri uthibitisho.",
-    "submit": "Pokea"
+    "submit": "Pokea",
+    "priceLocked": "Bei ya makadirio yaliyoidhinishwa: haiwezi kubadilishwa.",
+    "expenseApproved": "Gharama ya {{amount}} iliundwa wakati wa idhini: haibadiliki wakati wa kupokea."
   },
   "done": {
     "create": "Ombi limetumwa",
@@ -115,7 +126,8 @@
     "approve": "Ombi limeidhinishwa",
     "reject": "Ombi limekataliwa",
     "cancel": "Ombi limefutwa",
-    "receive": "Bidhaa zimepokelewa na gharama imerekodiwa"
+    "receive": "Bidhaa zimepokelewa na gharama imerekodiwa",
+    "validate": "Ombi limethibitishwa"
   },
   "doc": {
     "file": "hati-ya-agizo",
@@ -147,5 +159,21 @@
     "label": "Tafuta ombi",
     "placeholder": "Nambari, mada, idara, bohari, bidhaa…",
     "none": "Hakuna ombi linalolingana na utafutaji."
-  }
+  },
+  "setupFailedItems": "Imeshindwa kupakia bidhaa za katalogi: jukumu lako lazima liweze kuona katalogi ili kuunda ombi.",
+  "setupFailedStores": "Imeshindwa kupakia maghala: jukumu lako lazima liweze kuona maghala ili kuunda ombi.",
+  "setupFailedUnits": "Imeshindikana kupakia huduma za muundo: jukumu lako lazima liweze kuona muundo (ruhusa “health.structure.read”) ili kuunda ombi.",
+  "setupNoUnit": "Huna idara yoyote: mwombe msimamizi wako akuongeze kama mwanachama wa idara katika CERO ID CORE (Muundo › Wanachama) ili uweze kuunda ombi.",
+  "validate": {
+    "open": "Thibitisha",
+    "title": "Uthibitisho wa {{number}}",
+    "body": "Thibitisha kwamba idara {{unit}} inahitaji ugavi huu. Kisha idara ya vifaa itaukagua.",
+    "submit": "Thibitisha ombi"
+  },
+  "settings": {
+    "requireUnit": "Hitaji uthibitisho wa idara kabla ya ukaguzi wa vifaa",
+    "saved": "Mtiririko wa ugavi umehifadhiwa"
+  },
+  "receivedLineApproved": "Imepokelewa kwa {{amount}} (kundi {{lot}}).",
+  "expenseLine": "Gharama ya {{amount}} imeundwa wakati wa idhini, ikisubiri uthibitisho."
 }

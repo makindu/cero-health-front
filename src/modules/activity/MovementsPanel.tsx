@@ -1,5 +1,5 @@
 import { FileSpreadsheet, FileText } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DateField } from '@/components/forms/controls';
 import { FormField } from '@/components/forms/form-field';
@@ -10,9 +10,9 @@ import { PDF_MIME, XLSX_MIME, downloadBytes, safeFilename } from '../_shared/exp
 import { buildXlsx } from '../_shared/export/xlsx';
 import { civilDay } from '../structure/periods';
 import { movementBlocks, movementTable } from './movement-doc';
-import { movementReport, SERVICE_ORDER, type Granularity } from './movement-rules';
+import type { Granularity } from './movement-rules';
 import { useActivityDocs } from './use-activity-docs';
-import { useMovementEvents } from './use-activity';
+import { useMovementReport } from './use-activity';
 
 const monthStart = (): string => `${civilDay(new Date()).slice(0, 8)}01`;
 
@@ -20,12 +20,11 @@ const monthStart = (): string => `${civilDay(new Date()).slice(0, 8)}01`;
 export function MovementsPanel() {
   const { t } = useTranslation('activity');
   const docs = useActivityDocs();
-  const events = useMovementEvents();
   const [from, setFrom] = useState(monthStart);
   const [to, setTo] = useState(() => civilDay(new Date()));
   const [granularity, setGranularity] = useState<Granularity>('day');
   const bad = from > to;
-  const report = useMemo(() => movementReport(events.data ?? [], from, to, granularity, SERVICE_ORDER), [events.data, from, to, granularity]);
+  const { report, pending } = useMovementReport(from, to, granularity);
   const labels = docs.movementLabels(from, to, granularity);
   const table = movementTable(report, labels);
   const file = t('movements.file');
@@ -47,7 +46,7 @@ export function MovementsPanel() {
       </div>
       {bad && <p role="alert" className="text-sm text-danger-ink">{t('badPeriod')}</p>}
       <Card>
-        {report.rows.length === 0 ? <p className="p-6 text-center text-sm text-muted-foreground">{events.isPending ? t('loading') : t('movements.empty')}</p> : (
+        {report.rows.length === 0 ? <p className="p-6 text-center text-sm text-muted-foreground">{pending ? t('loading') : t('movements.empty')}</p> : (
           <div className="overflow-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">{labels.title}</caption>

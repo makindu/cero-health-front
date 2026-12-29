@@ -14,6 +14,7 @@ import { queryKeys } from '@/core/api/query-client';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { useStaffMembers } from '../_shared/reference-data';
 import { useMoney } from '../finance/use-finance';
+import { MoneyError, parseMoney } from '@/core/money/money';
 import { apiTreasury, type FundAssignment } from '../treasury/treasury-api';
 
 const BASE_CURRENCIES = ['USD', 'CDF'];
@@ -65,28 +66,35 @@ export function CashierFundsCard() {
         </ul>
       )}
       {opening && <FundDialog title={t('cashFunds.open', { defaultValue: 'Ouvrir une caisse' })} members={members} currencies={currencies} onClose={() => setOpening(false)}
-        withDescription run={(userId, currency, description) => apiTreasury.openFund(userId, currency, description)} done={() => { toast({ tone: 'success', title: t('cashFunds.opened', { defaultValue: 'Caisse ouverte' }) }); refresh(); setOpening(false); }} fail={fail} />}
+        withDescription withOpening run={(userId, currency, description, openingMinor) => apiTreasury.openFund(userId, currency, description, openingMinor)} done={() => { toast({ tone: 'success', title: t('cashFunds.opened', { defaultValue: 'Caisse ouverte' }) }); refresh(); setOpening(false); }} fail={fail} />}
       {reassign && <FundDialog title={t('cashFunds.editTitle', { defaultValue: 'Modifier la caisse {{currency}}', currency: reassign.currency })} members={members} currencies={[reassign.currency]} fixedCurrency withDescription initialDescription={reassign.description} current={reassign.userId} onClose={() => setReassign(null)}
         run={(userId, _c, description) => apiTreasury.updateFund(reassign.id, { ...(userId !== reassign.userId ? { userId } : {}), ...(description.trim() !== reassign.description ? { description } : {}) })} done={() => { toast({ tone: 'success', title: t('cashFunds.updated', { defaultValue: 'Caisse modifiée' }) }); refresh(); setReassign(null); }} fail={fail} />}
     </Card>
   );
 }
 
-function FundDialog({ title, members, currencies, fixedCurrency = false, withDescription = false, initialDescription = '', current = '', run, done, fail, onClose }: {
-  title: string; members: { userId: string; name: string }[]; currencies: string[]; fixedCurrency?: boolean; withDescription?: boolean; initialDescription?: string; current?: string;
-  run: (userId: string, currency: string, description: string) => Promise<void>; done: () => void; fail: (e: unknown) => void; onClose: () => void;
+function FundDialog({ title, members, currencies, fixedCurrency = false, withDescription = false, withOpening = false, initialDescription = '', current = '', run, done, fail, onClose }: {
+  title: string; members: { userId: string; name: string }[]; currencies: string[]; fixedCurrency?: boolean; withDescription?: boolean; withOpening?: boolean; initialDescription?: string; current?: string;
+  run: (userId: string, currency: string, description: string, openingMinor: number) => Promise<void>; done: () => void; fail: (e: unknown) => void; onClose: () => void;
 }) {
   const { t } = useTranslation('administration');
   const [userId, setUserId] = useState(current);
   const [currency, setCurrency] = useState(currencies[0] ?? 'USD');
   const [description, setDescription] = useState(initialDescription);
-  const save = useMutation({ mutationFn: () => run(userId, currency, description), onSuccess: done, onError: fail });
+  const [opening, setOpening] = useState('');
+  // Solde d'ouverture facultatif : vide = caisse vide. Montant illisible ou négatif : on bloque l'envoi.
+  let openingMinor = 0;
+  let openingBad = false;
+  if (withOpening && opening.trim() !== '') {
+    try { openingMinor = parseMoney(opening, currency).minor; openingBad = openingMinor < 0; } catch (e) { if (e instanceof MoneyError) openingBad = true; else throw e; }
+  }
+  const save = useMutation({ mutationFn: () => run(userId, currency, description, openingMinor), onSuccess: done, onError: fail });
 
   return (
     <Dialog open onClose={onClose} variant="center" title={title}
       footer={<>
         <Button variant="outline" onClick={onClose}>{t('common.cancel', { defaultValue: 'Annuler' })}</Button>
-        <Button loading={save.isPending} disabled={userId === '' || (fixedCurrency && userId === current && description.trim() === initialDescription)} onClick={() => save.mutate()}>{t('cashFunds.confirm', { defaultValue: 'Confirmer' })}</Button>
+        <Button loading={save.isPending} disabled={userId === '' || openingBad || (fixedCurrency && userId === current && description.trim() === initialDescription)} onClick={() => save.mutate()}>{t('cashFunds.confirm', { defaultValue: 'Confirmer' })}</Button>
       </>}>
       <div className="space-y-3">
         <FormField label={t('cashFunds.holder', { defaultValue: 'Caissier titulaire' })} required>
@@ -105,6 +113,11 @@ function FundDialog({ title, members, currencies, fixedCurrency = false, withDes
         {withDescription && (
           <FormField label={t('cashFunds.description', { defaultValue: 'Description' })} hint={t('cashFunds.descriptionHint', { defaultValue: 'Laissée vide, elle est complétée automatiquement (ex. « Caisse Marie (USD) »).' })}>
             {(p) => <Input {...p} maxLength={200} value={description} onChange={(e) => setDescription(e.target.value)} />}
+          </FormField>
+        )}
+        {withOpening && (
+          <FormField label={t('cashFunds.opening', { defaultValue: "Solde d'ouverture" })} hint={t('cashFunds.openingHint')} error={openingBad ? t('cashFunds.openingInvalid') : undefined}>
+            {(p) => <Input {...p} inputMode="decimal" value={opening} onChange={(e) => setOpening(e.target.value)} />}
           </FormField>
         )}
       </div>

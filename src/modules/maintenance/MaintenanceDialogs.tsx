@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { civilDay } from '../structure/periods';
 import { ActionDialog } from '../finance/ActionDialog';
 import { useStoreMutation } from '../stores/use-stores';
-import { maintenance } from './maintenance-service';
+import { maintenanceSource as maintenance } from './maintenance-source';
 import { BUILTIN_KINDS, TYPE_NAME_MAX, validateMaintenance, type MaintenanceRecord } from './maintenance-rules';
 import { useMaintenanceTypes } from './use-maintenance';
 

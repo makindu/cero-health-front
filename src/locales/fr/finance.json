@@ -496,7 +496,7 @@
       "codeTaken": "Ce code existe déjà.",
       "labelLength": "La désignation doit contenir de 2 à 120 caractères.",
       "labelTaken": "Cette désignation existe déjà.",
-      "priceInvalid": "Saisissez un prix supérieur à 0 (2 décimales au plus)."
+      "priceInvalid": "Saisissez un prix supérieur à 0 ({{decimals}} décimales au plus)."
     },
     "search": "Rechercher par désignation ou code",
     "packaging": {
@@ -518,7 +518,20 @@
       "derived": "Unité « {{unit}} » = {{perUnit}} de {{product}}",
       "editViaProduct": "Modifier via le produit principal"
     },
-    "noCurrency": "Aucune devise de facturation n'est réglée pour cet établissement : les prix ne peuvent pas s'afficher. Réglez la devise dans la facturation."
+    "noCurrency": "Aucune devise de facturation n'est réglée pour cet établissement : les prix ne peuvent pas s'afficher. Réglez la devise dans la facturation.",
+    "nature": {
+      "column": "Famille",
+      "medication": "Médicament",
+      "consumable": "Consommable",
+      "medical_device": "Dispositif médical"
+    },
+    "filter": {
+      "nature": "Filtrer par famille",
+      "unit": "Filtrer par unité",
+      "allNatures": "Toutes les familles",
+      "allUnits": "Toutes les unités",
+      "noUnit": "Sans unité"
+    }
   },
   "group": {
     "title": "Règlement groupé des factures",
@@ -707,7 +720,7 @@
   "pharmacyImport": {
     "title": "Importer les médicaments, leurs prix et leurs unités",
     "help": "Ajoutez de nouveaux médicaments et mettez à jour les prix, les désignations, l'état et les unités de vente (boîte, plaquette, comprimé…) de ceux qui existent déjà. Les lots ne sont pas importés. Tout est vérifié et prévisualisé avant l'enregistrement : une seule erreur bloque l'importation.",
-    "columns": "Colonnes : Code (facultatif — créé si absent), Désignation, Prix de l'unité principale (obligatoire pour un nouveau médicament), Actif (oui/non), puis le conditionnement : Unité (ex. boîte), Unité de base (ex. comprimé) et Contenu (nombre d'unités de base dans l'unité principale). Jusqu'à {{max}} autres unités de vente : Sous-unité 1, Contenu 1 (en unités de base), Prix 1, Sous-unité 2… Une cellule de conditionnement vide conserve celui du produit ; une ligne dont le code ou la désignation existe déjà met à jour le médicament, et ses sous-unités absentes du fichier sont conservées.",
+    "columns": "Colonnes : Code (facultatif — créé si absent), Désignation, Prix de l'unité principale (obligatoire pour un nouveau médicament), Actif (oui/non), puis le conditionnement : Unité (ex. boîte), Unité de base (ex. comprimé) et Contenu (nombre d'unités de base dans l'unité principale). Jusqu'à {{max}} autres unités de vente : Sous-unité 1, Contenu 1 (en unités de base), Prix 1, Sous-unité 2… Une cellule de conditionnement vide conserve celui du produit ; une ligne dont le code ou la désignation existe déjà met à jour le médicament, et ses sous-unités absentes du fichier sont conservées. La colonne Famille (médicament, consommable, dispositif médical) est facultative : sans elle, le produit est un médicament. Les écritures d'une même unité (ces, cés, co) sont regroupées sous un seul nom (Comprimé). Colonnes facultatives : Famille (médicament, consommable, dispositif médical ; médicament si absente) et, pour entrer du stock tout de suite, Quantité (en unité principale), Coût d'achat (par unité principale) et Péremption (JJ/MM/AAAA).",
     "templateFile": "modele-import-medicaments",
     "templateSheet": "Médicaments",
     "done": "Catalogue des médicaments mis à jour",
@@ -725,7 +738,12 @@
       "extraPrice": "Prix",
       "exBox": "Boîte",
       "exTablet": "Comprimé",
-      "exStrip": "Plaquette"
+      "exStrip": "Plaquette",
+      "family": "Famille",
+      "quantity": "Quantité",
+      "cost": "Coût d'achat",
+      "expiry": "Péremption",
+      "exFamily": "Médicament"
     },
     "fatal": {
       "missingColumns": "Colonnes introuvables : il faut au moins « Désignation » (ou « Code ») et « Prix ». Utilisez le modèle."
@@ -738,7 +756,7 @@
       "labelLength": "Ligne {{row}} : la désignation doit avoir entre 2 et 120 caractères.",
       "labelTaken": "Ligne {{row}} : « {{value}} » est déjà utilisé par un autre médicament.",
       "priceRequired": "Ligne {{row}} : le prix est obligatoire pour « {{value}} ».",
-      "priceInvalid": "Ligne {{row}} : prix « {{value}} » invalide (nombre positif, 2 décimales au plus).",
+      "priceInvalid": "Ligne {{row}} : prix « {{value}} » invalide (nombre positif, {{decimals}} décimales au plus).",
       "activeInvalid": "Ligne {{row}} : état « {{value}} » illisible (oui / non).",
       "duplicateInFile": "Ligne {{row}} : « {{value}} » apparaît déjà plus haut dans le fichier.",
       "perPackInvalid": "Ligne {{row}} : contenu « {{value}} » invalide (nombre entier de 1 à 100 000).",
@@ -746,8 +764,26 @@
       "packagingLabelsDifferent": "Ligne {{row}} : l'unité et l'unité de base doivent être différentes (« {{value}} »).",
       "extrasNeedPackaging": "Ligne {{row}} : des sous-unités sont indiquées mais le contenu de l'unité est 1 (« {{value}} »).",
       "extraInvalid": "Ligne {{row}} : sous-unité « {{value}} » invalide (nom obligatoire, contenu entier inférieur à celui de l'unité principale).",
-      "extraPriceInvalid": "Ligne {{row}} : prix de la sous-unité « {{value}} » invalide (nombre positif, 2 décimales au plus).",
-      "extraDuplicate": "Ligne {{row}} : la sous-unité « {{value}} » a le même nom ou le même contenu qu'une autre unité de ce produit."
+      "extraPriceInvalid": "Ligne {{row}} : prix de la sous-unité « {{value}} » invalide (nombre positif, {{decimals}} décimales au plus).",
+      "natureInvalid": "Ligne {{row}} : famille « {{value}} » inconnue (médicament, consommable ou dispositif médical).",
+      "extraDuplicate": "Ligne {{row}} : la sous-unité « {{value}} » a le même nom ou le même contenu qu'une autre unité de ce produit.",
+      "quantityInvalid": "Ligne {{row}} : quantité « {{value}} » invalide (nombre entier de 1 à 10 000 000 unités de base).",
+      "quantityRequired": "Ligne {{row}} : « {{value}} » a un coût ou une péremption mais pas de quantité.",
+      "quantityInactive": "Ligne {{row}} : « {{value}} » est inactif : on ne peut pas lui donner de stock.",
+      "costInvalid": "Ligne {{row}} : coût d'achat « {{value}} » invalide (nombre positif, 4 décimales au plus).",
+      "expiryInvalid": "Ligne {{row}} : péremption « {{value}} » invalide ou déjà passée (JJ/MM/AAAA ou AAAA-MM-JJ).",
+      "stockNeedsServer": "Ligne {{row}} : le stock initial (quantité « {{value}} ») ne s'importe qu'avec le serveur, pas en mode démo local."
+    },
+    "stock": {
+      "title": "{{count}} ligne(s) du fichier enregistrent une entrée de stock",
+      "deposit": "Dépôt qui reçoit le stock",
+      "choose": "Choisir un dépôt…",
+      "noDeposit": "Aucun dépôt actif où vous avez le droit d'enregistrer des entrées. Demandez-le à l'administrateur.",
+      "loadFailed": "Impossible de lire les dépôts. Réessayez.",
+      "reference": "Libellé de l'entrée",
+      "defaultReference": "Stock initial (import du catalogue)",
+      "column": "Stock reçu",
+      "warning": "Chaque importation ajoute une NOUVELLE entrée : réimporter le même fichier double le stock. Quantité en unité principale ; coût par unité principale."
     }
   },
   "servicesCatalog": {
@@ -910,7 +946,13 @@
     "short": "Manque",
     "title": "Clôturer la caisse",
     "todayTitle": "Clôture de la journée",
-    "countedFund": "Espèces comptées : {{fund}} (attendu {{expected}})"
+    "countedFund": "Espèces comptées : {{fund}} (attendu {{expected}})",
+    "slipTitle": "Résumé de clôture de caisse",
+    "slipNote": "Remarque",
+    "slipSign": "Signature du caissier : ________________",
+    "slipDay": "Journée",
+    "slipHolder": "Responsable de la caisse",
+    "slipBalance": "Solde de la caisse après clôture"
   },
   "customerLink": {
     "candidates": "Clients existants qui ressemblent à ce patient",
@@ -1008,7 +1050,9 @@
     "tabPayments": "Encaissements",
     "tabMyBook": "Mon livre de caisse",
     "tabUnclosed": "Non clôturées",
-    "tabClosures": "Clôtures"
+    "tabClosures": "Clôtures",
+    "tabMyClosures": "Mes clôtures",
+    "printSlip": "Imprimer"
   },
   "apiInsurance": {
     "actChange": "Changer d'acte",

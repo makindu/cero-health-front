@@ -22,6 +22,11 @@ export interface CatalogItem {
   label: string;
   category: ServiceCategory;
   price: Money;
+  /**
+   * Prix unitaire EXACT en centièmes d'unité mineure (0,0357 $ = 357), quand l'API le fournit : un comprimé peut coûter moins d'un cent.
+   * `price.minor` en est l'arrondi au cent (affichage simple) ; les calculs de facture se font côté serveur, sur ce prix exact.
+   */
+  priceFine?: number;
   active: boolean;
   /**
    * Conditionnement (médicaments) : cet article puise dans le stock de `stock.itemId`, à raison de `stock.perUnit` unités de base
@@ -32,6 +37,8 @@ export interface CatalogItem {
   unit?: string;
   /** Sur l'article qui porte le stock : nom de l'unité de base (comprimé…). */
   baseUnit?: string;
+  /** Famille d'un produit de pharmacie (API) : médicament, consommable ou dispositif médical. */
+  nature?: 'medication' | 'consumable' | 'medical_device';
 }
 
 export type OrganizationKind = 'insurer' | 'mutuelle' | 'company' | 'institution' | 'other';

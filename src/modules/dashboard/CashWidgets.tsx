@@ -31,7 +31,7 @@ function State({ query, children }: { query: { isPending: boolean; error: unknow
 export function UnpaidInvoices() {
   const { t } = useTranslation('dashboard');
   const money = useAmounts();
-  const watch = useFinanceWatch();
+  const watch = useFinanceWatch('unpaid');
   const w = watch.data;
   return (
     <Card title={t('cash.unpaidTitle')} actions={seeAll('/billing', t('lists.seeAll'))}>
@@ -40,6 +40,7 @@ export function UnpaidInvoices() {
           <>
             <p className="text-2xl font-semibold tabular-nums">{money.many(w.unpaid.total)}</p>
             <p className="text-sm text-muted-foreground">{t('cash.unpaidCount', { count: w.unpaid.count })}</p>
+            {w.unpaid.partial && <p className="text-xs text-muted-foreground">{t('cash.partial')}</p>}
             {w.unpaid.oldest.length === 0 && <p className="py-3 text-center text-sm text-muted-foreground">{t('cash.unpaidNone')}</p>}
             <ul className="mt-2 divide-y divide-border text-sm">
               {w.unpaid.oldest.map((r) => (
@@ -62,7 +63,7 @@ export function InsurerReceivables() {
   const { t } = useTranslation('dashboard');
   const { can } = usePermissions();
   const money = useAmounts();
-  const watch = useFinanceWatch();
+  const watch = useFinanceWatch('insurers');
   const w = watch.data;
   return (
     <Card title={t('cash.insurersTitle')} actions={seeAll('/insurance', t('lists.seeAll'))}>
@@ -92,7 +93,7 @@ export function InsurerReceivables() {
 export function CashToday() {
   const { t } = useTranslation('dashboard');
   const money = useAmounts();
-  const watch = useFinanceWatch();
+  const watch = useFinanceWatch('today');
   const w = watch.data;
   return (
     <Card title={t('cash.todayTitle')} actions={seeAll('/cash', t('lists.seeAll'))}>

@@ -10,7 +10,6 @@ import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { LocalOnly } from '../finance/LocalOnly';
 import { FINANCE_AVAILABLE, useFinanceSnapshot, useMoney } from '../finance/use-finance';
-import { CatalogTab } from './CatalogTab';
 import { ContractsTab } from './ContractsTab';
 import { CoveragesTab } from './CoveragesTab';
 import { InsurerStatementTab } from './InsurerStatementTab';
@@ -46,12 +45,15 @@ function InsuranceScreen() {
   const ind = useMemo(() => (data ? insuranceIndicators(data) : null), [data]);
   const currency = data?.invoices[0]?.invoice.currency ?? 'USD';
   const manage = can(P.insurance.manage);
+  // Consultation seule : couvertures uniquement. Les chiffres financiers, le relevé, les référentiels et la validation demandent leur droit.
+  const finance = can(P.insurance.finance);
+  const validate = can(P.insurance.validate);
   const [showSummary, setShowSummary] = useState(readSummaryPref);
   const toggleSummary = (): void => { setShowSummary((v) => { writeSummaryPref(!v); return !v; }); };
 
   return (
     <>
-      <PageHeader title={t('insurance.title')} description={t('insurance.subtitle')} actions={ind ? (
+      <PageHeader title={t('insurance.title')} description={t('insurance.subtitle')} actions={ind && finance ? (
         <Button type="button" size="sm" variant="outline" aria-expanded={showSummary} aria-controls="insurance-summary" onClick={toggleSummary}
           leftIcon={showSummary ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}>
           {showSummary ? t('insurance.summary.hide') : t('insurance.summary.show')}
@@ -59,7 +61,7 @@ function InsuranceScreen() {
       ) : undefined} />
       {ind && (
         <div className="space-y-4">
-          <div id="insurance-summary" hidden={!showSummary} className="space-y-4">
+          {finance && <div id="insurance-summary" hidden={!showSummary} className="space-y-4">
           <StatGrid>
             <StatCard icon={ShieldCheck} tone="success" label={t('insurance.kpi.insured')} value={ind.activeInsured} />
             <StatCard icon={Users} label={t('insurance.kpi.mutuelle')} value={ind.mutuelleMembers} />
@@ -80,15 +82,16 @@ function InsuranceScreen() {
               </ul>
             )}
           </Card>
-          </div>
+          </div>}
           <Tabs ariaLabel={t('insurance.title')} tabs={[
             { id: 'coverages', label: t('insurance.tabs.coverages'), content: <CoveragesTab data={data!} spent={ind.spentByCoverage} /> },
-            { id: 'statement', label: t('insurance.tabs.statement'), content: <InsurerStatementTab data={data!} /> },
-            { id: 'organizations', label: t('insurance.tabs.organizations'), content: <OrganizationsTab data={data!} canManage={manage} /> },
-            { id: 'contracts', label: t('insurance.tabs.contracts'), content: <ContractsTab data={data!} canManage={manage} /> },
-            { id: 'subscriptions', label: t('insurance.tabs.subscriptions'), content: <SubscriptionsTab data={data!} canManage={manage} /> },
-            { id: 'catalog', label: t('insurance.tabs.catalog'), content: <CatalogTab data={data!} /> },
-            { id: 'validity', label: t('insurance.tabs.validity'), content: <ValidityTab data={data!} /> },
+            ...(finance ? [{ id: 'statement', label: t('insurance.tabs.statement'), content: <InsurerStatementTab data={data!} /> }] : []),
+            ...(manage ? [
+              { id: 'organizations', label: t('insurance.tabs.organizations'), content: <OrganizationsTab data={data!} canManage={manage} /> },
+              { id: 'contracts', label: t('insurance.tabs.contracts'), content: <ContractsTab data={data!} canManage={manage} /> },
+              { id: 'subscriptions', label: t('insurance.tabs.subscriptions'), content: <SubscriptionsTab data={data!} canManage={manage} /> },
+            ] : []),
+            ...(validate ? [{ id: 'validity', label: t('insurance.tabs.validity'), content: <ValidityTab data={data!} /> }] : []),
           ]} />
         </div>
       )}

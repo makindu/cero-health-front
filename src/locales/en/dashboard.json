@@ -81,7 +81,10 @@
     "none": "Nothing pending.",
     "toApprove": "Transfers to approve",
     "toReceive": "Transfers to receive",
-    "toValidateCount": "Stocktakes to approve"
+    "toValidateCount": "Stocktakes to approve",
+    "toCheckSupply": "Requests to check",
+    "toApproveSupply": "Requests to approve",
+    "toReceiveSupply": "Requests to receive"
   },
   "cash": {
     "unpaidTitle": "Invoices to collect",
@@ -104,7 +107,8 @@
       "mobileMoney": "Mobile money",
       "card": "Card",
       "transfer": "Transfer"
-    }
+    },
+    "partial": "Partial total: only the most recent open invoices are counted."
   },
   "lab": {
     "pipelineTitle": "Test workflow",

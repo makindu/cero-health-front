@@ -20,11 +20,14 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<LocalRole, readonly string[]> = {
   receptionist: [
     P.dashboard.view, P.patients.view, P.patients.create, P.patients.update,
     P.appointments.view, P.appointments.create, P.appointments.update, P.appointments.cancel, P.appointments.checkIn,
-    P.nursing.view, P.billing.view, P.insurance.view, P.insurance.manage, P.socialCases.view, P.socialCases.request,
+    // Réception : consulte les couvertures d'assurance (jamais de facture, de créance ni de création de référentiel).
+    P.nursing.view, P.insurance.view, P.socialCases.view, P.socialCases.request,
   ],
-  cashier: [P.dashboard.view, P.patients.view, P.billing.view, P.billing.create, P.billing.pay, P.billing.settle, P.insurance.view, P.insurance.validate, P.cash.view, P.cash.record, P.cash.close, P.reports.view, P.supply.view, P.supply.approve,
+  cashier: [P.dashboard.view, P.patients.view, P.billing.view, P.billing.create, P.billing.pay, P.billing.settle, P.insurance.view, P.insurance.validate, P.insurance.finance, P.cash.view, P.cash.record, P.cash.close,
     // Dépenses : réservées au caissier (qui paie depuis SES caisses) et à l'administrateur.
-    P.expenses.view, P.expenses.create, P.expenses.validate],
+    P.expenses.view, P.expenses.create, P.expenses.validate,
+    // Approvisionnement : le caissier approuve les demandes d'achat (il paie ensuite la dépense depuis SA caisse).
+    P.supply.view, P.supply.approve],
   doctor: [
     P.dashboard.view, P.patients.view, P.appointments.view, P.appointments.create, P.appointments.update, P.medicalRecords.view,
     P.consultations.view, P.consultations.create, P.consultations.update, P.consultations.sign, P.consultations.close,
@@ -35,8 +38,8 @@ export const DEFAULT_ROLE_PERMISSIONS: Record<LocalRole, readonly string[]> = {
   ],
   nurse: [P.dashboard.view, P.patients.view, P.nursing.view, P.nursing.record, P.medicalRecords.view, P.consultations.view, P.prescriptions.view, P.prescriptions.create, P.laboratory.view, P.laboratory.order, P.hospitalization.view, P.pharmacy.view,
     P.hospitalization.visitView, P.hospitalization.visitRecord, P.hospitalization.visitClinical, P.hospitalization.consumptionReverse, P.supply.view, P.supply.request],
-  labTech: [P.dashboard.view, P.patients.view, P.laboratory.view, P.laboratory.collect, P.laboratory.resultsEnter, P.laboratory.resultsValidate, P.laboratory.catalog, P.supply.view, P.supply.request],
-  pharmacist: [P.dashboard.view, P.pharmacy.view, P.pharmacy.dispense, P.pharmacy.catalog, P.prescriptions.view, P.prescriptions.validate, P.prescriptions.dispense, P.inventory.view, P.inventory.receive, P.inventory.adjust, P.stores.view, P.stores.move, P.supply.view, P.supply.request, P.supply.requestAll, P.supply.check, P.supply.receive],
+  labTech: [P.dashboard.view, P.catalogs.view, P.patients.view, P.laboratory.view, P.laboratory.collect, P.laboratory.resultsEnter, P.laboratory.resultsValidate, P.laboratory.catalog, P.supply.view, P.supply.request],
+  pharmacist: [P.dashboard.view, P.catalogs.view, P.pharmacy.view, P.pharmacy.dispense, P.pharmacy.catalog, P.prescriptions.view, P.prescriptions.validate, P.prescriptions.dispense, P.inventory.view, P.inventory.receive, P.inventory.adjust, P.stores.view, P.stores.move, P.supply.view, P.supply.request, P.supply.requestAll, P.supply.check, P.supply.receive],
   wardManager: [P.dashboard.view, P.patients.view, P.hospitalization.view, P.hospitalization.create, P.hospitalization.assignBed, P.hospitalization.discharge, P.medicalRecords.view, P.medicalRecords.manage, P.medicalRecords.export, P.billing.view, P.billing.credit, P.nursing.view, P.consultations.view,
     P.hospitalization.visitView, P.hospitalization.visitRecord, P.hospitalization.visitClinical, P.hospitalization.consumptionReverse, P.billing.discount, P.supply.view, P.supply.request, P.maintenance.view, P.maintenance.record],
   admin: ['health.*'],

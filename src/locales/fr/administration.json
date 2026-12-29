@@ -423,7 +423,23 @@
     "unitHint": "La quantité est comptée en {{label}}.",
     "derivedHint": "Unité dérivée : 1 {{label}} = {{count}} unités de base du produit principal ; l'entrée est ajoutée au stock du produit principal.",
     "unitCostPer": "Prix d'achat par {{label}}",
-    "willAdd": "Ajoutera {{count}} {{base}} au stock du dépôt."
+    "willAdd": "Ajoutera {{count}} {{base}} au stock du dépôt.",
+    "chiefPlaceholder": "Rechercher un membre du personnel",
+    "chiefNone": "Aucune personne trouvée",
+    "service": "Service",
+    "serviceHint": "Le service prélèvera ses produits dans ce magasin (remplace son magasin actuel). Laissez vide pour ne rien changer.",
+    "serviceNone": "Aucun service",
+    "edit": "Modifier",
+    "editTitle": "Modifier le magasin — {{name}}",
+    "editBody": "Le nom et la description changent partout où le magasin apparaît. Le chef se change dans « Membres ».",
+    "editSubmit": "Enregistrer",
+    "updated": "Magasin modifié",
+    "deactivate": "Désactiver",
+    "activate": "Réactiver",
+    "inactive": "Désactivé",
+    "switched": "État du magasin mis à jour",
+    "serviceEditHint": "Le service prélève ses produits dans ce magasin. Changer de service le détache de l'ancien.",
+    "serviceMany": "{{count}} services sont reliés à ce magasin. En choisir un seul détache les autres."
   },
   "scope": {
     "title": "Rapports financiers par service",
@@ -453,7 +469,10 @@
     "holder": "Caissier titulaire",
     "currency": "Devise",
     "description": "Description",
-    "descriptionHint": "Laissée vide, elle est complétée automatiquement (ex. « Caisse Marie (USD) »)."
+    "descriptionHint": "Laissée vide, elle est complétée automatiquement (ex. « Caisse Marie (USD) »).",
+    "opening": "Solde d'ouverture",
+    "openingHint": "Facultatif : l'argent que le caissier a déjà dans cette caisse. Il est enregistré une seule fois, comme une entrée « Solde d'ouverture », et tracé dans le journal d'audit.",
+    "openingInvalid": "Montant illisible ou négatif."
   },
   "lab": {
     "saved": "Réglage enregistré",
@@ -519,6 +538,7 @@
     "inactive": "Désactivée",
     "empty": "Aucune structure pour l'instant",
     "emptyHint": "Partez d'un modèle d'organigramme, importez un fichier Excel ou ajoutez votre première unité (la direction, par exemple).",
+    "emptyInCore": "La structure de l'entreprise est configurée dans CERO ID CORE : ajoutez-y vos unités, elles apparaîtront ici.",
     "noMatch": "Aucune unité ne correspond à cette recherche.",
     "columns": {
       "name": "Unité",
@@ -852,7 +872,7 @@
     "none": "Non rattaché",
     "bannerMissing": "{{count}} service(s) de soins pas encore rattaché(s) à la structure",
     "bannerOk": "Tous les services de soins sont rattachés à la structure.",
-    "bannerHint": "Le rattachement relie chaque service à une unité de la structure de l’entreprise : les mouvements et les résultats se calculent alors par unité. Rien n’est créé, renommé ni supprimé.",
+    "bannerHint": "Chaque service de soins est relié à une unité de la structure.",
     "reconcile": "Rapprocher",
     "manage": "Gérer les rattachements",
     "dialogTitle": "Rattacher les services de soins à la structure",
@@ -862,6 +882,27 @@
     "byName": "Proposé : même nom.",
     "duplicate": "Une unité de la structure ne peut être rattachée qu’à un seul service.",
     "save": "Enregistrer les rattachements",
-    "done": "Rattachements enregistrés."
+    "done": "Rattachements enregistrés.",
+    "fromStructure": {
+      "banner": "{{count}} unité(s) de la structure n’ont pas encore de service de soins.",
+      "button": "Créer depuis la structure",
+      "title": "Créer des services de soins depuis la structure",
+      "hint": "Cochez les unités qui doivent devenir des services de soins. Chaque service créé porte le nom de l’unité et lui est rattaché automatiquement. Un service existant de même nom ou de même code est seulement rattaché, jamais dupliqué.",
+      "selectAll": "Tout cocher",
+      "selectNone": "Tout décocher",
+      "type": "Même type pour tous",
+      "willCreate": "Nouveau service de soins",
+      "willLink": "Service existant « {{name}} » : il sera seulement rattaché",
+      "submit": "Créer et rattacher",
+      "done": "Services de soins créés et rattachés.",
+      "empty": "Toutes les unités de la structure ont déjà un service de soins.",
+      "selected": "{{count}} sur {{total}} unité(s) cochée(s)",
+      "loading": "Lecture de la structure…",
+      "loadFailed": "Impossible de lire la structure ou les services. Rechargez la page ; si cela continue, vérifiez la connexion à CERO ID CORE.",
+      "noStructure": "La structure de cette entreprise est vide : configurez-la d’abord dans CERO ID CORE.",
+      "typeChoose": "Choisir un type…",
+      "search": "Rechercher une unité",
+      "noMatch": "Aucune unité ne correspond à cette recherche."
+    }
   }
 }

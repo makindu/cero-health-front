@@ -16,8 +16,10 @@ export type ExpenseState = 'pending' | 'validated' | 'cancelled';
 export const EXPENSE_STATES: readonly ExpenseState[] = ['pending', 'validated', 'cancelled'];
 
 export interface Expense {
-  id: string; accountId: string; accountName: string; careUnitId: string | null; currency: string; amountMinor: number;
+  id: string; accountId: string; accountName: string; careUnitId: string | null; careUnitName?: string; currency: string; amountMinor: number;
   motif: string; doneOn: string; fundId: string; state: ExpenseState; validatedAt: string | null; cancelReason: string; createdBy: string; createdAt: string;
+  /** 'supply' : dépense d'approvisionnement (validée par la comptabilité, puis décaissée par le caissier). */
+  source?: string; disbursedAt?: string | null; needsDisbursement?: boolean;
 }
 export interface ExpenseAccount { id: string; name: string }
 export interface ExpenseCurrency { code: string; isDefault: boolean }
@@ -29,8 +31,12 @@ const stateOf = (v: unknown): ExpenseState => (v === 'validated' || v === 'cance
 export function expenseFrom(r: Row): Expense {
   return {
     id: text(r.id), accountId: text(r.account_id), accountName: text(r.account_name), careUnitId: r.care_unit_id === null || r.care_unit_id === undefined ? null : text(r.care_unit_id),
+    ...(text(r.care_unit_name) !== '' ? { careUnitName: text(r.care_unit_name) } : {}),
     currency: text(r.currency) || 'USD', amountMinor: num(r.amount_minor), motif: text(r.motif), doneOn: text(r.done_on), fundId: text(r.fund_id), state: stateOf(r.state),
     validatedAt: r.validated_at ? text(r.validated_at) : null, cancelReason: text(r.cancel_reason), createdBy: text(r.created_by), createdAt: text(r.created_at),
+    ...(r.source ? { source: text(r.source) } : {}),
+    ...(r.disbursed_at ? { disbursedAt: text(r.disbursed_at) } : {}),
+    ...(r.needs_disbursement === true ? { needsDisbursement: true } : {}),
   };
 }
 
@@ -76,7 +82,9 @@ export function checkExpense(input: { accountId: string; amount: string; currenc
   return { ok: true, minor };
 }
 
-export interface ExpenseQuery { state?: ExpenseState; accountId?: string; careUnitId?: string; from?: string; to?: string; q?: string; page: number }
+/** Filtre de statut : les trois états, plus « à décaisser » (validées par la comptabilité, pas encore payées par un caissier). */
+export type ExpenseFilter = ExpenseState | 'to_disburse';
+export interface ExpenseQuery { state?: ExpenseFilter; accountId?: string; careUnitId?: string; from?: string; to?: string; q?: string; page: number }
 export interface NewExpense { accountId: string; currency: string; amountMinor: number; motif: string; doneOn: string; careUnitId: string; fundId?: string }
 
 function paramsOf(q: Omit<ExpenseQuery, 'page' | 'state' | 'q'>): Record<string, string> {
@@ -120,6 +128,12 @@ export const apiExpenses = {
   /** `fundId` : caisse de la personne qui valide, demandée seulement quand la dépense n'a pas encore de caisse (ex. approvisionnement). */
   validate: async (id: string, fundId?: string): Promise<Expense> =>
     expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/validate`, fundId ? { fund_id: /^\d+$/.test(fundId) ? Number(fundId) : fundId } : undefined)).data)),
+  /** Décaissement par le caissier : `fundId` = la caisse (la sienne) qui paie, obligatoire s'il en a plusieurs dans la devise. */
+  disburse: async (id: string, fundId?: string): Promise<Expense> =>
+    expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/disburse`, fundId ? { fund_id: /^\d+$/.test(fundId) ? Number(fundId) : fundId } : undefined)).data)),
   classify: async (id: string, accountId: string): Promise<Expense> => expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/classify`, { account_id: Number(accountId) })).data)),
+  /** Classe la dépense par service de soins (`null` : sans service). Refusé par le serveur si elle est annulée ou si son mois est clôturé. */
+  setCareUnit: async (id: string, careUnitId: string | null): Promise<Expense> =>
+    expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/classify`, { care_unit_id: careUnitId === null || careUnitId === '' ? null : Number(careUnitId) })).data)),
   cancel: async (id: string, reason: string): Promise<Expense> => expenseFrom(rec((await healthClient.post<Row>(`/expenses/${id}/cancel`, { reason: reason.trim() })).data)),
 };

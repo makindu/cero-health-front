@@ -21,11 +21,11 @@ export interface FlowSnapshot {
 /**
  * Lecture seule : rassemble les événements datés de tous les modules de l'établissement actif.
  * Aucune écriture, aucune donnée clinique (ni diagnostic, ni observation, ni résultat).
- * Visible de tous les rôles du mode local (permission du tableau de bord) : ce ne sont que des noms, des lieux et des heures.
+ * Réservé à ceux qui peuvent voir les patients (comme l'API) : ce ne sont que des noms, des lieux et des heures.
  */
 export const patientFlow = {
   async snapshot(): Promise<FlowSnapshot> {
-    assertPermission(P.dashboard.view);
+    assertPermission(P.patients.view);
     const now = new Date();
     const [appointments, triage, consultations, patients, unit] = await Promise.all([
       appointmentRepo.list(), triageRepo.list(), consultationRepo.list(), patientRepo.list(),

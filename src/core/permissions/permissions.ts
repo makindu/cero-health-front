@@ -10,6 +10,8 @@
  */
 export const PERMISSIONS = {
   dashboard: { view: 'health.dashboard.view' },
+  /** Écran « Catalogues » : s'ouvre dès que l'utilisateur gère l'un des trois catalogues (médicaments, actes, examens). */
+  catalogs: { view: 'health.catalogs.view' },
   patients: {
     view: 'health.patients.view',
     create: 'health.patients.create',
@@ -109,6 +111,10 @@ export const PERMISSIONS = {
     authorize: 'health.insurance.authorize',
     /** Gérer le catalogue des prestations (actes) et leurs tarifs. */
     catalog: 'health.insurance.catalog',
+    /** Voir les créances, règlements et relevés des organismes (de l'argent : consulter les couvertures ne suffit pas). */
+    finance: 'health.insurance.finance',
+    /** Enregistrer la couverture d'un patient au guichet (toujours « en attente » de validation). */
+    register: 'health.insurance.register',
   },
   /** Cas sociaux : demande, enquête sociale, décision (accord ou refus) et clôture. */
   socialCases: {
@@ -125,7 +131,7 @@ export const PERMISSIONS = {
     manage: 'health.stores.manage',
   },
   /** Demandes d'approvisionnement : demander, vérifier (logistique), approuver (administration / finance), réceptionner. */
-  supply: { view: 'health.supply.view', request: 'health.supply.request', /** Demander pour tous les services et tous les dépôts (sans ce droit : seulement les siens). */ requestAll: 'health.supply.requestAll', check: 'health.supply.check', approve: 'health.supply.approve', receive: 'health.supply.receive' },
+  supply: { view: 'health.supply.view', request: 'health.supply.request', /** Demander pour tous les services et tous les dépôts (sans ce droit : seulement les siens). */ requestAll: 'health.supply.requestAll', check: 'health.supply.check', approve: 'health.supply.approve', receive: 'health.supply.receive', /** Valider les demandes de son service / de tous les services ; régler le circuit. */ validateUnit: 'health.supply.validate-unit', validateAll: 'health.supply.validate-all', settings: 'health.supply.settings' },
   /** Maintenance : interventions sur les locaux et les équipements d'un service. */
   maintenance: { view: 'health.maintenance.view', record: 'health.maintenance.record' },
   cash: { view: 'health.cash.view', record: 'health.cash.record', close: 'health.cash.close' },
@@ -135,9 +141,9 @@ export const PERMISSIONS = {
     adjust: 'health.stock.adjust',
   },
   /** Dépenses de l'établissement (écrites dans la comptabilité UZISHA) : saisir, valider par un responsable, annuler tant que non validée. */
-  expenses: { view: 'health.expenses.view', create: 'health.expenses.create', validate: 'health.expenses.validate', cancel: 'health.expenses.cancel' },
+  expenses: { view: 'health.expenses.view', create: 'health.expenses.create', validate: 'health.expenses.validate', disburse: 'health.expenses.disburse', cancel: 'health.expenses.cancel' },
   /** `close` : clôture mensuelle figée de l'activité et des résultats par service. */
-  reports: { view: 'health.reports.view', scope: 'health.reports.scope', close: 'health.reports.close' },
+  reports: { view: 'health.reports.view', /** Page « Activité des services » (mouvements, résultat par service, clôtures). */ activity: 'health.reports.activity', scope: 'health.reports.scope', close: 'health.reports.close' },
   /** Financière : reçoit les versements des caissiers, clôture la caisse de l'établissement, voit toutes les caisses. */
   treasury: { manage: 'health.treasury.manage' },
   cashAssign: { manage: 'health.cash.assign' },
@@ -146,8 +152,13 @@ export const PERMISSIONS = {
     view: 'health.administration.view',
     manageUsers: 'health.users.manage',
     manageServices: 'health.services.manage',
+    /** Structure de l'entreprise (niveaux, unités) : stockée dans CERO ID CORE, lue ou gérée par permission. */
+    viewStructure: 'health.structure.read',
+    manageStructure: 'health.structure.manage',
     /** Dépôts de stock : voir, puis créer et gérer les membres (droits de mouvement, chef). */
     viewDeposits: 'health.deposits.read',
+    /** « Voir les magasins » : le serveur ne renvoie alors que les magasins de son service. */
+    viewStores: 'health.stores.read',
     manageDeposits: 'health.deposits.manage',
     /** Entrées de stock (approvisionnement) : s'ajoute au niveau du membre dans le dépôt. */
     moveStock: 'health.stock.move',

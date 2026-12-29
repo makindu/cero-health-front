@@ -1,16 +1,18 @@
-import { Link2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Link2, ListPlus } from 'lucide-react';
+import { Component, useMemo, useState, type ErrorInfo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/forms/controls';
 import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { ActionDialog } from '../finance/ActionDialog';
+import { referenceFromApi } from '../_shared/reference-data';
 import { suggestLinks, linkedUnitId, type CareLinkChange } from '../structure/care-links';
 import { careLinks } from '../structure/care-links-store';
 import { treeRows } from '../structure/org-rules';
 import { useAllCareServices, useCareLinks } from '../structure/use-care-links';
 import { useOrgMutation, useOrgSnapshot } from '../structure/use-structure';
+import { CareFromStructureDialog, useStructureCandidates } from './CareFromStructureDialog';
 import type { HospitalService } from './data';
 
 const nameOf = (s: HospitalService, fallback: string): string => s.name || fallback;
@@ -25,25 +27,52 @@ export function LinkedUnitCell({ service }: { service: HospitalService }) {
   return unit ? <span>{unit.name}</span> : <span className="text-warning-ink">{t('careLinks.none')}</span>;
 }
 
-/** Bandeau au-dessus de la liste des services : combien ne sont pas rattachés + bouton de rapprochement guidé. */
-export function CareLinksBanner() {
+/** Garde d'affichage : une erreur du bandeau ou de ses fenêtres s'affiche (message technique) au lieu de faire disparaître le bandeau en silence. */
+class BannerGuard extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null };
+  static getDerivedStateFromError(error: Error): { error: Error } { return { error }; }
+  componentDidCatch(error: Error, info: ErrorInfo): void { console.error('CareLinksBanner', error, info.componentStack); }
+  render(): ReactNode {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div role="alert" className="mb-3 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
+        <p className="font-medium">Erreur d’affichage du bandeau des services.</p>
+        <p className="mt-1 break-words font-mono text-xs">{this.state.error.message}</p>
+      </div>
+    );
+  }
+}
+
+/** Message et boutons de rattachement, sur la MÊME ligne que « Nouveau service » (actions de l'en-tête de l'onglet Services). */
+export function CareLinksActions() {
+  return <BannerGuard><CareLinksActionsContent /></BannerGuard>;
+}
+
+function CareLinksActionsContent() {
   const { t } = useTranslation('administration');
   const services = useAllCareServices();
   const links = useCareLinks();
   const [open, setOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const { candidates } = useStructureCandidates();
   const missing = (services.data ?? []).filter((s) => s.status === 'active' && !linkedUnitId(links.data ?? [], s.id)).length;
   if (services.isPending || links.isPending) return null;
+  // Une seule ligne : services à rattacher, sinon unités sans service, sinon tout est en ordre.
+  const message = missing > 0 ? t('careLinks.bannerMissing', { count: missing }) : referenceFromApi() && candidates.length > 0 ? t('careLinks.fromStructure.banner', { count: candidates.length }) : t('careLinks.bannerOk');
   return (
-    <div className="mb-3 flex flex-wrap items-center gap-3 rounded-md border border-border bg-surface px-4 py-3">
-      <div className="min-w-0 flex-1 text-sm">
-        <p className="font-medium">{missing > 0 ? t('careLinks.bannerMissing', { count: missing }) : t('careLinks.bannerOk')}</p>
-        <p className="text-muted-foreground">{t('careLinks.bannerHint')}</p>
-      </div>
+    <>
+      <span className="me-auto min-w-0 text-sm font-medium" title={t('careLinks.bannerHint')}>{message}</span>
+      {referenceFromApi() && (
+        <Can permission={PERMISSIONS.administration.manageServices}>
+          <Button variant={candidates.length > 0 ? undefined : 'outline'} leftIcon={<ListPlus className="size-4" />} onClick={() => setCreating(true)}>{t('careLinks.fromStructure.button')}</Button>
+        </Can>
+      )}
       <Can permission={PERMISSIONS.administration.manageServices}>
-        <Button variant={missing > 0 ? undefined : 'outline'} size="sm" leftIcon={<Link2 className="size-4" />} onClick={() => setOpen(true)}>{missing > 0 ? t('careLinks.reconcile') : t('careLinks.manage')}</Button>
+        <Button variant="outline" leftIcon={<Link2 className="size-4" />} onClick={() => setOpen(true)}>{missing > 0 ? t('careLinks.reconcile') : t('careLinks.manage')}</Button>
       </Can>
       {open && <ReconcileDialog onClose={() => setOpen(false)} />}
-    </div>
+      {creating && <CareFromStructureDialog onClose={() => setCreating(false)} />}
+    </>
   );
 }
 

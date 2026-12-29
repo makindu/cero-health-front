@@ -19,10 +19,11 @@ import { ActionDialog } from '../finance/ActionDialog';
 import { civilDay } from '../structure/periods';
 import { useStoreMutation } from '../stores/use-stores';
 import { closureBlockList, closureBlocks, type ClosureLabels } from './closure-doc';
-import { SECTION_IDS, pendingExpensesOf } from './closure-sections';
-import { readClosureTemplate, type ClosureTemplate } from './closure-template';
+import { pendingExpensesOf } from './closure-sections';
+import type { ClosureTemplate } from './closure-template';
 import type { MonthClosure } from './closure-ref';
-import { closures } from './closure-service';
+import { closuresSource as closures } from './activity-source';
+import { useClosureTemplate } from './use-closure-template';
 import { useActivityDocs } from './use-activity-docs';
 import { useClosurePreview, useClosures } from './use-activity';
 
@@ -89,7 +90,7 @@ function CloseDialog({ month, monthLabel, onClose }: { month: string; monthLabel
   const [note, setNote] = useState('');
   const docs = useActivityDocs();
   const preview = useClosurePreview(month);
-  const template = useMemo(() => readClosureTemplate(SECTION_IDS), []);
+  const template = useClosureTemplate();
   const save = useStoreMutation((n: string) => closures.close({ month, ...(n.trim() ? { note: n } : {}) }), {
     successTitle: t('closures.done'),
     onDone: () => { void queryClient.invalidateQueries({ queryKey: queryKeys.scoped(activeFacilityId, 'activity') }); onClose(); },
@@ -106,7 +107,7 @@ function CloseDialog({ month, monthLabel, onClose }: { month: string; monthLabel
 function ViewDialog({ closure, onClose }: { closure: MonthClosure; onClose: () => void }) {
   const { t } = useTranslation('activity');
   const docs = useActivityDocs();
-  const template = useMemo(() => readClosureTemplate(SECTION_IDS), []);
+  const template = useClosureTemplate();
   const labels = docs.closureLabels(closure.month, closure.closedAt, closure.closedBy);
   const pdf = (): void => downloadBytes(safeFilename(t('closures.file'), 'pdf', closure.month), buildDocumentPdf(closureBlocks(closure, template, labels), docs.meta(labels.title, labels.title, true)), PDF_MIME);
   return (

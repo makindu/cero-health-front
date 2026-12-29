@@ -26,18 +26,18 @@ export const ENTITY_QUERIES: Readonly<Record<string, readonly string[]>> = {
   appointment_events: ['appointments'],
   triage_entries: FLOW,
   vital_signs: ['triage-vitals', 'triage'],
-  consultations: ['consultations', 'appointments', 'dashboard', 'patientFlow', 'hospital'],
+  consultations: ['consultations', 'appointments', 'dashboard', 'patientFlow', 'hospital', 'activity'],
   consultation_addenda: ['consultations'],
   diagnoses: ['consultations'],
   prescriptions: ['prescriptions', 'pharmacy', 'dashboard'],
   prescription_items: ['prescriptions', 'pharmacy'],
   // Médicament écrit par un confrère : les suggestions de saisie se mettent à jour.
   drug_names: ['prescriptions', 'review'],
-  admissions: ['hospital', 'patientFlow', 'dashboard'],
+  admissions: ['hospital', 'patientFlow', 'dashboard', 'activity'],
   beds: ['beds', 'hospital'],
   // Chambre créée, modifiée ou supprimée par le gestionnaire : le plan des lits et la configuration se mettent à jour.
   rooms: ['hospital'],
-  stays: ['hospital'],
+  stays: ['hospital', 'activity'],
   // Pharmacie : une préparation, une remise ou un paiement met à jour la file, les dispensations et l'ordonnance.
   messages: ['messaging'],
   conversations: ['messaging'],
@@ -45,8 +45,8 @@ export const ENTITY_QUERIES: Readonly<Record<string, readonly string[]>> = {
   dispensations: ['pharmacy', 'prescriptions', 'dashboard'],
   dispensation_lines: ['pharmacy'],
   // Facturation : liste, fiche et paiements se relisent à chaque signal (un encaissement vient souvent d'un autre poste).
-  billing_links: ['pharmacy', 'hospital', 'billing'],
-  billing_payments: ['pharmacy', 'hospital', 'billing'],
+  billing_links: ['pharmacy', 'hospital', 'billing', 'activity'],
+  billing_payments: ['pharmacy', 'hospital', 'billing', 'activity'],
   billing_settings: ['billing'],
   // Clôtures de caisse : la carte « à clôturer » du tableau de bord et l'historique se relisent.
   cash_closures: ['billing', 'dashboard'],
@@ -65,7 +65,7 @@ export const ENTITY_QUERIES: Readonly<Record<string, readonly string[]>> = {
   insurance_coverages: ['insurance'],
   insurance_authorizations: ['insurance'],
   // Dépenses : liste, totaux, caisse du jour (« expenses ») et rapports se relisent quand une dépense est saisie, validée ou annulée.
-  expenses: ['expenses', 'reports'],
+  expenses: ['expenses', 'reports', 'activity', 'stores'],
   // Services (unités de soin) et leurs types propres à l'établissement : la liste des services, la liste de choix « Type de service » et les listes de référence se relisent.
   care_units: ['services', 'reference'],
   care_unit_types: ['care-unit-types'],
@@ -80,6 +80,18 @@ export const ENTITY_QUERIES: Readonly<Record<string, readonly string[]>> = {
   // Dossier médical ouvert, archivé, verrouillé ou lu : la liste, la fiche et l'historique se relisent.
   medical_records: ['medical-records'],
   medical_record_events: ['medical-records'],
+  // Étape 6 : maintenance, approvisionnement, fournisseurs, motifs, achats et consommations internes vivent sous la portée « stores » ; clôtures et modèle sous « activity ».
+  maintenance_records: ['stores'],
+  maintenance_types: ['stores'],
+  supply_requests: ['stores'],
+  supply_request_lines: ['stores'],
+  supply_request_steps: ['stores'],
+  suppliers: ['stores'],
+  consumption_motifs: ['stores'],
+  purchases: ['stores'],
+  internal_consumptions: ['stores'],
+  month_closures: ['activity'],
+  closure_settings: ['activity'],
 };
 
 /**

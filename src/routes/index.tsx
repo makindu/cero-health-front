@@ -12,6 +12,7 @@ import { AppLayout } from '@/components/layout/app-layout';
 import { env } from '@/core/config/env';
 import { NAV_ITEMS, type NavItem } from '@/core/navigation/nav-config';
 import { PERMISSIONS } from '@/core/permissions/permissions';
+import { HomeRoute } from '@/modules/_shared/HomeRoute';
 import { ModuleRoute } from '@/modules/_shared/ModuleRoute';
 import { MODULE_PAGES } from '@/modules/registry';
 
@@ -95,7 +96,7 @@ export const routes: RouteObject[] = [
             ? [
                 {
                   index: true,
-                  element: moduleElement(dashboardItem),
+                  element: <HomeRoute>{moduleElement(dashboardItem)}</HomeRoute>,
                 },
               ]
             : []),

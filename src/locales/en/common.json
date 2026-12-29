@@ -42,9 +42,19 @@
     "expenses": "Expenses",
     "socialCases": "Social cases",
     "stores": "Warehouses",
+    "catalogs": "Catalogs",
     "supply": "Supply",
     "activity": "Service activity",
     "maintenance": "Maintenance"
+  },
+  "catalogsPage": {
+    "title": "Catalogs",
+    "subtitle": "Medicines, procedures and lab exams: one place for each reference list and its prices.",
+    "tabs": {
+      "drugs": "Medicines and prices",
+      "services": "Procedures and fees",
+      "exams": "Lab exams and prices"
+    }
   },
   "actions": {
     "save": "Save",
@@ -85,7 +95,16 @@
     "none": "No facility",
     "notConnected": "Not signed in",
     "select": "Choose a facility",
-    "local": "Local demo"
+    "local": "Local demo",
+    "refusedTitle": "Access suspended",
+    "refusedDefault": "Access refused by CERO CEPATEC: check the subscription or the application assignment.",
+    "reasons": {
+      "no_subscription": "Subscription ended or missing: the owner must renew it.",
+      "not_member": "You are no longer a member of this facility.",
+      "user_not_assigned": "CERO HEALTH is not assigned to you: ask the owner.",
+      "application_inactive": "CERO HEALTH is currently disabled.",
+      "application_unknown": "Application unknown to CERO CEPATEC."
+    }
   },
   "notifications": {
     "title": "Notifications",
@@ -280,7 +299,8 @@
     "notConnected": {
       "title": "Not connected to the server yet",
       "description": "This part is not yet available with the CERO HEALTH server. No sample data is shown."
-    }
+    },
+    "errSelfValidation": "You cannot validate your own request: another user must check and approve it."
   },
   "sex": {
     "F": "Female",

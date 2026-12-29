@@ -1,4 +1,4 @@
-import { Bell, Building2 } from 'lucide-react';
+import { AlertTriangle, Bell, Building2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { Dropdown, DropdownItem } from '@/components/ui/dropdown';
@@ -20,27 +20,52 @@ export function FacilitySwitcher() {
 
 /** Établissement actif de la vraie session CERO CEPATEC, avec changement si plusieurs sont autorisés. */
 function SsoFacilitySwitcher() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { facilities, activeFacility, selectFacility } = useAuth();
   const allowed = facilities.filter((f) => f.allowed);
+  // Établissements dont CERO CEPATEC refuse l'accès (abonnement terminé, application non affectée…) : montrés, jamais masqués en silence.
+  const refused = facilities.filter((f) => !f.allowed);
+  // CERO CEPATEC renvoie un code (no_subscription…) ou un message déjà lisible : le code est traduit, le message est gardé tel quel.
+  const refusalText = (reason: string | null): string => {
+    if (!reason) return t('facility.refusedDefault');
+    const key = `facility.reasons.${reason}`;
+    return i18n.exists(key) ? t(key) : reason;
+  };
   return (
     <Dropdown
-      label={t('facility.label')}
+      label={refused.length > 0 ? `${t('facility.label')} — ${t('facility.refusedTitle')}` : t('facility.label')}
       align="start"
       trigger={
         <>
           <Building2 aria-hidden className="size-5" />
           <span className="hidden max-w-56 truncate text-sm sm:inline">{activeFacility?.name ?? t('facility.notConnected')}</span>
+          {refused.length > 0 && <AlertTriangle aria-hidden className="size-4 text-warning" />}
         </>
       }
     >
-      {(close) =>
-        allowed.map((f) => (
-          <DropdownItem key={f.id} selected={activeFacility?.id === f.id} onClick={() => { selectFacility(f.id); close(); }}>
-            {f.name}
-          </DropdownItem>
-        ))
-      }
+      {(close) => (
+        <>
+          {allowed.map((f) => (
+            <DropdownItem key={f.id} selected={activeFacility?.id === f.id} onClick={() => { selectFacility(f.id); close(); }}>
+              {f.name}
+            </DropdownItem>
+          ))}
+          {refused.length > 0 && (
+            <div className={allowed.length > 0 ? 'mt-1 border-t border-border pt-1' : undefined}>
+              <p className="px-3 py-1.5 text-xs font-medium text-muted-foreground">{t('facility.refusedTitle')}</p>
+              {refused.map((f) => (
+                <div key={f.id} role="note" className="flex items-start gap-2 rounded-md px-3 py-2 text-sm">
+                  <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">{f.name}</span>
+                    <span className="block text-xs text-muted-foreground">{refusalText(f.reason)}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </Dropdown>
   );
 }

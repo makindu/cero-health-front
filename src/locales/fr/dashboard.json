@@ -81,7 +81,10 @@
     "none": "Rien en attente.",
     "toApprove": "Transferts à valider",
     "toReceive": "Transferts à réceptionner",
-    "toValidateCount": "Inventaires à valider"
+    "toValidateCount": "Inventaires à valider",
+    "toCheckSupply": "Demandes à vérifier",
+    "toApproveSupply": "Demandes à approuver",
+    "toReceiveSupply": "Demandes à réceptionner"
   },
   "cash": {
     "unpaidTitle": "Factures à encaisser",
@@ -104,7 +107,8 @@
       "mobileMoney": "Mobile money",
       "card": "Carte",
       "transfer": "Virement"
-    }
+    },
+    "partial": "Total partiel : seules les factures ouvertes les plus récentes sont comptées."
   },
   "lab": {
     "pipelineTitle": "Parcours des examens",
