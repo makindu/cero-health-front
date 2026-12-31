@@ -1,6 +1,7 @@
 import { healthClient } from '@/core/api';
 import { ensureReference, staffByUserId } from '../_shared/reference-data';
-import type { LabAmendment, LabFlag, LabOrder, LabPriority, LabResultValue, LabStatus } from './lab-rules';
+import type { LabAmendment, LabFlag, LabOrder, LabPriority, LabResultValue, LabStatus, LabTestLine } from './lab-rules';
+import type { LabPart } from './lab-specs';
 import type { LabOrderView } from './lab-service';
 
 /**
@@ -24,6 +25,26 @@ export const resultFrom = (r: Row): LabResultValue => ({
   flag: flagOf(r.flag),
   comment: str(r.comment),
 });
+
+const numOrNull = (v: unknown): number | null => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
+
+/** Paramètre à saisir : l'unité et les valeurs de référence sont celles de la fiche, copiées par le serveur au moment de la demande. */
+const partFrom = (t: Row): LabPart => {
+  const low = numOrNull(t.ref_low);
+  const high = numOrNull(t.ref_high);
+  return { code: str(t.code), label: str(t.label), itemId: '', unit: str(t.unit), low, high, refText: low === null && high === null ? str(t.reference_range) : '' };
+};
+
+/** Lignes du serveur → examens demandés. Un examen composé (groupe) porte ses paramètres ; les autres sont leur propre paramètre. */
+export function testLinesFrom(rows: readonly Row[]): LabTestLine[] {
+  const children = rows.filter((r) => str(r.parent_code) !== '');
+  return rows.filter((r) => str(r.parent_code) === '').map((r) => ({
+    code: str(r.code),
+    label: str(r.label),
+    catalogItemId: '',
+    parts: r.is_group === true ? children.filter((c) => str(c.parent_code) === str(r.code)).map(partFrom) : [partFrom(r)],
+  }));
+}
 
 const stamp = (at: unknown, by: unknown, name?: unknown): { at: string; by: string } | undefined => (at ? { at: str(at), by: str(name) || author(by) } : undefined);
 
@@ -50,7 +71,7 @@ export function labOrderFrom(r: Row): LabOrderView {
     priority: (r.priority === 'urgent' ? 'urgent' : 'routine') as LabPriority,
     clinicalNote: str(r.clinical_note),
     status,
-    tests: tests.map((t) => ({ code: str(t.code), label: str(t.label), catalogItemId: '' })),
+    tests: testLinesFrom(tests),
     invoiceId: '',
     collected: collected ? { ...collected, sampleNote: str(r.sample_note) } : undefined,
     started: stamp(r.started_at, r.started_by_user_id, r.started_by_name),

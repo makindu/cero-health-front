@@ -74,7 +74,7 @@ function LaboratoryScreen() {
         loading={orders.isPending} error={orders.error} onRetry={() => void orders.refetch()} emptyTitle={t('empty')} emptyDescription={t('emptyHint')}
         pagination={{ page, perPage: PER_PAGE, total: rows.length, onPageChange: setPage }} />
         </>) },
-        ...(apiMode ? [] : [{ id: 'specs', label: t('tabs.specs'), content: <LabSpecsTab /> }]),
+        { id: 'specs', label: t('tabs.specs'), content: <LabSpecsTab /> },
       ]} />
       {creating && <NewLabOrderDialog onClose={() => setCreating(false)} onCreated={(v) => { setCreating(false); setOpenId(v.order.id); }} />}
       {openId && <LabOrderDetail view={orders.data?.find((v) => v.order.id === openId)} onClose={() => setOpenId(null)} />}

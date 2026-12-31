@@ -44,8 +44,8 @@ export function useLabMutation<I, R>(run: (input: I) => Promise<R>, options: { s
   });
 }
 
-/** Fiches techniques des examens (mode local seulement : sur l'API, le serveur fait foi). */
+/** Fiches techniques des examens : mode local, ou catalogue des examens du serveur. */
 export function useLabSpecs() {
   const { activeFacilityId } = usePreferences();
-  return useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'laboratory', 'specs'), queryFn: () => labSpecs.list(), enabled: LAB_AVAILABLE && !referenceFromApi() });
+  return useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'laboratory', 'specs'), queryFn: () => labSpecs.list(), enabled: LAB_AVAILABLE });
 }

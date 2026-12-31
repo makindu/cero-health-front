@@ -2,8 +2,10 @@ import { assertPermission, getLocalSession } from '@/core/local/session';
 import { defineCollection, runUnit, type Unit } from '@/core/local/unit-of-work';
 import { hasPermission, PERMISSIONS as P } from '@/core/permissions/permissions';
 import { BusinessRuleError } from '../_shared/business-error';
+import { referenceFromApi } from '../_shared/reference-data';
 import { catalogRef } from '../finance/collections';
 import { checkSpec, emptySpec, isComposite, usedAsComponent, type LabSpec } from './lab-specs';
+import { specsApi } from './lab-specs-api';
 
 /** Fiches techniques des examens (mode local) : une par examen du catalogue, créée au premier enregistrement. */
 export type StoredSpec = LabSpec & { id: string };
@@ -18,6 +20,7 @@ export interface SpecInput { itemId: string; unit: string; low: number | null; h
 export const labSpecs = {
   /** Fiches existantes (examens sans fiche = aucune valeur de référence connue). */
   list: (): Promise<StoredSpec[]> => {
+    if (referenceFromApi()) return specsApi.list();   // le serveur fait foi (et vérifie les droits)
     assertPermission(P.laboratory.view);
     return runUnit((u) => readSpecs(u));
   },
@@ -27,6 +30,7 @@ export const labSpecs = {
    * ou gèrent le catalogue (le laborantin complète ainsi les fiches sans passer par un gestionnaire).
    */
   save: (input: SpecInput): Promise<StoredSpec> => {
+    if (referenceFromApi()) return specsApi.save(input);   // règles de composition et droits vérifiés par le serveur
     const perms = getLocalSession().user.permissions;
     if (!hasPermission(perms, P.laboratory.resultsEnter) && !hasPermission(perms, P.laboratory.catalog)) assertPermission(P.laboratory.catalog);
     return runUnit(async (u) => {
