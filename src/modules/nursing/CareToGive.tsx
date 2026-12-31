@@ -40,13 +40,25 @@ export function CareToGive({ patientId }: { patientId: string }) {
   const [search, setSearch] = useState('');
   const apiMode = referenceFromApi();
   const rxList = useRxList();
-  const given = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'care', 'list'), queryFn: () => careService.list(), enabled: !apiMode });
+  const givenRaw = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'care', 'list', patientId), queryFn: () => careService.list(patientId) });
+  // Serveur réel : une prise ne porte que (ordonnance, ligne) ; le libellé et l'unité sont repris de l'ordonnance.
+  const given = useMemo(() => ({
+    ...givenRaw,
+    data: givenRaw.data?.map((a) => {
+      if (a.label) return a;
+      const item = rxList.data?.find((r) => r.id === a.rxId)?.items[a.itemIndex];
+      return { ...a, label: item?.label ?? '—', ...(item?.unit ? { unit: item.unit } : {}) };
+    }),
+  }), [givenRaw, rxList.data]);
 
-  const allowExceed = useSetting(CARE_EXCEED_KEY, 'false').data === 'true';
+  // Serveur réel : le plafond de l'ordonnance n'est jamais contournable.
+  const exceedSetting = useSetting(CARE_EXCEED_KEY, 'false');
+  const allowExceed = !apiMode && exceedSetting.data === 'true';
   const consultations = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'consultations', 'care-links'), queryFn: () => consultationRepo.list(), enabled: !apiMode });
   const consultationLink = (id?: string) => {
     const c = id ? consultations.data?.find((x) => x.id === id) : undefined;
-    if (!id || !c) return <span className="text-muted-foreground">{t('care.noConsultation')}</span>;
+    if (!id) return <span className="text-muted-foreground">{t('care.noConsultation')}</span>;
+    if (!c) return <Link className="text-primary underline-offset-2 hover:underline" to={`/consultations/${encodeURIComponent(id)}`}>{t('care.openConsultation')}</Link>;
     return <Link className="text-primary underline-offset-2 hover:underline" to={`/consultations/${encodeURIComponent(id)}`}>{f.dateTime(c.date)}</Link>;
   };
 
@@ -60,8 +72,6 @@ export function CareToGive({ patientId }: { patientId: string }) {
     [lines, kindFilter, onlyRemaining, search],
   );
   const history = useMemo(() => (given.data ?? []).filter((a) => a.patientId === patientId), [given.data, patientId]);
-
-  if (apiMode) return <p className="rounded-md bg-surface-muted px-3 py-2 text-sm text-muted-foreground">{t('care.apiUnavailable')}</p>;
 
   const columns: Column<CareLine>[] = [
     { id: 'label', header: t('care.columns.item'), primary: true, cell: (l) => (

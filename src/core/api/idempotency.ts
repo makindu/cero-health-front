@@ -5,7 +5,7 @@ import { fingerprint } from '@/core/drafts/draft-store';
  * (double clic, nouvel essai après une coupure, rechargement de la page). Dès qu'il répond, la clé est oubliée : la demande
  * suivante est une vraie nouvelle création. Seules les routes de création du serveur qui acceptent la clé sont concernées.
  */
-const CREATE_PATHS = /^\/?(patients|appointments|appointments\/walk-in|triage-entries|consultations|prescriptions|lab-orders|admissions)$/;
+const CREATE_PATHS = /^\/?(patients|appointments|appointments\/walk-in|triage-entries|consultations|prescriptions|care-administrations|lab-orders|admissions)$/;
 const PREFIX = 'cero.idem.v1.';
 /** Au-delà, un nouvel essai repart avec une nouvelle clé (le serveur garde les siennes 2 jours). */
 export const PENDING_TTL_MS = 10 * 60 * 1000;

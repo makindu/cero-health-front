@@ -3,8 +3,10 @@ import { runUnit } from '@/core/local/unit-of-work';
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import { BusinessRuleError } from '../_shared/business-error';
 import { rxRef } from '../prescriptions/rx-service';
+import { referenceFromApi } from '../_shared/reference-data';
 import { readSetting } from '../settings/app-settings';
 import { act } from './act';
+import { careApi } from './care-api';
 import { CARE_EXCEED_KEY, careLines, checkAdministration, type Administration, type CareLine } from './care-rules';
 import { actOrdersRef, administrationRef } from './care-collections';
 
@@ -27,9 +29,22 @@ export interface GiveCareInput {
 
 /** Soins donnés en ambulatoire (mode local). Le contrôle est refait ICI : l'écran n'est qu'une aide. */
 export const careService = {
-  list: (): Promise<Administration[]> => runUnit(async (u) => (await u.list(administrationRef)).sort((a, b) => b.givenAt.localeCompare(a.givenAt))),
+  /** API réelle : les soins d'UN patient (obligatoire). Mode local : tous les soins. */
+  list: (patientId?: string): Promise<Administration[]> => (referenceFromApi() ? careApi.list(patientId ?? '') : localList()),
 
   give: async (input: GiveCareInput): Promise<Administration> => {
+    if (referenceFromApi()) {
+      // Le plafond et la remise par la pharmacie sont vérifiés par le serveur ; les actes prescrits n'existent pas encore côté serveur.
+      if (input.kind === 'act') return refuse('notAvailable');
+      return careApi.give(input);
+    }
+    return giveLocal(input);
+  },
+};
+
+const localList = (): Promise<Administration[]> => runUnit(async (u) => (await u.list(administrationRef)).sort((a, b) => b.givenAt.localeCompare(a.givenAt)));
+
+const giveLocal = async (input: GiveCareInput): Promise<Administration> => {
     assertPermission(PERMISSIONS.nursing.record);
     // Réglage de l'établissement lu AVANT l'unité de travail (qui n'accepte que ses propres méthodes). Refus strict par défaut.
     const allowExceed = (await readSetting(CARE_EXCEED_KEY, 'false')) === 'true';
@@ -74,5 +89,4 @@ export const careService = {
       await u.insert(administrationRef, row, { action: 'care:give' });
       return row;
     });
-  },
 };

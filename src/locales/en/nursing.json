@@ -143,6 +143,7 @@
     "warnTitle": "Check before continuing",
     "confirmGive": "I confirm, give anyway",
     "noConsultation": "No consultation",
+    "openConsultation": "View the consultation",
     "exceededBadge": "Excess allowed",
     "settings": {
       "title": "Nursing care: exceeding the prescription",

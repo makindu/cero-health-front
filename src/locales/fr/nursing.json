@@ -143,6 +143,7 @@
     "warnTitle": "Vérifiez avant de continuer",
     "confirmGive": "Je confirme, donner quand même",
     "noConsultation": "Hors consultation",
+    "openConsultation": "Voir la consultation",
     "exceededBadge": "Dépassement autorisé",
     "settings": {
       "title": "Soins infirmiers : dépassement de l'ordonnance",
