@@ -205,12 +205,12 @@ export function AssessmentSection({ draft, update, readOnly, author }: { draft: 
 }
 
 /** Examens et ordonnances créés depuis CETTE consultation (lien `consultationId`) : preuve que la demande est rattachée à la fiche. */
-function LinkedOrders({ consultationId }: { consultationId?: string }) {
+function LinkedOrders({ consultationId, patientId }: { consultationId?: string; patientId?: string }) {
   const { t } = useTranslation('consultations');
   const f = useFormatters();
   const labs = useLabOrders();
   const rxs = useRxList();
-  const acts = useActOrders();
+  const acts = useActOrders(patientId);
   if (!consultationId) return null;
   const myActs = (acts.data ?? []).filter((v) => v.order.consultationId === consultationId);
   const myLabs = (labs.data ?? []).filter((v) => v.order.consultationId === consultationId);
@@ -350,7 +350,7 @@ export function PlanSection({ draft, update, readOnly, patientId, consultationId
           <Link to="/hospitalization" className={buttonVariants('outline')}><Link2 aria-hidden className="size-4" />{t('clinical.plan.admissionLink')}</Link>
         </div>
       </Panel>
-      <LinkedOrders consultationId={consultationId} />
+      <LinkedOrders consultationId={consultationId} patientId={patientId} />
       {ordering === 'lab' && patientId && <NewLabOrderDialog initialPatientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}
       {ordering === 'act' && patientId && <NewActOrderDialog patientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}
       {ordering === 'rx' && patientId && <NewRxDialog initialPatientId={patientId} consultationId={consultationId} onClose={() => setOrdering(null)} onCreated={() => setOrdering(null)} />}

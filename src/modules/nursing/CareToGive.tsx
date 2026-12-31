@@ -40,16 +40,18 @@ export function CareToGive({ patientId }: { patientId: string }) {
   const [search, setSearch] = useState('');
   const apiMode = referenceFromApi();
   const rxList = useRxList();
+  const actOrders = useActOrders(patientId);
   const givenRaw = useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'care', 'list', patientId), queryFn: () => careService.list(patientId) });
   // Serveur réel : une prise ne porte que (ordonnance, ligne) ; le libellé et l'unité sont repris de l'ordonnance.
   const given = useMemo(() => ({
     ...givenRaw,
     data: givenRaw.data?.map((a) => {
       if (a.label) return a;
+      if (a.kind === 'act') return { ...a, label: actOrders.data?.find((v) => v.order.id === a.rxId)?.order.lines[a.itemIndex]?.label ?? '—' };
       const item = rxList.data?.find((r) => r.id === a.rxId)?.items[a.itemIndex];
       return { ...a, label: item?.label ?? '—', ...(item?.unit ? { unit: item.unit } : {}) };
     }),
-  }), [givenRaw, rxList.data]);
+  }), [givenRaw, rxList.data, actOrders.data]);
 
   // Serveur réel : le plafond de l'ordonnance n'est jamais contournable.
   const exceedSetting = useSetting(CARE_EXCEED_KEY, 'false');
@@ -62,7 +64,6 @@ export function CareToGive({ patientId }: { patientId: string }) {
     return <Link className="text-primary underline-offset-2 hover:underline" to={`/consultations/${encodeURIComponent(id)}`}>{f.dateTime(c.date)}</Link>;
   };
 
-  const actOrders = useActOrders();
   // Un acte n'est proposé à l'infirmier que si sa prescription est active et réglée (assurance d'abord, puis catégorie du patient).
   const clearedActs = useMemo(() => (actOrders.data ?? []).filter((v) => v.cleared && v.order.patientId === patientId).map((v) => v.order), [actOrders.data, patientId]);
   const waitingActs = useMemo(() => (actOrders.data ?? []).filter((v) => v.order.status === 'active' && !v.cleared && v.order.patientId === patientId), [actOrders.data, patientId]);

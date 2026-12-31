@@ -12,9 +12,11 @@ const rec = (v: unknown): Row => (typeof v === 'object' && v !== null && !Array.
 /** Une prise du serveur → ligne d'historique. Le libellé et l'unité viennent de l'ordonnance (complétés par l'écran). */
 export function administrationFromApi(r: Row): Administration {
   const note = text(r.note);
+  const isAct = r.kind === 'act';
   return {
-    id: text(r.id),
-    rxId: text(r.prescription_id),
+    id: `${isAct ? 'act' : 'rx'}-${text(r.id)}`,
+    rxId: isAct ? text(r.order_id) : text(r.prescription_id),
+    ...(isAct ? { kind: 'act' as const } : {}),
     itemIndex: Math.max(0, (Number(r.line_no) || 1) - 1),
     patientId: text(r.patient_id),
     label: '',
@@ -34,6 +36,14 @@ export const careApi = {
   give: async (input: { rxId: string; itemIndex: number; quantity: number; note?: string }): Promise<Administration> => {
     const res = await healthClient.post<Row>('/care-administrations', {
       prescription_id: Number(input.rxId), line_no: input.itemIndex + 1, quantity: input.quantity, ...(input.note?.trim() ? { note: input.note.trim() } : {}),
+    });
+    return administrationFromApi(rec(res.data));
+  },
+
+  /** Acte prescrit réalisé : le serveur vérifie le paiement et le plafond de la prescription. */
+  giveAct: async (input: { rxId: string; itemIndex: number; quantity: number; note?: string }): Promise<Administration> => {
+    const res = await healthClient.post<Row>(`/act-orders/${encodeURIComponent(input.rxId)}/administrations`, {
+      line_no: input.itemIndex + 1, quantity: input.quantity, ...(input.note?.trim() ? { note: input.note.trim() } : {}),
     });
     return administrationFromApi(rec(res.data));
   },

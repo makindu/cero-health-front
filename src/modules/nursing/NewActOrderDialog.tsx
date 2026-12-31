@@ -35,7 +35,7 @@ export function NewActOrderDialog({ patientId, consultationId, onClose, onCreate
               {(c) => (
                 <Autocomplete<ActChoice> {...c} items={(catalog.data ?? []).filter((i) => i.id === r.itemId || !rows.some((o) => o.itemId === i.id))} value={r.itemId}
                   onChange={(key) => set(r.key, { itemId: key })} getKey={(i) => i.id} getLabel={(i) => i.label} getSearch={(i) => `${i.label} ${i.code}`}
-                  renderOption={(i) => <span className="flex w-full items-baseline justify-between gap-3"><span>{i.label}</span><code className="text-xs text-muted-foreground">{i.code}</code></span>}
+                  renderOption={(i) => <span className="flex w-full items-baseline justify-between gap-3"><span>{i.label}</span>{i.code && <code className="text-xs text-muted-foreground">{i.code}</code>}</span>}
                   emptyText={t('act.noMatch')} placeholder={t('act.pick')} maxResults={10} />
               )}
             </FormField>

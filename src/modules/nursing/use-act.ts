@@ -8,12 +8,19 @@ import { referenceFromApi } from '../_shared/reference-data';
 import { FINANCE_AVAILABLE } from '../finance/use-finance';
 import { act } from './act';
 
-/** Les actes prescrits n'existent qu'en mode local pour l'instant (le serveur réel n'a pas encore ce circuit). */
-export const ACT_AVAILABLE = FINANCE_AVAILABLE && !referenceFromApi();
+/** Actes prescrits : sur l'API réelle (facture créée par le serveur) ou en mode local. */
+export const ACT_AVAILABLE = referenceFromApi() || FINANCE_AVAILABLE;
+/** Prescription d'actes depuis une visite d'hospitalisation : mode local seulement (le serveur les rattache à une consultation). */
+export const ACT_VISITS_AVAILABLE = ACT_AVAILABLE && !referenceFromApi();
 
-export function useActOrders() {
+/** Sur l'API réelle, les actes sont demandés pour UN patient ; en local, tous. */
+export function useActOrders(patientId?: string) {
   const { activeFacilityId } = usePreferences();
-  return useQuery({ queryKey: queryKeys.scoped(activeFacilityId, 'acts', 'orders'), queryFn: () => act.list(), enabled: ACT_AVAILABLE });
+  return useQuery({
+    queryKey: queryKeys.scoped(activeFacilityId, 'acts', 'orders', patientId ?? 'all'),
+    queryFn: () => act.list(patientId),
+    enabled: ACT_AVAILABLE && (!referenceFromApi() || Boolean(patientId)),
+  });
 }
 
 export function useActCatalog() {

@@ -34,9 +34,8 @@ export const careService = {
 
   give: async (input: GiveCareInput): Promise<Administration> => {
     if (referenceFromApi()) {
-      // Le plafond et la remise par la pharmacie sont vérifiés par le serveur ; les actes prescrits n'existent pas encore côté serveur.
-      if (input.kind === 'act') return refuse('notAvailable');
-      return careApi.give(input);
+      // Le plafond, la remise par la pharmacie et le paiement des actes sont vérifiés par le serveur.
+      return input.kind === 'act' ? careApi.giveAct(input) : careApi.give(input);
     }
     return giveLocal(input);
   },

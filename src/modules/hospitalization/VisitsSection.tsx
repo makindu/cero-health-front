@@ -18,7 +18,7 @@ import { RichTextEditor } from '../consultations/richtext/RichTextEditor';
 import { NewLabOrderDialog } from '../laboratory/NewLabOrderDialog';
 import { useLabOrders } from '../laboratory/use-lab';
 import { NewActOrderDialog } from '../nursing/NewActOrderDialog';
-import { ACT_AVAILABLE } from '../nursing/use-act';
+import { ACT_VISITS_AVAILABLE } from '../nursing/use-act';
 import { NewRxDialog } from '../prescriptions/NewRxDialog';
 import { useRxList } from '../prescriptions/use-rx';
 import { visits } from './hospital';
@@ -219,7 +219,7 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
                       <div className="flex flex-wrap gap-2">
                         <Button size="sm" variant="primary" disabled={!can(P.laboratory.order)} title={can(P.laboratory.order) ? undefined : t('visits.clinical.noOrderRight', { defaultValue: "Vous n'avez pas le droit de demander des examens." })} onClick={() => setLabFor(x)}>{t('visits.clinical.orderLabs')}</Button>
                         <Button size="sm" variant="primary" disabled={!can(P.prescriptions.create)} title={can(P.prescriptions.create) ? undefined : t('visits.clinical.noRxRight', { defaultValue: "Vous n'avez pas le droit de prescrire." })} onClick={() => setRxFor(x)}>{t('visits.clinical.prescribe')}</Button>
-                        {ACT_AVAILABLE && <Button size="sm" variant="primary" disabled={!canOrderActs} onClick={() => setActFor(x)}>{t('visits.clinical.orderActs')}</Button>}
+                        {ACT_VISITS_AVAILABLE && <Button size="sm" variant="primary" disabled={!canOrderActs} onClick={() => setActFor(x)}>{t('visits.clinical.orderActs')}</Button>}
                       </div>
                     )}
                   </div>
@@ -301,7 +301,7 @@ export function VisitsSection({ admissionId }: { admissionId: string }) {
               onClick={() => { afterSave.current = 'lab'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.orderLabs')}</Button>
             <Button size="sm" variant="outline" disabled={!can(P.prescriptions.create) || clinicalProblem !== null || mVisit.isPending}
               onClick={() => { afterSave.current = 'rx'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.prescribe')}</Button>
-            {ACT_AVAILABLE && <Button size="sm" variant="outline" disabled={!canOrderActs || clinicalProblem !== null || mVisit.isPending}
+            {ACT_VISITS_AVAILABLE && <Button size="sm" variant="outline" disabled={!canOrderActs || clinicalProblem !== null || mVisit.isPending}
               onClick={() => { afterSave.current = 'act'; mVisit.mutate({ admissionId, type, clinical: clinicalInput, lines: [] }); }}>{t('visits.clinical.orderActs')}</Button>}
           </div>
           {clinicalProblem && <p className="text-xs text-danger">{t(`business.visit.${clinicalProblem.code}`, { ns: 'common', ...clinicalProblem.params })}</p>}
