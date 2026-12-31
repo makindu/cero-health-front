@@ -7,6 +7,7 @@ import { mergeItems } from '@/core/live/new-arrivals';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import type { CatalogItem } from '@/core/pricing/types';
 import { referenceFromApi } from '../_shared/reference-data';
+import { ruleToWire, type ImportPriceRule } from '../laboratory/lab-catalog-api';
 
 /**
  * Catalogue des prestations sur l'API réelle (HEALTH /catalog-items?kind=service) : consultations, soins, hospitalisation, imagerie…
@@ -100,6 +101,16 @@ export async function importServicesCatalog(input: { items: ImportService[] }): 
   const res = await healthClient.post<Record<string, unknown>>('/catalog-items/import-services', { items: input.items.map(serviceRowToWire) });
   const d = rec(res.data);
   return { created: Number(d.created) || 0, updated: Number(d.updated) || 0, unchanged: Number(d.unchanged) || 0 };
+}
+
+/**
+ * Importe les prestations (prix de référence) puis la grille de prix (tarif enfant, par catégorie de patients, par période). Deux envois : les
+ * prestations d'abord (elles doivent exister pour recevoir une règle), puis la grille, elle aussi tout ou rien. Relancer le même fichier est sans danger.
+ */
+export async function importServicesTariff(input: { items: ImportService[]; rules: ImportPriceRule[] }): Promise<{ created: number; updated: number; unchanged: number; rules: number }> {
+  const done = input.items.length > 0 ? await importServicesCatalog({ items: input.items }) : { created: 0, updated: 0, unchanged: 0 };
+  if (input.rules.length > 0) await healthClient.post('/price-rules/import', { lines: input.rules.map(ruleToWire) });
+  return { ...done, rules: input.rules.length };
 }
 
 /** Une seule prestation (formulaire « Ajouter / Modifier ») : même chemin que l'importation, une ligne. */
