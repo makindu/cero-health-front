@@ -92,7 +92,10 @@ export function ActionFormDialog({
       } else if (error instanceof ApiError && error.kind === 'conflict') {
         setProblem({ message: t('module.conflict') });
       } else {
-        toast({ tone: 'danger', title: t('module.saveFailed'), description: t('module.saveFailedHint') });
+        // Message aussi dans la fenêtre (le toast disparaît vite) : explique la vraie cause si on la connaît.
+        const message = describeBusinessError(t, error) ?? t('module.saveFailedHint');
+        setProblem({ message });
+        toast({ tone: 'danger', title: t('module.saveFailed'), description: message });
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "title": "Reports",
   "subtitle": "Activity, financial and stock reports over a period",
-  "apiNote": "Report generation relies on the reports API, which is not configured yet: requests will produce nothing until it is available.",
+  "apiNote": "Reports are not available yet: requests will produce nothing for now.",
   "generate": "Generate",
   "requested": "Report requested",
   "demoTitle": "Demo: no report generated",
-  "demoHint": "The parameters are valid, but the reports API is not available.",
+  "demoHint": "The parameters are valid, but reports are not available yet.",
   "fields": {
     "from": "From",
     "to": "To",

@@ -1,11 +1,11 @@
 {
   "title": "Ripoti",
   "subtitle": "Ripoti za shughuli, fedha na hifadhi kwa kipindi",
-  "apiNote": "Kutoa ripoti kunategemea API ya ripoti, ambayo bado haijawekwa: maombi hayatatoa kitu hadi ipatikane.",
+  "apiNote": "Ripoti bado hazipatikani: maombi hayatatoa kitu kwa sasa.",
   "generate": "Tengeneza",
   "requested": "Ripoti imeombwa",
   "demoTitle": "Majaribio: hakuna ripoti iliyotengenezwa",
-  "demoHint": "Vigezo ni sahihi, lakini API ya ripoti haipatikani.",
+  "demoHint": "Vigezo ni sahihi, lakini ripoti bado hazipatikani.",
   "fields": {
     "from": "Kuanzia",
     "to": "Hadi",

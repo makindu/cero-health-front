@@ -21,6 +21,8 @@ export function describeBusinessError(t: TFunction, error: unknown): string | nu
   if (error instanceof BusinessRuleError) return t(`business.${error.message}`, error.params);
   if (error instanceof ApiError && error.code === 'local_forbidden') return error.message;
   if (error instanceof ApiError && error.code === 'local_unsupported') return error.message;
+  // Contrôle fait par l'écran avant l'envoi (ex. « Choisissez un médecin dans la liste. ») : le message est déjà rédigé pour l'utilisateur.
+  if (error instanceof ApiError && error.code === 'invalid_input' && error.message.trim() !== '') return error.message;
   // Panne ou refus technique : on dit la vraie cause plutôt que « vérifiez les informations ».
   if (error instanceof ApiError) {
     switch (error.kind) {
@@ -33,7 +35,11 @@ export function describeBusinessError(t: TFunction, error: unknown): string | nu
       default: {
         // Refus de validation du serveur (ex. « Un service porte déjà ce nom. ») : on montre sa raison, pas un message vague.
         const first = Object.values(error.fieldErrors ?? {}).flat().find((m) => typeof m === 'string' && m.trim() !== '');
-        return first ?? null;
+        if (first) return first;
+        // Refus métier du serveur sans erreur par champ (ex. « La diastolique doit être inférieure à la systolique. ») :
+        // les codes `health.*` portent un message déjà rédigé pour l'utilisateur.
+        if (typeof error.code === 'string' && error.code.startsWith('health.') && error.message.trim() !== '') return error.message;
+        return null;
       }
     }
   }

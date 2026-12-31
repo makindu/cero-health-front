@@ -115,7 +115,7 @@
     "title": "Soins à donner",
     "intro": "Ce que le médecin a prescrit (médicaments déjà remis par la pharmacie, actes et soins réglés), ce qui a été donné et ce qu'il reste. Le total donné ne peut jamais dépasser la prescription ; pour aller au-delà, le médecin doit prescrire un complément.",
     "empty": "Aucun soin à donner : aucune ordonnance remise par la pharmacie pour ce patient.",
-    "apiUnavailable": "Le suivi des soins n'est pas encore disponible avec le serveur réel.",
+    "apiUnavailable": "Le suivi des soins sera disponible prochainement.",
     "columns": {
       "item": "Médicament ou acte",
       "prescribed": "Quantité prescrite",

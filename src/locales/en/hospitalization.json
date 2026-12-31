@@ -124,7 +124,7 @@
     "summary": "Admission",
     "attending": "Attending physician",
     "care": "Bedside care",
-    "careBody": "Bedside care follow-up (observations, care given) will be linked to the hospitalization API. No clinical data is shown in the demo.",
+    "careBody": "Bedside care follow-up (observations, care given) will be available soon.",
     "actions": "Actions",
     "discharge": "Validate discharge",
     "dischargeTitle": "Request the patient’s discharge?",

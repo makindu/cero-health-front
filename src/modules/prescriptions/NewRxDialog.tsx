@@ -21,7 +21,7 @@ import { isQuantity, parseNumberText } from '@/utils/numbers';
 import { DraftNotice } from '@/components/feedback/draft-notice';
 import { usePersistentState } from '@/core/drafts/use-persistent-state';
 
-/** Unités proposées à la saisie ; l'unité reste libre. */
+/** Unités proposées à la saisie ; l'unité reste libre. Choisir un produit du catalogue qui a une forme connue la reporte d'office dans l'unité (on peut la corriger ensuite). */
 const RX_UNITS = ['comprimé', 'gélule', 'ampoule', 'flacon', 'boîte', 'sachet', 'tube', 'suppositoire', 'ml', 'mg', 'g', 'goutte', 'dose'] as const;
 
 interface Row extends Omit<RxItem, 'quantity'> { key: number; quantity: string }
@@ -98,7 +98,7 @@ export function NewRxDialog({ onClose, onCreated, initialPatientId, consultation
           <fieldset key={r.key} className="space-y-2 rounded-md border border-border p-3">
             <legend className="px-1 text-sm font-medium">{t('create.line', { n: index + 1 })}</legend>
             <div className="grid gap-2 sm:grid-cols-[1fr_6rem_9rem]">
-              <FormField label={t('fields.product')} required>{(c) => <DrugField {...c} local={drugs} value={r.label} onChange={(v, unitHint) => set(r.key, { label: v, ...(unitHint && !(r.unit ?? '').trim() ? { unit: unitHint.slice(0, 40) } : {}) })} />}</FormField>
+              <FormField label={t('fields.product')} required>{(c) => <DrugField {...c} local={drugs} value={r.label} onChange={(v, unitHint) => set(r.key, { label: v, ...(unitHint ? { unit: unitHint.slice(0, 40) } : {}) })} />}</FormField>
               <FormField label={t('fields.quantity')} required>{(c) => <NumberInput {...c} decimal value={r.quantity} onValueChange={(v) => set(r.key, { quantity: v })} />}</FormField>
               <FormField label={t('fields.unit', { defaultValue: 'Unité (facultatif)' })}>{(c) => (<><Input {...c} list="rx-units" value={r.unit ?? ''} maxLength={40} placeholder={t('fields.unitPlaceholder', { defaultValue: 'comprimé, boîte, ml…' })} onChange={(e) => set(r.key, { unit: e.target.value })} /><datalist id="rx-units">{RX_UNITS.map((u) => <option key={u} value={u} />)}</datalist></>)}</FormField>
             </div>

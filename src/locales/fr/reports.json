@@ -1,11 +1,11 @@
 {
   "title": "Rapports",
   "subtitle": "Rapports d'activité, financiers et de stock sur une période",
-  "apiNote": "La génération des rapports dépend de l'API des rapports, qui n'est pas encore configurée : les demandes ne produiront rien tant qu'elle n'est pas disponible.",
+  "apiNote": "Les rapports ne sont pas encore disponibles : les demandes ne produiront rien pour l’instant.",
   "generate": "Générer",
   "requested": "Rapport demandé",
   "demoTitle": "Démonstration : aucun rapport généré",
-  "demoHint": "Les paramètres sont valides, mais l'API des rapports n'est pas disponible.",
+  "demoHint": "Les paramètres sont valides, mais les rapports ne sont pas encore disponibles.",
   "fields": {
     "from": "Du",
     "to": "Au",

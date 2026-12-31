@@ -124,7 +124,7 @@
     "summary": "Admission",
     "attending": "Médecin référent",
     "care": "Soins au lit du patient",
-    "careBody": "Le suivi des soins par chambre (observations, soins réalisés) sera relié à l'API d'hospitalisation. Aucune donnée clinique n'est affichée en démonstration.",
+    "careBody": "Le suivi des soins par chambre (observations, soins réalisés) sera disponible prochainement.",
     "actions": "Actions",
     "discharge": "Valider la sortie",
     "dischargeTitle": "Demander la sortie du patient ?",

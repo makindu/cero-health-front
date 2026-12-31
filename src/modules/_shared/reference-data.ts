@@ -164,9 +164,9 @@ export const unitById = (id: string): CareUnit | undefined => snapshot?.units.fi
 export const staffById = (id: string): StaffMember | undefined => snapshot?.staff.find((m) => m.id === id);
 /** Auteur d'une écriture : le serveur ne donne que l'identifiant de l'utilisateur. */
 export const staffByUserId = (userId: string): StaffMember | undefined => snapshot?.staff.find((m) => m.userId === userId);
-/** Unité désignée par son identifiant numérique OU par son code (ex. « pediatrics »). */
+/** Unité désignée par son identifiant numérique, son code (ex. « pediatrics ») OU son nom (ex. « Médecine générale »). */
 export const findUnit = (value: string): CareUnit | undefined =>
-  snapshot?.units.find((u) => u.id === value) ?? snapshot?.units.find((u) => fold(u.code) === fold(value));
+  snapshot?.units.find((u) => u.id === value) ?? snapshot?.units.find((u) => fold(u.code) === fold(value)) ?? snapshot?.units.find((u) => fold(u.name) === fold(value));
 /** Praticien désigné par son identifiant OU par son nom (insensible à la casse et aux accents). */
 export const findStaff = (value: string): StaffMember | undefined =>
   snapshot?.staff.find((m) => m.id === value) ?? snapshot?.staff.find((m) => fold(m.name) === fold(value));

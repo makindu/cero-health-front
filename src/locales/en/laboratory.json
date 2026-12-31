@@ -69,7 +69,7 @@
     "stepDone": "(step reached)",
     "stepPending": "(step pending)",
     "results": "Results",
-    "resultsBody": "Result entry and validation will be available with the laboratory API. No value is shown in the demo.",
+    "resultsBody": "Result entry and validation will be available soon.",
     "actions": "Actions",
     "description": "Lab order and results entered by the laboratory.",
     "consultation": "Consultation",

@@ -115,7 +115,7 @@
     "title": "Care to give",
     "intro": "What the doctor prescribed (medicines already handed over by the pharmacy, paid care and procedures), what has been given and what is left. The total given can never exceed the prescription; to go beyond it, the doctor must prescribe a supplement.",
     "empty": "No care to give: no prescription handed over by the pharmacy for this patient.",
-    "apiUnavailable": "Care tracking is not available with the real server yet.",
+    "apiUnavailable": "Care tracking will be available soon.",
     "columns": {
       "item": "Medicine or act",
       "prescribed": "Quantity prescribed",

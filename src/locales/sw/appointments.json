@@ -45,7 +45,7 @@
   },
   "fields": {
     "patient": "Mgonjwa (jina au namba)",
-    "patientHint": "Utafutaji wa mgonjwa utaunganishwa na API ya wagonjwa.",
+    "patientHint": "Chagua mgonjwa husika.",
     "service": "Idara",
     "practitioner": "Daktari",
     "date": "Tarehe",

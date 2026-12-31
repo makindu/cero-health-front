@@ -274,7 +274,7 @@
       "endpoint": "Contrat d’API cible :"
     },
     "demoNotSaved": "Démonstration : rien n’a été enregistré",
-    "demoNotSavedHint": "Le formulaire est valide, mais l’API correspondante n’est pas disponible.",
+    "demoNotSavedHint": "Le formulaire est valide, mais cette fonction n’est pas encore disponible : rien n’a été enregistré.",
     "saved": "Enregistrement réussi",
     "saveFailed": "Échec de l’enregistrement",
     "saveFailedHint": "Vérifiez les informations puis réessayez.",

@@ -45,7 +45,7 @@
   },
   "fields": {
     "patient": "Patient (nom ou numéro)",
-    "patientHint": "La recherche de patient sera reliée à l’API patients.",
+    "patientHint": "Choisissez le patient concerné.",
     "service": "Service",
     "practitioner": "Praticien",
     "date": "Date",

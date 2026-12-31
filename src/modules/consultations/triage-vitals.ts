@@ -24,11 +24,16 @@ export function toReading(r: Pick<VitalsRecord, 'id' | 'entryId' | 'recordedAt' 
   return { id: r.id, entryId: r.entryId, recordedAt: r.recordedAt, author: r.recordedBy, values };
 }
 
-const sameDay = (a: string, b: string): boolean => new Date(a).toDateString() === new Date(b).toDateString();
+/** Fenêtre de reprise automatique : une prise du triage reste valable 12 h autour de la consultation (une garde de nuit franchit minuit). */
+const WINDOW_MS = 12 * 60 * 60 * 1000;
+const withinWindow = (a: string, b: string): boolean => {
+  const gap = Math.abs(new Date(a).getTime() - new Date(b).getTime());
+  return Number.isFinite(gap) && gap <= WINDOW_MS;
+};
 
-/** Dernière prise du jour de la consultation (la plus récente) : c'est celle qui est reprise automatiquement. */
+/** Dernière prise proche de la consultation (la plus récente, dans les 12 h) : c'est celle qui est reprise automatiquement. */
 export function latestReadingOn(readings: readonly TriageReading[], day: string): TriageReading | undefined {
-  return [...readings].filter((r) => sameDay(r.recordedAt, day) && Object.keys(r.values).length > 0).sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
+  return [...readings].filter((r) => withinWindow(r.recordedAt, day) && Object.keys(r.values).length > 0).sort((a, b) => b.recordedAt.localeCompare(a.recordedAt))[0];
 }
 
 const vitalsRepo = localRepositoryFor<VitalsRecord>(HEALTH_ENDPOINTS.triage.collection, [], VITALS_COLLECTION);

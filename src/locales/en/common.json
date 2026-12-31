@@ -274,7 +274,7 @@
       "endpoint": "Target API contract:"
     },
     "demoNotSaved": "Demo: nothing was saved",
-    "demoNotSavedHint": "The form is valid, but the matching API is not available.",
+    "demoNotSavedHint": "The form is valid, but this feature is not available yet: nothing was saved.",
     "saved": "Saved successfully",
     "saveFailed": "Could not save",
     "saveFailedHint": "Check the information and try again.",

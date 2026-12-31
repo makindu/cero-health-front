@@ -47,7 +47,7 @@
     "summary": "Consultation",
     "reference": "Reference",
     "clinical": "Clinical content",
-    "clinicalBody": "Findings, diagnoses and prescriptions will be entered by the practitioner once the consultations API is available. No clinical data is shown in the demo.",
+    "clinicalBody": "Findings, diagnoses and prescriptions will be entered by the practitioner as soon as this feature is available.",
     "actions": "Actions"
   },
   "actions": {
@@ -99,7 +99,7 @@
       "button": "Save draft",
       "ok": "Draft saved",
       "demoTitle": "Demo: nothing was saved",
-      "demoBody": "The form works but no data is sent until the HEALTH API is connected.",
+      "demoBody": "The form works, but nothing is saved for now.",
       "failed": "Saving failed",
       "failedBody": "Your entries are still on screen. Try again.",
       "clean": "No pending changes",
@@ -175,7 +175,7 @@
     },
     "anamnesis": {
       "title": "Main symptoms",
-      "chiefComplaint": "Main symptoms",
+      "chiefComplaint": "Description of the symptoms",
       "source": "Source of information",
       "sources": {
         "patient": "Patient",
@@ -261,7 +261,7 @@
       "triageError": "Unable to load triage vitals.",
       "importTriage": "Use these values",
       "vitalsTitle": "Vital signs",
-      "vitalsHint": "Vitals taken at triage today are filled in automatically: check them and correct them if they changed. Leave blank what was not measured.",
+      "vitalsHint": "Vitals taken at triage in the previous 12 hours are filled in automatically: check them and correct them if they changed. Leave blank what was not measured.",
       "vitalsSource": "Values entered by the practitioner. Triage values keep their date, time and author in the list above.",
       "vitals": {
         "systolic": "Systolic pressure",
@@ -296,7 +296,7 @@
       "addTitle": "Add a diagnosis",
       "label": "Diagnosis label",
       "icd10": "ICD-10 code (optional)",
-      "icd10Hint": "Common suggestions; the full reference will come from the API.",
+      "icd10Hint": "Common suggestions.",
       "type": "Type",
       "status": "Status",
       "comment": "Clinical comment",
@@ -331,7 +331,7 @@
     "plan": {
       "synthesis": "Clinical synthesis",
       "ordersTitle": "Tests and prescriptions",
-      "ordersHint": "Lab requests and prescriptions are created in their own module, without duplication, then linked to this consultation (linking done by the API).",
+      "ordersHint": "Lab requests and prescriptions are created in their own module, without duplication, then linked to this consultation.",
       "labLink": "Laboratory",
       "rxLink": "Prescriptions",
       "admissionLink": "Hospitalization",

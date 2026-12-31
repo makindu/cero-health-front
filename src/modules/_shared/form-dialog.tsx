@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { describeBusinessError } from './business-error';
 import { useToast } from '@/components/feedback/toast';
@@ -38,7 +39,10 @@ export function useFormSubmit<T extends { id: string }>(
   const { t } = useTranslation();
   const toast = useToast();
   const mutation = useCreateResource(name, service);
+  /** Dernière erreur d'enregistrement : affichée aussi dans la fenêtre (le toast disparaît vite). */
+  const [error, setError] = useState<string | null>(null);
   const submit = async (values: Record<string, string>) => {
+    setError(null);
     try {
       const result = await mutation.mutateAsync(values);
       onDone?.();
@@ -51,11 +55,13 @@ export function useFormSubmit<T extends { id: string }>(
       } else {
         toast({ tone: 'success', title: texts.successTitle ?? t('module.saved') });
       }
-    } catch (error) {
-      toast({ tone: 'danger', title: t('module.saveFailed'), description: describeBusinessError(t, error) ?? t('module.saveFailedHint') });
+    } catch (caught) {
+      const message = describeBusinessError(t, caught) ?? t('module.saveFailedHint');
+      setError(message);
+      toast({ tone: 'danger', title: t('module.saveFailed'), description: message });
     }
   };
-  return { submit, pending: mutation.isPending };
+  return { submit, pending: mutation.isPending, error, clearError: () => setError(null) };
 }
 
 /**
@@ -75,19 +81,30 @@ export function FormDialog<T extends { id: string }>({
   demoTitle,
   demoHint,
 }: FormDialogProps<T>) {
-  const { submit, pending } = useFormSubmit(name, service, { successTitle, demoTitle, demoHint }, onClose);
+  const { submit, pending, error, clearError } = useFormSubmit(name, service, { successTitle, demoTitle, demoHint }, onClose);
+  const close = () => {
+    clearError();
+    onClose();
+  };
 
   return (
-    <Dialog open={open} onClose={onClose} title={title}>
+    <Dialog open={open} onClose={close} title={title}>
       {open && (
-        <DynamicForm
-          fields={fields}
-          defaultValues={defaultValues}
-          submitLabel={submitLabel}
-          submitting={pending}
-          onSubmit={submit}
-          onCancel={onClose}
-        />
+        <div className="space-y-4">
+          {error && (
+            <div role="alert" className="rounded-md border border-danger bg-danger-soft px-3 py-2 text-sm text-danger-ink">
+              {error}
+            </div>
+          )}
+          <DynamicForm
+            fields={fields}
+            defaultValues={defaultValues}
+            submitLabel={submitLabel}
+            submitting={pending}
+            onSubmit={submit}
+            onCancel={close}
+          />
+        </div>
       )}
     </Dialog>
   );

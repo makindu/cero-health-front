@@ -25,7 +25,7 @@ export interface FollowUpValue { startsAt: string; appointmentId: string }
  * et le rendez-vous est créé dans le calendrier — il n'est plus une simple note. Le lien est conservé dans le dossier.
  */
 export function FollowUpScheduler({ consultation, value, readOnly, onScheduled }: {
-  consultation: Pick<Consultation, 'id' | 'patientId' | 'practitioner' | 'service'>;
+  consultation: Pick<Consultation, 'id' | 'patientId' | 'practitioner' | 'service' | 'careUnitId'>;
   value: FollowUpValue;
   readOnly: boolean;
   /** Appelé quand le rendez-vous vient d'être créé : l'appelant enregistre le dossier pour ne pas perdre le lien. */
@@ -103,7 +103,8 @@ export function FollowUpScheduler({ consultation, value, readOnly, onScheduled }
         validate={validate}
         onDone={created}
         execute={(v) => appointmentService.create({
-          patient: consultation.patientId, service: consultation.service, practitioner: v.practitioner ?? '', reason: v.reason ?? 'followUp',
+          // Serveur réel : le service de soins exact de la consultation (identifiant) ; la clé « service » n'est qu'un repli d'affichage.
+          patient: consultation.patientId, service: consultation.careUnitId ?? consultation.service, practitioner: v.practitioner ?? '', reason: v.reason ?? 'followUp',
           startsAt: toIso(v.date ?? '', v.time ?? ''), durationMin: v.duration ?? '30', fromConsultation: consultation.id,
         })}
       />

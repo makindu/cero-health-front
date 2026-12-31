@@ -45,7 +45,7 @@
   },
   "fields": {
     "patient": "Patient (name or number)",
-    "patientHint": "Patient lookup will be linked to the patients API.",
+    "patientHint": "Choose the patient concerned.",
     "service": "Department",
     "practitioner": "Practitioner",
     "date": "Date",

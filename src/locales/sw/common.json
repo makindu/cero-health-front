@@ -274,7 +274,7 @@
       "endpoint": "Mkataba lengwa wa API:"
     },
     "demoNotSaved": "Majaribio: hakuna kilichohifadhiwa",
-    "demoNotSavedHint": "Fomu ni sahihi, lakini API husika haipatikani.",
+    "demoNotSavedHint": "Fomu ni sahihi, lakini huduma hii bado haipatikani: hakuna kilichohifadhiwa.",
     "saved": "Imehifadhiwa",
     "saveFailed": "Imeshindwa kuhifadhi",
     "saveFailedHint": "Kagua taarifa kisha ujaribu tena.",

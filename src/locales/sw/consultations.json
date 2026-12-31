@@ -47,7 +47,7 @@
     "summary": "Mashauriano",
     "reference": "Rejea",
     "clinical": "Maudhui ya kliniki",
-    "clinicalBody": "Uchunguzi, utambuzi na maagizo vitaingizwa na daktari API ya mashauriano itakapopatikana. Hakuna data ya kliniki inayoonyeshwa kwenye majaribio.",
+    "clinicalBody": "Uchunguzi, utambuzi na maagizo vitaingizwa na daktari huduma hii itakapopatikana.",
     "actions": "Vitendo"
   },
   "actions": {
@@ -99,7 +99,7 @@
       "button": "Hifadhi rasimu",
       "ok": "Rasimu imehifadhiwa",
       "demoTitle": "Onyesho: hakuna kilichohifadhiwa",
-      "demoBody": "Fomu inafanya kazi lakini hakuna data inayotumwa hadi API ya HEALTH iunganishwe.",
+      "demoBody": "Fomu inafanya kazi, lakini hakuna kinachohifadhiwa kwa sasa.",
       "failed": "Kuhifadhi kumeshindikana",
       "failedBody": "Maingizo yako yamebaki skrini. Jaribu tena.",
       "clean": "Hakuna mabadiliko yanayosubiri",
@@ -175,7 +175,7 @@
     },
     "anamnesis": {
       "title": "Dalili kuu",
-      "chiefComplaint": "Dalili kuu",
+      "chiefComplaint": "Maelezo ya dalili",
       "source": "Chanzo cha taarifa",
       "sources": {
         "patient": "Mgonjwa",
@@ -261,7 +261,7 @@
       "triageError": "Imeshindikana kupakia vipimo vya triage.",
       "importTriage": "Tumia thamani hizi",
       "vitalsTitle": "Vipimo muhimu",
-      "vitalsHint": "Vipimo vilivyochukuliwa triage leo hujazwa kiotomatiki: vihakiki na uvirekebishe vikibadilika. Acha wazi kisichopimwa.",
+      "vitalsHint": "Vipimo vilivyochukuliwa triage ndani ya saa 12 zilizopita hujazwa kiotomatiki: vihakiki na uvirekebishe vikibadilika. Acha wazi kisichopimwa.",
       "vitalsSource": "Thamani zilizoingizwa na mtaalamu. Za triage zinabaki na tarehe, saa na mwandishi katika orodha hapo juu.",
       "vitals": {
         "systolic": "Shinikizo la juu",
@@ -296,7 +296,7 @@
       "addTitle": "Ongeza utambuzi",
       "label": "Jina la utambuzi",
       "icd10": "Msimbo wa ICD-10 (hiari)",
-      "icd10Hint": "Mapendekezo ya kawaida; orodha kamili itatoka kwenye API.",
+      "icd10Hint": "Mapendekezo ya kawaida.",
       "type": "Aina",
       "status": "Hali",
       "comment": "Maoni ya kitabibu",
@@ -331,7 +331,7 @@
     "plan": {
       "synthesis": "Muhtasari wa kitabibu",
       "ordersTitle": "Vipimo na maagizo",
-      "ordersHint": "Maombi ya maabara na maagizo huundwa katika moduli yake, bila kurudia, kisha huunganishwa na mashauriano haya (kupitia API).",
+      "ordersHint": "Maombi ya maabara na maagizo huundwa katika moduli yake, bila kurudia, kisha huunganishwa na mashauriano haya.",
       "labLink": "Maabara",
       "rxLink": "Maagizo ya dawa",
       "admissionLink": "Kulazwa",

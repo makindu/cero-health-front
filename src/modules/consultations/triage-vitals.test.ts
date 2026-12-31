@@ -13,6 +13,11 @@ describe('constantes du triage', () => {
     expect(latestReadingOn(list, '2026-11-18T11:00:00')?.id).toBe('v2');
     expect(latestReadingOn(list, '2026-11-19T11:00:00')).toBeUndefined();
   });
+  it('reprend une prise faite avant minuit pour une consultation après minuit, mais pas une prise de la veille', () => {
+    const list = [rec('v1', '2026-12-30T23:33:00', { pulse: 80 }), rec('v2', '2026-12-30T08:00:00', { pulse: 60 })];
+    expect(latestReadingOn(list, '2026-12-31T00:07:00')?.id).toBe('v1');
+    expect(latestReadingOn([list[1]!], '2026-12-31T00:07:00')).toBeUndefined();
+  });
   it('ignore une prise sans aucune valeur', () => {
     expect(latestReadingOn([rec('v1', '2026-11-18T08:00:00')], '2026-11-18T10:00:00')).toBeUndefined();
   });

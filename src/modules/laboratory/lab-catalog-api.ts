@@ -115,6 +115,34 @@ export async function importLabCatalog(input: { items: ImportLabExam[] }): Promi
   return { created: Number(d.created) || 0, updated: Number(d.updated) || 0, unchanged: Number(d.unchanged) || 0 };
 }
 
+export interface ImportPriceRule {
+  itemCode: string;
+  /** Unités mineures. */
+  price: number;
+  validFrom: string;
+  validTo?: string;
+  categoryId?: string;
+  age?: 'child' | 'adult';
+}
+
+/** Ligne de la grille de prix envoyée au serveur (prix propre à une catégorie de patients et/ou à une tranche d'âge, pour une période). */
+export function ruleToWire(r: ImportPriceRule): Record<string, unknown> {
+  return {
+    item_code: r.itemCode, price_minor: r.price, valid_from: r.validFrom,
+    ...(r.validTo ? { valid_to: r.validTo } : {}), ...(r.categoryId ? { category_code: r.categoryId } : {}), ...(r.age ? { age: r.age } : {}),
+  };
+}
+
+/**
+ * Importe les examens (prix de référence) puis la grille de prix. Deux envois : les examens d'abord (ils doivent exister pour recevoir une règle),
+ * puis la grille, elle aussi tout ou rien. En cas de refus de la grille, relancer le même fichier est sans danger : les examens sont alors « inchangés ».
+ */
+export async function importLabTariff(input: { items: ImportLabExam[]; rules: ImportPriceRule[] }): Promise<{ created: number; updated: number; unchanged: number; rules: number }> {
+  const done = input.items.length > 0 ? await importLabCatalog({ items: input.items }) : { created: 0, updated: 0, unchanged: 0 };
+  if (input.rules.length > 0) await healthClient.post('/price-rules/import', { lines: input.rules.map(ruleToWire) });
+  return { ...done, rules: input.rules.length };
+}
+
 /** Un seul examen (formulaire « Ajouter / Modifier ») : même chemin que l'importation, une ligne. */
 export const saveLabExam = (e: ImportLabExam) => importLabCatalog({ items: [e] });
 

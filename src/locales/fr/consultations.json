@@ -47,7 +47,7 @@
     "summary": "Consultation",
     "reference": "Référence",
     "clinical": "Contenu clinique",
-    "clinicalBody": "Observations, diagnostics et prescriptions seront saisis par le praticien une fois l'API des consultations disponible. Aucune donnée clinique n'est affichée en démonstration.",
+    "clinicalBody": "Observations, diagnostics et prescriptions seront saisis par le praticien dès que cette fonction sera disponible.",
     "actions": "Actions"
   },
   "actions": {
@@ -99,7 +99,7 @@
       "button": "Enregistrer le brouillon",
       "ok": "Brouillon enregistré",
       "demoTitle": "Démonstration : rien n’a été enregistré",
-      "demoBody": "Le formulaire fonctionne mais aucune donnée n’est envoyée tant que l’API HEALTH n’est pas connectée.",
+      "demoBody": "Le formulaire fonctionne, mais rien n’est enregistré pour l’instant.",
       "failed": "Échec de l’enregistrement",
       "failedBody": "Vos saisies restent à l’écran. Réessayez.",
       "clean": "Aucune modification en attente",
@@ -175,7 +175,7 @@
     },
     "anamnesis": {
       "title": "Symptômes dominants",
-      "chiefComplaint": "Symptômes dominants",
+      "chiefComplaint": "Description des symptômes",
       "source": "Source des informations",
       "sources": {
         "patient": "Patient",
@@ -261,7 +261,7 @@
       "triageError": "Impossible de charger les constantes du triage.",
       "importTriage": "Reprendre ces valeurs",
       "vitalsTitle": "Constantes",
-      "vitalsHint": "Les constantes prises au triage ce jour sont reprises automatiquement : vérifiez-les et corrigez-les si elles ont changé. Laissez vide ce qui n’a pas été mesuré.",
+      "vitalsHint": "Les constantes prises au triage dans les 12 heures qui précèdent sont reprises automatiquement : vérifiez-les et corrigez-les si elles ont changé. Laissez vide ce qui n’a pas été mesuré.",
       "vitalsSource": "Valeurs saisies par le praticien. Celles du triage gardent leur date, heure et auteur dans la liste ci-dessus.",
       "vitals": {
         "systolic": "Tension systolique",
@@ -296,7 +296,7 @@
       "addTitle": "Ajouter un diagnostic",
       "label": "Libellé du diagnostic",
       "icd10": "Code CIM-10 (facultatif)",
-      "icd10Hint": "Suggestions courantes ; le référentiel complet viendra de l’API.",
+      "icd10Hint": "Suggestions courantes.",
       "type": "Type",
       "status": "Statut",
       "comment": "Commentaire clinique",
@@ -331,7 +331,7 @@
     "plan": {
       "synthesis": "Synthèse clinique",
       "ordersTitle": "Examens et prescriptions",
-      "ordersHint": "Les demandes de laboratoire et les prescriptions se créent dans leur module, sans doublon, puis se rattachent à cette consultation (liaison par l’API).",
+      "ordersHint": "Les demandes d’examens et les prescriptions se créent dans leur module, sans doublon, puis se rattachent à cette consultation.",
       "labLink": "Laboratoire",
       "rxLink": "Prescriptions",
       "admissionLink": "Hospitalisation",
