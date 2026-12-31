@@ -5,6 +5,7 @@ import { BusinessRuleError } from '../_shared/business-error';
 import { referenceFromApi } from '../_shared/reference-data';
 import { catalogRef } from '../finance/collections';
 import { checkSpec, emptySpec, isComposite, usedAsComponent, type LabSpec } from './lab-specs';
+import type { LabRangeRow } from './lab-ranges';
 import { specsApi } from './lab-specs-api';
 
 /** Fiches techniques des examens (mode local) : une par examen du catalogue, créée au premier enregistrement. */
@@ -15,7 +16,7 @@ export const readSpecs = (u: Unit): Promise<StoredSpec[]> => u.list(labSpecsRef)
 
 const refuse = (code: string): never => { throw new BusinessRuleError(`lab.${code}`, {}, 'validation'); };
 
-export interface SpecInput { itemId: string; unit: string; low: number | null; high: number | null; refText: string; components: string[] }
+export interface SpecInput { itemId: string; unit: string; low: number | null; high: number | null; refText: string; components: string[]; ranges?: LabRangeRow[] }
 
 export const labSpecs = {
   /** Fiches existantes (examens sans fiche = aucune valeur de référence connue). */

@@ -12,6 +12,9 @@ import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
 import { ActionDialog } from '../finance/ActionDialog';
 import { isComposite, parseNumber, rangeLabel, type LabSpec } from './lab-specs';
+import { referenceFromApi } from '../_shared/reference-data';
+import { LabRangesEditor } from './LabRangesEditor';
+import { rangeProblems, type LabRangeRow } from './lab-ranges';
 import { labSpecs } from './lab-specs-store';
 import { useLabCatalog, useLabMutation, useLabSpecs } from './use-lab';
 
@@ -58,6 +61,8 @@ function SpecDialog({ row, choices, specs, onClose }: { row: Row; choices: { id:
   const [refText, setRefText] = useState(spec?.refText ?? '');
   const [components, setComponents] = useState<string[]>(spec?.components ?? []);
   const [composite, setComposite] = useState(isComposite(spec));
+  const apiMode = referenceFromApi();
+  const [ranges, setRanges] = useState<LabRangeRow[]>(spec?.ranges ?? []);
   const save = useLabMutation(labSpecs.save, { successTitle: t('specs.saved'), onDone: onClose });
   // Un examen déjà composant d'un autre ne peut pas devenir composé ; un composé ne peut pas être composant.
   const usedAsPart = specs.some((s) => s.itemId !== row.id && s.components.includes(row.id));
@@ -65,10 +70,11 @@ function SpecDialog({ row, choices, specs, onClose }: { row: Row; choices: { id:
   const lo = low.trim() === '' ? null : parseNumber(low);
   const hi = high.trim() === '' ? null : parseNumber(high);
   const boundsBad = (low.trim() !== '' && lo === null) || (high.trim() !== '' && hi === null) || (lo !== null && hi !== null && lo > hi);
-  const ok = composite ? components.length > 0 : !boundsBad;
+  const rangesOk = rangeProblems(ranges).every((p) => p === null);
+  const ok = composite ? components.length > 0 : !boundsBad && rangesOk;
   return (
     <ActionDialog open onClose={onClose} title={t('specs.dialogTitle', { exam: row.label })} description={t('specs.dialogBody')} submitLabel={t('specs.save')} pending={save.isPending} canSubmit={ok}
-      onSubmit={() => save.mutate(composite ? { itemId: row.id, unit: '', low: null, high: null, refText: '', components } : { itemId: row.id, unit, low: lo, high: hi, refText, components: [] })}>
+      onSubmit={() => save.mutate(composite ? { itemId: row.id, unit: '', low: null, high: null, refText: '', components } : { itemId: row.id, unit, low: lo, high: hi, refText, components: [], ...(apiMode ? { ranges } : {}) })}>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={composite} disabled={usedAsPart} onChange={(e) => setComposite(e.target.checked)} />
         {t('specs.makeComposite')}
@@ -89,6 +95,7 @@ function SpecDialog({ row, choices, specs, onClose }: { row: Row; choices: { id:
             <FormField label={t('specs.high')}>{(c) => <Input {...c} inputMode="decimal" value={high} onChange={(e) => setHigh(e.target.value)} />}</FormField>
           </div>
           <FormField label={t('specs.refText')} hint={t('specs.refTextHint')}>{(c) => <Input {...c} value={refText} onChange={(e) => setRefText(e.target.value)} />}</FormField>
+          {apiMode && <LabRangesEditor value={ranges} onChange={setRanges} />}
         </>
       )}
     </ActionDialog>

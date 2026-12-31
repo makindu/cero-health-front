@@ -182,7 +182,36 @@
     "boundsBad": "Invalid values (minimum must be below maximum).",
     "refText": "Reference as text",
     "refTextHint": "Used when there are no numeric bounds (e.g. “Negative”).",
-    "composite": "Made of {{count}} tests"
+    "composite": "Made of {{count}} tests",
+    "ranges": {
+      "title": "Reference values by patient",
+      "hint": "Optional. Add one range per case (sex, age, situation). For each patient the most specific one applies; otherwise the values above. Minimum age is included, maximum age is excluded.",
+      "item": "Range {{n}}",
+      "sex": "Sex",
+      "sexAll": "All",
+      "sexM": "Male",
+      "sexF": "Female",
+      "ageMin": "Minimum age",
+      "ageMax": "Maximum age (excluded)",
+      "ageUnit": "Age unit",
+      "unit": {
+        "days": "days",
+        "months": "months",
+        "years": "years"
+      },
+      "context": "Special situation",
+      "contextHint": "E.g. pregnancy, altitude. Never applied automatically: the technician picks it when entering results.",
+      "add": "Add a range",
+      "remove": "Remove",
+      "problem": {
+        "noCondition": "Give at least the sex, the age or a situation (otherwise these are the sheet’s values).",
+        "empty": "Enter at least one value (minimum, maximum or text).",
+        "bounds": "Invalid values (minimum must be below maximum).",
+        "ageInvalid": "Age must be a whole number.",
+        "ageOrder": "Minimum age must be below maximum age.",
+        "duplicate": "Two ranges have exactly the same conditions."
+      }
+    }
   },
   "entry": {
     "notNumber": "Enter a number.",
@@ -191,7 +220,11 @@
     "high": "Above reference values ↑",
     "low": "Below reference values ↓",
     "noReference": "No numeric reference values: no automatic check.",
-    "remember": "Remember the unit and reference values entered in the test sheet"
+    "remember": "Remember the unit and reference values entered in the test sheet",
+    "rangeApplied": "Reference values applied: {{label}}",
+    "context": "Special situation",
+    "contextHint": "Choose only if it applies to this patient.",
+    "contextNone": "None (usual values)"
   },
   "release": {
     "title": "Partial payment: tests paid for",

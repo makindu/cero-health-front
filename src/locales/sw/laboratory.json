@@ -182,7 +182,36 @@
     "boundsBad": "Thamani si sahihi (ya chini lazima iwe chini ya ya juu).",
     "refText": "Rejea kwa maandishi",
     "refTextHint": "Hutumika pasipo mipaka ya nambari (mf. “Hasi”).",
-    "composite": "Kina vipimo {{count}}"
+    "composite": "Kina vipimo {{count}}",
+    "ranges": {
+      "title": "Viwango vya rejea kulingana na mgonjwa",
+      "hint": "Si lazima. Ongeza kiwango kimoja kwa kila hali (jinsia, umri, hali maalum). Kwa kila mgonjwa kinachotumika ni kilicho mahususi zaidi; vinginevyo ni viwango vya juu. Umri wa chini unajumuishwa, umri wa juu haujumuishwi.",
+      "item": "Kiwango {{n}}",
+      "sex": "Jinsia",
+      "sexAll": "Wote",
+      "sexM": "Mwanaume",
+      "sexF": "Mwanamke",
+      "ageMin": "Umri wa chini",
+      "ageMax": "Umri wa juu (haujumuishwi)",
+      "ageUnit": "Kipimo cha umri",
+      "unit": {
+        "days": "siku",
+        "months": "miezi",
+        "years": "miaka"
+      },
+      "context": "Hali maalum",
+      "contextHint": "Mf. ujauzito, mwinuko. Haitumiki yenyewe: mtaalamu huichagua wakati wa kuingiza matokeo.",
+      "add": "Ongeza kiwango",
+      "remove": "Ondoa",
+      "problem": {
+        "noCondition": "Taja angalau jinsia, umri au hali maalum (vinginevyo ni viwango vya kadi).",
+        "empty": "Weka angalau thamani moja (ya chini, ya juu au maandishi).",
+        "bounds": "Thamani si sahihi (ya chini lazima iwe chini ya ya juu).",
+        "ageInvalid": "Umri lazima uwe nambari nzima.",
+        "ageOrder": "Umri wa chini lazima uwe chini ya umri wa juu.",
+        "duplicate": "Viwango viwili vina masharti yaleyale."
+      }
+    }
   },
   "entry": {
     "notNumber": "Weka nambari.",
@@ -191,7 +220,11 @@
     "high": "Juu ya viwango vya rejea ↑",
     "low": "Chini ya viwango vya rejea ↓",
     "noReference": "Hakuna viwango vya rejea vya nambari: hakuna ukaguzi wa moja kwa moja.",
-    "remember": "Kumbuka kipimo na viwango vya rejea vilivyowekwa kwenye kadi ya kipimo"
+    "remember": "Kumbuka kipimo na viwango vya rejea vilivyowekwa kwenye kadi ya kipimo",
+    "rangeApplied": "Viwango vya rejea vilivyotumika: {{label}}",
+    "context": "Hali maalum",
+    "contextHint": "Chagua tu ikimhusu mgonjwa huyu.",
+    "contextNone": "Hakuna (viwango vya kawaida)"
   },
   "release": {
     "title": "Malipo ya sehemu: vipimo vilivyolipiwa",

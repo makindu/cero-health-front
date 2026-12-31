@@ -4,6 +4,7 @@
  * Un examen COMPOSÉ (ex. hémogramme) est facturé une seule fois ; ses composants donnent les paramètres à saisir.
  */
 import type { LabFlag } from './lab-rules';
+import type { LabRangeRow } from './lab-ranges';
 
 export interface LabSpec {
   /** Identifiant de l'élément de catalogue (examen de laboratoire). */
@@ -16,6 +17,8 @@ export interface LabSpec {
   refText: string;
   /** Composants (identifiants d'éléments de catalogue) : non vide = examen composé. */
   components: string[];
+  /** Plages conditionnelles (sexe, âge, contexte) : serveur seulement. */
+  ranges?: LabRangeRow[];
   updatedAt?: string;
   updatedBy?: string;
 }
@@ -29,7 +32,13 @@ export interface LabPart {
   low: number | null;
   high: number | null;
   refText: string;
+  /** Conditions de la plage appliquée à ce patient (ex. « Femme »), figées à la demande. */
+  refLabel?: string;
+  /** Situations particulières proposées à la saisie (ex. grossesse) : jamais appliquées d'office. */
+  alternatives?: LabPartAlternative[];
 }
+
+export interface LabPartAlternative { context: string; label: string; referenceRange: string }
 
 export type SpecProblem = 'boundsOrder' | 'boundInvalid' | 'selfComponent' | 'componentNotLab' | 'componentIsComposite' | 'isComponentOfOther' | 'duplicateComponent' | 'compositeHasRange';
 

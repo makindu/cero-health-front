@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { StatusBadge } from '@/components/ui/badge';
 import { FormField } from '@/components/forms/form-field';
-import { Input, Textarea } from '@/components/forms/controls';
+import { Input, Select, Textarea } from '@/components/forms/controls';
 import { useFormatters } from '@/core/i18n/useFormatters';
 import { Can } from '@/core/permissions/PermissionsProvider';
 import { PERMISSIONS as P } from '@/core/permissions/permissions';
@@ -15,6 +15,7 @@ import { useMoney } from '../finance/use-finance';
 import { lab } from './lab';
 import { orderParts, testParts, type LabOrder, type LabResultValue } from './lab-rules';
 import { effectiveBounds, evaluate, rangeLabel } from './lab-specs';
+import { boundsFor, flagFor } from './lab-ranges';
 import type { LabOrderView } from './lab-service';
 import { LabStatusBadge } from './LabStatusBadge';
 import { useLabMutation } from './use-lab';
@@ -57,6 +58,8 @@ export function LabOrderDetail({ view, onClose }: { view: LabOrderView | undefin
   const setVal = (i: number, patch: Partial<LabResultValue>): void => setValues(values.map((v, k) => (k === i ? { ...v, ...patch } : v)));
   const orderId = order.id;
   const parts = orderParts(order);
+  // Sur le serveur, l'indicateur normal / anormal est enregistré tel qu'envoyé : il est donc calculé ici, sur la plage réellement retenue.
+  const withFlags = (vs: LabResultValue[]): LabResultValue[] => (view.serverSide ? vs.map((v) => flagFor(parts.find((x) => x.code === v.code), v)) : vs);
   const label = (code: string): string => parts.find((x) => x.code === code)?.label ?? code;
   const when = (iso: string): string => f.dateTime(iso);
 
@@ -189,7 +192,7 @@ export function LabOrderDetail({ view, onClose }: { view: LabOrderView | undefin
       </ActionDialog>
       <ActionDialog open={action === 'results' || action === 'amend'} onClose={() => setAction(null)} title={action === 'amend' ? t('actions.amendTitle') : t('actions.enterTitle')} description={t('actions.enterBody')}
         submitLabel={action === 'amend' ? t('actions.amend') : t('actions.save')} pending={mResults.isPending || mAmend.isPending} canSubmit={action === 'amend' ? text.trim() !== '' && values.every((v) => v.value.trim() !== '') : true}
-        onSubmit={() => (action === 'amend' ? mAmend.mutate({ orderId, values, reason: text }) : mResults.mutate({ orderId, values, remember: remember && !view.serverSide ? values.filter((v) => v.value.trim() !== '' && (v.unit.trim() !== '' || v.referenceRange.trim() !== '')).map((v) => v.code) : [] }))}>
+        onSubmit={() => (action === 'amend' ? mAmend.mutate({ orderId, values: withFlags(values), reason: text }) : mResults.mutate({ orderId, values: withFlags(values), remember: remember && !view.serverSide ? values.filter((v) => v.value.trim() !== '' && (v.unit.trim() !== '' || v.referenceRange.trim() !== '')).map((v) => v.code) : [] }))}>
         {order.tests.map((test) => (
           <div key={test.code} className="space-y-2">
             {testParts(test).length > 1 && <p className="text-sm font-semibold">{test.label}</p>}
@@ -197,7 +200,8 @@ export function LabOrderDetail({ view, onClose }: { view: LabOrderView | undefin
               const i = values.findIndex((v) => v.code === part.code);
               const v = values[i];
               if (!v) return null;
-              const verdict = v.value.trim() === '' ? undefined : evaluate(v.value, effectiveBounds(part, v.referenceRange));
+              const verdict = v.value.trim() === '' ? undefined : evaluate(v.value, view.serverSide ? boundsFor(part, v.referenceRange) : effectiveBounds(part, v.referenceRange));
+              const alt = part.alternatives?.find((a) => a.referenceRange === v.referenceRange);
               return (
                 <fieldset key={part.code} className="space-y-2 rounded-md border border-border p-3">
                   <legend className="px-1 text-sm font-medium">{part.label}</legend>
@@ -206,6 +210,15 @@ export function LabOrderDetail({ view, onClose }: { view: LabOrderView | undefin
                     <FormField label={t('detail.unit')}>{(c) => <Input {...c} value={v.unit} onChange={(e) => setVal(i, { unit: e.target.value })} />}</FormField>
                     <FormField label={t('detail.reference')} hint={t('entry.referenceHint')}>{(c) => <Input {...c} value={v.referenceRange} onChange={(e) => setVal(i, { referenceRange: e.target.value })} />}</FormField>
                   </div>
+                  {part.refLabel && v.referenceRange === rangeLabel(part) && <p className="text-xs text-muted-foreground">{t('entry.rangeApplied', { label: part.refLabel })}</p>}
+                  {part.alternatives && part.alternatives.length > 0 && (
+                    <FormField label={t('entry.context')} hint={t('entry.contextHint')}>{(c) => (
+                      <Select {...c} value={alt?.context ?? ''} onChange={(e) => { const a = part.alternatives?.find((x) => x.context === e.target.value); setVal(i, { referenceRange: a ? a.referenceRange : rangeLabel(part) }); }}>
+                        <option value="">{t('entry.contextNone')}</option>
+                        {part.alternatives!.map((a) => <option key={a.context} value={a.context}>{a.label || a.context}</option>)}
+                      </Select>
+                    )}</FormField>
+                  )}
                   {verdict?.kind === 'ok' && (
                     <p className={verdict.flag === 'abnormal' ? 'text-sm font-medium text-danger-ink' : 'text-sm text-success-ink'}>
                       {verdict.flag === 'normal' ? t('entry.normal') : t(verdict.direction === 'high' ? 'entry.high' : 'entry.low')}

@@ -182,7 +182,36 @@
     "boundsBad": "Valeurs invalides (le minimum doit être inférieur au maximum).",
     "refText": "Référence en texte",
     "refTextHint": "Utilisée quand il n’y a pas de bornes numériques (ex. « Négatif »).",
-    "composite": "Composé de {{count}} examens"
+    "composite": "Composé de {{count}} examens",
+    "ranges": {
+      "title": "Valeurs de référence selon le patient",
+      "hint": "Facultatif. Ajoutez une plage par cas (sexe, âge, situation). Pour chaque patient, la plus précise s’applique ; sinon, ce sont les valeurs ci-dessus. L’âge minimum est inclus, l’âge maximum est exclu.",
+      "item": "Plage {{n}}",
+      "sex": "Sexe",
+      "sexAll": "Tous",
+      "sexM": "Homme",
+      "sexF": "Femme",
+      "ageMin": "Âge minimum",
+      "ageMax": "Âge maximum (exclu)",
+      "ageUnit": "Unité d’âge",
+      "unit": {
+        "days": "jours",
+        "months": "mois",
+        "years": "ans"
+      },
+      "context": "Situation particulière",
+      "contextHint": "Ex. grossesse, altitude. Jamais appliquée d’office : le laborantin la choisit à la saisie.",
+      "add": "Ajouter une plage",
+      "remove": "Retirer",
+      "problem": {
+        "noCondition": "Précisez au moins le sexe, l’âge ou une situation (sinon, ce sont les valeurs de la fiche).",
+        "empty": "Saisissez au moins une valeur (minimum, maximum ou texte).",
+        "bounds": "Valeurs invalides (le minimum doit être inférieur au maximum).",
+        "ageInvalid": "L’âge doit être un nombre entier.",
+        "ageOrder": "L’âge minimum doit être inférieur à l’âge maximum.",
+        "duplicate": "Deux plages ont exactement les mêmes conditions."
+      }
+    }
   },
   "entry": {
     "notNumber": "Saisissez un nombre.",
@@ -191,7 +220,11 @@
     "high": "Au-dessus des valeurs de référence ↑",
     "low": "En dessous des valeurs de référence ↓",
     "noReference": "Pas de valeurs de référence numériques : aucun contrôle automatique.",
-    "remember": "Mémoriser l’unité et les valeurs de référence saisies dans la fiche de l’examen"
+    "remember": "Mémoriser l’unité et les valeurs de référence saisies dans la fiche de l’examen",
+    "rangeApplied": "Valeurs de référence appliquées : {{label}}",
+    "context": "Situation particulière",
+    "contextHint": "À choisir seulement si elle concerne ce patient.",
+    "contextNone": "Aucune (valeurs habituelles)"
   },
   "release": {
     "title": "Paiement partiel : examens réglés",

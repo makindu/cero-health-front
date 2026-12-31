@@ -1,7 +1,7 @@
 import { healthClient } from '@/core/api';
 import { ensureReference, staffByUserId } from '../_shared/reference-data';
 import type { LabAmendment, LabFlag, LabOrder, LabPriority, LabResultValue, LabStatus, LabTestLine } from './lab-rules';
-import type { LabPart } from './lab-specs';
+import type { LabPart, LabPartAlternative } from './lab-specs';
 import type { LabOrderView } from './lab-service';
 
 /**
@@ -29,10 +29,13 @@ export const resultFrom = (r: Row): LabResultValue => ({
 const numOrNull = (v: unknown): number | null => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
 
 /** Paramètre à saisir : l'unité et les valeurs de référence sont celles de la fiche, copiées par le serveur au moment de la demande. */
+const alternativesFrom = (v: unknown): LabPartAlternative[] =>
+  (Array.isArray(v) ? (v as Row[]) : []).map((a) => ({ context: str(a.context), label: str(a.label), referenceRange: str(a.reference_range) })).filter((a) => a.context !== '' && a.referenceRange !== '');
+
 const partFrom = (t: Row): LabPart => {
   const low = numOrNull(t.ref_low);
   const high = numOrNull(t.ref_high);
-  return { code: str(t.code), label: str(t.label), itemId: '', unit: str(t.unit), low, high, refText: low === null && high === null ? str(t.reference_range) : '' };
+  return { code: str(t.code), label: str(t.label), itemId: '', unit: str(t.unit), low, high, refText: low === null && high === null ? str(t.reference_range) : '', refLabel: str(t.ref_label), alternatives: alternativesFrom(t.alternatives) };
 };
 
 /** Lignes du serveur → examens demandés. Un examen composé (groupe) porte ses paramètres ; les autres sont leur propre paramètre. */

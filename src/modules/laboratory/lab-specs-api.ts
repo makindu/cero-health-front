@@ -1,4 +1,5 @@
 import { healthClient } from '@/core/api';
+import { rangeRowFromApi, rangeRowToWire } from './lab-ranges';
 import type { SpecInput, StoredSpec } from './lab-specs-store';
 
 /**
@@ -18,6 +19,7 @@ export function specFromApi(r: Row): StoredSpec {
     high: numOrNull(r.ref_high),
     refText: text(r.ref_text),
     components: (Array.isArray(r.components) ? r.components : []).map(text),
+    ranges: (Array.isArray(r.ranges) ? (r.ranges as Row[]) : []).map(rangeRowFromApi),
   };
 }
 
@@ -34,6 +36,7 @@ export const specsApi = {
       high: input.high,
       ref_text: input.refText.trim() || null,
       components: input.components.map(Number),
+      ...(input.ranges ? { ranges: input.ranges.map(rangeRowToWire) } : {}),
     });
     return specFromApi((res.data ?? {}) as Row);
   },
