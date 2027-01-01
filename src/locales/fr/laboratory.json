@@ -111,7 +111,7 @@
     "amend": "Rectifier",
     "amendTitle": "Rectifier un résultat validé",
     "enterTitle": "Saisie des résultats",
-    "enterBody": "Saisissez uniquement les valeurs mesurées. Rien n’est prérempli ni calculé.",
+    "enterBody": "Saisissez les valeurs mesurées : aucun résultat n’est jamais prérempli ni calculé. L’unité et les valeurs de référence viennent de la fiche de l’examen (et du patient) ; vous pouvez les corriger.",
     "sampleNote": "Note sur l’échantillon (optionnel)",
     "reason": "Motif",
     "exception": "Autoriser sans paiement",

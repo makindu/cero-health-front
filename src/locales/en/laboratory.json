@@ -111,7 +111,7 @@
     "amend": "Amend",
     "amendTitle": "Amend a validated result",
     "enterTitle": "Result entry",
-    "enterBody": "Enter measured values only. Nothing is prefilled or computed.",
+    "enterBody": "Enter the measured values: no result is ever prefilled or computed. The unit and reference values come from the test sheet (and the patient); you can correct them.",
     "sampleNote": "Sample note (optional)",
     "reason": "Reason",
     "exception": "Allow without payment",
