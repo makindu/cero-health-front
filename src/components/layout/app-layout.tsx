@@ -19,6 +19,7 @@ import { LiveIndicator } from './live-indicator';
 import { LocalModeBanner } from './local-mode-banner';
 import { LanguageSwitcher } from './language-switcher';
 import { FacilitySwitcher, NotificationCenter } from './header-widgets';
+import { MenuSearch } from './menu-search';
 import { Sidebar, SidebarNav } from './sidebar';
 import { ThemeSwitcher } from './theme-switcher';
 import { UserMenu } from './user-menu';
@@ -78,6 +79,7 @@ export function AppLayout() {
             </span>
           )}
           <div className="ms-auto flex items-center gap-0.5">
+            <MenuSearch />
             <LiveIndicator />
             <ConverterButton />
             <NotificationCenter />

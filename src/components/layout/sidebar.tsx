@@ -1,8 +1,10 @@
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { PlanChip } from './plan-chip';
 import { NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { NAV_GROUPS } from '@/core/navigation/nav-config';
+import { useNavHighlight } from '@/core/navigation/nav-highlight';
 import { usePermissions } from '@/core/permissions/PermissionsProvider';
 import { preferencesStore } from '@/core/preferences/preferences-store';
 import { cn } from '@/utils/cn';
@@ -18,8 +20,14 @@ interface SidebarNavProps {
 export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
   const { t } = useTranslation();
   const { can } = usePermissions();
+  const highlighted = useNavHighlight();
+  const navRef = useRef<HTMLElement>(null);
+  // L'entrée mise en évidence (recherche dans le menu) est amenée dans la zone visible du menu.
+  useEffect(() => {
+    if (highlighted) navRef.current?.querySelector(`[data-nav-id="${highlighted}"]`)?.scrollIntoView({ block: 'nearest' });
+  }, [highlighted]);
   return (
-    <nav aria-label={t('nav.main')} className="scroll-nav relative flex-1 overflow-y-auto px-2 py-3">
+    <nav ref={navRef} aria-label={t('nav.main')} className="scroll-nav relative flex-1 overflow-y-auto px-2 py-3">
       {NAV_GROUPS.map((group) => {
         const items = group.items.filter((item) => can(item.permission));
         if (items.length === 0) return null;
@@ -41,6 +49,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
                   <li key={item.id}>
                     <NavLink
                       to={item.path}
+                      data-nav-id={item.id}
                       end={item.path === '/'}
                       onClick={onNavigate}
                       title={label}
@@ -48,6 +57,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
                         cn(
                           'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm text-nav-foreground transition-colors hover:bg-nav-active',
                           isActive && 'bg-nav-active font-medium',
+                          highlighted === item.id && 'bg-nav-active ring-2 ring-primary',
                           collapsed && 'justify-center',
                         )
                       }

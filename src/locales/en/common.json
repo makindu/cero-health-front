@@ -900,5 +900,11 @@
     "later": "Later",
     "refresh": "Refresh",
     "update": "A new version is available."
+  },
+  "menuSearch": {
+    "label": "Search the menu",
+    "placeholder": "Go to… (e.g. laboratory, cash, patients)",
+    "empty": "No screen matches “{{q}}”.",
+    "hint": "↑ ↓ to choose · Enter to open · Esc to close · “/” or Ctrl K to search from any screen"
   }
 }

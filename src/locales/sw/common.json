@@ -900,5 +900,11 @@
     "later": "Baadaye",
     "refresh": "Onyesha upya",
     "update": "Toleo jipya linapatikana."
+  },
+  "menuSearch": {
+    "label": "Tafuta kwenye menyu",
+    "placeholder": "Nenda… (mf. maabara, kaunta, wagonjwa)",
+    "empty": "Hakuna skrini inayolingana na “{{q}}”.",
+    "hint": "↑ ↓ kuchagua · Enter kufungua · Esc kufunga · “/” au Ctrl K kutafuta kutoka skrini yoyote"
   }
 }
