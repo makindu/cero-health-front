@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { matchesSearch } from '@/utils/search';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/layout/page-header';
@@ -41,8 +42,7 @@ function LaboratoryScreen() {
   const [openId, setOpenId] = useState<string | null>(null);
 
   const rows = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return (orders.data ?? []).filter((v) => (!status || v.order.status === status) && (!q || `${v.order.patientName} ${v.order.number}`.toLowerCase().includes(q)));
+    return (orders.data ?? []).filter((v) => (!status || v.order.status === status) && matchesSearch(search, v.order.patientName, v.order.number));
   }, [orders.data, search, status]);
 
   const apiMode = referenceFromApi();

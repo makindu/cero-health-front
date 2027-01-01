@@ -16,11 +16,11 @@ import { referenceFromApi } from '../_shared/reference-data';
 import { LabRangesEditor } from './LabRangesEditor';
 import { rangeProblems, type LabRangeRow } from './lab-ranges';
 import { labSpecs } from './lab-specs-store';
+import { matchesSearch } from '@/utils/search';
 import { useLabCatalog, useLabMutation, useLabSpecs } from './use-lab';
 
 interface Row { id: string; code: string; label: string; spec?: LabSpec }
 const PER_PAGE = 15;
-const matchesQuery = (q: string, ...fields: string[]): boolean => { const n = q.trim().toLowerCase(); return n === '' || fields.some((f) => f.toLowerCase().includes(n)); };
 
 /** Fiches techniques : unité, valeurs de référence et composition de chaque examen, complétées par le laboratoire (mode local). */
 export function LabSpecsTab() {
@@ -30,7 +30,7 @@ export function LabSpecsTab() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Row | null>(null);
-  const rows = useMemo<Row[]>(() => (catalog.data ?? []).map((c) => ({ ...c, spec: specs.data?.find((s) => s.itemId === c.id) })).filter((r) => matchesQuery(search, r.label, r.code)).sort((a, b) => a.label.localeCompare(b.label)), [catalog.data, specs.data, search]);
+  const rows = useMemo<Row[]>(() => (catalog.data ?? []).map((c) => ({ ...c, spec: specs.data?.find((s) => s.itemId === c.id) })).filter((r) => matchesSearch(search, r.label, r.code)).sort((a, b) => a.label.localeCompare(b.label)), [catalog.data, specs.data, search]);
   const label = (id: string): string => catalog.data?.find((c) => c.id === id)?.label ?? id;
   const columns: Column<Row>[] = [
     { id: 'label', header: t('specs.exam'), primary: true, cell: (r) => <span className="font-medium">{r.label}<span className="ms-2 text-xs text-muted-foreground">{r.code}</span></span> },

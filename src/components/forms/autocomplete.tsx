@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type 
 import { Plus, X } from 'lucide-react';
 import { Input } from './controls';
 
-const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+import { foldSearch as fold } from '@/utils/search';
 
 export interface AutocompleteProps<T> extends Omit<ComponentProps<'input'>, 'value' | 'onChange' | 'defaultValue' | 'type'> {
   /** Liste complète en mémoire : seuls `maxResults` éléments sont affichés, quel que soit le nombre (milliers sans problème). */
