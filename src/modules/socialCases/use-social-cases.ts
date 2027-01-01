@@ -4,12 +4,11 @@ import { useToast } from '@/components/feedback/toast';
 import { queryKeys } from '@/core/api/query-client';
 import { usePreferences } from '@/core/preferences/preferences-store';
 import { describeBusinessError } from '../_shared/business-error';
-import { referenceFromApi } from '../_shared/reference-data';
-import { FINANCE_AVAILABLE } from '../finance/use-finance';
+import { serverFeatures } from '../_shared/reference-data';
 import { socialCases } from './case-service';
 
-/** Les cas sociaux n'existent qu'en mode local pour l'instant (ils s'appuient sur les catégories, les couvertures et la facturation locales). */
-export const SOCIAL_CASES_AVAILABLE = FINANCE_AVAILABLE && !referenceFromApi();
+/** Les cas sociaux existent en mode local et avec le serveur (ils s'appuient sur les catégories, les couvertures et la facturation). */
+export const SOCIAL_CASES_AVAILABLE = serverFeatures();
 
 function useScoped(...key: string[]) {
   const { activeFacilityId } = usePreferences();

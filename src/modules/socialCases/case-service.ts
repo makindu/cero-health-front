@@ -5,6 +5,8 @@ import { defineCollection, runUnit, type Unit } from '@/core/local/unit-of-work'
 import { PERMISSIONS } from '@/core/permissions/permissions';
 import type { PatientCoverage } from '@/core/pricing/types';
 import { BusinessRuleError } from '../_shared/business-error';
+import { referenceFromApi } from '../_shared/reference-data';
+import { casesApi } from './case-api';
 import { contractsRef, coveragesRef, invoicesRef, organizationsRef } from '../finance/collections';
 import { coveredBySocialFund, summarizeCases, type CaseSummary, type Covered } from './case-report';
 import { DEMO_PATIENTS, type Patient } from '../patients/data';
@@ -38,6 +40,7 @@ async function load(u: Unit, id: string): Promise<SocialCase> {
 
 export const socialCases = {
   async list(): Promise<SocialCase[]> {
+    if (referenceFromApi()) return casesApi.list();   // le serveur applique les règles et vérifie les droits
     assertPermission(P.view);
     const rows = await runUnit((u) => u.list(socialCasesRef));
     return rows.sort((a, b) => b.requestedAt.localeCompare(a.requestedAt));
@@ -45,6 +48,7 @@ export const socialCases = {
 
   /** Chiffres du suivi : état des cas (à la date du jour) et montants pris en charge par le fonds social sur la période (null = depuis toujours). */
   async report(range: { from: string; to: string } | null): Promise<{ summary: CaseSummary; covered: Covered[] }> {
+    if (referenceFromApi()) return casesApi.report(range);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.view);
     return runUnit(async (u) => {
       const [cases, invoices] = await Promise.all([u.list(socialCasesRef), u.list(invoicesRef)]);
@@ -54,12 +58,14 @@ export const socialCases = {
   },
 
   async patients(): Promise<PatientChoice[]> {
+    if (referenceFromApi()) return casesApi.patients();   // le serveur applique les règles et vérifie les droits
     assertPermission(P.request);
     const rows = await runUnit((u) => u.list(patientsRef));
     return rows.filter((p) => p.mergedInto === undefined).map((p) => ({ id: p.id, fullName: p.fullName, fileNumber: p.fileNumber }));
   },
 
   async decisionOptions(): Promise<DecisionOptions> {
+    if (referenceFromApi()) return casesApi.decisionOptions();   // le serveur applique les règles et vérifie les droits
     assertPermission(P.decide);
     return runUnit(async (u) => {
       const [cats, contracts, orgs] = await Promise.all([u.list(categoriesRef), u.list(contractsRef), u.list(organizationsRef)]);
@@ -76,6 +82,7 @@ export const socialCases = {
   },
 
   async request(input: { patientId: string; reason: string }): Promise<SocialCase> {
+    if (referenceFromApi()) return casesApi.request(input);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.request);
     return runUnit(async (u) => {
       const all = await u.list(socialCasesRef);
@@ -93,6 +100,7 @@ export const socialCases = {
   },
 
   async startInvestigation(id: string): Promise<SocialCase> {
+    if (referenceFromApi()) return casesApi.startInvestigation(id);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.investigate);
     return runUnit(async (u) => {
       const c = await load(u, id);
@@ -102,6 +110,7 @@ export const socialCases = {
   },
 
   async saveInvestigation(id: string, input: Investigation): Promise<SocialCase> {
+    if (referenceFromApi()) return casesApi.saveInvestigation(id, input);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.investigate);
     return runUnit(async (u) => {
       const c = await load(u, id);
@@ -116,6 +125,7 @@ export const socialCases = {
    * et garde l'ancienne catégorie pour la rétablir à la clôture. Tout ou rien.
    */
   async decide(id: string, input: DecisionInput): Promise<SocialCase> {
+    if (referenceFromApi()) return casesApi.decide(id, input);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.decide);
     return runUnit(async (u) => {
       const [c, all] = [await load(u, id), await u.list(socialCasesRef)];
@@ -153,6 +163,7 @@ export const socialCases = {
    * et la catégorie d'origine est rétablie, sauf si quelqu'un a changé la catégorie du patient entre-temps (on ne l'écrase pas).
    */
   async close(id: string, reason: string): Promise<SocialCase> {
+    if (referenceFromApi()) return casesApi.close(id, reason);   // le serveur applique les règles et vérifie les droits
     assertPermission(P.decide);
     return runUnit(async (u) => {
       const c = await load(u, id);
