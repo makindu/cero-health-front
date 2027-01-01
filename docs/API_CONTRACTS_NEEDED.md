@@ -379,6 +379,30 @@ Règles : priorité prestation > groupe > famille ; famille déduite de la sourc
 
 **Écran HEALTH** : sans « demander pour tous », « Service demandeur » = `my-units` (aucun droit sur la structure requis) ; avec, la structure complète. Sans aucune unité : message « Vous n'appartenez à aucun service… » et demande bloquée.
 
+## Prix particuliers par categorie, age et periode (IMPLEMENTE et teste) — 31/12/2026 (migration `100100`)
+- Regles de prix (`health_price_rules`) rattachees a un examen ou a une prestation par son CODE ; import `POST /price-rules/import` (lignes « Enfant » : categorie patient, age, periode de validite). Cote front, un enfant a moins de 16 ans.
+- Resolution a la facturation (`PriceRuleService::resolve`, branchee sur `BillingService::invoiceLines`). Les codes sont retrouves : d'abord les examens de laboratoire, puis les prestations importees (code du catalogue dans l'article UZISHA, `code_manuel`). Tests : `PriceRuleTest` (9).
+
+## Actes et soins prescrits (IMPLEMENTE et teste) — 31/12/2026 (migrations `100200`, `100300`)
+- Routes : `GET act-catalog` (prestations actives de nature `procedure`), `GET act-orders`, `POST act-orders` (`health.idempotent`), `POST act-orders/{order}/cancel`, `POST act-orders/{order}/administrations`.
+- Permissions : catalogue et liste `health.prescriptions.read` ; creation et annulation `health.prescriptions.write` ; administration `health.triage.record`.
+- Regles : la prescription cree sa facture dans la meme transaction (prix selon le patient) ; annulation refusee si un acte est donne (`health.act.already_given`) ou paye ; administration refusee tant que le paiement n'est pas regle (`health.act.payment_required`, etats paid / waived / unpaid / invoiceCancelled) et au-dela de la quantite prescrite (`health.act.exceeds_prescription`).
+- « Soins a donner » : les administrations de medicaments et d'actes sont fusionnees, champ `kind` = `rx` | `act`, `order_id`. Tests : `ActOrderTest` (6), `CareAdministrationTest` (4).
+- Non couvert : actes en hospitalisation (visites), etat « credit ».
+
+## Fiche technique, examens composes et plages de reference (IMPLEMENTE et teste) — 31/12/2026 (migrations `100400`, `100500`)
+**Route unique** : `PUT /lab-tests/{labTest}/spec` (droit `health.lab.catalog`, throttle `clinical_write`). Corps :
+`{ unit, low, high, ref_text, components: [ids], ranges?: [ { sex: M|F|null, age_min, age_max, age_unit: days|months|years, context, low, high, ref_text } ] }`.
+- `components` est obligatoire (tableau, vide = examen simple). `ranges` absent = plages inchangees ; `[]` = toutes supprimees. Un examen compose n'a ni bornes ni plages propres : ses parametres portent les leurs.
+- `GET /lab-tests` renvoie par examen : `unit`, `ref_low`, `ref_high`, `ref_text`, `components` (ids), `ranges` (`id`, `sex`, `age_min`, `age_max`, `age_unit`, `context`, `low`, `high`, `ref_text`, `label`).
+- Codes d'erreur (422) : `health.lab.spec_bounds_order`, `spec_composite_has_range`, `spec_duplicate_component`, `spec_self_component`, `spec_is_component_of_other`, `spec_component_not_lab`, `spec_component_is_composite` ; plages : `range_too_many` (20), `range_no_condition`, `range_empty`, `range_bounds_order`, `range_age_unit`, `range_age_order`, `range_duplicate`.
+- Demande d'examens (`POST /lab-orders`) : un examen compose donne UNE ligne groupe (`is_group: true`, facturee une seule fois, sans valeur) puis une ligne par parametre (`parent_code`). Les lignes de demande portent : `unit`, `reference_range` (texte), `ref_low`, `ref_high`, `ref_label` (conditions de la plage appliquee, ex. « Femme »), `alternatives` (situations proposees : `context`, `label`, `low`, `high`, `ref_text`, `reference_range`). Tout est FIGE a la creation de la demande.
+- Choix de la plage pour un parametre (`LabRangeService`) : parmi les plages dont le sexe et l'age (calcule a la date de la demande) correspondent au patient, la plus precise l'emporte : sexe + age > age seul > sexe seul > plage de la fiche. Une plage avec `context` n'est jamais appliquee seule : elle est proposee dans `alternatives` si son sexe et son age correspondent.
+- Erreurs a la demande : `health.lab.component_duplicate` (examen demande seul et dans un compose), `health.lab.test_inactive`, `health.lab.group_has_no_value` (valeur saisie sur une ligne groupe).
+- Saisie (`PUT /lab-orders/{id}/results`) : valeurs sur les parametres seulement ; la demande passe a « saisi » quand tous les parametres ont une valeur ; le `flag` (normal / abnormal) est enregistre tel qu'envoye.
+- Facturation : seule la ligne groupe (ou l'examen simple) est facturee ; les parametres (`parent_line_id`) ne le sont pas.
+- Tests : `LabSpecTest` (7), `LabRangeTest` (7), `LaboratoryTest` (12), `BillingTest`. Routes : 313.
+
 ## Ce qui manque encore côté API (nouveaux lots à décider)
 
 | Zone (démo) | Manque |
