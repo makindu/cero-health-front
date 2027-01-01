@@ -853,6 +853,16 @@
     "tab": "Viwango vya kubadilisha"
   },
   "apiBilling": {
+    "sources": {
+      "consultation": "Ushauri wa kitabibu",
+      "lab_order": "Kipimo cha maabara",
+      "dispensation": "Duka la dawa",
+      "direct": "Uuzaji wa moja kwa moja",
+      "act_order": "Huduma zilizoagizwa",
+      "visit_consumption": "Matumizi ya ziara",
+      "admission_days": "Siku za chumba",
+      "insurance_rejection": "Sehemu ya bima iliyokataliwa"
+    },
     "settingsSaved": "Mipangilio imehifadhiwa",
     "settingsTitle": "Mipangilio ya ankara",
     "settingsHint": "Ghala linalohusishwa na huduma zisizo na hisa zake. \"Kiotomatiki\": seva huchagua ghala la ankara, vinginevyo la kwanza la kituo.",

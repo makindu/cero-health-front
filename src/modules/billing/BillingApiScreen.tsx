@@ -36,7 +36,10 @@ const STATE_STYLE: Record<LinkState, { tone: StatusTone; icon: typeof Ban; label
   paid: { tone: 'success', icon: CircleCheck, label: 'Payée' },
   cancelled: { tone: 'neutral', icon: Ban, label: 'Annulée' },
 };
-export const SOURCES: Record<string, string> = { consultation: 'Consultation', lab_order: 'Examen', dispensation: 'Pharmacie', direct: 'Vente directe' };
+export const SOURCES: Record<string, string> = {
+  consultation: 'Consultation', lab_order: 'Examen', dispensation: 'Pharmacie', direct: 'Vente directe', act_order: 'Actes prescrits',
+  visit_consumption: 'Consommations de visite', admission_days: 'Jours de chambre', insurance_rejection: 'Part d\'assurance rejetée',
+};
 const METHOD_LABEL: Record<string, string> = { cash: 'Espèces', mobile_money: 'Mobile money', card: 'Carte', transfer: 'Virement' };
 
 export function StateBadge({ link }: { link: BillingLink }) {
@@ -64,7 +67,7 @@ export function BillingApiScreen() {
 
   const columns: Column<BillingLink>[] = [
     { id: 'patient', header: t('columns.patient'), cell: (l) => <PersonName name={l.patientName} strong={false} />, primary: true },
-    { id: 'source', header: t('apiBilling.source', { defaultValue: 'Acte' }), cell: (l) => t(`apiBilling.sources.${l.sourceType}`, { defaultValue: SOURCES[l.sourceType] ?? l.sourceType }) },
+    { id: 'source', header: t('apiBilling.source', { defaultValue: 'Acte' }), cell: (l) => (l.detail || t(`apiBilling.sources.${l.sourceType}`, { defaultValue: SOURCES[l.sourceType] ?? l.sourceType })) },
     { id: 'date', header: t('columns.date'), cell: (l) => f.date(l.createdAt) },
     { id: 'total', header: t('detail.total'), cell: (l) => money(l.totalMinor, l.currency), className: 'text-end tabular-nums' },
     { id: 'remaining', header: t('apiBilling.remaining', { defaultValue: 'Reste à payer' }), cell: (l) => money(l.remainingMinor, l.currency), className: 'text-end tabular-nums' },
@@ -167,7 +170,7 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
     total: t('detail.total'), paid: t('apiBilling.paidSoFar', { defaultValue: 'Déjà payé' }), change: t('apiBilling.mixed.change', { defaultValue: 'Monnaie rendue' }),
   };
   const receiptFor = (k: BillingLink, p: BillingPayment, remainingMinor?: number): ReceiptContent => paymentReceipt({
-    id: p.id, patientName: k.patientName, actText: t(`apiBilling.sources.${k.sourceType}`, { defaultValue: SOURCES[k.sourceType] ?? k.sourceType }),
+    id: p.id, patientName: k.patientName, actText: (k.detail || t(`apiBilling.sources.${k.sourceType}`, { defaultValue: SOURCES[k.sourceType] ?? k.sourceType })),
     methodText: methodText(p.method), amountText: money(p.amountMinor, k.currency), dateTimeText: f.dateTime(p.paidAt),
     remainingText: remainingMinor === undefined ? undefined : money(remainingMinor, k.currency),
     items: (l?.lines ?? []).map((x) => ({ text: `${x.description} × ${x.quantity}`, amountText: money(x.totalMinor, k.currency) })),
@@ -192,7 +195,7 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
     if (!first) return null;
     const given = group.find((x) => (x.changeMinor ?? 0) > 0);
     return { id: first.id, content: paymentReceipt({
-      id: first.id, patientName: k.patientName, actText: t(`apiBilling.sources.${k.sourceType}`, { defaultValue: SOURCES[k.sourceType] ?? k.sourceType }),
+      id: first.id, patientName: k.patientName, actText: (k.detail || t(`apiBilling.sources.${k.sourceType}`, { defaultValue: SOURCES[k.sourceType] ?? k.sourceType })),
       methodText: '', dateTimeText: f.dateTime(first.paidAt), amountText: money(group.reduce((s, x) => s + x.amountMinor, 0), k.currency),
       remainingText: remainingMinor === undefined ? undefined : money(remainingMinor, k.currency),
       tenders: group.map((x) => {
@@ -254,7 +257,7 @@ export function LinkDetail({ id, onClose }: { id: string; onClose: () => void })
 
   return (
     <Dialog open onClose={onClose} variant="detail" title={l ? `${l.patientName}` : t('billing.title')}
-      description={l ? t(`apiBilling.sources.${l.sourceType}`, { defaultValue: SOURCES[l.sourceType] ?? l.sourceType }) : undefined}
+      description={l ? (l.detail || t(`apiBilling.sources.${l.sourceType}`, { defaultValue: SOURCES[l.sourceType] ?? l.sourceType })) : undefined}
       footer={<Button variant="outline" onClick={onClose}>{t('common.close', { defaultValue: 'Fermer' })}</Button>}>
       {link.isPending && <p className="text-sm text-muted-foreground">{t('common.loading', { defaultValue: 'Chargement…' })}</p>}
       {link.error && <p className="text-sm text-danger-ink">{link.error instanceof ApiError ? link.error.message : t('module.saveFailed')}</p>}

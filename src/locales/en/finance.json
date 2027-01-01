@@ -853,6 +853,16 @@
     "tab": "Exchange rates"
   },
   "apiBilling": {
+    "sources": {
+      "consultation": "Consultation",
+      "lab_order": "Lab test",
+      "dispensation": "Pharmacy",
+      "direct": "Direct sale",
+      "act_order": "Prescribed acts",
+      "visit_consumption": "Visit consumption",
+      "admission_days": "Room days",
+      "insurance_rejection": "Rejected insurance share"
+    },
     "settingsSaved": "Settings saved",
     "settingsTitle": "Billing settings",
     "settingsHint": "Deposit attached to services with no stock of their own. \"Automatic\": the server picks the invoice's deposit, otherwise the facility's first.",

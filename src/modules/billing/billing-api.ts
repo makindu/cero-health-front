@@ -27,6 +27,8 @@ export interface InvoiceLine { description: string; quantity: number; unitMinor:
 export interface BillingLink {
   id: string; sourceType: string; sourceId: string; patientId: string; patientName: string; currency: string; status: string;
   totalMinor: number; paidMinor: number; remainingMinor: number; createdAt: string; cancelReason: string; payments: BillingPayment[];
+  /** Nom de l'acte prescrit (premier acte, « (+N) » s'il y en a d'autres) : fourni par le serveur pour les factures d'actes prescrits. */
+  detail?: string;
   /** Lignes de la facture (désignation, quantité, prix) : fournies par le détail d'une facture, absentes de la liste. */
   lines: InvoiceLine[];
 }
@@ -35,7 +37,7 @@ export function linkFrom(r: Row): BillingLink {
   return {
     id: text(r.id), sourceType: text(r.source_type), sourceId: text(r.source_id), patientId: text(r.patient_id),
     patientName: text(r.patient_name) || (r.patient_id ? `#${text(r.patient_id)}` : ''), currency: text(r.currency) || 'USD', status: text(r.status),
-    totalMinor: num(r.total_minor), paidMinor: num(r.paid_minor), remainingMinor: num(r.remaining_minor), createdAt: text(r.created_at), cancelReason: text(r.cancel_reason),
+    totalMinor: num(r.total_minor), paidMinor: num(r.paid_minor), remainingMinor: num(r.remaining_minor), createdAt: text(r.created_at), cancelReason: text(r.cancel_reason), ...(text(r.detail) ? { detail: text(r.detail) } : {}),
     lines: rows(r.lines).map((x) => ({ description: text(x.description), quantity: num(x.quantity), unitMinor: num(x.unit_minor), totalMinor: num(x.total_minor) })),
     payments: rows(r.payments).map((p) => ({ id: text(p.id), amountMinor: num(p.amount_minor), method: text(p.method), paidAt: text(p.paid_at), groupId: p.group_id ? text(p.group_id) : null,
       tenderCurrency: p.tender_currency ? text(p.tender_currency) : null, tenderMinor: p.tender_minor === null || p.tender_minor === undefined ? null : num(p.tender_minor), fxRate: p.fx_rate ? text(p.fx_rate) : null,

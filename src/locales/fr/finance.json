@@ -853,6 +853,16 @@
     "tab": "Taux de change"
   },
   "apiBilling": {
+    "sources": {
+      "consultation": "Consultation",
+      "lab_order": "Examen",
+      "dispensation": "Pharmacie",
+      "direct": "Vente directe",
+      "act_order": "Actes prescrits",
+      "visit_consumption": "Consommations de visite",
+      "admission_days": "Jours de chambre",
+      "insurance_rejection": "Part d'assurance rejetée"
+    },
     "settingsSaved": "Réglages enregistrés",
     "settingsTitle": "Réglages de facturation",
     "settingsHint": "Dépôt rattaché aux prestations sans stock propre. « Automatique » : le serveur choisit le dépôt de la facture, sinon le premier de l'établissement.",
