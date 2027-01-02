@@ -319,6 +319,7 @@
   },
   "age": {
     "years": "{{count}} yrs",
+    "years_one": "{{count}} yr",
     "days": "{{count}} d",
     "months": "{{count}} month(s)",
     "yearsMonths": "{{years}} year(s) and {{months}} month(s)"

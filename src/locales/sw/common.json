@@ -319,6 +319,7 @@
   },
   "age": {
     "years": "miaka {{count}}",
+    "years_one": "mwaka {{count}}",
     "days": "Siku {{count}}",
     "months": "Miezi {{count}}",
     "yearsMonths": "Miaka {{years}} na miezi {{months}}"
