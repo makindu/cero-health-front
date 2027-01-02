@@ -290,7 +290,7 @@ Une page = une permission (ajoutées le 23/12/2026) :
 | `health.stores.read` | Menu Magasins (n'est plus déduit de `stock.purchase`, `stock.consume`, `stock.suppliers`, `stock.motifs`) | les routes de stock gardent leurs propres permissions |
 | `health.reports.read` | Menu Rapports (n'est plus déduit de `reports.activity` ni de `audit.read`) | chaque rapport garde la permission de sa donnée |
 | `health.reports.activity` | Menu Activité des services uniquement | `ActivityPolicy` |
-| `health.social-cases.read` / `.request` / `.investigate` / `.decide` | Cas sociaux (voir, signaler, enquêter, décider) | **aucune route API pour l'instant** : permissions au catalogue, prêtes pour le futur lot |
+| `health.social-cases.read` / `.request` / `.investigate` / `.decide` | Cas sociaux (voir, signaler, enquêter, décider) | **implémenté** (voir « Cas sociaux » ci-dessous) |
 
 Règles : `permission-map.ts` ne fabrique plus de droit d'écran à partir d'un autre droit pour la caisse ; les rôles types (`core:seed-health-roles`) et `core:add-permission --roles=` fixent seulement le point de départ, l'administrateur coche ensuite ce qu'il veut dans CORE.
 
@@ -403,12 +403,25 @@ Règles : priorité prestation > groupe > famille ; famille déduite de la sourc
 - Facturation : seule la ligne groupe (ou l'examen simple) est facturee ; les parametres (`parent_line_id`) ne le sont pas.
 - Tests : `LabSpecTest` (7), `LabRangeTest` (7), `LaboratoryTest` (12), `BillingTest`. Routes : 313.
 
+## Cas sociaux (IMPLEMENTE et teste) — 01/01/2027 (migration `2027_01_01_100000`), temps reel 02/01/2027
+Tables `health_social_cases`, `health_social_case_events`. Statuts : requested → investigating → approved | rejected → closed.
+Routes (9, toutes sous le contexte entreprise `X-Enterprise-Id`) :
+- `GET social-cases` (liste), `GET social-cases/report` (suivi par periode + montants pris en charge par devise), `GET social-cases/patients`, `GET social-cases/options` (organismes ACTIFS avec contrat ACTIF pour la decision).
+- `POST social-cases` (demande, idempotente), `POST social-cases/{case}/start` (debut d'enquete), `PUT social-cases/{case}/investigation` (enquete et recommandation), `POST social-cases/{case}/decision` (accord ou refus), `POST social-cases/{case}/close` (cloture).
+- Permissions : lecture `health.social-cases.read` ; demande `.request` ; enquete `.investigate` ; decision et cloture `.decide`.
+- Un accord cree une couverture (`insurance`, type `social`, numero de police = numero du cas) sur l'organisme choisi et fixe la categorie du patient ; les actes suivants sont alors factures au fonds social (facture a 0 cote patient).
+- Temps reel : `ChangeFeed` emet des signaux pour `SocialCase` et `SocialCaseEvent` (lecture `health.social-cases.read`) ; le front invalide les requetes `social-cases` (`live-sync.ts`).
+- Tests : `SocialCaseTest`, `SocialCaseLiveTest`, `SecurityMatrixTest` (ROUTE_COUNT 322).
+
+## Facturation : nom de l'acte et etat « pris en charge » — 02/01/2027
+- `GET` des liens de facturation : champ `detail` = libelle du premier acte prescrit, suivi de « (+N) » s'il y en a d'autres (aucune migration).
+- Front : une facture dont le total est 0 s'affiche « Pris en charge » (etat `covered`), sauf si elle est annulee.
+
 ## Ce qui manque encore côté API (nouveaux lots à décider)
 
 | Zone (démo) | Manque |
 |---|---|
 | Magasins : fiches d'article, mouvements, réglages d'alarme et de maximum | aucune route (transferts, inventaires et droits par magasin : voir « Lot E » ci-dessus) |
-| Dossiers sociaux (`socialCases`) | aucune route : demande, enquête, décision, clôture, rapport |
 | Actes et soins infirmiers (`nursing`) | aucune route : ordres d'actes, paiement, administration de soins |
 | Recettes par unité de structure (lot 4) | pas de route ; les liens services → unités existent (`care-unit-links`) |
 | Liste des départements Uzisha | aucune route de lecture (existence seulement) |

@@ -72,16 +72,26 @@ Ordre général de mise en production : sauvegardes → CORE → API UZISHA/HEAL
 - 28/12/2026 (après-midi) : membres des unités dans CERO ID CORE (patches `core-structure-members-lot1`, `-fix1`, `-fix2` ; front `core-frontend-structure-members`, `…-fix1` icônes du tableau, `core-frontend-structure-tree-icons`, `core-frontend-structure-views-fix1` replis par vue, `core-frontend-structure-chart-height`, `core-frontend-sidebar-collapse` + `-fix1` menu réductible) ; API HEALTH : script `apply-supply-unit-membership.ps1` (refus 403 `unit_forbidden`) ; front HEALTH : « Service demandeur » = ses unités (`my-units`), messagerie sans `ensureReference`. Tests : CORE membres 7 OK (148 assertions), structure 6 OK ; API SupplyTest 15 OK, CeroOrgUnitsTest 4 OK, CeroAuth + SecurityMatrix 20 OK ; HEALTH front 95 tests OK, i18n 5814 clés ; CORE front typecheck + 20 tests OK. Non vérifié : `access/decide` renvoyant `org_unit_ids` de bout en bout avec un jeton réel ; panneau « Membres » et écran « Service demandeur » contre un vrai CORE.
 - **PRODUCTION — migrations en attente (rien n'est encore déployé)** : HEALTH `2026_12_28_100100`, `2026_12_28_110100`, `2026_12_28_120100` ; CORE `2026_12_28_130000_create_org_unit_members_table`. Pour chacune : sauvegarder la base, `php artisan migrate --pretend --path=…`, puis `migrate --path=…` (jamais `migrate` seul pour les tables Health). **Ordre de déploiement : CORE (migration + back + front) → API HEALTH (script puis code) → front HEALTH.** Une API HEALTH déployée avant CORE refuserait toute demande avec unité (liste `null` = refus).
 
+## Mise a jour du 02/01/2027 (API HEALTH + front HEALTH + CORE)
+- API (`[skip ci]`, deploy.sh sur le VPS, ordre API PUIS front) : `c8a3821` cas sociaux cote serveur (migration `2027_01_01_100000`, 9 routes `social-cases`, permissions `health.social-cases.read|request|investigate|decide`) ; `7024a63` la liste des factures indique le nom de l'acte prescrit (champ `detail`, aucune migration, sauvegarde `cero_uzisha_20270102_094010_7024a63.sql.gz`) ; `74adb39` temps reel des cas sociaux (`ChangeFeed`, aucune migration, sauvegarde `cero_uzisha_20270102_133624_74adb39.sql.gz`).
+- Front HEALTH (sans `[skip ci]`) : `d8dadf6` cas sociaux branches au serveur ; `227582c` nom de l'acte dans la liste des factures ; `7e4cda1` cas sociaux en temps reel ; `75d948d` facture a 0 affichee « Pris en charge » (au lieu de « A encaisser ») et rapport des cas sociaux en cases.
+- Temps reel des cas sociaux : teste en local avec deux ecrans (fonctionne). Pas encore teste en production.
+- CORE : `c4c38ba` page expiree (419) des ecrans de connexion remplacee par un retour au formulaire avec un message clair (test local OK ; deploiement et test en production NON confirmes).
+- Incident 02/01/2027 (CERO UZISHA, pas HEALTH) : connexion et mot de passe oublie en erreur (affichee comme une erreur CORS) ; cause reelle = envoi d'e-mail impossible (`MAIL_ENCRYPTION=tls` avec le port 465 : il faut `ssl`) ; le journal `laravel.log` appartenait a root. Toujours lancer artisan avec `runuser -u www-data -- php artisan ...` puis `config:cache`. A faire : supprimer `.env.bak-20270102` sur le serveur et revoquer l'ancien mot de passe d'application Gmail.
+- Prix d'un meme acte : « Massage d'un segment » = 3,75 $US (adulte, prix de reference) et 1,80 $US pour un enfant, par la grille de tarifs (regle par age/categorie) ; le prix du catalogue n'a pas change.
+- Facture entierement prise en charge : aucune facture UZISHA (total 0) ; l'ecran la marque « Pris en charge ».
+
 ## Etat de la production au 01/01/2027 (API HEALTH + front HEALTH)
 
 ### Migrations HEALTH de cette serie (ne JAMAIS lancer `php artisan migrate` seul : `deploy/deploy.sh` lance `--path=app/Modules/Health/Database/Migrations` avec sauvegarde automatique)
 | Migration | Contenu | Deploiement |
 |---|---|---|
-| `2026_12_31_100100` | regles de prix particuliers (`health_price_rules`) | deja en place avant `88ccc90` (a confirmer par `php artisan migrate:status`) |
-| `2026_12_31_100200` | administrations de soins (`health_care_administrations`) | idem |
+| `2026_12_31_100100` | regles de prix particuliers (`health_price_rules`) | en place sur le VPS (CONFIRME) |
+| `2026_12_31_100200` | administrations de soins (`health_care_administrations`) | en place sur le VPS (CONFIRME) |
 | `2026_12_31_100300_create_health_act_orders_tables` | actes prescrits (`health_act_orders`, `_lines`, `_administrations`) | `88ccc90`, sauvegarde `cero_uzisha_20261231_165933_88ccc90.sql.gz` |
 | `2026_12_31_100400_add_lab_specs_and_components` | fiche technique des examens + examens composes (`health_lab_test_components`, colonnes sur `health_lab_tests` et `health_lab_order_tests`) | `b6e1ffb`, sauvegarde `cero_uzisha_20261231_180506_b6e1ffb.sql.gz` |
 | `2026_12_31_100500_create_lab_test_ranges` | plages de reference conditionnelles (`health_lab_test_ranges`) + colonnes `ref_label`, `ref_alternatives` sur les lignes de demande | `c0b18fb`, sauvegarde `cero_uzisha_20261231_190145_c0b18fb.sql.gz` |
+| `2027_01_01_100000` | cas sociaux (`health_social_cases`, `health_social_case_events`) | `c8a3821`, deploye sur le VPS |
 
 Base locale de travail `cerouzishaonline_test` : chaque nouvelle migration doit aussi y etre lancee avec `php artisan migrate --path=...` (sinon l'application locale echoue : table ou colonne absente). Base de test PHPUnit : `cerouzishaonline_phpunit_test`.
 
@@ -90,7 +100,7 @@ Base locale de travail `cerouzishaonline_test` : chaque nouvelle migration doit 
 - Front (`makindu/cero-health-front`, SANS `[skip ci]` : le front se deploie a chaque push) : `04ae581` actes branches au serveur ; import des prestations avec grille de prix ; `7cdc539` fiches techniques + examens composes ; `592a682` plages conditionnelles ; `e6ef040` recherche tolerante ; `08d6857` texte de la saisie des resultats.
 - Ordre a respecter : API (deploy.sh) PUIS front. Un front deploye avant l'API afficherait l'editeur de plages mais le serveur refuserait la cle `ranges` (champ inconnu ignore, plages perdues).
 - Les scripts d'application (dossier `cero-health/backend/scripts`) : `apply-price-rules.ps1`, `apply-care-administrations.ps1`, `apply-act-orders.ps1`, `apply-lab-specs.ps1`, `apply-lab-ranges.ps1`. Un script lance deux fois se refuse (« deja modifie ») : sans danger.
-- Routes : 313 (`SecurityMatrixTest::ROUTE_COUNT`). Les plages conditionnelles n'ajoutent aucune route (meme `PUT lab-tests/{id}/spec`).
+- Routes : 322 au 02/01/2027 (`SecurityMatrixTest::ROUTE_COUNT` ; 313 au 31/12/2026, +9 pour les cas sociaux). Les plages conditionnelles n'ajoutent aucune route (meme `PUT lab-tests/{id}/spec`).
 
 ### Tests au 01/01/2027
 - API, `php artisan test app/Modules/Health/Tests/Feature --filter=Lab` : 46 reussis (dont LabSpecTest 7, LabRangeTest 7, LaboratoryTest 12, LabCatalogImportTest 6, LabQuickCreateTest 4) ; ActOrderTest 6 ; PriceRuleTest 9 ; SecurityMatrixTest 8 ; CareAdministrationTest 4. Suite complete du module HEALTH non relancee d'un bloc.
