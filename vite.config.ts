@@ -35,5 +35,8 @@ export default defineConfig({
     css: false,
     // jsdom était recréé pour chacun des fichiers (≈60 % du temps) : on le garde, mais en isolation « vm » bien plus rapide.
     pool: 'vmThreads',
+    // Sur une machine chargée, l'initialisation d'un fichier dépassait 10 s et le fichier était ignoré : on laisse plus de temps.
+    hookTimeout: 60_000,
+    testTimeout: 30_000,
   },
 });

@@ -25,11 +25,11 @@ const esc = (v: unknown): string => String(v ?? '').replace(/[&<>"']/g, (c) => (
 
 export const isReceiptFormat = (v: unknown): v is ReceiptFormat => typeof v === 'string' && (RECEIPT_FORMATS as readonly string[]).includes(v);
 
-/** Réglages de mise en page par format : largeur utile, corps de texte et règle @page. */
-export const FORMAT_SPEC: Record<ReceiptFormat, { page: string; width: string; font: string; mono: boolean }> = {
-  a4: { page: 'A4; margin: 16mm', width: '170mm', font: '13px', mono: false },
-  pos80: { page: '80mm auto; margin: 3mm', width: '72mm', font: '11px', mono: true },
-  pos58: { page: '58mm auto; margin: 2mm', width: '52mm', font: '9.5px', mono: true },
+/** Réglages de mise en page par format : largeur utile, corps de texte et règle @page. En A4 la marge de page est nulle (le navigateur n'imprime alors ni l'adresse ni le titre de la page) : la marge est portée par le corps du document. */
+export const FORMAT_SPEC: Record<ReceiptFormat, { page: string; pad: string; width: string; font: string; mono: boolean }> = {
+  a4: { page: 'A4; margin: 0', pad: '16mm 0', width: '170mm', font: '13px', mono: false },
+  pos80: { page: '80mm auto; margin: 3mm', pad: '0', width: '72mm', font: '11px', mono: true },
+  pos58: { page: '58mm auto; margin: 2mm', pad: '0', width: '52mm', font: '9.5px', mono: true },
 };
 
 export function receiptHtml(d: ReceiptData, format: ReceiptFormat): string {
@@ -44,10 +44,10 @@ export function receiptHtml(d: ReceiptData, format: ReceiptFormat): string {
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(d.number)}${duplicate ? ' — DUPLICATA' : ''}</title><style>
   @page{size:${spec.page}}
   *{box-sizing:border-box}
-  body{margin:0 auto;width:${spec.width};color:#000;font:${spec.font}/1.4 ${spec.mono ? 'ui-monospace,Menlo,Consolas,monospace' : 'system-ui,Segoe UI,sans-serif'}}
+  body{margin:0 auto;padding:${spec.pad};width:${spec.width};color:#000;font:${spec.font}/1.4 ${spec.mono ? 'ui-monospace,Menlo,Consolas,monospace' : 'system-ui,Segoe UI,sans-serif'}}
   .c{text-align:center} .fac{font-weight:700;text-align:center;font-size:1.15em} .sub{text-align:center;font-size:.9em}
   h1{font-size:1.2em;text-align:center;margin:8px 0 2px;text-transform:uppercase} hr{border:0;border-top:1px ${spec.mono ? 'dashed' : 'solid'} #000;margin:6px 0}
-  .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0} .row .v{text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0} .row .v{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
   .strong{font-weight:700;font-size:1.1em} .foot{text-align:center;margin-top:8px;font-size:.9em;white-space:pre-line}
   .dup{border:2px solid #000;text-align:center;font-weight:800;letter-spacing:.06em;padding:3px 4px;margin:6px 0} .dup small{display:block;font-weight:400;letter-spacing:0;font-size:.8em}
   </style></head><body>${head}<h1>${esc(d.title)}</h1>${banner}<hr>
