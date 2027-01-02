@@ -1,4 +1,4 @@
-import { Ban, CircleCheck, Hourglass, Plus, Wallet } from 'lucide-react';
+import { Ban, Building2, Check, CircleCheck, Hourglass, Plus, Printer, Tag, Wallet, X } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -37,6 +37,11 @@ const STATE_STYLE: Record<ExpenseState, { tone: StatusTone; icon: typeof Ban; la
   validated: { tone: 'success', icon: CircleCheck, label: 'Validée' },
   cancelled: { tone: 'neutral', icon: Ban, label: 'Annulée' },
 };
+
+/** Action de ligne : une icône compacte (le libellé reste en infobulle et pour les lecteurs d'écran), pour que la ligne ne déborde pas. */
+function IconAction({ label, icon: Icon, onClick, variant = 'outline' }: { label: string; icon: typeof Ban; onClick: () => void; variant?: 'primary' | 'outline' | 'ghost' }) {
+  return <Button size="sm" variant={variant} className="w-8 px-0" title={label} aria-label={label} onClick={onClick}><Icon className="size-4" aria-hidden /></Button>;
+}
 
 export function ExpenseStateBadge({ state, expense }: { state: ExpenseState; expense?: Pick<Expense, 'needsDisbursement' | 'source' | 'disbursedAt'> }) {
   const { t } = useTranslation('expenses');
@@ -107,21 +112,22 @@ function ExpensesScreen() {
     { id: 'state', header: t('columns.status'), cell: (e) => <ExpenseStateBadge state={e.state} expense={e} /> },
     { id: 'by', header: t('columns.by'), cell: (e) => e.createdBy || '—' },
     {
-      id: 'actions', header: '',
+      id: 'actions', header: '', className: 'w-px whitespace-nowrap',
       cell: (e) => {
         const pending = e.state === 'pending' && (canValidate || canCancel);
         const unit = canUnit && e.state !== 'cancelled';
         const disburse = canDisburse && e.needsDisbursement === true;
-        const slip = e.source === 'supply' && !!e.disbursedAt && e.state !== 'cancelled';
+        // Bon de sortie : dès que l'argent est sorti de la caisse (approvisionnement décaissé, ou dépense de caisse validée).
+        const slip = e.state !== 'cancelled' && (e.source === 'supply' ? !!e.disbursedAt : e.state === 'validated');
         return pending || unit || disburse || slip ? (
-          <div className="flex gap-2">
-            {disburse && <Button size="sm" onClick={() => setToDisburse(e)}>{t('actions.disburse')}</Button>}
-            {slip && <Button size="sm" variant="outline" onClick={() => setVoucher({ expense: e, reprint: true })}>{t('actions.printVoucher')}</Button>}
-            {unit && <Button size="sm" variant="outline" onClick={() => setToUnit(e)}>{t('actions.setUnit')}</Button>}
+          <div className="flex justify-end gap-1">
+            {disburse && <IconAction variant="primary" label={t('actions.disburse')} icon={Wallet} onClick={() => setToDisburse(e)} />}
+            {slip && <IconAction label={t('actions.printVoucher')} icon={Printer} onClick={() => setVoucher({ expense: e, reprint: true })} />}
+            {unit && <IconAction label={t('actions.setUnit')} icon={Building2} onClick={() => setToUnit(e)} />}
             {pending && canValidate && (e.accountId === ''
-              ? <Button size="sm" variant="outline" onClick={() => setToClassify(e)}>{t('actions.classify')}</Button>
-              : <Button size="sm" variant="outline" onClick={() => setToValidate(e)}>{t('actions.validate')}</Button>)}
-            {pending && canCancel && <Button size="sm" variant="ghost" onClick={() => setToCancel(e)}>{t('actions.cancel')}</Button>}
+              ? <IconAction label={t('actions.classify')} icon={Tag} onClick={() => setToClassify(e)} />
+              : <IconAction label={t('actions.validate')} icon={Check} onClick={() => setToValidate(e)} />)}
+            {pending && canCancel && <IconAction variant="ghost" label={t('actions.cancel')} icon={X} onClick={() => setToCancel(e)} />}
           </div>
         ) : null;
       },
@@ -377,7 +383,7 @@ function VoucherPrint({ expense, reprint, onClose }: { expense: Expense; reprint
   const content: ReceiptContent = {
     title: t('voucher.title'),
     number: `BS-${expense.id}`,
-    dateTime: f.dateTime(expense.disbursedAt ?? new Date().toISOString()),
+    dateTime: f.dateTime(expense.disbursedAt ?? expense.validatedAt ?? new Date().toISOString()),
     lines: [
       { label: t('voucher.motif'), value: expense.motif },
       { label: t('columns.account'), value: expense.accountName || '—' },
