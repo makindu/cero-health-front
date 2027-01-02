@@ -48,12 +48,12 @@ export function receiptHtml(d: ReceiptData, format: ReceiptFormat): string {
   .c{text-align:center} .fac{font-weight:700;text-align:center;font-size:1.15em} .sub{text-align:center;font-size:.9em}
   h1{font-size:1.2em;text-align:center;margin:8px 0 2px;text-transform:uppercase} hr{border:0;border-top:1px ${spec.mono ? 'dashed' : 'solid'} #000;margin:6px 0}
   .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0} .row .v{text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
-  .strong{font-weight:700;font-size:1.1em} .foot{text-align:center;margin-top:8px;font-size:.9em}
+  .strong{font-weight:700;font-size:1.1em} .foot{text-align:center;margin-top:8px;font-size:.9em;white-space:pre-line}
   .dup{border:2px solid #000;text-align:center;font-weight:800;letter-spacing:.06em;padding:3px 4px;margin:6px 0} .dup small{display:block;font-weight:400;letter-spacing:0;font-size:.8em}
   </style></head><body>${head}<h1>${esc(d.title)}</h1>${banner}<hr>
   <div class="row"><span>N°</span><span class="v">${esc(d.number)}</span></div>
   <div class="row"><span></span><span class="v">${esc(d.dateTime)}</span></div><hr>${rows}<hr>
-  ${d.footer ? `<div class="foot">${esc(d.footer)}</div>` : ''}${duplicate ? banner : ''}</body></html>`;
+  ${d.footer ? `<div class="foot">${esc(d.footer)}</div>` : ''}</body></html>`;
 }
 
 const STORAGE_KEY = 'cero-health:receipt-format';

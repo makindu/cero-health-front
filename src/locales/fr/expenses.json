@@ -124,6 +124,6 @@
   "voucher": {
     "title": "Bon de sortie de caisse",
     "motif": "Motif",
-    "sign": "Caissier : ____________  Réceptionnaire : ____________"
+    "sign": "Caissier : ____________\n\nRéceptionnaire : ____________"
   }
 }

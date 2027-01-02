@@ -124,6 +124,6 @@
   "voucher": {
     "title": "Cash-out voucher",
     "motif": "Reason",
-    "sign": "Cashier: ____________  Recipient: ____________"
+    "sign": "Cashier: ____________\n\nRecipient: ____________"
   }
 }

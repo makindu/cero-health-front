@@ -25,10 +25,10 @@ describe('reçu imprimable', () => {
     expect(receiptHtml(base, 'a4')).not.toContain('DUPLICATA');
   });
 
-  it('une copie suivante porte la mention DUPLICATA et son numéro, en haut et en bas', () => {
+  it('une copie suivante porte la mention DUPLICATA et son numéro, une seule fois (en haut)', () => {
     const html = receiptHtml({ ...base, copyNumber: 3, firstPrintedLabel: 'Original imprimé le 25/11/2026' }, 'pos80');
     expect(html).toContain('DUPLICATA — copie n° 3');
-    expect(html.match(/class="dup"/g)).toHaveLength(2);
+    expect(html.match(/class="dup"/g)).toHaveLength(1);
     expect(html).toContain('Original imprimé le 25/11/2026');
   });
 
