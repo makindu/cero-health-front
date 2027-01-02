@@ -894,6 +894,7 @@
     "subtitle": "Invoices for consultations, tests and medicines, and their payments",
     "active": "Open invoices",
     "state": {
+      "covered": "Covered",
       "cancelled": "Cancelled"
     },
     "allSources": "All services",

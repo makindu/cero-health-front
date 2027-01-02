@@ -1,4 +1,4 @@
-import { Ban, CircleCheck, FileClock, Hourglass, Printer } from 'lucide-react';
+import { Ban, CircleCheck, FileClock, Hourglass, Printer, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,7 @@ const STATE_STYLE: Record<LinkState, { tone: StatusTone; icon: typeof Ban; label
   awaiting: { tone: 'info', icon: FileClock, label: 'À encaisser' },
   partial: { tone: 'warning', icon: Hourglass, label: 'Payée en partie' },
   paid: { tone: 'success', icon: CircleCheck, label: 'Payée' },
+  covered: { tone: 'success', icon: ShieldCheck, label: 'Pris en charge' },
   cancelled: { tone: 'neutral', icon: Ban, label: 'Annulée' },
 };
 export const SOURCES: Record<string, string> = {

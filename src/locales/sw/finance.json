@@ -894,6 +894,7 @@
     "subtitle": "Ankara za mashauriano, vipimo na dawa, na malipo yake",
     "active": "Ankara zinazoendelea",
     "state": {
+      "covered": "Imegharamiwa na bima",
       "cancelled": "Imeghairiwa"
     },
     "allSources": "Huduma zote",

@@ -894,6 +894,7 @@
     "subtitle": "Factures des consultations, examens et médicaments, et leurs paiements",
     "active": "Factures en cours",
     "state": {
+      "covered": "Pris en charge",
       "cancelled": "Annulée"
     },
     "allSources": "Tous les actes",

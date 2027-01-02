@@ -14,7 +14,7 @@ const rows = (v: unknown): Row[] => (Array.isArray(v) ? v.map(rec) : []);
 export const PAGE = 25;
 export const METHODS = ['cash', 'mobile_money', 'card', 'transfer'] as const;
 export type Method = (typeof METHODS)[number];
-export type LinkState = 'awaiting' | 'partial' | 'paid' | 'cancelled';
+export type LinkState = 'awaiting' | 'partial' | 'paid' | 'covered' | 'cancelled';
 
 export interface BillingPayment {
   id: string; amountMinor: number; method: string; paidAt: string; groupId: string | null;
@@ -48,7 +48,9 @@ export function linkFrom(r: Row): BillingLink {
 /** État lisible d'une facture : le serveur ne renvoie que « active » ou « cancelled » ; le reste se déduit des montants. */
 export function stateOf(l: Pick<BillingLink, 'status' | 'totalMinor' | 'paidMinor' | 'remainingMinor'>): LinkState {
   if (l.status === 'cancelled') return 'cancelled';
-  if (l.remainingMinor <= 0 && l.totalMinor > 0) return 'paid';
+  // Facture à 0 : tout est pris en charge par un organisme ou un abonnement, il n'y a rien à encaisser.
+  if (l.totalMinor <= 0) return 'covered';
+  if (l.remainingMinor <= 0) return 'paid';
   return l.paidMinor > 0 ? 'partial' : 'awaiting';
 }
 

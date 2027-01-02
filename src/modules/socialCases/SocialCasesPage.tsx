@@ -29,6 +29,16 @@ export default function SocialCasesPage() {
   return <SocialCasesScreen />;
 }
 
+/** Une case de chiffre du rapport : le libellé en petit, le nombre en grand. */
+function Stat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="rounded-lg border border-border bg-surface-muted p-4">
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="mt-1 text-3xl font-semibold tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
 function SocialCasesScreen() {
   const { t, i18n } = useTranslation('socialCases');
   const f = useFormatters();
@@ -69,30 +79,41 @@ function SocialCasesScreen() {
     <>
       <PageHeader title={t('title')} description={t('subtitle')} actions={<><Button variant="outline" leftIcon={<Download className="size-4" />} disabled={rows.length === 0} onClick={exportXlsx}>{t('export.button')}</Button><Can permission={P.socialCases.request}><Button leftIcon={<Plus className="size-4" />} onClick={() => setAsking(true)}>{t('new')}</Button></Can></>} />
       {toClose > 0 && <p role="status" className="mb-3 rounded-md bg-warning-soft p-2 text-sm text-warning-ink">{t('toClose', { count: toClose })} <button type="button" className="underline" onClick={() => { setStatus('expired'); setPage(1); }}>{t('showThem')}</button></p>}
-      <Card className="mb-4">
-        <div className="space-y-2 p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-sm font-semibold">{t('report.title')}</h2>
-            <Select aria-label={t('report.period')} className="w-48" value={period} onChange={(e) => setPeriod(e.target.value as 'all' | PeriodPreset)}>
-              <option value="all">{t('report.all')}</option>
-              {PRESETS.map((p) => <option key={p} value={p}>{t(`report.presets.${p}`)}</option>)}
-            </Select>
-          </div>
-          {report.data && (
-            <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
-              <div><dt className="text-xs text-muted-foreground">{t('report.pending')}</dt><dd className="font-medium tabular-nums">{report.data.summary.pending}</dd></div>
-              <div><dt className="text-xs text-muted-foreground">{t('report.running')}</dt><dd className="font-medium tabular-nums">{report.data.summary.running}</dd></div>
-              <div><dt className="text-xs text-muted-foreground">{t('report.rejected')}</dt><dd className="font-medium tabular-nums">{report.data.summary.byStatus.rejected}</dd></div>
-              <div><dt className="text-xs text-muted-foreground">{t('report.closed')}</dt><dd className="font-medium tabular-nums">{report.data.summary.byStatus.closed}</dd></div>
-              <div className="sm:col-span-2 lg:col-span-4">
-                <dt className="text-xs text-muted-foreground">{t('report.covered')}</dt>
-                <dd className="font-medium tabular-nums">
-                  {report.data.covered.length === 0 ? t('report.noneCovered') : report.data.covered.map((x) => <span key={x.currency} className="me-4 inline-block">{formatMoney(money(x.amount, x.currency), i18n.language)} <span className="text-xs font-normal text-muted-foreground">{t('report.coveredDetail', { patients: x.patients, lines: x.lines })}</span></span>)}
-                </dd>
-              </div>
+      <Card
+        className="mb-4"
+        title={t('report.title')}
+        actions={
+          <Select aria-label={t('report.period')} className="w-48" value={period} onChange={(e) => setPeriod(e.target.value as 'all' | PeriodPreset)}>
+            <option value="all">{t('report.all')}</option>
+            {PRESETS.map((p) => <option key={p} value={p}>{t(`report.presets.${p}`)}</option>)}
+          </Select>
+        }
+      >
+        {report.data && (
+          <div className="space-y-4">
+            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Stat label={t('report.pending')} value={report.data.summary.pending} />
+              <Stat label={t('report.running')} value={report.data.summary.running} />
+              <Stat label={t('report.rejected')} value={report.data.summary.byStatus.rejected} />
+              <Stat label={t('report.closed')} value={report.data.summary.byStatus.closed} />
             </dl>
-          )}
-        </div>
+            <div className="rounded-lg bg-primary-soft p-4 text-primary-ink">
+              <p className="text-sm">{t('report.covered')}</p>
+              {report.data.covered.length === 0 ? (
+                <p className="mt-1 text-lg font-medium">{t('report.noneCovered')}</p>
+              ) : (
+                <ul className="mt-1 space-y-1">
+                  {report.data.covered.map((x) => (
+                    <li key={x.currency} className="flex flex-wrap items-baseline gap-x-3">
+                      <span className="text-2xl font-semibold tabular-nums">{formatMoney(money(x.amount, x.currency), i18n.language)}</span>
+                      <span className="text-sm">{t('report.coveredDetail', { patients: x.patients, lines: x.lines })}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
       </Card>
       <Card>
         <div className="flex flex-wrap gap-3 border-b border-border p-4">
