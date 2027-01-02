@@ -92,6 +92,9 @@ export const ENTITY_QUERIES: Readonly<Record<string, readonly string[]>> = {
   internal_consumptions: ['stores'],
   month_closures: ['activity'],
   closure_settings: ['activity'],
+  // Cas sociaux : une demande, une enquête, une décision ou une clôture faite sur un autre poste se relit sans recharger la page.
+  social_cases: ['social-cases'],
+  social_case_events: ['social-cases'],
 };
 
 /**
